@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 type Case = {
   id: string;
   title: string;
@@ -67,11 +71,14 @@ const CASES: Case[] = [
 ];
 
 export default function CaseStudiesPage() {
+  // 客观分析小节默认折叠，点大标题旁的“展开 ↓”才显示，再点“收起 ↑”收回；
+  // 折叠样式照搬发音篇本质块（rounded-full border px-3 py-1 text-xs bg-white）。
+  const [analysisOpen, setAnalysisOpen] = useState(false);
   return (
     <div>
       <h1 className="text-3xl font-bold">项目复盘 / 解决思路</h1>
       <p className="lede mt-2">
-        这里讲的不是“做了什么”，而是“怎么解决问题”。复盘分七节：最核心的一段原话、隐藏的知识结构、从个人出发到框架与血肉、面对困难的做法、调试与适配、五条规矩，最后是三个案例。每个案例都按同一条链条写，数字与结论以构建记录为准，留证缺口如实写出，不冒充已验证。
+        这里讲的不是“做了什么”，而是“怎么解决问题”。复盘分七节：最核心的一段原话、隐藏的知识结构、从个人出发到框架与血肉、面对困难的做法、调试与适配、五条规矩，最后是三个案例。每个案例都按同一条链条写，数字与结论以构建记录为准，留证缺口如实写出，不冒充已验证。最后是总结，和一个默认折叠的客观分析小节。
       </p>
 
       <article className="rounded border bg-white p-5 mt-6">
@@ -260,6 +267,63 @@ export default function CaseStudiesPage() {
           <h3 className="font-bold">错误是最好的老师</h3>
           <p className="text-sm text-gray-700 mt-1">每一轮错误都留下了东西：部署没生效，学会了推完等一分钟再测；吸顶吸不住，学会了不猜数字、先量出来再定；样式不统一，学会了拿原空间当标准逐项对照。先动手，错了再改，改了再测——这个项目就是这么走过来的，现在也还在这么走：每日 07:30、历史音频、登录实测这三件事还没做完，继续按这个办法往下做。</p>
         </section>
+      </article>
+
+      <article className="rounded border bg-white p-5 mt-6">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h2 className="text-lg font-bold">客观分析：个人的综合性能力与三个最主要的困难</h2>
+          <button
+            onClick={() => setAnalysisOpen(!analysisOpen)}
+            aria-expanded={analysisOpen}
+            className="ml-auto rounded-full border px-3 py-1 text-xs bg-white"
+          >
+            {analysisOpen ? "收起 ↑" : "展开 ↓"}
+          </button>
+        </div>
+        {analysisOpen && (
+        <div>
+        <p className="text-sm text-gray-700 mt-1">下面这节不引主观复盘对话，只按从一开始建空间到部署网站的全部过程写：六种能力合在一起用，三个最主要的困难是怎么解决的。</p>
+        <section className="mt-3">
+          <h3 className="font-bold">一、学习能力</h3>
+          <p className="text-sm text-gray-700 mt-1">零基础起步，自己找老师、找体系：浪叶轩一词一谓加认人法，分辨哪套教程匹配自己的思维模式，再按框架地图从零到进阶一层一层搭，语法、单词、写作、发音、阅读、复习，每一块都连起来，不是碎片化浏览。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">二、内容能力</h3>
+          <p className="text-sm text-gray-700 mt-1">资料素材一块一块收集、筛选、把控：42 组每日三篇、21 句长难句、7 篇写作打卡、58 个雅思词、7 篇分级阅读、6 篇听说、48 个音标、92 张自然拼读卡、3 篇 AO3 兴趣阅读、复习错题 75 项。每一块核对来源，不能编造，不能直接抓取受版权保护的全文——能用的才用，用了的写清从哪来，缺的就如实写缺着。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">三、产品能力</h3>
+          <p className="text-sm text-gray-700 mt-1">目标清晰：随时可以配套学习、系统性的学习工具，不是展示站；从个人思维、学习习惯和弱点出发，先定框架、再填血肉。点单词就显示意思、词性、音标和读音，重点词浅金色不加粗，难易度说明 11px 加粗红色小字，全站删掉点击说明，靠视觉让人一看就知道能点。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">四、审美能力</h3>
+          <p className="text-sm text-gray-700 mt-1">日期括号变小变灰、主题英文变红大写、谓语加粗、音标卡中文 11px 正常字重变淡、例词加粗、卡片等高、发音篇大标题后接三个层次那一行，这些细节都不是 AI 自动生成的，是一个一个判出来的。成品和 AI 一键生成的模板不太一样，也符合个人的使用习惯和需求。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">五、工程判断能力</h3>
+          <p className="text-sm text-gray-700 mt-1">作为非专业人士，代码不是自己写的，但能把问题说精准、靠审美和知识结构做判断、靠反复调试和耐心收口。先复现、再分层、再查证据、再动手修：部署没生效是推完等一分钟再测，吸顶吸不住是不猜数字、先量出来再定，样式不统一是拿原空间当标准逐项对照。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">六、AI 协作能力</h3>
+          <p className="text-sm text-gray-700 mt-1">前期指令保留空间和余地，后期更改指令精准、清晰、明确，沟通能根据专业给出精准的描述。AI 做执行、人做判断：发现问题、定位原因、提出方案、动手修复、验证结果、复盘收获，六步走完才算过；构建通过、预渲染核对、设备浏览器实测、手机上再验，四层都过才算过。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">困难一：发音准确性</h3>
+          <p className="text-sm text-gray-700 mt-1">/iː/ 被读成 ai、带疑问上扬的“疑”，bed 的 /e/ 图音同步错了，整句读音是机械的女生。</p>
+          <p className="text-sm text-gray-700 mt-1">解决：用 Praat 检测，原 /iː/ 共振峰 F1 约 859 到 810、F2 约 1162 到 1346，音高 93 到 156Hz 疑问上扬；换成 0.66 秒单次发声、恒定 125Hz，复测 F1 约 210 到 320、F2 约 2200 到 2300。整句读音换成自然男生 Helio、正常语速，2026-12-01 内容补录 880 个录音。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">困难二：部署到网站后、更高屏幕不匹配</h3>
+          <p className="text-sm text-gray-700 mt-1">菜单栏从两行改单行后高度从约 86px 掉到约 53px；发音篇在 1920px 下左侧栏贴左边缘 0px、右侧留白 240px、越宽越不对称；吸顶容器在宽屏下根本没吸住，页面只能滚 81px、却要滚 113px 才吸住；/ʃ/、/ʒ/ 卡在自由滑动时被切。</p>
+          <p className="text-sm text-gray-700 mt-1">解决：先量出来再定，不猜数字。菜单栏用 lg:py-7 回到约 85px，只差原来两行 1px、仍是单行；发音篇改成 920px 居中块、左右各 260px 对称；吸顶彻底去掉，整页不再产生页面滚动，唯一能滚的是右侧内部滚动区，加滚动吸附。03:41 到 03:48 实测，/ʃ/、/ʒ/ 大号符号完整、标题完整、左右顶部约 y=260 对齐。留证缺口如实记录：分组标题“辅音 · 塞擦/鼻音/近音 · 14 个音……”在多个停位上仍只剩下面一半字形、被右侧滚动区上沿半切，顶部边缘的裁切在标题处还没修干净。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">困难三：内容完整性和样式统一</h3>
+          <p className="text-sm text-gray-700 mt-1">网站第一版只有 12 个页面，漏了兴趣阅读和发音口腔图；每日三篇难易度说明丢了红色和字号；分级阅读和兴趣阅读被改成发明的层级；单词卡释义覆盖率只有 17.4%，近七成点开是“暂无释义”；历史音频没迁移、每日 07:30 管道没真正跑过。</p>
+          <p className="text-sm text-gray-700 mt-1">解决：拿原空间当标准逐项对照。兴趣阅读补成第 13 个模块，AO3 只放 3 篇作品的中文导读加英文节选、完整版走 AO3 原文入口；发音口腔图补上，每个音标配可旋转缩放、分步骤动的 360 度透视图。每日三篇照搬原空间，难易度说明改回 11px 加粗红色 pill，42 组 × 3 篇 = 126 个，词组卡补回、全文翻译改回隐形入口。单词卡建 GLOBAL_GLOSS 803 条加 extra-gloss 395 条加不规则变化表，覆盖率修到 73.6%、90.4%，512 个一次词仍如实显示暂无释义，不编造。没做完的如实写在页脚和复盘里，不假装完美。</p>
+        </section>
+        </div>
+        )}
       </article>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { PRON_SOUNDS, PRON_LAYERS, PHONICS_STAGES, TONGUE_PRESETS, WORD_IPA, PRON_STAGES, SOCRATIC, LESSON_LINKS, COMMON_GLOSS } from "../../lib/content";
 import MouthDiagram from "../../components/MouthDiagram";
 import { speakPhoneme, speakText } from "../../lib/speak";
@@ -25,6 +25,27 @@ function exampleMeaning(it: any): string | null {
   return /[\u4e00-\u9fa5]/.test(rest) ? rest : null;
 }
 
+/** 气流字段 → 中文（沿用本站已有映射：burst 塞音、friction 擦音、nasal 鼻音、approx 近音）。 */
+const AIRFLOW_CN: Record<string, string> = { burst: "塞音", friction: "擦音", nasal: "鼻音", approx: "近音", vowel: "元音" };
+/** 5 组的短名（按原有 5 层，不改分组本身）。 */
+const GROUP_SHORT = ["前元音", "后元音与中央元音", "双元音", "辅音 · 清浊对", "辅音 · 塞擦/鼻音/近音"];
+
+/** 一步一步展开的折叠入口：一次只展开一步，收起回到干净状态。内容一处不删。 */
+function Step({ open, onToggle, title, sub, children }: { open: boolean; onToggle: () => void; title: string; sub: string; children: ReactNode }) {
+  return (
+    <section className="mt-3">
+      <button onClick={onToggle} aria-expanded={open} className="w-full rounded border bg-white px-4 py-3 text-left hover:bg-[#F7F3EB]">
+        <span className="flex items-center gap-2 flex-wrap">
+          <span className="font-bold">{title}</span>
+          <span className="text-xs text-gray-500">{sub}</span>
+          <span className="ml-auto text-xs text-gray-500">{open ? "收起 ↑" : "点开 ↓"}</span>
+        </span>
+      </button>
+      {open && <div className="mt-2">{children}</div>}
+    </section>
+  );
+}
+
 export default function PronunciationPage() {
   // 弹层模式：初始界面就是 48 音标网格（一行 6 个），点任意卡片才弹出
   // 口腔图 + 相关单词；关掉回到干净网格。口腔图绝不默认铺在页面上。
@@ -35,6 +56,34 @@ export default function PronunciationPage() {
   // 自然拼读：点中的卡片（阶段 + 序号）与本次读了什么的说明。
   const [phSelected, setPhSelected] = useState<{ stage: string; idx: number } | null>(null);
   const [phPlayNote, setPhPlayNote] = useState("");
+  // 悬浮分组：悬停在网格上时，48 个音同时分成 5 组显示；移开恢复干净网格。
+  // hoverGroup = 悬停的那一组（高亮），hoverOn = 指针在网格上，groupLock =
+  // 触屏用的“分组”锁定开关（手指没有悬停，点一下锁定分组、再点关掉）。
+  const [hoverGroup, setHoverGroup] = useState<string | null>(null);
+  const [hoverOn, setHoverOn] = useState(false);
+  const [groupLock, setGroupLock] = useState(false);
+  // 一步一步展开：一次只展开一步（null = 全部收起，回到干净状态）。
+  const [openStep, setOpenStep] = useState<string | null>(null);
+  const toggleStep = (k: string) => setOpenStep(openStep === k ? null : k);
+
+  // 每组的短名 + 个数 + 细分（细分只按每音标自身的气流字段统计，不现编）。
+  const groupMeta = useMemo(
+    () =>
+      PRON_LAYERS.map((layer: any, i: number) => {
+        const counts: Record<string, number> = {};
+        (layer.ids as string[]).forEach((id: string) => {
+          const s = PRON_SOUNDS.find((x: any) => x.id === id);
+          if (s?.airflow) counts[s.airflow] = (counts[s.airflow] ?? 0) + 1;
+        });
+        const sub = Object.entries(counts)
+          .filter(([k]) => k !== "vowel")
+          .map(([k, v]) => `${AIRFLOW_CN[k] ?? k} ${v}`)
+          .join(" · ");
+        return { id: layer.name, short: GROUP_SHORT[i] ?? layer.name, count: layer.ids.length, sub };
+      }),
+    []
+  );
+  const showGroups = hoverOn || groupLock;
 
   // 点自然拼读卡片：有单音近似读法就读组合音本身（/…/），没有（如 /kw/、/ks/
   // 是两个音拼成）就直接读例词，并如实说明——不硬编一个单音读法。
@@ -91,102 +140,154 @@ export default function PronunciationPage() {
 
   return (
     <div>
+      {/* 首屏只留最少的东西：标题 + 一句说明 + 48 音标干净网格。
+          其他所有内容（本质、5 层讲解、路线图、自然拼读、455 词、费曼）
+          默认全部折叠在下面，点开再看下一步，每次只展开一步。 */}
       <h1 className="text-2xl font-bold">发音篇 · 48 个国际音标 + 口腔图</h1>
       <p className="mt-2 text-gray-700">
-        第四篇 · 发音：先有系统，再谈口音。发音不是天赋，是三个层次的系统：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。哪一层出问题，听感就坏在哪一层——先定位，再练。
-      </p>
-      <div className="mt-3">
-        <SourceCredit compact />
-      </div>
-      <div className="mt-4 rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
-        <p className="text-xs font-bold tracking-widest text-[#9A7414]">先讲本质 · 底层逻辑</p>
-        <p className="mt-1 text-sm leading-relaxed">
-          发音篇的本质：语言先是声音，后是文字。发音连着两头：往下连单词篇——认人先听清名字，声音认错词就认错；往上连听说——句子在声音里也有主干，就是重读词，和一词一谓在文字里找谓语是同一种抓骨架的本事。先从下面的系统模块从 0 到 1 建好声音系统（音标线 + 拼读线），再走后面的重音与句子层路线图。
-        </p>
-      </div>
-      <p className="mt-3 text-gray-700">
-        点一个音标就读一个音标，像日语五十音一样。分国际音标和自然拼读两条线。
-        点任意音标卡片，会弹出它的口腔图和相关单词：代码画的交互式 SVG 人体口腔 360 度透视图（可旋转/缩放、分步骤动画），标出舌头摆放位置、气流走向、舌头如何动起来、软腭与声带，附对错对比与最小对立对；不是传统张开嘴巴的示意图，也不是真人照片/视频。弹层打开就自动播放准备 → 发声 → 收尾的动画（与点卡片时读的那一声同步），可以暂停/继续，也可以再播一次；关掉弹层动画停止，回到干净的音标网格。
-      </p>
-      <p className="mt-2 text-sm rounded border bg-white px-3 py-2">
-        内置录音待迁移（原空间音频文件数待核对：提取报告称 9,680 个，与此前记忆 1,936 个不一致，未搬运）。
-        当前仍是浏览器 SpeechSynthesis 先行：点大音标字母/口腔图读的是该音标本身（TTS 近似音节，不是例词），但无法保证 TTS 的音高/音质与原空间内置录音完全一致，内置录音待迁移、未声称已验证。
-        /iː/ 请读平稳肯定的长音；bed 的 /e/ 以本页 /e/ 卡片的图音为准（舌面中部抬起、嘴半开），TTS 近似读法不能替代内置录音复核。
-        {speakNote && <><br /><span role="status">{speakNote}</span></>}
+        点一个音标就读一个音标，像日语五十音一样。悬停看分组，点卡片弹出口腔图。
       </p>
 
-      {PRON_LAYERS.map((layer: any) => (
-        <section key={layer.name} className="mt-6">
-          <h2 className="text-lg font-bold">{layer.name}</h2>
-          <p className="text-sm text-gray-600 mt-1">{layer.hint}</p>
-          {/* 初始界面：48 音标网格卡片，一行 6 个，点按即读 + 弹口腔图。
-              网格本身保持干净——口腔图只在弹层里，不铺在页面上。 */}
-          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 mt-3">
-            {layer.ids.map((id: string) => {
-              const s = PRON_SOUNDS.find((x: any) => x.id === id);
-              if (!s) return null;
-              return (
-                <article key={id} id={`sound-${id}`}>
-                  <button
-                    onClick={() => openSound(id)}
-                    className="w-full rounded border bg-white p-3 text-center hover:bg-[#F7F3EB]"
-                    title={`点按读 /${id}/ 本身，弹出口腔图与相关单词`}
-                    aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
-                  >
-                    <span className="block text-2xl leading-none">/{id}/</span>
-                    <span className="mt-1.5 block text-xs font-bold">{s.name}</span>
-                    <span className="mt-0.5 block text-[11px] text-gray-500">{s.kind} · {(s.words ?? []).slice(0, 2).map((w: any) => w.w).join(" / ")}</span>
-                  </button>
-                </article>
-              );
-            })}
-          </div>
-          {(layer.socratic ?? []).length > 0 && (
-            <HiddenDetails label="追问（点开）">
-              <ul className="text-sm list-disc pl-5 space-y-1">
-                {layer.socratic.map((q: string, i: number) => (
-                  <li key={i}>{q}</li>
-                ))}
-              </ul>
-            </HiddenDetails>
-          )}
-        </section>
-      ))}
+      {/* 48 音标网格：悬浮前是干净的一个网格；悬停时 48 个音同时分成 5 组，
+          每组有组名、组内音标在一起、组与组之间有分界，悬停的那组高亮、
+          其余组变淡但仍看得见；移开鼠标恢复干净网格。触屏没有悬停，
+          用“分组”开关锁定/关掉分组显示。点卡片读该音标本身并弹出口腔图。 */}
+      <div className="mt-3 flex items-center gap-2 text-xs text-gray-500">
+        <span>悬停一个组，看它属于哪一组</span>
+        <button
+          onClick={() => setGroupLock(!groupLock)}
+          aria-pressed={groupLock}
+          className="ml-auto rounded-full border px-3 py-1 bg-white"
+        >
+          {groupLock ? "分组：开（再点关掉）" : "分组：关（点开看分组）"}
+        </button>
+      </div>
+      <div
+        className="mt-2 space-y-3"
+        onMouseEnter={() => setHoverOn(true)}
+        onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
+      >
+        {PRON_LAYERS.map((layer: any, li: number) => {
+          const meta = groupMeta[li];
+          const active = hoverGroup === layer.name;
+          const dimmed = showGroups && hoverGroup !== null && !active;
+          return (
+            <div
+              key={layer.name}
+              onMouseEnter={() => setHoverGroup(layer.name)}
+              onTouchStart={() => { setHoverOn(true); setHoverGroup(layer.name); }}
+              className={`rounded-lg border p-2 transition-all ${showGroups ? (active ? "border-[#9A7414] bg-[#FDFBF7]" : "border-gray-200 bg-white") : "border-transparent bg-transparent"} ${dimmed ? "opacity-50" : ""}`}
+            >
+              <div className={`grid transition-all ${showGroups ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                <div className="overflow-hidden">
+                  <p className="pb-1.5 text-sm">
+                    <span className={`font-bold ${active ? "text-[#9A7414]" : "text-gray-700"}`}>{meta?.short}</span>
+                    <span className="text-gray-500"> · {meta?.count} 个音</span>
+                    {active && meta?.sub && <span className="text-gray-500"> · {meta.sub}</span>}
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+                {layer.ids.map((id: string) => {
+                  const s = PRON_SOUNDS.find((x: any) => x.id === id);
+                  if (!s) return null;
+                  return (
+                    <article key={id} id={`sound-${id}`}>
+                      <button
+                        onClick={() => openSound(id)}
+                        onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
+                        className="w-full rounded border bg-white p-3 text-center hover:bg-[#F7F3EB]"
+                        title={`点按读 /${id}/ 本身，弹出口腔图与相关单词`}
+                        aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
+                      >
+                        <span className="block text-2xl leading-none">/{id}/</span>
+                        <span className="mt-1.5 block text-xs font-bold">{s.name}</span>
+                        <span className="mt-0.5 block text-[11px] text-gray-500">{s.kind} · {(s.words ?? []).slice(0, 2).map((w: any) => w.w).join(" / ")}</span>
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {speakNote && <p className="mt-2 text-xs text-gray-500" role="status">{speakNote}</p>}
 
-      <section className="mt-8">
-        <h2 className="text-lg font-bold">系统发音路线图 · 3 段 8 课（先问后讲）</h2>
-        <p className="mt-1 text-sm text-gray-600">地基先听见区别 → 单词层重音是骨架 → 句子层美式连读的真相。每课先追问、再讲逻辑、最后输出。</p>
-        <div className="mt-3">
+      {/* 下面每一步默认折叠，点开再看，一次只展开一步，收起回到干净状态。 */}
+      <Step open={openStep === "note"} onToggle={() => toggleStep("note")} title="读音说明" sub="现在用什么声音读 · /iː/ 和 bed 的 /e/ 怎么读">
+        <div className="rounded border bg-white p-4 text-sm leading-relaxed">
+          <p>
+            内置录音待迁移（原空间音频文件数待核对：提取报告称 9,680 个，与此前记忆 1,936 个不一致，未搬运）。
+            当前仍是浏览器 SpeechSynthesis 先行：点大音标字母/口腔图读的是该音标本身（TTS 近似音节，不是例词），但无法保证 TTS 的音高/音质与原空间内置录音完全一致，内置录音待迁移、未声称已验证。
+          </p>
+          <p className="mt-2">/iː/ 请读平稳肯定的长音；bed 的 /e/ 以本页 /e/ 卡片的图音为准（舌面中部抬起、嘴半开），TTS 近似读法不能替代内置录音复核。</p>
+          <p className="mt-2 text-gray-600">点任意音标卡片，会弹出它的口腔图和相关单词：代码画的交互式 SVG 人体口腔 360 度透视图（可旋转/缩放、分步骤动画），标出舌头摆放位置、气流走向、舌头如何动起来、软腭与声带，附对错对比与最小对立对；不是传统张开嘴巴的示意图，也不是真人照片/视频。弹层打开就自动播放准备 → 发声 → 收尾的动画（与点卡片时读的那一声同步），可以暂停/继续，也可以再播一次；关掉弹层动画停止，回到干净的音标网格。</p>
+        </div>
+      </Step>
+
+      <Step open={openStep === "essence"} onToggle={() => toggleStep("essence")} title="先讲本质 · 底层逻辑" sub="发音不是天赋，是三个层次的系统">
+        <div className="rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
+          <p className="text-sm leading-relaxed">
+            发音篇的本质：语言先是声音，后是文字。发音连着两头：往下连单词篇——认人先听清名字，声音认错词就认错；往上连听说——句子在声音里也有主干，就是重读词，和一词一谓在文字里找谓语是同一种抓骨架的本事。先从下面的系统模块从 0 到 1 建好声音系统（音标线 + 拼读线），再走后面的重音与句子层路线图。
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-gray-700">
+            第四篇 · 发音：先有系统，再谈口音。发音不是天赋，是三个层次的系统：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。哪一层出问题，听感就坏在哪一层——先定位，再练。
+          </p>
+        </div>
+      </Step>
+
+      <Step open={openStep === "layers"} onToggle={() => toggleStep("layers")} title="5 层分组讲解" sub="前元音 → 后元音与中央元音 → 双元音 → 辅音清浊对 → 塞擦鼻音近音">
+        <div className="space-y-4">
+          {PRON_LAYERS.map((layer: any) => (
+            <div key={layer.name} className="rounded border bg-white p-4">
+              <h3 className="font-bold">{layer.name}</h3>
+              <p className="text-sm text-gray-600 mt-1">{layer.hint}</p>
+              {(layer.socratic ?? []).length > 0 && (
+                <HiddenDetails label="追问（点开）">
+                  <ul className="text-sm list-disc pl-5 space-y-1">
+                    {layer.socratic.map((q: string, i: number) => (
+                      <li key={i}>{q}</li>
+                    ))}
+                  </ul>
+                </HiddenDetails>
+              )}
+            </div>
+          ))}
+        </div>
+      </Step>
+
+      <Step open={openStep === "route"} onToggle={() => toggleStep("route")} title="系统发音路线图 · 3 段 8 课" sub="地基先听见区别 → 单词层重音是骨架 → 句子层美式连读的真相">
+        <div className="rounded border bg-white p-4">
           <LessonList stages={PRON_STAGES} pillar="pronunciation" socratic={SOCRATIC} links={LESSON_LINKS} />
         </div>
-      </section>
+      </Step>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-bold">其余音标（按音类）</h2>
-        <p className="text-sm text-gray-500 mt-1">上面按 5 层分组展示全部 48 音；下方按音类快速点读。</p>
-        {KIND_ORDER.map((kind) => (
-          <div key={kind} className="mt-3">
-            <p className="text-sm font-bold">{kind}</p>
-            <div className="flex flex-wrap gap-1.5 mt-1">
-              {PRON_SOUNDS.filter((s: any) => s.kind === kind).map((s: any) => (
-                <button
-                  key={s.id}
-                  onClick={() => openSound(s.id)}
-                  className="rounded border bg-white px-2 py-1 text-sm"
-                >
-                  /{s.id}/
-                </button>
-              ))}
+      <Step open={openStep === "quick"} onToggle={() => toggleStep("quick")} title="其余音标 · 按音类快速点读" sub="单元音 12 · 双元音 8 · 辅音 28">
+        <div className="rounded border bg-white p-4">
+          <p className="text-sm text-gray-500">上面按 5 层分组展示全部 48 音；下方按音类快速点读。</p>
+          {KIND_ORDER.map((kind) => (
+            <div key={kind} className="mt-3">
+              <p className="text-sm font-bold">{kind}</p>
+              <div className="flex flex-wrap gap-1.5 mt-1">
+                {PRON_SOUNDS.filter((s: any) => s.kind === kind).map((s: any) => (
+                  <button
+                    key={s.id}
+                    onClick={() => openSound(s.id)}
+                    className="rounded border bg-white px-2 py-1 text-sm"
+                  >
+                    /{s.id}/
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
-        <p className="text-sm text-gray-500 mt-2">共 {PRON_SOUNDS.length} 个音标：单元音 12、双元音 8、辅音 28。塞音/擦音/鼻音/流音等分组按每音标自身的气流（airflow）字段划分，见各卡片口腔图里的气流标注。</p>
-      </section>
+          ))}
+          <p className="text-sm text-gray-500 mt-2">共 {PRON_SOUNDS.length} 个音标：单元音 12、双元音 8、辅音 28。塞音/擦音/鼻音/流音等分组按每音标自身的气流（airflow）字段划分，见各卡片口腔图里的气流标注。</p>
+        </div>
+      </Step>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-bold">自然拼读 · 7 个阶段</h2>
-        <p className="text-sm text-gray-600 mt-1">和上面 48 音标网格同款：每阶段一张卡片网格，点卡片就读该字母/字母组合的音，下面弹出它的例词——点例词能听读音、看意思和音标。组合读音以卡片标注的 /…/ 为准；note 里写了“也可读”“看词”的，按词而定，不硬给唯一读音。</p>
-        <div className="space-y-3 mt-3">
+      <Step open={openStep === "phonics"} onToggle={() => toggleStep("phonics")} title="自然拼读 · 7 个阶段" sub="和上面 48 音标网格同款：点卡片就读该字母/字母组合的音">
+        <div className="space-y-3">
           {PHONICS_STAGES.map((st: any) => {
             const open = phonicsOpen === st.id;
             const ph = phSelected;
@@ -269,23 +370,32 @@ export default function PronunciationPage() {
             );
           })}
         </div>
-      </section>
+      </Step>
 
-      <section className="mt-8">
-        <h2 className="text-lg font-bold">455 词音标对照</h2>
-        <p className="text-sm text-gray-500 mt-1">输入单词或音标片段搜索；点词可听例词读音（浏览器语音）。</p>
-        <input className="rounded border px-3 py-2 text-sm w-72 mt-2" placeholder="搜索单词或音标，如 accurate / æ…" value={ipaQuery} onChange={(e) => setIpaQuery(e.target.value)} />
-        <div className="mt-2 space-y-1 text-sm">
-          {ipaResults.map(([w, v]: [string, any]) => (
-            <p key={w} className="rounded border bg-white px-3 py-1.5 flex gap-3 items-center flex-wrap">
-              <button onClick={() => speakText(w)} className="hover:bg-[#f7e9b8] rounded-sm px-1">{w}</button>
-              <span className="text-gray-600">{v[0]}</span>
-              <span className="text-gray-400">主元音 {v[1]}</span>
-            </p>
-          ))}
-          {ipaResults.length === 0 && <p className="text-gray-500">没有匹配的词。</p>}
+      <Step open={openStep === "words"} onToggle={() => toggleStep("words")} title="455 词音标对照" sub="输入单词或音标片段搜索；点词可听例词读音">
+        <div className="rounded border bg-white p-4">
+          <input className="rounded border px-3 py-2 text-sm w-72" placeholder="搜索单词或音标，如 accurate / æ…" value={ipaQuery} onChange={(e) => setIpaQuery(e.target.value)} />
+          <div className="mt-2 space-y-1 text-sm">
+            {ipaResults.map(([w, v]: [string, any]) => (
+              <p key={w} className="rounded border bg-white px-3 py-1.5 flex gap-3 items-center flex-wrap">
+                <button onClick={() => speakText(w)} className="hover:bg-[#f7e9b8] rounded-sm px-1">{w}</button>
+                <span className="text-gray-600">{v[0]}</span>
+                <span className="text-gray-400">主元音 {v[1]}</span>
+              </p>
+            ))}
+            {ipaResults.length === 0 && <p className="text-gray-500">没有匹配的词。</p>}
+          </div>
         </div>
-      </section>
+      </Step>
+
+      <Step open={openStep === "feynman"} onToggle={() => toggleStep("feynman")} title="费曼输出 · 发音篇" sub="先自己讲给零基础的人听，再对照">
+        <FeynmanBox refKey="pronunciation" label="发音篇" pillar="pronunciation" />
+      </Step>
+
+      <div className="mt-6">
+        <SourceCredit compact />
+      </div>
+
       {/* 音标弹层：点任意音标卡片后弹出，关掉回到网格。 */}
       {selectedSound && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-label={`/${selectedSound.id}/ 口腔图与相关单词`}>
@@ -349,7 +459,6 @@ export default function PronunciationPage() {
           </div>
         </div>
       )}
-      <FeynmanBox refKey="pronunciation" label="发音篇" pillar="pronunciation" />
     </div>
   );
 }

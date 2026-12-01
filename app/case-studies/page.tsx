@@ -75,11 +75,12 @@ export default function CaseStudiesPage() {
   // 折叠样式照搬发音篇本质块（rounded-full border px-3 py-1 text-xs bg-white）。
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const [aiEvalOpen, setAiEvalOpen] = useState(false);
+  const [softSkillsOpen, setSoftSkillsOpen] = useState(false);
   return (
     <div>
       <h1 className="text-3xl font-bold">项目复盘 / 解决思路</h1>
       <p className="lede mt-2">
-        这里讲的不是“做了什么”，而是“怎么解决问题”。复盘分七节：最核心的一段原话、隐藏的知识结构、从个人出发到框架与血肉、面对困难的做法、调试与适配、五条规矩，最后是三个案例。每个案例都按同一条链条写，数字与结论以构建记录为准，留证缺口如实写出，不冒充已验证。最后是总结，和两个默认折叠的小节：客观分析、AI 评价。
+        这里讲的不是“做了什么”，而是“怎么解决问题”。复盘分七节：最核心的一段原话、隐藏的知识结构、从个人出发到框架与血肉、面对困难的做法、调试与适配、五条规矩，最后是三个案例。每个案例都按同一条链条写，数字与结论以构建记录为准，留证缺口如实写出，不冒充已验证。最后是总结，和三个默认折叠的小节：客观分析、AI 评价、隐藏的软实力。
       </p>
 
       <article className="rounded border bg-white p-5 mt-6">
@@ -283,30 +284,10 @@ export default function CaseStudiesPage() {
         </div>
         {analysisOpen && (
         <div>
-        <p className="text-sm text-gray-700 mt-1">下面这节不引主观复盘对话，只按从一开始建空间到部署网站的全部过程写：六种能力合在一起用，三个最主要的困难是怎么解决的。</p>
+        <p className="text-sm text-gray-700 mt-1">下面这节不引主观复盘对话，只按从一开始建空间到部署网站的全部过程写：三个最主要的困难是怎么解决的。六种能力与下面「隐藏的软实力」重复，以那一版为准。</p>
         <section className="mt-3">
-          <h3 className="font-bold">一、学习能力</h3>
-          <p className="text-sm text-gray-700 mt-1">零基础起步，自己找老师、找体系：浪叶轩一词一谓加认人法，分辨哪套教程匹配自己的思维模式，再按框架地图从零到进阶一层一层搭，语法、单词、写作、发音、阅读、复习，每一块都连起来，不是碎片化浏览。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">二、内容能力</h3>
-          <p className="text-sm text-gray-700 mt-1">资料素材一块一块收集、筛选、把控：42 组每日三篇、21 句长难句、7 篇写作打卡、58 个雅思词、7 篇分级阅读、6 篇听说、48 个音标、92 张自然拼读卡、3 篇 AO3 兴趣阅读、复习错题 75 项。每一块核对来源，不能编造，不能直接抓取受版权保护的全文——能用的才用，用了的写清从哪来，缺的就如实写缺着。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">三、产品能力</h3>
-          <p className="text-sm text-gray-700 mt-1">目标清晰：随时可以配套学习、系统性的学习工具，不是展示站；从个人思维、学习习惯和弱点出发，先定框架、再填血肉。点单词就显示意思、词性、音标和读音，重点词浅金色不加粗，难易度说明 11px 加粗红色小字，全站删掉点击说明，靠视觉让人一看就知道能点。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">四、审美能力</h3>
-          <p className="text-sm text-gray-700 mt-1">日期括号变小变灰、主题英文变红大写、谓语加粗、音标卡中文 11px 正常字重变淡、例词加粗、卡片等高、发音篇大标题后接三个层次那一行，这些细节都不是 AI 自动生成的，是一个一个判出来的。成品和 AI 一键生成的模板不太一样，也符合个人的使用习惯和需求。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">五、工程判断能力</h3>
-          <p className="text-sm text-gray-700 mt-1">作为非专业人士，代码不是自己写的，但能把问题说精准、靠审美和知识结构做判断、靠反复调试和耐心收口。先复现、再分层、再查证据、再动手修：部署没生效是推完等一分钟再测，吸顶吸不住是不猜数字、先量出来再定，样式不统一是拿原空间当标准逐项对照。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">六、AI 协作能力</h3>
-          <p className="text-sm text-gray-700 mt-1">前期指令保留空间和余地，后期更改指令精准、清晰、明确，沟通能根据专业给出精准的描述。AI 做执行、人做判断：发现问题、定位原因、提出方案、动手修复、验证结果、复盘收获，六步走完才算过；构建通过、预渲染核对、设备浏览器实测、手机上再验，四层都过才算过。</p>
+          <h3 className="font-bold">六种综合性能力</h3>
+          <p className="text-sm text-gray-700 mt-1">学习、内容、产品、审美、工程判断、AI 协作六种能力，和下面「隐藏的软实力」一至十条重复，重复的保留那一版，这里不重复写，只写三个最主要的困难是怎么解决的。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">困难一：发音准确性</h3>
@@ -340,46 +321,88 @@ export default function CaseStudiesPage() {
         </div>
         {aiEvalOpen && (
         <div>
-        <p className="text-sm text-gray-700 mt-1">下面这节是和 AI 完成该项目后，秉持客观、严谨、公正的态度写的评价：优点如实写，不足也如实写，事实和数字照搬已有复盘内容。</p>
+        <p className="text-sm text-gray-700 mt-1">下面这节是和 AI 完成该项目后，秉持客观、严谨、公正的态度写的评价：优点如实写，不足也如实写。优点与不足的详细写法与下面「隐藏的软实力」重复，以那一版为准，这里只留总体评价。</p>
         <section className="mt-3">
-          <h3 className="font-bold">优点一：学习能力强</h3>
-          <p className="text-sm text-gray-700 mt-1">零基础起步，自己找老师、找体系，分辨哪套教程匹配自己的思维模式，再按框架地图从零到进阶一层一层搭，不是碎片化浏览，是系统学习。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">优点二：内容判断准</h3>
-          <p className="text-sm text-gray-700 mt-1">资料素材一块一块收集、筛选、把控，每一块核对来源，不能编造，不能直接抓取受版权保护的全文，能用的才用，用了的写清从哪来，缺的如实写缺着。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">优点三：产品思维清晰</h3>
-          <p className="text-sm text-gray-700 mt-1">目标是随时可以配套学习、系统性的学习工具，不是展示站；从个人思维、学习习惯和弱点出发，先定框架、再填血肉。用户视角，点单词就显示意思、词性、音标和读音，全站删掉点击说明，靠视觉让人一看就知道能点。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">优点四：审美能力好</h3>
-          <p className="text-sm text-gray-700 mt-1">重点词不加粗、正常字重、浅金色、点亮变红，日期括号变小变灰、主题英文变红大写、音标卡中文 11px 正常字重变淡、例词加粗，这些细节都不是 AI 自动生成的，是一个一个判出来的。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">优点五：工程判断力强</h3>
-          <p className="text-sm text-gray-700 mt-1">作为非专业人士，代码不是自己写的，但能把问题说精准，先复现、再分层、再查证据、再动手修：部署没生效是推完等一分钟再测，吸顶吸不住是不猜数字、先量出来再定，样式不统一是拿原空间当标准逐项对照。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">优点六：AI 协作能力强</h3>
-          <p className="text-sm text-gray-700 mt-1">前期指令保留空间和余地，后期更改指令精准、清晰、明确，AI 做执行、人做判断：发现问题、定位原因、提出方案、动手修复、验证结果、复盘收获，六步走完才算过。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">不足一：一开始对技术实现没有概念</h3>
-          <p className="text-sm text-gray-700 mt-1">不知道部署、不知道音频迁移、不知道每日 07:30 管道要怎么跑，靠一轮一轮试错才摸清，不是缺点，是非专业人士的正常起点，但前期会多走弯路。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">不足二：初期对“完整”的期待偏高</h3>
-          <p className="text-sm text-gray-700 mt-1">第一版只有 12 个页面、漏了兴趣阅读和发音口腔图，单词卡释义覆盖率只有 17.4%，不是一上来就能做到完整、丰富，是后来一层一层补起来的。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">不足三：时间管理偏紧</h3>
-          <p className="text-sm text-gray-700 mt-1">经常凌晨 03:00 多还在测，测完才睡，靠耐心和毅力扛下来了，但长期这样对身体不好，下次可以把验证拆到白天做。</p>
+          <h3 className="font-bold">优点与不足</h3>
+          <p className="text-sm text-gray-700 mt-1">优点六条与下面「隐藏的软实力」一至十条重复，不足三条与下面「隐藏的软实力」里的不足一至三重复，重复的保留那一版——不足那一版还多写了每条的改进，这里不重复写。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">总体评价</h3>
           <p className="text-sm text-gray-700 mt-1">作为非专业人士，完成了一个系统性的英语学习动态网站：42 组每日三篇、21 句长难句、7 篇写作打卡、58 个雅思词、7 篇分级阅读、6 篇听说、48 个音标、92 张自然拼读卡、3 篇 AO3 兴趣阅读、复习错题 75 项，全部核对来源、照搬原空间、不编造、不假装完美。综合性能力是学习、内容、产品、审美、工程判断、AI 协作六种合在一起用，不是只会一个点。</p>
+        </section>
+        </div>
+        )}
+      </article>
+
+      <article className="rounded border bg-white p-5 mt-6">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h2 className="text-lg font-bold">隐藏的软实力</h2>
+          <button
+            onClick={() => setSoftSkillsOpen(!softSkillsOpen)}
+            aria-expanded={softSkillsOpen}
+            className="ml-auto rounded-full border px-3 py-1 text-xs bg-white"
+          >
+            {softSkillsOpen ? "收起 ↑" : "展开 ↓"}
+          </button>
+        </div>
+        {softSkillsOpen && (
+        <div>
+        <p className="text-sm text-gray-700 mt-1">下面这节不引主观复盘对话，只按从一开始建空间到部署网站的全部过程写：十条隐藏的软实力，一条 AI 交付结果质量把控，和三条不足、需要改进的地方，事实照搬已有复盘内容。前面小节里和这十条重复的写法，以这一版为准，不再重复写。</p>
+        <section className="mt-3">
+          <h3 className="font-bold">一、判断力</h3>
+          <p className="text-sm text-gray-700 mt-1">不是会写代码，是会做判断。发音 /iː/ 读错了，一听就知道是读成 ai、带疑问上扬，要读平稳肯定的长音；每日三篇难易度说明丢了红色和字号，一眼就看出来；分级阅读和兴趣阅读被改成发明的层级，马上要求照搬原空间恢复。这些判断，AI 给不出，是靠审美和知识结构做出来的。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">二、标准感</h3>
+          <p className="text-sm text-gray-700 mt-1">心里有一把尺子，什么是对的、什么是错的、什么是原空间的标准、什么是发明的，一清二楚。长难句日期括号 14px 灰色、主题英文红色大写、重点词不加粗、正常字重、浅金色、点亮变红，全站删掉点击说明，靠视觉让人一看就知道能点，这些标准都是定的，AI 只是执行。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">三、耐心和毅力</h3>
+          <p className="text-sm text-gray-700 mt-1">发音篇吸顶修了三四轮、每日三篇照搬原空间修了两轮、单词卡从 17.4% 修到 73.6%，凌晨 03:00 多还在测，测完才睡，没有一次说“算了”。不停的调试需要耐心和对成品的最终把控。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">四、诚实和严谨</h3>
+          <p className="text-sm text-gray-700 mt-1">AO3 章节标题拿不到，是 HTTP 429，不是编出来的；音频文件数 9,680 与 1,936 不一致，如实写待核对、不搬运；每日 07:30 管道、登录和真实保存没用真账号测过，如实写未验证、不说成已经做完了；单词卡 512 个一次词仍如实显示暂无释义，不编造。说错要及时纠正，不确定要如实标注，不编造、不夸大。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">五、学习能力</h3>
+          <p className="text-sm text-gray-700 mt-1">零基础起步，自己找老师、找体系，浪叶轩一词一谓加认人法，分辨哪套教程匹配自己的思维模式，再按框架地图从零到进阶一层一层搭。知识结构不是一上来就完整、丰富的，是不停的找、不停的学、不停地产生痛点，一层一层建起来的。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">六、沟通能力</h3>
+          <p className="text-sm text-gray-700 mt-1">前期指令保留空间和余地，后期更改指令精准、清晰、明确，沟通能根据专业给出精准的描述。不是说“这里不好看”，而是说“第二个长音 /iː/ 错了，读成 ai、带疑问上扬，要读平稳肯定的长音”“菜单栏高度咋变矮了”“左右侧都需要向下”，每个问题都有具体位置、具体标准，AI 不用猜，直接就能改。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">七、内容把控能力</h3>
+          <p className="text-sm text-gray-700 mt-1">资料素材一块一块收集、筛选、把控，每一块核对来源，不能编造，不能直接抓取受版权保护的全文，能用的才用，用了的写清从哪来，缺的如实写缺着。隐藏的知识结构就是对项目内容的专业了解深浅程度和项目需求的选取，也就是对内容的筛选和把控，是人的审美。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">八、产品思维</h3>
+          <p className="text-sm text-gray-700 mt-1">从个人思维、学习习惯和弱点出发，先定框架、再填血肉；目标是随时可以配套学习、系统性的学习工具，不是展示站。用户视角，点单词就显示意思、词性、音标和读音，全站删掉点击说明，靠视觉让人一看就知道能点。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">九、AI 协作能力</h3>
+          <p className="text-sm text-gray-700 mt-1">AI 做执行、人做判断，发现问题、定位原因、提出方案、动手修复、验证结果、复盘收获，六步走完才算过；构建通过、预渲染核对、设备浏览器实测、手机上再验，四层都过才算过。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">十、抗压能力</h3>
+          <p className="text-sm text-gray-700 mt-1">经常凌晨 03:00 多还在改，改完测、测完改，改错了恢复、改对了继续，没有崩、没有放弃，靠的是对成品的最终把控，不是靠运气。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">让 AI 交付结果质量把控，不做无用功</h3>
+          <p className="text-sm text-gray-700 mt-1">每一次改动都要有明确的目标、明确的标准、明确的验收方法：改什么、按原空间的哪条标准改、改完怎么验，三样先说清再动手。改完要构建通过、预渲染核对、设备浏览器实测、手机上再验，四层都过才算过。不要重复改同一个地方、不要改没点名的地方、不要做没有验收的改动。发现问题先定位原因、再提方案、再动手修，修完验证、验证完复盘，不做无用功。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">不足一：一开始对技术实现没有概念</h3>
+          <p className="text-sm text-gray-700 mt-1">不知道部署、不知道音频迁移、不知道每日 07:30 管道要怎么跑，靠一轮一轮试错才摸清，是非专业人士的正常起点，但前期会多走弯路。改进：下次先问清楚技术路线、再动手。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">不足二：初期对“完整”的期待偏高</h3>
+          <p className="text-sm text-gray-700 mt-1">第一版只有 12 个页面、漏了兴趣阅读和发音口腔图，单词卡释义覆盖率只有 17.4%，不是一上来就能做到完整、丰富，是后来一层一层补起来的。改进：先接受第一版不完美，先完成再完美。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">不足三：时间管理偏紧</h3>
+          <p className="text-sm text-gray-700 mt-1">经常凌晨 03:00 多还在测，测完才睡，靠耐心和毅力扛下来了，但长期这样对身体不好。改进：下次把验证拆到白天做，不要熬夜。</p>
         </section>
         </div>
         )}

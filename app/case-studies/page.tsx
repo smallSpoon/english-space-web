@@ -87,7 +87,7 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">一个前提：非专业人士</h3>
-          <p className="text-sm text-gray-700 mt-1">先把事实说清楚：我不是程序员，不是设计师，不是英语老师，代码不是我写的。这个系统性的英语学习动态网站，是我用嘴说的——提要求、讲问题、做判断，一轮一轮改出来的。非专业不是短板，是这个项目的前提：正因为不懂代码、不懂设计、不教英语，我才只能靠把问题说精准、靠审美和知识结构做判断、靠反复调试和耐心收口，而这恰恰是这个项目最大的优点。</p>
+          <p className="text-sm text-gray-700 mt-1">作为非专业人士，这个系统性的英语学习动态网站，是我用嘴说的——提要求、讲问题、做判断，一轮一轮改出来的。我不懂代码、不懂设计、不教英语，能做的就是把问题说精准、靠审美和知识结构做判断、靠反复调试和耐心收口。这是我在这个项目里的做法。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">隐藏的英语学习底层结构：表面看不到，但每个判断都从它来</h3>
@@ -97,7 +97,7 @@ export default function CaseStudiesPage() {
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">发音三个层次。</span>音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。发音篇的两条主线——48 个国际音标和自然拼读——只解决第一层“音”，重音和节奏在后面的路线图里。所以大标题后接“发音的三个层次”那一行，不是装饰，是把整篇的地图先亮出来。</p>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">每日三篇难度递进。</span>同一组目标词在三篇里以不同词形、不同时态、不同语法、不同句法位置出现：第一篇最简单（一般现在时、简单句），第二篇换时态或句式，第三篇再难一点（完成时、从句、被动语态、非谓语）；每次出现都标时态和语法点并讲清为什么用这个形式，三篇末尾附“同一词三种用法”对照表。难度是设计出来的，不是随便找三篇文章拼在一起。</p>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">长难句主谓宾色块。</span>21 句逐句手写分段：主语金、谓语红底白字、宾语蓝、从句浅紫、修饰浅绿，下面再配一条主干栏，只拼主语、谓语、宾语。颜色不是装饰，是把“一词一谓抓骨架”这条逻辑画在句子上。</p>
-          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">分级阅读坡道。</span>RAZ 分 29 级、牛津阅读树分 20 级，两体系级别对照表；三个坡度：自然拼读到分级阅读、分级阅读到广泛阅读、广泛阅读到学术英语。坡道的意思是：每一级都知道自己从哪来、往哪去，零基础的人不会一脚踩空。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">分级阅读坡道。</span>RAZ 分 29 级、牛津阅读树分 20 级，两体系级别对照表；三个坡度：自然拼读到分级阅读、分级阅读到广泛阅读、广泛阅读到学术英语。坡道的意思是：每一级都知道自己从哪来、往哪去，零基础的人能一级一级往上走。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">做判断时用的方法</h3>
@@ -105,7 +105,7 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">为什么这就是优点</h3>
-          <p className="text-sm text-gray-700 mt-1">非专业人士 + 底层结构 + 严格把控，三样合在一起才是这个项目的样子：不懂代码，所以不纠结实现细节，只盯“做出来对不对”；有底层结构，所以每个细节改动都有依据，不是一处一处碰运气；严格把控，所以实测不过就再修一轮，修到亲眼看到才算过。成品区别于 AI 一键生成的模板，也完全符合我个人的使用习惯和需求——因为它从头到尾都是按我的判断长出来的。</p>
+          <p className="text-sm text-gray-700 mt-1">非专业人士 + 底层结构 + 严格把控，三样合在一起才是这个项目的样子：不懂代码，就不纠结实现细节，只看“做出来对不对”；有底层结构，每个细节改动都有依据；严格把控，实测不过就再修一轮，修到亲眼看到才算过。成品和 AI 一键生成的模板不太一样，也符合我个人的使用习惯和需求——因为它从头到尾都是按我的判断长出来的。</p>
         </section>
       </article>
 
@@ -121,7 +121,7 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">框架搭好后，再一层一层填充血肉</h3>
-          <p className="text-sm text-gray-700 mt-1">框架是骨架，血肉是具体内容，没有血肉，框架就是空的。血肉是按目标一层一层填进去的，不是堆上去的：42 组每日三篇、21 句长难句、7 篇写作打卡、58 个雅思词、7 篇分级阅读、6 篇听说、48 个音标加口腔图、92 张自然拼读卡、3 篇 AO3 兴趣阅读、复习错题 75 项。每一块血肉都挂在框架的某一层上：每日三篇挂在“每天练”上，长难句挂在“一词一谓”上，分级阅读挂在“坡道”上，复习错题挂在“闭环”上。数得出来，才算填进去了；数不出来，就是空架子。</p>
+          <p className="text-sm text-gray-700 mt-1">框架是骨架，血肉是具体内容，没有血肉，框架就是空的。血肉是按目标一层一层填进去的，不是堆上去的：42 组每日三篇、21 句长难句、7 篇写作打卡、58 个雅思词、7 篇分级阅读、6 篇听说、48 个音标加口腔图、92 张自然拼读卡、3 篇 AO3 兴趣阅读、复习错题 75 项。每一块血肉都挂在框架的某一层上：每日三篇挂在“每天练”上，长难句挂在“一词一谓”上，分级阅读挂在“坡道”上，复习错题挂在“闭环”上。每一块都能数出来，才算真的填进去了。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">对视觉和阅读的要求</h3>
@@ -133,13 +133,13 @@ export default function CaseStudiesPage() {
         <h2 className="text-lg font-bold">四、复盘：面对困难时，我是怎么做事的</h2>
         <section className="mt-3">
           <h3 className="font-bold">定位问题：说得准，才修得准</h3>
-          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">精准描述问题。</span>不说“发音不对”，而是说“错的是第二个长音 /iː/，不是第一个短音 /ɪ/，读成了带疑问上扬的‘疑’，要读成坚定平稳的长音 yi”。位置、对象、错法、要改成的样子，四样一次说清，修的人不用猜。</p>
-          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">拿真实数据和原空间当标准对照。</span>单词卡释义覆盖率 17.4% 是算出来的，不是感觉“很多词没有释义”——全站可点单词里只有 17.4% 有释义，近七成点开是“暂无释义”，修完后回到 73.6%（按词）、90.4%（按出现次数），只出现一次的 512 个词仍如实显示暂无释义，不现编意思。有数字、有原件，就不用争“像不像”。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">精准描述问题。</span>不说“发音不对”，而是说“错的是第二个长音 /iː/，不是第一个短音 /ɪ/，读成了带疑问上扬的‘疑’，要读成坚定平稳的长音 yi”。位置、对象、错法、要改成的样子，四样一次说清，修起来也清楚一些。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">拿真实数据和原空间当标准对照。</span>单词卡释义覆盖率 17.4% 是算出来的，不是感觉“很多词没有释义”——全站可点单词里只有 17.4% 有释义，近七成点开是“暂无释义”，修完后回到 73.6%（按词）、90.4%（按出现次数），只出现一次的 512 个词仍如实显示暂无释义，不现编意思。有数字、有原件，改没改好，看数字就知道了。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">动手修复：只改点名处，修不好就再修一轮</h3>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">只改点名处，其他地方保持不变。</span>反复划的线是“没说到的保持不变”：每日三篇照搬只动每日三篇相关样式，内容和功能不动。改错了就恢复，并逐项列出改了什么、没改什么、恢复了什么。</p>
-          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">遇到困难不放弃，反复调试；实测不过就再修一轮。</span>发音篇吸顶修了一轮又一轮，没有一次说“算了”；每一轮都是修完再测、测完如实写过没过，不是修一次就宣布完成。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">遇到困难不放弃，反复调试；实测不过就再修一轮。</span>发音篇吸顶修了一轮又一轮；每一轮都是修完再测、测完如实写过没过，修一次就宣布完成是不够的。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">收尾把控：耐心，和对成品的最终把控</h3>
@@ -150,7 +150,7 @@ export default function CaseStudiesPage() {
           <h3 className="font-bold">判断的来源：审美、知识结构，和内容取舍</h3>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">审美和知识结构完整。</span>判断不是凭感觉：每一处改动后面都有“重点、次重点、辅助资料”的层级在撑着，分不清层级，样式再多也是乱的。</p>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">内容取舍。</span>来源标注、缺口标注、学习方法文字保留；兴趣阅读导读回到第一次出现时的信息量，扩写版不必要的细节太多就砍掉。删什么、留什么，都是判断。</p>
-          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">做出区别于 AI 自动生成的作品，完全符合个人的使用习惯和需求。</span>网站定位是随时配套学习的系统性工具，不是展示站；单词卡桌面在词旁边、手机在词的上方或下方屏内自适应，都是按自己怎么用顺手来定的。成品不是 AI 一键生成的模板，因为它从头到尾都是按我的判断长出来的。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">做出符合个人使用习惯和需求的作品。</span>网站定位是随时配套学习的系统性工具，不是展示站；单词卡桌面在词旁边、手机在词的上方或下方屏内自适应，都是按自己怎么用顺手来定的。成品和 AI 一键生成的模板不太一样，因为它从头到尾都是按我的判断长出来的。</p>
         </section>
       </article>
 
@@ -158,7 +158,7 @@ export default function CaseStudiesPage() {
         <h2 className="text-lg font-bold">五、复盘：调试、跨平台适配与视觉设计</h2>
         <section className="mt-3">
           <h3 className="font-bold">调试的本质：先定位，再动手</h3>
-          <p className="text-sm text-gray-700 mt-1">问题先复现，再分层：是部署没生效、还是代码问题、还是实测环境问题，分不清层就白修。举例：实测里看到的本质文字“发音就是肌肉运动……”，全仓库、全部 git 历史、提取数据和线上页面里一处都没有，不存在“部署缓存混了另一套文字”，是实测看错了，代码里的本质两段后来逐字核对无误。先查证据再下结论，修错方向比不修更费时间。</p>
+          <p className="text-sm text-gray-700 mt-1">问题先复现，再分层：是部署没生效、还是代码问题、还是实测环境问题，分不清层，容易修错地方。举例：实测里看到的本质文字“发音就是肌肉运动……”，全仓库、全部 git 历史、提取数据和线上页面里一处都没有，不存在“部署缓存混了另一套文字”，是实测看错了，代码里的本质两段后来逐字核对无误。先查证据再下结论，再动手修。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">跨平台适配：桌面和手机不是同一张纸</h3>
@@ -174,11 +174,11 @@ export default function CaseStudiesPage() {
         <h2 className="text-lg font-bold">六、复盘：五点补充——验证、诚实、边界、方法、下一步</h2>
         <section className="mt-3">
           <h3 className="font-bold">验证闭环：四层都过，才算过</h3>
-          <p className="text-sm text-gray-700 mt-1">不是改完就说好了，是四层都过才算过：<span className="font-bold">构建通过 → 预渲染核对 → 设备浏览器实测 → 手机上再验</span>。构建通过只证明代码能跑，预渲染核对只证明页面上有那个东西，设备浏览器实测才证明点得动、看得见，手机上再验才证明在真机上也没问题。举例：发音篇本质块折叠，代码本身没问题，03:19 实测看不到“展开 ↓”，不是代码错了，是那次提交 03:19:11 才推上去，Vercel 构建约 1 分钟还没好，实测看到的是上一版——测错时间，等于白测；等部署 Ready 后再硬刷新测，才看到它真的过了。</p>
+          <p className="text-sm text-gray-700 mt-1">不是改完就说好了，是四层都过才算过：<span className="font-bold">构建通过 → 预渲染核对 → 设备浏览器实测 → 手机上再验</span>。构建通过只证明代码能跑，预渲染核对只证明页面上有那个东西，设备浏览器实测才证明点得动、看得见，手机上再验才证明在真机上也没问题。举例：发音篇本质块折叠，代码本身没问题，03:19 实测看不到“展开 ↓”，不是代码错了，是那次提交 03:19:11 才推上去，Vercel 构建约 1 分钟还没好，实测看到的是上一版——测错了时间，看到的就不是新版本；等部署 Ready 后再硬刷新测，才看到它真的过了。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">诚实标注未验证、未完成：没做完的，就写没做完</h3>
-          <p className="text-sm text-gray-700 mt-1">三件事还没做完，如实写在页脚和复盘里，不说成已经做完了。<span className="font-bold">一是历史音频还没迁移</span>：网站现在用的是浏览器语音，原空间的内置录音还没搬过来，页脚写的是“音频待迁移”。<span className="font-bold">二是每日 07:30 管道还没真正跑过</span>：定时生成的代码接上了，但还没在生产环境里真正跑过一轮，页脚写的是“每日 07:30 定时生成已接通（未上线实测）”。<span className="font-bold">三是登录和真实保存还没用真账号测过</span>：登录页和保存代码写好了，但还没拿真实账号注册、登录、写过一条数据。没验证就是没验证，写清楚比含糊过去更可信——别人一看就知道下一步该验什么。</p>
+          <p className="text-sm text-gray-700 mt-1">三件事还没做完，如实写在页脚和复盘里，不说成已经做完了。<span className="font-bold">一是历史音频还没迁移</span>：网站现在用的是浏览器语音，原空间的内置录音还没搬过来，页脚写的是“音频待迁移”。<span className="font-bold">二是每日 07:30 管道还没真正跑过</span>：定时生成的代码接上了，但还没在生产环境里真正跑过一轮，页脚写的是“每日 07:30 定时生成已接通（未上线实测）”。<span className="font-bold">三是登录和真实保存还没用真账号测过</span>：登录页和保存代码写好了，但还没拿真实账号注册、登录、写过一条数据。没验证就是没验证，写清楚，别人一看就知道下一步该验什么。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">AI 协作边界：AI 做执行，人做判断</h3>

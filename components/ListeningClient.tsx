@@ -170,7 +170,7 @@ function ListenCard({
   const [shadowIdx, setShadowIdx] = useState<number | null>(null);
   // Listening lines are reading text too: every word tappable, same
   // bottom-sheet card + auto-speak as the other readers.
-  const { activeWord, handleSelect } = useWordTap([]);
+  const { activeWord, anchor, handleSelect } = useWordTap([]);
   const key = `li-${it.id}`;
   const right = it.quiz.filter((q, i) => picks[i] === q.answer).length;
   const fullText = it.lines.map((l) => l.text).join(" ");
@@ -240,7 +240,7 @@ function ListenCard({
         </div>
       )}
 
-      <WordCardSheet active={activeWord} onClose={() => handleSelect(null)} />
+      <WordCardSheet active={activeWord} anchor={anchor} onClose={() => handleSelect(null)} />
 
       <div className="mt-3 rounded-lg bg-[#EFE9DC] p-3">
         <p className="text-sm font-bold">听力理解 · 选一选（{right} / {it.quiz.length} 答对）</p>
@@ -275,7 +275,7 @@ function ListenCard({
 
 function ShadowStudio({ onSaveOutput }: { onSaveOutput: (title: string, content: string) => void }) {
   const [day, setDay] = useState(1);
-  const { activeWord, handleSelect } = useWordTap([]);
+  const { activeWord, anchor, handleSelect } = useWordTap([]);
   const d = (LONG_DAYS as any[])[day - 1] ?? (LONG_DAYS as any[])[0];
   return (
     <div className="rounded border bg-white p-4">
@@ -312,7 +312,7 @@ function ShadowStudio({ onSaveOutput }: { onSaveOutput: (title: string, content:
           ))}
         </ol>
       </HiddenDetails>
-      <WordCardSheet active={activeWord} onClose={() => handleSelect(null)} />
+      <WordCardSheet active={activeWord} anchor={anchor} onClose={() => handleSelect(null)} />
     </div>
   );
 }

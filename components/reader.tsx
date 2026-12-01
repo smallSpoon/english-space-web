@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import SpeakButton from "./SpeakButton";
 import AudioButton from "./AudioButton";
@@ -214,6 +214,63 @@ export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedW
   return { display, key, phonetic: lookupPhonetic(lemmaCandidates(key)), isFocus: false, hasGloss: false };
 }
 
+/** 被点单词在视口里的位置（getBoundingClientRect 快照，滚动时跟着更新）。 */
+export type WordAnchor = { top: number; left: number; right: number; bottom: number; width: number; height: number };
+/** 点词回调：第二个参数是被点单词的元素，单词卡就贴着它弹出。 */
+export type WordSelect = (w: string | null, anchorEl?: HTMLElement | null) => void;
+
+const CARD_GAP = 8;
+const CARD_MARGIN = 8;
+const CARD_EST_H = 300;
+const CARD_MIN_VISIBLE_H = 140;
+
+type CardPlacement = {
+  left: number;
+  top?: number;
+  bottom?: number;
+  width: number;
+  maxH: number;
+  placement: "right" | "left" | "below" | "above" | "center";
+};
+
+/**
+ * 单词卡出现位置——紧贴被点单词，并按浏览器屏幕大小自动调整：
+ * - 桌面大屏：优先单词右侧，其次左侧，卡片与单词同一高度贴着，不跑到页面下方。
+ * - 手机小屏 / 两侧都放不下：单词正下方贴着它；下方空间不够改放正上方。
+ * - 单词在屏幕边缘或底部、上下都放不下完整卡片时：仍贴在单词下方，
+ *   高度只取下方剩余空间、卡片内部滚动，绝不超出屏幕、不被边沿切掉。
+ * 宽度按屏幕自适应（最大 360px，最小留 8px 边距），一屏内能看全。
+ */
+function placeWordCard(anchor: WordAnchor | null): CardPlacement {
+  if (typeof window === "undefined" || !anchor) {
+    return { left: 8, top: 80, width: 360, maxH: 480, placement: "center" };
+  }
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const width = Math.min(vw - CARD_MARGIN * 2, 360);
+  const clampX = (x: number) => Math.max(CARD_MARGIN, Math.min(x, vw - width - CARD_MARGIN));
+  if (vw >= 768) {
+    if (anchor.right + CARD_GAP + width <= vw - CARD_MARGIN) {
+      const top = Math.max(CARD_MARGIN, Math.min(anchor.top, vh - CARD_MIN_VISIBLE_H));
+      return { left: anchor.right + CARD_GAP, top, width, maxH: Math.max(200, vh - top - CARD_MARGIN), placement: "right" };
+    }
+    if (anchor.left - CARD_GAP - width >= CARD_MARGIN) {
+      const top = Math.max(CARD_MARGIN, Math.min(anchor.top, vh - CARD_MIN_VISIBLE_H));
+      return { left: anchor.left - CARD_GAP - width, top, width, maxH: Math.max(200, vh - top - CARD_MARGIN), placement: "left" };
+    }
+  }
+  const left = clampX(anchor.left);
+  if (anchor.bottom + CARD_GAP + CARD_EST_H <= vh - CARD_MARGIN) {
+    return { left, top: anchor.bottom + CARD_GAP, width, maxH: Math.max(200, vh - anchor.bottom - CARD_GAP - CARD_MARGIN), placement: "below" };
+  }
+  const aboveH = anchor.top - CARD_GAP - CARD_MARGIN;
+  if (aboveH >= 200) {
+    return { left, bottom: vh - anchor.top + CARD_GAP, width, maxH: aboveH, placement: "above" };
+  }
+  const top = anchor.bottom + CARD_GAP;
+  return { left, top, width, maxH: Math.max(CARD_MIN_VISIBLE_H, vh - top - CARD_MARGIN), placement: "below" };
+}
+
 /** Tokenise keeping punctuation/spaces; every English word becomes one token. */
 export function tokenizeWords(text: string): { text: string; isWord: boolean }[] {
   const parts = text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*|[^A-Za-z]+/g) ?? [];
@@ -236,7 +293,7 @@ export function WordTokens({
   text: string;
   words: FocusWord[];
   activeKey: string | null;
-  onSelect: (w: string | null) => void;
+  onSelect: WordSelect;
 }) {
   const tokens = useMemo(() => tokenizeWords(text), [text]);
   const focusMap = useMemo(() => {
@@ -262,8 +319,8 @@ export function WordTokens({
             tabIndex={0}
             data-word={t.text}
             aria-label={`查单词 ${t.text}`}
-            onClick={(e) => { e.stopPropagation(); onSelect(t.text); }}
-            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(t.text); } }}
+            onClick={(e) => { e.stopPropagation(); onSelect(t.text, e.currentTarget); }}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(t.text, e.currentTarget); } }}
             className={cls}
           >
             {t.text}
@@ -275,20 +332,33 @@ export function WordTokens({
 }
 
 /**
- * Word card as a fixed bottom sheet: it opens in the viewport the moment
- * a word is tapped — no scrolling down to the bottom of the reader.
- * Independent of the inline sentence card, so the two never replace
- * each other. Auto-speak happens in the tap handler (user gesture);
- * the 🔊 button inside replays.
+ * Word card as an anchored popover: it opens right next to the tapped
+ * word — desktop: beside the word (right first, then left); mobile /
+ * no room beside: directly below the word, or above it when the word is
+ * near the bottom. Position is computed from the tapped word's viewport
+ * rect and clamped to the screen, so the card is never cut off by an
+ * edge and never lands somewhere invisible below the page. Opening the
+ * card never scrolls the page, so closing it leaves the reader exactly
+ * where it was. Independent of the inline sentence card, so the two
+ * never replace each other. Auto-speak happens in the tap handler (user
+ * gesture); the 🔊 button inside replays.
  */
-export function WordCardSheet({ active, onClose }: { active: ResolvedWord | null; onClose: () => void }) {
+export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWord | null; anchor?: WordAnchor | null; onClose: () => void }) {
   const { user } = useAuth();
   const [saveMsg, setSaveMsg] = useState("");
   const occs = useMemo(() => (active ? findOccurrences(active.key) : []), [active]);
   // Clear the save message when a different word is opened.
   useEffect(() => { setSaveMsg(""); }, [active?.key]);
+  // Esc closes the card; the page never scrolls while it is open.
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active, onClose]);
 
   if (!active) return null;
+  const place = placeWordCard(anchor ?? null);
 
   const saveWord = async () => {
     setSaveMsg("");
@@ -314,8 +384,18 @@ export function WordCardSheet({ active, onClose }: { active: ResolvedWord | null
   };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-2xl px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]" role="dialog" aria-label={`单词卡：${active.display}`} data-testid="word-card">
-      <div className="max-h-[64vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_-10px_44px_rgba(0,0,0,0.35)]">
+    <>
+      {/* Transparent backdrop: tapping empty space closes the card. */}
+      <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
+      <div
+        className="fixed z-50"
+        style={{ left: place.left, top: place.top, bottom: place.bottom, width: place.width }}
+        role="dialog"
+        aria-label={`单词卡：${active.display}`}
+        data-testid="word-card"
+        data-placement={place.placement}
+      >
+        <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
         <div className="mb-1.5 flex items-center justify-between gap-2">
           <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡 · 点空白处收起</span>
           <button onClick={onClose} className="min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起单词卡">
@@ -372,33 +452,61 @@ export function WordCardSheet({ active, onClose }: { active: ResolvedWord | null
             </div>
           </div>
         </details>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
-/** Shared tap handler for a reader: resolve, auto-speak (user gesture), open card. Toggle off when tapping the same word again. */
+/** Shared tap handler for a reader: resolve, auto-speak (user gesture), open card next to the tapped word. Toggle off when tapping the same word again. */
 export function useWordTap(words: FocusWord[]) {
   const [activeWord, setActiveWord] = useState<ResolvedWord | null>(null);
-  const handleSelect = (display: string | null) => {
-    if (!display) { setActiveWord(null); return; }
+  const [anchor, setAnchor] = useState<WordAnchor | null>(null);
+  const anchorElRef = useRef<HTMLElement | null>(null);
+  const readAnchor = useCallback((el: HTMLElement): WordAnchor => {
+    const r = el.getBoundingClientRect();
+    return { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+  }, []);
+  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | null) => {
+    if (!display) { setActiveWord(null); setAnchor(null); anchorElRef.current = null; return; }
     const resolved = resolveWord(display, words);
-    if (activeWord && activeWord.key === resolved.key) { setActiveWord(null); return; }
+    if (activeWord && activeWord.key === resolved.key) { setActiveWord(null); setAnchor(null); anchorElRef.current = null; return; }
     const ok = speakText(resolved.display, 0.9);
+    if (anchorEl) { anchorElRef.current = anchorEl; setAnchor(readAnchor(anchorEl)); }
+    else { anchorElRef.current = null; setAnchor(null); }
     setActiveWord({ ...resolved, speakOk: ok });
-  };
-  return { activeWord, handleSelect };
+  }, [words, activeWord, readAnchor]);
+  // 单词卡就近弹出：页面滚动 / 窗口大小变化时跟着被点单词走，始终贴在它旁边。
+  useEffect(() => {
+    if (!activeWord || !anchorElRef.current) return;
+    let raf = 0;
+    const update = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = anchorElRef.current;
+        if (el) setAnchor(readAnchor(el));
+      });
+    };
+    window.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+      cancelAnimationFrame(raf);
+    };
+  }, [activeWord, readAnchor]);
+  return { activeWord, anchor, handleSelect };
 }
 
 /** Self-contained tappable text (own word card + auto-speak) for reading
  * text rendered outside ArticleReader/PlainReader — e.g. the grammar
- * page's sentence-anatomy demo. Same tokeniser, lookup and bottom sheet. */
+ * page's sentence-anatomy demo. Same tokeniser, lookup and anchored card. */
 export function TappableText({ text, words = [], className }: { text: string; words?: FocusWord[]; className?: string }) {
-  const { activeWord, handleSelect } = useWordTap(words);
+  const { activeWord, anchor, handleSelect } = useWordTap(words);
   return (
     <span className={className}>
       <WordTokens text={text} words={words} activeKey={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} />
-      <WordCardSheet active={activeWord} onClose={() => handleSelect(null)} />
+      <WordCardSheet active={activeWord} anchor={anchor} onClose={() => handleSelect(null)} />
     </span>
   );
 }
@@ -430,13 +538,15 @@ export function countWords(word: string, texts: string[]): number {
 export function FocusWordPanel({
   words,
   active,
+  anchor,
   onSelect,
   counts,
   title,
 }: {
   words: FocusWord[];
   active: ResolvedWord | null;
-  onSelect: (w: string | null) => void;
+  anchor?: WordAnchor | null;
+  onSelect: WordSelect;
   counts?: Map<string, number>;
   title?: string;
 }) {
@@ -449,7 +559,7 @@ export function FocusWordPanel({
           return (
             <button
               key={w.w}
-              onClick={() => onSelect(w.w)}
+              onClick={(e) => onSelect(w.w, e.currentTarget)}
               className={`en rounded-full px-3 py-1.5 text-sm ${lit ? "bg-[var(--accent)] text-white" : "bg-[var(--key-bg)] text-[var(--key-text)]"}`}
               title={w.zh ?? ""}
             >
@@ -458,7 +568,7 @@ export function FocusWordPanel({
           );
         })}
       </div>
-      <WordCardSheet active={active} onClose={() => onSelect(null)} />
+      <WordCardSheet active={active} anchor={anchor} onClose={() => onSelect(null)} />
     </div>
   );
 }
@@ -472,7 +582,7 @@ function FocusText({
   text: string;
   words: FocusWord[];
   activeWord: string | null;
-  onSelect: (w: string | null) => void;
+  onSelect: WordSelect;
 }) {
   // Every word tappable (was: only focus words were spans, the rest plain
   // text). Kept as the shared renderer so role segments, selected
@@ -525,7 +635,7 @@ export function ArticleReader({
   sentenceAudio?: (string | null)[];
   panelTitle?: string;
 }) {
-  const { activeWord, handleSelect } = useWordTap(words);
+  const { activeWord, anchor, handleSelect } = useWordTap(words);
   const [selected, setSelected] = useState<number | null>(null);
 
   const renderSentence = (s: ReaderSentence, idx: number) => {
@@ -596,7 +706,7 @@ export function ArticleReader({
           </button>
         </div>
       )}
-      <FocusWordPanel words={words} active={activeWord} onSelect={handleSelect} counts={counts} title={panelTitle} />
+      <FocusWordPanel words={words} active={activeWord} anchor={anchor} onSelect={handleSelect} counts={counts} title={panelTitle} />
       {grammar && grammar.length > 0 && (
         <div className="mt-3">
           <p className="text-sm font-bold">本篇语法点（都连回语法篇）</p>
@@ -668,7 +778,7 @@ export function PlainReader({
   showSpeakAll?: boolean;
   sentenceAudio?: (string | null)[];
 }) {
-  const { activeWord, handleSelect } = useWordTap(words);
+  const { activeWord, anchor, handleSelect } = useWordTap(words);
   const [selected, setSelected] = useState<number | null>(null);
   const sentences = useMemo(() => splitSentences(text), [text]);
   const selSegs: PlainSeg[] | null = useMemo(
@@ -744,7 +854,7 @@ export function PlainReader({
           </button>
         </div>
       )}
-      <FocusWordPanel words={words} active={activeWord} onSelect={handleSelect} counts={counts} />
+      <FocusWordPanel words={words} active={activeWord} anchor={anchor} onSelect={handleSelect} counts={counts} />
     </div>
   );
 }

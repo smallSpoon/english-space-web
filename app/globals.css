@@ -61,8 +61,12 @@ h1, h2 { font-family: var(--serif); }
    且不碰内容区；1440px 以下边距不够，侧栏保持原位（内容区内），
    避免挤压或遮住正文。侧栏脱离文档流后由 .pron-side-spacer 占位，
    内容区宽度/位置、单词位置、单词卡锚点一点不动；切换逻辑、内容、
-   配色、字号均未改。top: 4.5rem 用于让开顶部 sticky 导航（约 52px 高）。 */
+   配色、字号均未改。
+   顶部距离：顶部 sticky 导航单行约 53px，14 个链接放不下时会换成
+   两行约 81px；侧栏 top: 7rem（112px）= 两行导航 81px + 31px 间隙，
+   单行导航时留 59px 间隙，滚动时始终在导航下方。z-index: 5 低于
+   导航的 z-10，万一重叠也是导航在上面，绝不遮住菜单栏。 */
 @media (min-width: 1440px) {
-  .pron-side { position: fixed; left: 0; top: 4.5rem; z-index: 30; }
+  .pron-side { position: fixed; left: 0; top: 7rem; z-index: 5; }
   .pron-side-spacer { display: block; width: 13rem; flex-shrink: 0; }
 }

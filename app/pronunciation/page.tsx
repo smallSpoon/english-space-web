@@ -207,7 +207,11 @@ export default function PronunciationPage() {
             本块占住它原来的位置（w-52 + gap-6），内容区宽度/位置、
             单词位置、单词卡锚点一点不动。1440px 以下不显示。 */}
         <div aria-hidden="true" className="pron-side-spacer hidden" />
-        <aside className="pron-side sticky top-0 z-20 mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:top-4 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
+        {/* 侧栏跟随滚动但始终在导航下方：手机导航换行后约 137px 高，
+            吸顶 top-36（144px）刚好让开；桌面 lg 导航一两行约 53–81px，
+            lg:top-24（96px）让开；≥1440px 由 globals.css 的固定定位
+            top: 7rem（112px）接管。之前 top-0 / lg:top-4 会顶到菜单栏。 */}
+        <aside className="pron-side sticky top-36 z-20 mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:top-24 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
           <div className="flex gap-2 lg:flex-col">
             <button
               onClick={() => switchView("ipa")}

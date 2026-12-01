@@ -185,7 +185,7 @@ export default function PronunciationPage() {
   }, [ipaQuery]);
 
   return (
-    <div>
+    <div className="pron-page">
       {/* 本页两条独立主线，互不混淆：第一主线 48 音标网格在上，第二主线
           自然拼读 7 阶段在下，各有分区标题和分界；自然拼读 7 个阶段的标题
           一直可见，卡片一次只展开一个阶段（第 1 阶段默认打开）。
@@ -203,15 +203,13 @@ export default function PronunciationPage() {
       {/* 侧边切换：桌面在左侧、手机在顶部；两个入口点一下切换主线，
           另一条收起。辅助资料区仍在两条主线之后、不参与切换。 */}
       <div className="mt-4 lg:flex lg:gap-6 lg:items-start" ref={mainRef}>
-        {/* 占位块：≥1440px 时左侧栏脱离文档流贴到浏览器左边缘，
-            本块占住它原来的位置（w-52 + gap-6），内容区宽度/位置、
-            单词位置、单词卡锚点一点不动。1440px 以下不显示。 */}
-        <div aria-hidden="true" className="pron-side-spacer hidden" />
-        {/* 侧栏跟随滚动但始终在导航下方：手机导航换行后约 137px 高，
-            吸顶 top-36（144px）刚好让开；桌面 lg 导航一两行约 53–81px，
-            lg:top-24（96px）让开；≥1440px 由 globals.css 的固定定位
-            top: 7rem（112px）接管。之前 top-0 / lg:top-4 会顶到菜单栏。 */}
-        <aside className="pron-side sticky top-36 z-20 mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:top-24 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
+        {/* 侧栏回到文档流里、紧贴内容左侧：≥1440px 时整页收成 920px
+            居中块（见 globals.css 的 .pron-page），侧栏不再 fixed 贴
+            左边缘，占位块已删。侧栏跟随滚动但始终在导航下方：手机导航
+            换行后约 137px 高，吸顶 top-36（144px）刚好让开；桌面 lg
+            导航一两行约 53–81px，lg:top-24（96px）让开。之前
+            top-0 / lg:top-4 会顶到菜单栏。 */}
+        <aside className="sticky top-36 z-20 mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:top-24 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
           <div className="flex gap-2 lg:flex-col">
             <button
               onClick={() => switchView("ipa")}

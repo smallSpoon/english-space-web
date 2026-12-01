@@ -193,48 +193,9 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
 
   return (
     <div>
-      <p className="text-xs text-gray-500">
-        代码画的交互式 SVG 口腔透视图（侧面剖面，脸朝左），不是真人照片/视频。舌位、唇形、软腭、声带、气流均为该音标的提取数据；“准备/收尾”姿态与双元音滑动终点为按音类给出的通用示意。
-      </p>
-      <p className="mt-2 text-xs text-gray-500">
-        打开弹层自动播放：准备 → 发声 → 收尾，舌头、气流、软腭、声带、嘴唇跟着每一步实时变；动画与点卡片时读的那一声同步开始。{playing ? "播放中…" : paused ? "已暂停。" : step === 2 ? "播完了，可以再播一次。" : ""}
-      </p>
-      <div className="flex flex-wrap gap-2 mt-2 text-xs items-center">
-        <button onClick={replay} className="rounded-full border px-3 py-1 bg-white">↻ 再播一次（读音标 + 重播动画）</button>
-        {paused ? (
-          <button onClick={resume} className="rounded-full border px-3 py-1 bg-white">▶ 继续</button>
-        ) : (
-          <button onClick={pause} className="rounded-full border px-3 py-1 bg-white" disabled={!playing && step === 0}>⏸ 暂停</button>
-        )}
-        <button onClick={onSpeak} className="rounded-full border px-3 py-1 bg-white">🔊 点图读 /{sound.id}/ 本身</button>
-        <label className="flex items-center gap-1">
-          旋转
-          <input type="range" min={-30} max={30} value={rot} onChange={(e) => setRot(Number(e.target.value))} className="w-20" />
-          {rot}°
-        </label>
-        <label className="flex items-center gap-1">
-          缩放
-          <input type="range" min={1} max={1.8} step={0.1} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="w-20" />
-          {zoom.toFixed(1)}×
-        </label>
-        <button onClick={() => { setRot(0); setZoom(1); }} className="text-gray-400 underline underline-offset-2">复位视图</button>
-      </div>
-      <div className="flex gap-1 mt-2 text-xs">
-        {["准备", "发声", "收尾"].map((s, i) => (
-          <button
-            key={s}
-            onClick={() => jumpToStep(i)}
-            className={`rounded-full border px-3 py-1 ${step === i ? "bg-black text-white" : "bg-white"}`}
-          >
-            {i + 1} · {s}
-          </button>
-        ))}
-        <span className="self-center text-gray-500 ml-1">{stepLabel}</span>
-      </div>
-
-      <div className="overflow-hidden rounded border bg-[#fffdf5] mt-2">
+      <div className="overflow-hidden rounded border bg-[#fffdf5]">
         <div style={{ transform: `rotate(${rot}deg) scale(${zoom})`, transformOrigin: "50% 55%", transition: "transform 0.3s" }}>
-          <svg viewBox="0 0 200 180" className="w-full max-w-md mx-auto block" role="img" aria-label={`/${sound.id}/ 口腔透视图`}>
+          <svg viewBox="0 0 200 180" className="w-full max-w-sm mx-auto block" role="img" aria-label={`/${sound.id}/ 口腔透视图`}>
             <defs>
               <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
                 <path d="M0,0 L6,3 L0,6 Z" fill="#2563eb" />
@@ -312,7 +273,41 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
         </div>
       </div>
 
-      <div className="mt-2 text-sm space-y-1">
+      <div className="flex flex-wrap gap-2 mt-2 text-xs items-center">
+        <button onClick={replay} className="rounded-full border px-3 py-1 bg-white">↻ 再播一次（读音标 + 重播动画）</button>
+        {paused ? (
+          <button onClick={resume} className="rounded-full border px-3 py-1 bg-white">▶ 继续</button>
+        ) : (
+          <button onClick={pause} className="rounded-full border px-3 py-1 bg-white" disabled={!playing && step === 0}>⏸ 暂停</button>
+        )}
+        <button onClick={onSpeak} className="rounded-full border px-3 py-1 bg-white">🔊 点图读 /{sound.id}/ 本身</button>
+        <label className="flex items-center gap-1">
+          旋转
+          <input type="range" min={-30} max={30} value={rot} onChange={(e) => setRot(Number(e.target.value))} className="w-16" />
+          {rot}°
+        </label>
+        <label className="flex items-center gap-1">
+          缩放
+          <input type="range" min={1} max={1.8} step={0.1} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="w-16" />
+          {zoom.toFixed(1)}×
+        </label>
+        <button onClick={() => { setRot(0); setZoom(1); }} className="text-gray-400 underline underline-offset-2">复位视图</button>
+      </div>
+      <div className="flex gap-1 mt-2 text-xs flex-wrap">
+        {["准备", "发声", "收尾"].map((s, i) => (
+          <button
+            key={s}
+            onClick={() => jumpToStep(i)}
+            className={`rounded-full border px-3 py-1 ${step === i ? "bg-black text-white" : "bg-white"}`}
+          >
+            {i + 1} · {s}
+          </button>
+        ))}
+        <span className="self-center text-gray-500 ml-1">{stepLabel}{playing ? " · 播放中…" : paused ? " · 已暂停。" : step === 2 ? " · 播完了，可以再播一次。" : ""}</span>
+      </div>
+      <p className="mt-1 text-[11px] leading-4 text-gray-400">代码画的 SVG 侧面剖面示意（脸朝左），非真人照片；准备/收尾姿态与双元音滑动终点为按音类给出的通用示意。</p>
+
+      <div className="mt-2 text-xs space-y-0.5">
         <p><span className="text-gray-500">舌位标注：</span>{sound.pointLabel}</p>
         <p><span className="text-gray-500">唇形：</span>{lipRound === 2 ? "收圆" : lipRound === 1 ? "自然" : "扁平"}（唇圆 {sound.lipRound} · 唇开 {sound.lipOpen}）；<span className="text-gray-500">软腭：</span>{velumDown ? "下垂，气流走鼻腔" : "抬起，气流走口腔"}；<span className="text-gray-500">声带：</span>{sound.voicing ? "震动（浊音）" : "不震动（清音）"}</p>
         <p><span className="text-gray-500">气流走向：</span>{AIRFLOW_LABEL[sound.airflow] ?? sound.airflow}</p>

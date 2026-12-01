@@ -438,9 +438,9 @@ export default function PronunciationPage() {
 
       {/* 音标弹层：点任意音标卡片后弹出，关掉回到网格。 */}
       {selectedSound && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-label={`/${selectedSound.id}/ 口腔图与相关单词`}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-label={`/${selectedSound.id}/ 口腔图与相关单词`}>
           <div className="absolute inset-0 bg-black/40" onClick={() => setSelected(null)} aria-hidden="true" />
-          <div className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-t-xl sm:rounded-xl border bg-white p-4 sm:p-5 shadow-2xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+          <div className="relative w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-3 sm:p-4 shadow-2xl" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
             <div className="flex items-start gap-3 flex-wrap">
               <button
                 onClick={() => onSpeakSymbol(selectedSound.id)}
@@ -459,11 +459,7 @@ export default function PronunciationPage() {
                 收起 ✕
               </button>
             </div>
-            <div className="mt-2 flex gap-2 text-xs">
-              <button onClick={() => onSpeakSymbol(selectedSound.id)} className="rounded-full border px-3 py-1 bg-white">🔊 读该音标本身</button>
-              <span className="self-center text-gray-400">点图本身同样读该音标，不是例词。</span>
-            </div>
-            <div className="mt-3 border-t pt-3">
+            <div className="mt-2">
               {/* 打开弹层即自动播准备→发声→收尾（与点卡片时读的那一声同步）；
                   换一个音标就重新挂载、重新自动播；关掉弹层即卸载、动画停止。 */}
               <MouthDiagram key={selectedSound.id} sound={selectedSound} presets={TONGUE_PRESETS} autoPlay />

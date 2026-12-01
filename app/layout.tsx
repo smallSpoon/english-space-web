@@ -1,5 +1,6 @@
 import "./globals.css";
 import Nav from "../components/Nav";
+import BackToTop from "../components/BackToTop";
 import { AuthProvider } from "../lib/auth";
 import { CreditLine } from "../components/SourceCredit";
 import type { ReactNode } from "react";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <CreditLine />
             {" "}登录与保存需 Supabase Email 已启用（Dashboard 手动确认，未核实）。
           </footer>
+          <BackToTop />
         </AuthProvider>
       </body>
     </html>

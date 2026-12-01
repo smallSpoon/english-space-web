@@ -228,27 +228,28 @@ export default function PronunciationPage() {
           不再放在两条主线下面、滑到底才看得到。 */}
       {/* 左右两栏整个包成一个吸顶容器：左侧栏和右侧模块是同一个容器
           的两边，top 一起改、一起向下，顶部天然上下对齐。
-          吸顶位置（2026-12-02 截图复核后改大）：手机 top-40 = 160px，
-          桌面 lg:top-28 = 112px——导航本身约 53px（一行）/ 手机换行
-          后约 137px，之前 top-36/lg:top-24 在这台宽屏上只留了约
-          40px，容器一吸住就贴着导航、红色入口按钮盖住了“语法篇 /
-          单词篇 / 写作篇 / 发音篇”那行字；现在桌面留 59px、手机留
-          约 23px 空隙，左侧栏顶部和右侧模块顶部都在菜单栏下方。
-          层级也反过来：容器 z-10，导航 z-40 且不透明底色，万一贴到
-          也只会是导航压住容器、绝不会是容器盖住导航字。
-          高度跟着 top 走（top + 下面 16px 底边）：手机
-          h-[calc(100dvh-11rem)]、桌面 lg:h-[calc(100dvh-8rem)]，
-          容器底边不超出视口。为什么不能只给右侧加 sticky：右侧内容
-          本身就是最高的、撑满父容器的那一项，sticky 在父容器里没有
-          活动空间，顶上去就跟着页面一起滚走了；容器高度固定后，父级
-          （整页）比容器高得多，容器才能在菜单栏下吸住不动、顶部位置
-          始终不变。左侧栏不再自己吸顶——容器吸住后，左侧栏就在容器
-          顶部跟着吸住了。 */}
-      <div className="mt-4 sticky top-40 lg:top-28 z-10 flex flex-col lg:flex-row lg:gap-6 lg:items-stretch h-[calc(100dvh-11rem)] lg:h-[calc(100dvh-8rem)]" ref={mainRef}>
+          吸顶位置：手机 top-48 = 192px，桌面 lg:top-40 = 160px——
+          导航已恢复到原来高度（桌面约 85px、手机换行后约 149px），
+          桌面留 75px 空隙、手机留约 43px，左右顶部都在菜单栏下方、
+          不被切、不被遮。高度跟着 top 走（top + 下面 16px 底边）：
+          手机 h-[calc(100dvh-13rem)]、桌面 lg:h-[calc(100dvh-11rem)]，
+          容器底边不超出视口。层级：容器 z-10，导航 z-40 且不透明底色，
+          万一贴到也只会是导航压住容器、绝不会是容器盖住导航字。
+          为什么不能只给右侧加 sticky：右侧内容本身就是最高的、撑满
+          父容器的那一项，sticky 在父容器里没有活动空间，顶上去就
+          跟着页面一起滚走了；容器高度固定后，父级（整页）比容器高
+          得多，容器才能在菜单栏下吸住不动、顶部位置始终不变。
+          左侧栏不再自己吸顶——容器吸住后，左侧栏就在容器顶部跟着吸住了。
+          左右顶部对齐：左侧栏上下各留 8px（py-2，桌面也是 lg:py-2，
+          不再是 lg:py-0），右侧滚动区顶部也留 8px（pt-2），三条入口
+          的首行内容不再各自留不同的上边距（48 音标网格的 mt-2、
+          自然拼读的 pt-6/上边框都已去掉，改由右侧 pt-2 统一留），
+          左侧按钮顶和右侧首行顶在同一高度。 */}
+      <div className="mt-4 sticky top-48 lg:top-40 z-10 flex flex-col lg:flex-row lg:gap-6 lg:items-stretch h-[calc(100dvh-13rem)] lg:h-[calc(100dvh-11rem)]" ref={mainRef}>
         {/* 侧栏回到文档流里、紧贴内容左侧：≥1440px 时整页收成 920px
             居中块（见 globals.css 的 .pron-page），侧栏不再 fixed 贴
             左边缘，占位块已删。 */}
-        <aside className="mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
+        <aside className="mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:bg-transparent lg:py-2" aria-label="发音篇切换">
           <div className="flex gap-2 lg:flex-col">
             <button
               onClick={() => switchView("ipa")}
@@ -276,7 +277,7 @@ export default function PronunciationPage() {
         {/* 右侧模块：容器里内部滚动（min-h-0 + overflow-y-auto），
             顶部始终贴在容器顶、也就是菜单栏下方，页面怎么滑都不动；
             滑到底继续滚页面，才能看到下面的来源说明。 */}
-        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto pr-1" ref={rightRef}>
+        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto pt-2 pr-1" ref={rightRef}>
       {/* 第一主线：48 个国际音标——独立分区，只放音标网格本身。
           分组讲解、路线图、其余音标、455 词不在本区，都收进辅助资料入口。 */}
       {view === "ipa" && (
@@ -286,7 +287,7 @@ export default function PronunciationPage() {
           就是分界，卡片本身不重新挂载，焦点不会丢。悬停组高亮、其余组变淡
           但都看得见；移开鼠标组名消失，恢复干净网格。分组只靠悬停显示。 */}
       <div
-        className="mt-2 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3"
+        className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3"
         onMouseEnter={() => setHoverOn(true)}
         onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
       >
@@ -356,8 +357,8 @@ export default function PronunciationPage() {
           是该阶段里的第二层折叠。本区只放自然拼读，不放 48 音标的分组讲解、
           路线图、455 词。 */}
       {view === "phonics" && (
-      <section className="border-t-2 border-[#9A7414]/40 pt-6 lg:border-t-0 lg:pt-0" aria-label="第二主线：自然拼读">
-        <div className="space-y-6 mt-3">
+      <section aria-label="第二主线：自然拼读">
+        <div className="space-y-6">
           {PHONICS_STAGES.map((st: any, si: number) => {
             const open = phonicsOpen === st.id;
             return (

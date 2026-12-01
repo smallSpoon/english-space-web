@@ -134,11 +134,11 @@ export default function TodayGenerated() {
   }, []);
 
   if (state.status === "loading") {
-    return <p className="mt-2 aux">今日生成加载中…</p>;
+    return <p className="mt-2 text-xs text-[var(--dim)]">今日生成加载中…</p>;
   }
   if (state.status === "empty" || !state.items?.length) {
     return (
-      <p className="mt-2 aux">
+      <p className="mt-2 text-xs text-[var(--dim)]">
         今日生成尚未发布{state.note ? `（${state.note}）` : ""}新一期发布后会在这里出现。
       </p>
     );
@@ -154,7 +154,22 @@ export default function TodayGenerated() {
         {state.date} 一期（定时生成，分级阅读 / 每日三篇 / 长难句 / 写作打卡各一篇，点读为内置男声录音）。
       </p>
       {ramp && <GeneratedRamp p={ramp.payload} />}
-      {daily3 && <DailyPackView pack={{ ...daily3.payload, date: state.date }} />}
+      {/* 今日三篇：原空间 daily-gen.tsx TodayDailyCard 的卡片原样——
+          2px 红边卡片 + “今日新篇 · 定时刷新”红色小字 badge（11px 加粗）
+          + 等级金色 pill + 日期灰色 pill。旧版网站直接裸放 DailyPackView，
+          没有这张卡。 */}
+      {daily3 && (
+        <div className="rounded-[var(--radius)] border-2 border-[var(--accent)] bg-[var(--surface)] p-4">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-[11px] font-black text-white">今日新篇 · 定时刷新</span>
+            <span className="rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--gold)]">{daily3.payload?.level}</span>
+            <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">{state.date}</span>
+          </div>
+          <div className="mt-2">
+            <DailyPackView pack={{ ...daily3.payload, date: state.date }} />
+          </div>
+        </div>
+      )}
       {long && <GeneratedLong p={long.payload} />}
       {writing && <GeneratedWriting p={writing.payload} />}
     </div>

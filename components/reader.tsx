@@ -672,11 +672,14 @@ function FocusText({
 }
 
 function SentenceDot({ selected, onToggle }: { selected: boolean; onToggle: () => void }) {
+  // 照搬原空间 cleanread / reading.tsx 的句末小点：11px、px-0.5，平时
+  // dim 45% 透明，选中变红加粗不透明。网站旧版继承正文 15px、宽 16px，
+  // 小点偏大偏粗。
   return (
     <button
       onClick={onToggle}
       aria-label={selected ? "取消选中整句" : "选中整句"}
-      className={`inline-block w-4 text-center align-baseline leading-none ${selected ? "font-black text-[var(--accent)] opacity-100" : "text-[var(--dim)] opacity-45"}`}
+      className={`min-h-0 cursor-pointer px-0.5 align-middle text-[11px] leading-none ${selected ? "font-black text-[var(--accent)] opacity-100" : "text-[var(--dim)] opacity-45"}`}
     >
       •
     </button>
@@ -857,6 +860,19 @@ export function PlainReader({
   showSpeakAll,
   sentenceAudio,
   alwaysSegments,
+  // 每日三篇专用（其他页不传，行为一处不动）：
+  // tap —— 包级共享点词状态（词组卡 + 三篇正文共用一个 activeWord，
+  // 照搬原空间 daily.tsx 的包级 activeWord；不传则各篇各自维护）；
+  // showWordPanel —— false 时不渲染每篇下面的目标词面板（词组卡只在
+  // 包头出现一次，照搬原空间）；speakAllLabel —— 全文朗读按钮文字
+  // （原空间每日三篇是“全文朗读（本篇）”）；
+  // grammarForSentence / styleForSentence —— 句子卡第二/三层的内容
+  // （原空间 SentenceLayers：翻译默认展开，语法结构、文风与重点词点开才看）。
+  tap,
+  showWordPanel = true,
+  speakAllLabel,
+  grammarForSentence,
+  styleForSentence,
 }: {
   text: string;
   words: FocusWord[];
@@ -865,8 +881,14 @@ export function PlainReader({
   showSpeakAll?: boolean;
   sentenceAudio?: (string | null)[];
   alwaysSegments?: PlainSeg[] | null;
+  tap?: { activeWord: ResolvedWord | null; anchor: WordAnchor | null; handleSelect: WordSelect };
+  showWordPanel?: boolean;
+  speakAllLabel?: string;
+  grammarForSentence?: (idx: number) => string[];
+  styleForSentence?: (idx: number) => string[];
 }) {
-  const { activeWord, anchor, handleSelect } = useWordTap(words);
+  const ownTap = useWordTap(words);
+  const { activeWord, anchor, handleSelect } = tap ?? ownTap;
   const [selected, setSelected] = useState<number | null>(null);
   const sentences = useMemo(() => splitSentences(text), [text]);
   const selSegs: PlainSeg[] | null = useMemo(
@@ -936,7 +958,7 @@ export function PlainReader({
       )}
       {showSpeakAll && (
         <div className="mt-2">
-          <AudioButton src={sentenceAudio && sentenceAudio.length === 1 ? sentenceAudio[0] : null} text={text} label="🔊 全文朗读" />
+          <AudioButton src={sentenceAudio && sentenceAudio.length === 1 ? sentenceAudio[0] : null} text={text} label={speakAllLabel ?? "🔊 全文朗读"} />
         </div>
       )}
       {selected !== null && sentences[selected] && (
@@ -949,8 +971,40 @@ export function PlainReader({
           <div className="mt-2">
             <AudioButton src={sentenceAudio?.[selected] ?? null} text={sentences[selected]} label="🔊 点读这句" />
           </div>
-          {sentenceZh?.[selected] && <p className="mt-2">单句翻译：{sentenceZh[selected]}</p>}
-          {cardNote && <p className="mt-1 text-[var(--dim)]">{cardNote}</p>}
+          {grammarForSentence || styleForSentence ? (
+            // 原空间 SentenceLayers 三层：第一层整句翻译默认展开，第二层
+            // 语法结构、第三层文风与重点词点开才看（每日三篇专用）。
+            <div className="mt-3">
+              <div className="rounded-lg bg-[var(--bg)] p-3">
+                <p className="text-[11px] font-black tracking-wide text-[var(--gold)]">第一层 · 整句翻译（大白话）</p>
+                <p className="mt-1 text-sm leading-relaxed">{sentenceZh?.[selected] ?? "本句翻译暂缺，先看下方大意和语法层，自己试着翻一翻。"}</p>
+              </div>
+              <details className="mt-2 rounded-lg border border-[var(--border)]">
+                <summary className="min-h-0 cursor-pointer px-3 py-2 text-left text-[13px] font-bold">第二层 · 语法结构（一词一谓主干）</summary>
+                <div className="px-3 pb-3 text-[13px] leading-relaxed">
+                  {cardNote && <p className="rounded bg-[var(--surface2)] px-2 py-1.5"><span className="font-black">主干：</span>{cardNote}</p>}
+                  {(grammarForSentence?.(selected) ?? []).length > 0 && (
+                    <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[var(--dim)]">
+                      {grammarForSentence!(selected).map((g) => <li key={g}>{g}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </details>
+              <details className="mt-2 rounded-lg border border-[var(--border)]">
+                <summary className="min-h-0 cursor-pointer px-3 py-2 text-left text-[13px] font-bold">第三层 · 文风与重点词</summary>
+                <div className="space-y-1.5 px-3 pb-3 text-[13px] leading-relaxed text-[var(--dim)]">
+                  {(styleForSentence?.(selected) ?? []).length > 0
+                    ? styleForSentence!(selected).map((s) => <p key={s}>{s}</p>)
+                    : <p>本句没有特别的文风机关，重点词都在正文里用浅金圆角标着，点词看词卡。</p>}
+                </div>
+              </details>
+            </div>
+          ) : (
+            <>
+              {sentenceZh?.[selected] && <p className="mt-2">单句翻译：{sentenceZh[selected]}</p>}
+              {cardNote && <p className="mt-1 text-[var(--dim)]">{cardNote}</p>}
+            </>
+          )}
           {!cardHasRoles && (
             <p className="mt-1 text-xs text-[var(--dim)]">
               这句按一词一谓没能找到主干，只加浅色块，未硬凑分色。
@@ -961,7 +1015,7 @@ export function PlainReader({
           </button>
         </div>
       )}
-      <FocusWordPanel words={words} active={activeWord} anchor={anchor} onSelect={handleSelect} counts={counts} />
+      {showWordPanel && <FocusWordPanel words={words} active={activeWord} anchor={anchor} onSelect={handleSelect} counts={counts} />}
     </div>
   );
 }

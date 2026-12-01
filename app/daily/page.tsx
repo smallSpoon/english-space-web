@@ -1,8 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { DAILY_LEVELS, DAILY_PACKS, GENERATED_1201_ITEMS } from "../../lib/content";
-import { HiddenDetails } from "../../components/reader";
+import { DAILY_PACKS, GENERATED_1201_ITEMS } from "../../lib/content";
 import DailyPackView from "../../components/DailyPackView";
 import TodayGenerated from "../../components/TodayGenerated";
 import { SourceCredit } from "../../components/SourceCredit";
@@ -21,18 +20,58 @@ export default function DailyPage() {
       ),
     [level, day]
   );
+  const dayDates = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const p of DAILY_PACKS as any[]) m.set(String(p.day), p.date);
+    return m;
+  }, []);
+  const levelInfo = useMemo(() => {
+    if (level === "全部") return null;
+    return (DAILY_PACKS as any[]).find((p: any) => p.level === level) ?? null;
+  }, [level]);
 
   return (
     <div>
       <h1 className="text-3xl font-bold">每日三篇</h1>
-      <p className="lede mt-2">
-        同一组目标单词在三篇中以不同时态和语法出现、难度依次增加：第 1 篇最简单（一般现在时、简单句），第 2 篇换时态或句式，第 3 篇再难一点（完成时、从句、被动、非谓语）。三篇末尾附“同一词三种用法”对照表。
-        全量 42 组（6 级 × 7 天），共 126 篇。
-      </p>
+
+      {/* 页首总纲盒：照搬原空间 daily.tsx:172-203 的金边盒原样——2px 金边、
+          浅色底、12px 加粗金色小字眉题、宋体 20px 加粗标题、等级筛选、
+          日期归档。网站旧版是 16px 宋体 lede 导读 + 黑底筛选按钮，不是
+          原空间样式。长篇玩法说明按全站极简规则不恢复（已删的说明文字
+          不加回来），只保留结构与筛选功能。 */}
+      <div className="mt-4 rounded-[var(--radius)] border-2 border-[var(--gold)] bg-[var(--surface)] p-4">
+        <p className="text-xs font-black tracking-[0.18em] text-[var(--gold)]">每日三篇 · 按等级分层</p>
+        <h3 className="font-serif-d mt-1 text-xl font-black">每天三篇短文，一组词反复遇见</h3>
+        {/* 等级筛选：原空间 px-3.5 py-1.5 text-sm font-black，选中墨底米字；
+            旧版网站是黑底白字、无加粗、间距不对。 */}
+        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="按等级筛选">
+          {LEVELS.map((l) => (
+            <button key={l} type="button" aria-pressed={level === l} onClick={() => { setLevel(l); }}
+              className={`rounded-full px-3.5 py-1.5 text-sm font-black ${level === l ? "bg-[var(--ink)] text-[var(--bg)]" : "border border-[var(--border)]"}`}>
+              {l}
+            </button>
+          ))}
+        </div>
+        <p className="mt-1.5 text-xs text-[var(--dim)]">
+          {levelInfo ? `${levelInfo.levelDesc ?? ""} · ${levelInfo.lengthNote ?? ""}` : "6 个等级 × 7 天 · 每组 8 个目标词"}
+        </p>
+        {/* 日期归档：原空间 px-3 py-1.5 text-xs font-bold，选中红底白字；
+            旧版网站是黑底白字、无加粗。 */}
+        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="按日期归档">
+          {DAYS.map((d) => (
+            <button key={d} type="button" aria-pressed={day === d} onClick={() => { setDay(d); }}
+              className={`rounded-full px-3 py-1.5 text-xs font-bold ${day === d ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}>
+              {d === "全部" ? "全部" : `Day ${d} · ${dayDates.get(d) ?? ""}`}
+            </button>
+          ))}
+          <span className="ml-2 self-center text-xs text-[var(--dim)]">共 {packs.length} 组</span>
+        </div>
+      </div>
+
       <div className="mt-3">
         <SourceCredit compact />
       </div>
-      <p className="mt-2 text-sm rounded border bg-white px-3 py-2">
+      <p className="mt-2 text-xs text-[var(--dim)]">
         每日 07:30 定时生成：新一期出现在下方“今日生成”。原空间库里仅有 2026-12-01 一期真实生成内容（见本页底部）。
       </p>
 
@@ -40,19 +79,6 @@ export default function DailyPage() {
         <h2 className="font-bold text-xl">今日生成</h2>
         <TodayGenerated />
       </section>
-
-      <h2 className="font-bold text-xl mt-8">静态存档 · 每日三篇全量</h2>
-      <div className="flex flex-wrap gap-2 mt-4 items-center text-sm">
-        <span>级别：</span>
-        {LEVELS.map((l) => (
-          <button key={l} onClick={() => setLevel(l)} className={`rounded-full border px-3 py-1 ${level === l ? "bg-black text-white" : "bg-white"}`}>{l}</button>
-        ))}
-        <span className="ml-2">第几天：</span>
-        {DAYS.map((d) => (
-          <button key={d} onClick={() => setDay(d)} className={`rounded-full border px-3 py-1 ${day === d ? "bg-black text-white" : "bg-white"}`}>{d === "全部" ? "全部" : `第 ${d} 天`}</button>
-        ))}
-        <span className="text-gray-500 ml-2">共 {packs.length} 组</span>
-      </div>
 
       <div className="space-y-6 mt-4">
         {packs.map((p: any) => (

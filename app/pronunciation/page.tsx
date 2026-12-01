@@ -81,6 +81,8 @@ export default function PronunciationPage() {
   // 当前选中的入口，不回到默认；点切换用 pushState，浏览器后退能回到上一条。
   const [view, setView] = useState<"ipa" | "phonics" | "aux">("ipa");
   const mainRef = useRef<HTMLDivElement | null>(null);
+  // 右侧内容区的内部滚动容器：切换入口时回到顶部，不停在上一条的中间。
+  const rightRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const fromHash = () => (window.location.hash === "#phonics" ? "phonics" as const : window.location.hash === "#aux" ? "aux" as const : "ipa" as const);
     setView(fromHash());
@@ -92,7 +94,9 @@ export default function PronunciationPage() {
     if (v === view) return;
     setView(v);
     window.history.pushState(null, "", `#${v}`);
-    // 切换后回到主线开头，不用手动往上翻。
+    // 切换后回到主线开头，不用手动往上翻：页面滚到容器顶部，
+    // 右侧内部滚动也回到顶部，新模块从头开始看。
+    rightRef.current?.scrollTo({ top: 0 });
     mainRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const toggleStep = (k: string) => setOpenStep(openStep === k ? null : k);
@@ -207,14 +211,20 @@ export default function PronunciationPage() {
       {/* 侧边切换：桌面在左侧、手机在顶部；三个入口点一下切换，
           只显示选中的那一个，其余收起。辅助资料也是左侧入口之一，
           不再放在两条主线下面、滑到底才看得到。 */}
-      <div className="mt-4 lg:flex lg:gap-6 lg:items-start" ref={mainRef}>
+      {/* 左右两栏整个包成一个吸顶容器：容器本身 sticky 在菜单栏下方
+          （手机 top-36 = 144px，刚好让开换行后约 137px 高的导航；桌面
+          lg:top-24 = 96px，让开一两行导航），高度锁成视口高减去
+          顶部偏移（下面留 16px 底边），右侧内容在容器里内部滚动。
+          为什么不能只给右侧加 sticky：右侧内容本身就是最高的、撑满
+          父容器的那一项，sticky 在父容器里没有活动空间，顶上去就
+          跟着页面一起滚走了；容器高度固定后，父级（整页）比容器高
+          得多，容器才能在菜单栏下吸住不动、顶部位置始终不变。
+          左侧栏不再自己吸顶——容器吸住后，左侧栏就在容器顶部跟着吸住了。 */}
+      <div className="mt-4 sticky top-36 lg:top-24 z-20 flex flex-col lg:flex-row lg:gap-6 lg:items-stretch h-[calc(100dvh-10rem)] lg:h-[calc(100dvh-7rem)]" ref={mainRef}>
         {/* 侧栏回到文档流里、紧贴内容左侧：≥1440px 时整页收成 920px
             居中块（见 globals.css 的 .pron-page），侧栏不再 fixed 贴
-            左边缘，占位块已删。侧栏跟随滚动但始终在导航下方：手机导航
-            换行后约 137px 高，吸顶 top-36（144px）刚好让开；桌面 lg
-            导航一两行约 53–81px，lg:top-24（96px）让开。之前
-            top-0 / lg:top-4 会顶到菜单栏。 */}
-        <aside className="sticky top-36 z-20 mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:top-24 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
+            左边缘，占位块已删。 */}
+        <aside className="mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
           <div className="flex gap-2 lg:flex-col">
             <button
               onClick={() => switchView("ipa")}
@@ -239,7 +249,10 @@ export default function PronunciationPage() {
             </button>
           </div>
         </aside>
-        <div className="flex-1 min-w-0">
+        {/* 右侧模块：容器里内部滚动（min-h-0 + overflow-y-auto），
+            顶部始终贴在容器顶、也就是菜单栏下方，页面怎么滑都不动；
+            滑到底继续滚页面，才能看到下面的来源说明。 */}
+        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto pr-1" ref={rightRef}>
       {/* 第一主线：48 个国际音标——独立分区，只放音标网格本身。
           分组讲解、路线图、其余音标、455 词不在本区，都收进辅助资料入口。 */}
       {view === "ipa" && (

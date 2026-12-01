@@ -1,11 +1,13 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import SpeakButton from "./SpeakButton";
 import AudioButton from "./AudioButton";
 import { analyzePlainSentence, hasRoleSegmentation, type PlainSeg } from "../lib/plain-segment";
 import { findOccurrences } from "../lib/occurrences";
+import { COMMON_GLOSS, WORD_FRIENDS, WORD_IPA } from "../lib/content";
+import { speakText } from "../lib/speak";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 
@@ -108,26 +110,145 @@ export function splitByFocusWords(text: string, words: FocusWord[]) {
   return out;
 }
 
-export function FocusWordPanel({
+/**
+ * Word lookup — real extracted data only, never invented.
+ * Priority: (1) this article's focus-word list, (2) the 6-word 认人档案
+ * (WORD_FRIENDS, meaning + personal_hook), (3) COMMON_GLOSS (139 common
+ * words) + WORD_IPA (455 words' IPA). Inflected forms are looked up by
+ * stripping a suffix and checking the base form in the same tables.
+ * A word with no entry still gets a card ("暂无释义") and is still spoken.
+ */
+export type ResolvedWord = {
+  display: string; // as it appears in the text
+  key: string; // lookup key (lowercase, base form when lemmatised)
+  pos?: string;
+  zh?: string;
+  f?: string;
+  phonetic?: string;
+  colloc?: string[];
+  isFocus: boolean;
+  hasGloss: boolean;
+  baseForm?: string; // present when display is an inflected form of key
+  speakOk?: boolean; // set by the tap handler after calling speakText
+};
+
+function lemmaCandidates(key: string): string[] {
+  const out = [key];
+  if (key.endsWith("'s")) out.push(key.slice(0, -2));
+  if (key.endsWith("ies") && key.length > 3) out.push(`${key.slice(0, -3)}y`);
+  if (key.endsWith("es") && key.length > 2) out.push(key.slice(0, -2));
+  if (key.endsWith("s") && !key.endsWith("ss")) out.push(key.slice(0, -1));
+  if (key.endsWith("ed") && key.length > 3) { out.push(key.slice(0, -2)); out.push(key.slice(0, -1)); }
+  if (key.endsWith("ing") && key.length > 4) { out.push(key.slice(0, -3)); out.push(`${key.slice(0, -3)}e`); }
+  if (key.endsWith("d") && key.length > 2) out.push(key.slice(0, -1));
+  return [...new Set(out)];
+}
+
+export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedWord {
+  const key = display.toLowerCase();
+  const focus = focusWords.find((w) => w.w.toLowerCase() === key);
+  if (focus) {
+    return { display, key, pos: focus.pos, zh: focus.zh, f: focus.f, phonetic: focus.phonetic, colloc: focus.colloc, isFocus: true, hasGloss: Boolean(focus.zh) };
+  }
+  const friend = (WORD_FRIENDS as any[]).find((w: any) => String(w.word ?? "").toLowerCase() === key);
+  if (friend) {
+    return { display, key, zh: friend.meaning, f: friend.personal_hook || undefined, phonetic: friend.phonetic || undefined, isFocus: false, hasGloss: Boolean(friend.meaning) };
+  }
+  for (const cand of lemmaCandidates(key)) {
+    const g = (COMMON_GLOSS as Record<string, any>)[cand];
+    const ipa = (WORD_IPA as Record<string, any>)[cand]?.[0] as string | undefined;
+    if (g || ipa) {
+      return {
+        display, key: cand, pos: g?.pos, zh: g?.zh, phonetic: ipa,
+        isFocus: false, hasGloss: Boolean(g?.zh),
+        baseForm: cand !== key ? cand : undefined,
+      };
+    }
+  }
+  return { display, key, isFocus: false, hasGloss: false };
+}
+
+/** Tokenise keeping punctuation/spaces; every English word becomes one token. */
+export function tokenizeWords(text: string): { text: string; isWord: boolean }[] {
+  const parts = text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*|[^A-Za-z]+/g) ?? [];
+  return parts.map((t) => ({ text: t, isWord: /^[A-Za-z]/.test(t) }));
+}
+
+/**
+ * Every English word is a tappable span. Focus words keep the pale-gold
+ * pill (red when lit); ordinary words look exactly like body text
+ * (normal weight, no colour, no underline) but are still tappable —
+ * hover/active gives a pale-gold flash as tap feedback, and the tapped
+ * ordinary word keeps a pale-gold tint while its card is open.
+ */
+export function WordTokens({
+  text,
   words,
-  activeWord,
+  activeKey,
   onSelect,
 }: {
+  text: string;
   words: FocusWord[];
-  activeWord: string | null;
+  activeKey: string | null;
   onSelect: (w: string | null) => void;
 }) {
+  const tokens = useMemo(() => tokenizeWords(text), [text]);
+  const focusMap = useMemo(() => {
+    const m = new Map<string, FocusWord>();
+    for (const w of words) m.set(w.w.toLowerCase(), w);
+    return m;
+  }, [words]);
+  return (
+    <>
+      {tokens.map((t, i) => {
+        if (!t.isWord) return <span key={i}>{t.text}</span>;
+        const focus = focusMap.get(t.text.toLowerCase());
+        const isActive = activeKey !== null && activeKey === t.text.toLowerCase();
+        const cls = focus
+          ? isActive ? FOCUS_LIT : FOCUS_IDLE
+          : isActive
+            ? "rounded bg-[#F5ECD2] text-[#9A7414] px-0.5 -mx-0.5 cursor-pointer"
+            : "cursor-pointer rounded px-0.5 -mx-0.5 hover:bg-[#F5ECD2] active:bg-[#F5ECD2]";
+        return (
+          <span
+            key={i}
+            role="button"
+            tabIndex={0}
+            data-word={t.text}
+            aria-label={`查单词 ${t.text}`}
+            onClick={(e) => { e.stopPropagation(); onSelect(t.text); }}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(t.text); } }}
+            className={cls}
+          >
+            {t.text}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+/**
+ * Word card as a fixed bottom sheet: it opens in the viewport the moment
+ * a word is tapped — no scrolling down to the bottom of the reader.
+ * Independent of the inline sentence card, so the two never replace
+ * each other. Auto-speak happens in the tap handler (user gesture);
+ * the 🔊 button inside replays.
+ */
+export function WordCardSheet({ active, onClose }: { active: ResolvedWord | null; onClose: () => void }) {
   const { user } = useAuth();
-  const active = words.find((w) => w.w.toLowerCase() === activeWord) ?? null;
   const [saveMsg, setSaveMsg] = useState("");
-  const occs = useMemo(() => (active ? findOccurrences(active.w) : []), [active]);
+  const occs = useMemo(() => (active ? findOccurrences(active.key) : []), [active]);
+  // Clear the save message when a different word is opened.
+  useEffect(() => { setSaveMsg(""); }, [active?.key]);
+
+  if (!active) return null;
 
   const saveWord = async () => {
-    if (!active) return;
     setSaveMsg("");
     if (supabase && user) {
       const { error } = await supabase.from("word_progress").upsert(
-        { user_id: user.id, word: active.w.toLowerCase(), familiarity: "unfamiliar" },
+        { user_id: user.id, word: active.key, familiarity: "unfamiliar" },
         { onConflict: "user_id,word" }
       );
       setSaveMsg(error ? `存档失败：${error.message}` : "已存进认人档案（不熟）。去单词篇继续认它。");
@@ -136,8 +257,8 @@ export function FocusWordPanel({
     try {
       const key = "esw-word-friends";
       const cur = JSON.parse(localStorage.getItem(key) ?? "[]") as string[];
-      if (!cur.includes(active.w.toLowerCase())) {
-        cur.push(active.w.toLowerCase());
+      if (!cur.includes(active.key)) {
+        cur.push(active.key);
         localStorage.setItem(key, JSON.stringify(cur));
       }
       setSaveMsg("已存进本机认人档案（仅本机，未登录）。登录后可同步到账号。");
@@ -147,14 +268,107 @@ export function FocusWordPanel({
   };
 
   return (
+    <div className="fixed inset-x-0 bottom-0 z-50 px-2 pb-2" role="dialog" aria-label={`单词卡：${active.display}`} data-testid="word-card">
+      <div className="mx-auto max-w-3xl rounded-xl border bg-white p-4 shadow-2xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="text-lg">{active.display}</span>
+          {active.phonetic && <span className="text-gray-500">{active.phonetic}</span>}
+          {active.pos && <span className="text-gray-500">{active.pos}</span>}
+          {active.baseForm && <span className="text-xs text-gray-400">（{active.display} 是 {active.baseForm} 的词形变化）</span>}
+          <SpeakButton text={active.display} label="🔊 读音" />
+          <button onClick={onClose} className="ml-auto rounded-full border px-3 py-1 text-xs bg-white" aria-label="收起单词卡">
+            收起 ✕
+          </button>
+        </div>
+        {active.speakOk === false && (
+          <p className="mt-1 text-xs text-[#C8432B]">当前浏览器不支持语音朗读，所以这次没能自动发音。</p>
+        )}
+        {active.hasGloss && active.zh ? (
+          <p className="mt-1 text-sm">{active.zh}</p>
+        ) : (
+          <p className="mt-1 text-sm text-gray-500">暂无释义——这个词不在已提取的释义表里，没有现编意思。发音照常，仍可存进认人档案。</p>
+        )}
+        {active.f && <p className="mt-1 text-sm text-gray-600">{active.f}</p>}
+        {active.colloc && active.colloc.length > 0 && (
+          <p className="mt-1 text-sm text-gray-600">搭配：{active.colloc.join("；")}</p>
+        )}
+        <details className="mt-2">
+          <summary className="cursor-pointer text-gray-400 text-sm">展开更多：去学发音 / 存档 / 出现记录</summary>
+          <div className="mt-2 space-y-2 text-sm">
+            <p>
+              <Link href="/pronunciation" className="underline">去学这个音（发音篇）→</Link>
+              {" · "}
+              <Link href="/words" className="underline">看单词卡介绍（单词篇）→</Link>
+            </p>
+            <p>
+              <button onClick={saveWord} className="rounded-full border px-3 py-1 text-xs bg-white">存进认人档案</button>
+              {saveMsg && <span className="ml-2 text-xs text-gray-600">{saveMsg}</span>}
+            </p>
+            <div>
+              <p className="font-bold text-[13px]">靠原文情景记它 · 出现记录（{occs.reduce((a, o) => a + o.count, 0)} 次）</p>
+              {occs.length === 0 ? (
+                <p className="mt-1 text-xs text-gray-500">这个词在本空间其他阅读材料里还没有出现记录——读得越多，它的「出现记录」越长。</p>
+              ) : (
+                <div className="mt-1 flex flex-wrap gap-1.5">
+                  {occs.map((o, i) => (
+                    <Link key={i} href={o.href} className="rounded-full border px-2.5 py-1 text-xs bg-white hover:bg-[#F7F3EB]">
+                      回到原文：{o.label} <span className="text-gray-500">×{o.count}</span> →
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  );
+}
+
+/** Shared tap handler for a reader: resolve, auto-speak (user gesture), open card. Toggle off when tapping the same word again. */
+export function useWordTap(words: FocusWord[]) {
+  const [activeWord, setActiveWord] = useState<ResolvedWord | null>(null);
+  const handleSelect = (display: string | null) => {
+    if (!display) { setActiveWord(null); return; }
+    const resolved = resolveWord(display, words);
+    if (activeWord && activeWord.key === resolved.key) { setActiveWord(null); return; }
+    const ok = speakText(resolved.display, 0.9);
+    setActiveWord({ ...resolved, speakOk: ok });
+  };
+  return { activeWord, handleSelect };
+}
+
+/** Self-contained tappable text (own word card + auto-speak) for reading
+ * text rendered outside ArticleReader/PlainReader — e.g. the grammar
+ * page's sentence-anatomy demo. Same tokeniser, lookup and bottom sheet. */
+export function TappableText({ text, words = [], className }: { text: string; words?: FocusWord[]; className?: string }) {
+  const { activeWord, handleSelect } = useWordTap(words);
+  return (
+    <span className={className}>
+      <WordTokens text={text} words={words} activeKey={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} />
+      <WordCardSheet active={activeWord} onClose={() => handleSelect(null)} />
+    </span>
+  );
+}
+
+export function FocusWordPanel({
+  words,
+  active,
+  onSelect,
+}: {
+  words: FocusWord[];
+  active: ResolvedWord | null;
+  onSelect: (w: string | null) => void;
+}) {
+  return (
     <div className="mt-3">
       <div className="flex flex-wrap gap-1.5">
         {words.map((w) => {
-          const lit = activeWord === w.w.toLowerCase();
+          const lit = active?.key === w.w.toLowerCase();
           return (
             <button
               key={w.w}
-              onClick={() => onSelect(lit ? null : w.w.toLowerCase())}
+              onClick={() => onSelect(w.w)}
               className={`text-sm px-2.5 py-1 rounded-full ${lit ? "bg-[#C8432B] text-white" : "bg-[#F5ECD2] text-[#9A7414]"}`}
               title={w.zh ?? ""}
             >
@@ -164,52 +378,7 @@ export function FocusWordPanel({
           );
         })}
       </div>
-      {active && (
-        <div className="mt-2 rounded border bg-white p-3 text-sm" role="status">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-base">{active.w}</span>
-            {active.phonetic && <span className="text-gray-500">{active.phonetic}</span>}
-            {active.pos && <span className="text-gray-500">{active.pos}</span>}
-            <SpeakButton text={active.w} label="🔊 读音" />
-            <button onClick={() => onSelect(null)} className="text-gray-400 text-xs underline underline-offset-2">
-              收起
-            </button>
-          </div>
-          {active.zh && <p className="mt-1">{active.zh}</p>}
-          {active.f && <p className="mt-1 text-gray-600">{active.f}</p>}
-          {active.colloc && active.colloc.length > 0 && (
-            <p className="mt-1 text-gray-600">搭配：{active.colloc.join("；")}</p>
-          )}
-          <details className="mt-2">
-            <summary className="cursor-pointer text-gray-400">展开更多：去学发音 / 存档 / 出现记录</summary>
-            <div className="mt-2 space-y-2">
-              <p>
-                <Link href="/pronunciation" className="underline">去学这个音（发音篇）→</Link>
-                {" · "}
-                <Link href="/words" className="underline">看单词卡介绍（单词篇）→</Link>
-              </p>
-              <p>
-                <button onClick={saveWord} className="rounded-full border px-3 py-1 text-xs bg-white">存进认人档案</button>
-                {saveMsg && <span className="ml-2 text-xs text-gray-600">{saveMsg}</span>}
-              </p>
-              <div>
-                <p className="font-bold text-[13px]">靠原文情景记它 · 出现记录（{occs.reduce((a, o) => a + o.count, 0)} 次）</p>
-                {occs.length === 0 ? (
-                  <p className="mt-1 text-xs text-gray-500">这个词在本空间其他阅读材料里还没有出现记录——读得越多，它的「出现记录」越长。</p>
-                ) : (
-                  <div className="mt-1 flex flex-wrap gap-1.5">
-                    {occs.map((o, i) => (
-                      <Link key={i} href={o.href} className="rounded-full border px-2.5 py-1 text-xs bg-white hover:bg-[#F7F3EB]">
-                        回到原文：{o.label} <span className="text-gray-500">×{o.count}</span> →
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </details>
-        </div>
-      )}
+      <WordCardSheet active={active} onClose={() => onSelect(null)} />
     </div>
   );
 }
@@ -225,24 +394,10 @@ function FocusText({
   activeWord: string | null;
   onSelect: (w: string | null) => void;
 }) {
-  const segs = useMemo(() => splitByFocusWords(text, words), [text, words]);
-  return (
-    <>
-      {segs.map((s, i) =>
-        s.focus ? (
-          <span
-            key={i}
-            onClick={() => onSelect(activeWord === s.focus ? null : s.focus)}
-            className={activeWord === s.focus ? FOCUS_LIT : FOCUS_IDLE}
-          >
-            {s.text}
-          </span>
-        ) : (
-          <span key={i}>{s.text}</span>
-        )
-      )}
-    </>
-  );
+  // Every word tappable (was: only focus words were spans, the rest plain
+  // text). Kept as the shared renderer so role segments, selected
+  // sentences and plain text all go through the same tokeniser.
+  return <WordTokens text={text} words={words} activeKey={activeWord} onSelect={onSelect} />;
 }
 
 function SentenceDot({ selected, onToggle }: { selected: boolean; onToggle: () => void }) {
@@ -288,7 +443,7 @@ export function ArticleReader({
   note?: string;
   sentenceAudio?: (string | null)[];
 }) {
-  const [activeWord, setActiveWord] = useState<string | null>(null);
+  const { activeWord, handleSelect } = useWordTap(words);
   const [selected, setSelected] = useState<number | null>(null);
 
   const renderSentence = (s: ReaderSentence, idx: number) => {
@@ -296,7 +451,7 @@ export function ArticleReader({
     const inner = s.parts.map((p, i) => {
       if (!isSel) {
         const ft = (
-          <FocusText key={i} text={p.t} words={words} activeWord={activeWord} onSelect={setActiveWord} />
+          <FocusText key={i} text={p.t} words={words} activeWord={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} />
         );
         // Clean text: predicate gets a red underline (normal weight, no bold).
         return p.role === "pred" ? (
@@ -305,9 +460,11 @@ export function ArticleReader({
           ft
         );
       }
+      // Selected sentence: words stay tappable (was words=[] — every word
+      // inside a selected sentence was dead). Role colours are unchanged.
       return (
         <span key={i} className={ROLE_CLASS} style={ROLE_STYLE[p.role] ?? {}}>
-          <FocusText text={p.t} words={[]} activeWord={null} onSelect={() => {}} />
+          <FocusText text={p.t} words={words} activeWord={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} />
         </span>
       );
     });
@@ -351,7 +508,7 @@ export function ArticleReader({
           </button>
         </div>
       )}
-      <FocusWordPanel words={words} activeWord={activeWord} onSelect={setActiveWord} />
+      <FocusWordPanel words={words} active={activeWord} onSelect={handleSelect} />
       {grammar && grammar.length > 0 && (
         <details className="mt-3 text-sm">
           <summary className="cursor-pointer text-gray-400">语法解析（点开）</summary>
@@ -418,7 +575,7 @@ export function PlainReader({
   showSpeakAll?: boolean;
   sentenceAudio?: (string | null)[];
 }) {
-  const [activeWord, setActiveWord] = useState<string | null>(null);
+  const { activeWord, handleSelect } = useWordTap(words);
   const [selected, setSelected] = useState<number | null>(null);
   const sentences = useMemo(() => splitSentences(text), [text]);
   const selSegs: PlainSeg[] | null = useMemo(
@@ -435,13 +592,13 @@ export function PlainReader({
         <>
           {selSegs.map((seg, j) => (
             <span key={j} className={ROLE_CLASS} style={ROLE_STYLE[seg.role] ?? {}}>
-              <FocusText text={seg.t} words={[]} activeWord={null} onSelect={() => {}} />
+              <FocusText text={seg.t} words={words} activeWord={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} />
             </span>
           ))}
         </>
       );
     } else {
-      inner = <FocusText text={s} words={words} activeWord={activeWord} onSelect={setActiveWord} />;
+      inner = <FocusText text={s} words={words} activeWord={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} />;
     }
     return (
       <span key={i}>
@@ -489,7 +646,7 @@ export function PlainReader({
           </button>
         </div>
       )}
-      <FocusWordPanel words={words} activeWord={activeWord} onSelect={setActiveWord} />
+      <FocusWordPanel words={words} active={activeWord} onSelect={handleSelect} />
     </div>
   );
 }

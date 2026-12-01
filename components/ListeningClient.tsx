@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LISTEN_ITEMS, LISTEN_ZH, LONG_DAYS } from "../lib/content";
-import { HiddenDetails } from "./reader";
+import { HiddenDetails, WordCardSheet, WordTokens, useWordTap } from "./reader";
 import AudioButton from "./AudioButton";
 import { speakText } from "../lib/speak";
 import { supabase } from "../lib/supabase";
@@ -168,6 +168,9 @@ function ListenCard({
   const [showText, setShowText] = useState(false);
   const [picks, setPicks] = useState<Record<number, number>>({});
   const [shadowIdx, setShadowIdx] = useState<number | null>(null);
+  // Listening lines are reading text too: every word tappable, same
+  // bottom-sheet card + auto-speak as the other readers.
+  const { activeWord, handleSelect } = useWordTap([]);
   const key = `li-${it.id}`;
   const right = it.quiz.filter((q, i) => picks[i] === q.answer).length;
   const fullText = it.lines.map((l) => l.text).join(" ");
@@ -205,7 +208,7 @@ function ListenCard({
         <div className="mt-3 space-y-1.5">
           {it.lines.map((l, i) => (
             <div key={i} className="rounded-lg bg-[#F7F3EB] px-3 py-2">
-              <p className="en text-sm leading-relaxed">{l.speaker && <span className="mr-1.5 font-bold text-[#9A7414]">{l.speaker}:</span>}{l.text}</p>
+              <p className="en text-sm leading-relaxed">{l.speaker && <span className="mr-1.5 font-bold text-[#9A7414]">{l.speaker}:</span>}<WordTokens text={l.text} words={[]} activeKey={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} /></p>
               <span className="mt-1 flex flex-wrap gap-1.5">
                 <AudioButton text={l.text} label="🔊 这一句" />
                 <AudioButton text={l.text} label="🐢 慢速" rate={0.55} />
@@ -224,7 +227,7 @@ function ListenCard({
             <p className="mt-3 text-sm font-bold">逐句对照 · 原句 → 翻译 → 解析</p>
             <ol className="mt-1 list-decimal pl-5 space-y-1 text-sm">
               {it.lines.map((l, i) => (
-                <li key={i}><span className="en">{l.speaker ? `${l.speaker}: ` : ""}{l.text}</span> → {zh[i] ?? "（这句的翻译暂缺，先自己试着翻）"}</li>
+                <li key={i}><span className="en">{l.speaker ? `${l.speaker}: ` : ""}<WordTokens text={l.text} words={[]} activeKey={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} /></span> → {zh[i] ?? "（这句的翻译暂缺，先自己试着翻）"}</li>
               ))}
             </ol>
             <p className="mt-3 text-sm font-bold">解析答案</p>
@@ -236,6 +239,8 @@ function ListenCard({
           </HiddenDetails>
         </div>
       )}
+
+      <WordCardSheet active={activeWord} onClose={() => handleSelect(null)} />
 
       <div className="mt-3 rounded-lg bg-[#EFE9DC] p-3">
         <p className="text-sm font-bold">听力理解 · 选一选（{right} / {it.quiz.length} 答对）</p>
@@ -270,6 +275,7 @@ function ListenCard({
 
 function ShadowStudio({ onSaveOutput }: { onSaveOutput: (title: string, content: string) => void }) {
   const [day, setDay] = useState(1);
+  const { activeWord, handleSelect } = useWordTap([]);
   const d = (LONG_DAYS as any[])[day - 1] ?? (LONG_DAYS as any[])[0];
   return (
     <div className="rounded border bg-white p-4">
@@ -287,7 +293,7 @@ function ShadowStudio({ onSaveOutput }: { onSaveOutput: (title: string, content:
       <div className="mt-3 space-y-3">
         {(d?.sentences ?? []).map((s: any, i: number) => (
           <div key={i} className="rounded-lg bg-[#F7F3EB] p-3">
-            <p className="en text-sm leading-relaxed">{s.en}</p>
+            <p className="en text-sm leading-relaxed"><WordTokens text={s.en} words={[]} activeKey={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} /></p>
             <p className="mt-1 text-xs text-gray-600">主干：{s.backbone}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               <AudioButton text={s.en} label="🔊 标准音（正常）" />
@@ -302,10 +308,11 @@ function ShadowStudio({ onSaveOutput }: { onSaveOutput: (title: string, content:
         <p className="text-sm leading-7">{(d?.sentences ?? []).map((s: any) => s.translation).join("")}</p>
         <ol className="mt-2 list-decimal pl-5 space-y-1 text-sm">
           {(d?.sentences ?? []).map((s: any, i: number) => (
-            <li key={i}><span className="en">{s.en}</span> → {s.translation}（主干：{s.backbone}）</li>
+            <li key={i}><span className="en"><WordTokens text={s.en} words={[]} activeKey={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} /></span> → {s.translation}（主干：{s.backbone}）</li>
           ))}
         </ol>
       </HiddenDetails>
+      <WordCardSheet active={activeWord} onClose={() => handleSelect(null)} />
     </div>
   );
 }

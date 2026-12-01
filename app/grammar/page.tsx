@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LONG_SENTENCES_FULL, LONG_DAYS, ANATOMIES, GRAMMAR_STAGES, SOCRATIC, LESSON_LINKS, REVIEW_CATALOG } from "../../lib/content";
-import { PlainReader, HiddenDetails } from "../../components/reader";
+import { PlainReader, HiddenDetails, TappableText } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
 import FeynmanBox from "../../components/FeynmanBox";
 import LessonList from "../../components/LessonList";
@@ -41,7 +41,7 @@ export default function GrammarPage() {
             <p className="en text-base leading-8">
               {a.tokens.map((t: any, i: number) => (
                 <span key={i} className="rounded px-0.5 py-px" style={ROLE_STYLE[t.role] ?? {}} title={t.role}>
-                  {t.t}
+                  <TappableText text={t.t} />
                 </span>
               ))}
             </p>

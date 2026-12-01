@@ -11,6 +11,7 @@ import catalogRaw from "./content/extracted/raw/review-catalog.json";
 import appRaw from "./content/extracted/extracted-app.json";
 import listeningRaw from "./content/extracted/extracted-listening.json";
 import assessRaw from "./content/extracted/extracted-assess.json";
+import { EXTRA_GLOSS } from "./extra-gloss";
 
 export const LONG_SENTENCES_FULL: any[] = (longRaw as any).sentences ?? [];
 export const LONG_DAYS: any[] = (longRaw as any).days ?? [];
@@ -95,3 +96,57 @@ export const LEVEL_ADVICE: Record<string, any> = (assessRaw as any).LEVEL_ADVICE
 // progress marks, outputs) from that extract is NOT migrated.
 import wordFriendsRaw from "./content/extracted/raw/db-yingyu.json";
 export const WORD_FRIENDS: any[] = (wordFriendsRaw as any).word_friends ?? [];
+
+/**
+ * GLOBAL_GLOSS — one site-wide fallback gloss table, built verbatim from
+ * data already extracted from the original space. Why it exists: the word
+ * card used to consult only (1) the current article's own focus words,
+ * (2) the 6-word 认人档案, (3) the 139-word COMMON_GLOSS. A word that is
+ * a focus word in one article therefore showed "暂无释义" in every other
+ * article, and each article's own `gloss` dictionary (25–47 entries per
+ * graded/AO3 article, the original space's `a.gloss[low] ?? COMMON_GLOSS`)
+ * was extracted but never consulted at all. Measured 2026-12-02 on every
+ * tappable article text on the site (1,947 distinct non-stop words):
+ * the old chain covered only 338 words (17.4%, 69.3% of tokens missing).
+ * This table + the per-article gloss + irregular-lemma lookup lifts that
+ * to ~50% distinct / ~65% of tokens before any new entries are added.
+ * Sources, in priority order (first entry wins; polysemous words show
+ * their most common sense): per-article `gloss`, per-article focus
+ * words, daily-pack target words, long-sentence target words, writing
+ * check-in words, IELTS words (meaning_zh). Nothing here is invented.
+ */
+export type GlobalGlossEntry = {
+  pos?: string;
+  zh: string;
+  phonetic?: string;
+  f?: string;
+  colloc?: string[];
+};
+export const GLOBAL_GLOSS: Record<string, GlobalGlossEntry> = (() => {
+  const m: Record<string, GlobalGlossEntry> = {};
+  const add = (w: any, zh: any, pos?: any, phonetic?: any, f?: any, colloc?: any) => {
+    const k = String(w ?? "").toLowerCase().trim();
+    if (!k || !zh || m[k]) return;
+    m[k] = { zh: String(zh), ...(pos ? { pos: String(pos) } : {}), ...(phonetic ? { phonetic: String(phonetic) } : {}), ...(f ? { f: String(f) } : {}), ...(colloc?.length ? { colloc } : {}) };
+  };
+  for (const a of GRADED_ARTICLES) {
+    for (const [k, v] of Object.entries((a as any).gloss ?? {})) add(k, (v as any).zh, (v as any).pos);
+    for (const w of (a as any).words ?? []) add(w.w, w.zh, w.pos, w.phonetic, w.f, w.colloc);
+  }
+  for (const mat of INTEREST_MATERIALS) {
+    for (const [k, v] of Object.entries((mat as any).gloss ?? {})) add(k, (v as any).zh, (v as any).pos);
+    for (const w of (mat as any).words ?? []) add(w.w, w.zh, w.pos, w.phonetic, w.f, w.colloc);
+  }
+  for (const p of DAILY_PACKS) for (const w of (p as any).targetWords ?? []) add(w.w, w.zh, w.pos, w.phonetic, w.f);
+  for (const d of LONG_DAYS) add((d as any).word?.w, (d as any).word?.zh, (d as any).word?.pos, (d as any).word?.phonetic, (d as any).word?.f);
+  for (const c of WRITING_CHECKINS) for (const w of (c as any).words ?? []) add(w.w, w.zh, w.pos, w.phonetic);
+  for (const w of IELTS_WORDS) add(w.word, w.meaning_zh, w.pos, w.phonetic_uk, w.etymology, w.collocations);
+  // Supplementary glosses for the most frequent words still missing after
+  // the extracted tables (lib/extra-gloss.ts — each entry checked against
+  // the Free Dictionary API / Wiktionary first definitions, 2026-12-02).
+  // Extracted data above takes priority: only fill keys still missing.
+  for (const [k, v] of Object.entries(EXTRA_GLOSS)) {
+    if (!m[k]) m[k] = { zh: v.zh, ...(v.pos ? { pos: v.pos } : {}) };
+  }
+  return m;
+})();

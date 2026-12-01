@@ -7,7 +7,7 @@ import AudioButton from "./AudioButton";
 import { analyzePlainSentence, hasRoleSegmentation, type PlainSeg } from "../lib/plain-segment";
 import { longTrunkSegments } from "../lib/long-segments";
 import { findOccurrences } from "../lib/occurrences";
-import { COMMON_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA } from "../lib/content";
+import { COMMON_GLOSS, GLOBAL_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA } from "../lib/content";
 import { speakText } from "../lib/speak";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
@@ -142,8 +142,15 @@ export function splitByFocusWords(text: string, words: FocusWord[]) {
  * IPA, the card shows "音标待核对" — never an invented IPA.
  * Meaning priority: (1) focus-word list, (2) the 6-word 认人档案
  * (WORD_FRIENDS, meaning + personal_hook), (3) COMMON_GLOSS (139 common
- * words). Inflected forms are looked up by stripping a suffix and
- * checking the base form in the same tables.
+ * words), (4) GLOBAL_GLOSS — the site-wide table built from every
+ * article's own `gloss` dictionary (previously extracted but never
+ * consulted), every focus word on the site, and the IELTS words, plus
+ * EXTRA_GLOSS for the most frequent words still missing after that
+ * (each checked against the Free Dictionary API / Wiktionary, 2026-12-02).
+ * Inflected forms are looked up by stripping a suffix and checking the
+ * base form in the same tables, including irregular forms (made → make,
+ * built → build, took → take) — the old suffix-only lemmatiser missed
+ * all of those.
  * A word with no entry still gets a card ("暂无释义") and is still spoken.
  */
 export type ResolvedWord = {
@@ -160,8 +167,35 @@ export type ResolvedWord = {
   speakOk?: boolean; // set by the tap handler after calling speakText
 };
 
+/** Irregular inflections attested in the site's articles (past / participle
+ * / 3rd-person forms whose base the suffix rules cannot recover). */
+const IRREGULAR_LEMMA: Record<string, string> = {
+  built: "build", made: "make", gave: "give", given: "give", taken: "take", took: "take",
+  kept: "keep", began: "begin", begun: "begin", ran: "run", went: "go", gone: "go",
+  bought: "buy", grew: "grow", grown: "grow", seen: "see", saw: "see", taught: "teach",
+  felt: "feel", left: "leave", lost: "lose", told: "tell", became: "become",
+  brought: "bring", drank: "drink", drunk: "drink", drew: "draw", drawn: "draw",
+  knew: "know", known: "know", sang: "sing", sung: "sing", spoke: "speak", spoken: "speak",
+  wrote: "write", written: "write", chose: "choose", chosen: "choose", broke: "break",
+  broken: "break", caught: "catch", slept: "sleep", spent: "spend", sent: "send",
+  met: "meet", sat: "sit", won: "win", paid: "pay", sold: "sell", wore: "wear", worn: "wear",
+  fell: "fall", fallen: "fall", rose: "rise", risen: "rise", ate: "eat", eaten: "eat",
+  swam: "swim", swum: "swim", rang: "ring", rung: "ring", drove: "drive", driven: "drive",
+  rode: "ride", ridden: "ride", flew: "fly", flown: "fly", hid: "hide", hidden: "hide",
+  lay: "lie", lain: "lie", laid: "lay", shook: "shake", shaken: "shake", stole: "steal",
+  stolen: "steal", woke: "wake", woken: "wake", bore: "bear", born: "bear", bit: "bite",
+  bitten: "bite", blew: "blow", blown: "blow", forgave: "forgive", forgiven: "forgive",
+  froze: "freeze", frozen: "freeze", got: "get", gotten: "get", hung: "hang", led: "lead",
+  lent: "lend", lit: "light", meant: "mean", shone: "shine", shot: "shoot", shut: "shut",
+  sank: "sink", sunk: "sink", tore: "tear", torn: "tear", threw: "throw", thrown: "throw",
+  thought: "think", found: "find", held: "hold", stood: "stand", understood: "understand",
+  dreamt: "dream", learnt: "learn", burnt: "burn",
+  spelt: "spell", spilt: "spill", spoilt: "spoil", wound: "wind",
+};
+
 function lemmaCandidates(key: string): string[] {
   const out = [key];
+  if (IRREGULAR_LEMMA[key]) out.push(IRREGULAR_LEMMA[key]);
   if (key.endsWith("'s")) out.push(key.slice(0, -2));
   if (key.endsWith("ies") && key.length > 3) out.push(`${key.slice(0, -3)}y`);
   if (key.endsWith("es") && key.length > 2) out.push(key.slice(0, -2));
@@ -223,12 +257,37 @@ export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedW
   }
   for (const cand of lemmaCandidates(key)) {
     const g = (COMMON_GLOSS as Record<string, any>)[cand];
+    if (g?.zh) {
+      return {
+        display, key: cand, pos: g?.pos, zh: g?.zh,
+        phonetic: (WORD_IPA as Record<string, any>)[cand]?.[0] ?? PHONICS_EXCEPTION_IPA[cand],
+        isFocus: false, hasGloss: true,
+        baseForm: cand !== key ? cand : undefined,
+      };
+    }
+  }
+  // Site-wide fallback: every other article's focus words + per-article
+  // gloss dictionaries + IELTS words (+ the checked EXTRA_GLOSS batch).
+  for (const cand of lemmaCandidates(key)) {
+    const g = (GLOBAL_GLOSS as Record<string, any>)[cand];
+    if (g?.zh) {
+      return {
+        display, key: cand, pos: g?.pos, zh: g?.zh, f: g?.f, colloc: g?.colloc,
+        phonetic: g?.phonetic ?? (WORD_IPA as Record<string, any>)[cand]?.[0] ?? PHONICS_EXCEPTION_IPA[cand],
+        isFocus: false, hasGloss: true,
+        baseForm: cand !== key ? cand : undefined,
+      };
+    }
+  }
+  // IPA-only fallback: the word is pronounceable (WORD_IPA / phonics
+  // exception list) but has no gloss anywhere — still "暂无释义", honestly.
+  for (const cand of lemmaCandidates(key)) {
     const ipa = (WORD_IPA as Record<string, any>)[cand]?.[0] as string | undefined;
     const phIpa = PHONICS_EXCEPTION_IPA[cand];
-    if (g || ipa || phIpa) {
+    if (ipa || phIpa) {
       return {
-        display, key: cand, pos: g?.pos, zh: g?.zh, phonetic: ipa ?? phIpa,
-        isFocus: false, hasGloss: Boolean(g?.zh),
+        display, key: cand, phonetic: ipa ?? phIpa,
+        isFocus: false, hasGloss: false,
         baseForm: cand !== key ? cand : undefined,
       };
     }

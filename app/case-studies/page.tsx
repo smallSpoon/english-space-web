@@ -97,6 +97,31 @@ export default function CaseStudiesPage() {
         <p className="text-sm text-gray-700 mt-1">项目复盘 其实难在后期的细节更改，靠的是个人的判断，而判断来自于个人的审美和知识结构的完整，细节的补充，内容的取舍，做出区别于ai自动生成的作品，完完全全符合个人的使用习惯和需求，前期指令可以保留空间和余地，后期的更改指令就需要精准，清晰和明确。也就是沟通能根据专业给出精准的描述，不停的调试需要耐心和对成品的最终把控</p>
       </article>
       <article className="rounded border bg-white p-5 mt-6">
+        <h2 className="text-lg font-bold">复盘：隐藏的知识结构——非专业人士是怎么做到的</h2>
+        <section className="mt-3">
+          <h3 className="font-bold">一、一个前提：非专业人士</h3>
+          <p className="text-sm text-gray-700 mt-1">先把事实说清楚：我不是程序员，不是设计师，不是英语老师，代码不是我写的。这个系统性的英语学习动态网站，是我用嘴说的——提要求、讲问题、做判断，一轮一轮改出来的。非专业不是短板，是这个项目的前提：正因为不懂代码、不懂设计、不教英语，我才只能靠把问题说精准、靠审美和知识结构做判断、靠反复调试和耐心收口，而这恰恰是这个项目最大的优点。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">二、隐藏的英语学习底层结构：表面看不到，但每个判断都从它来</h3>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">一词一谓。</span>语法篇的核心：一个句子一个谓语，谓语是句子的骨架。长难句主谓宾色块（主语金、谓语红底白字、宾语蓝、从句浅紫、修饰浅绿）和听说篇“句子在声音里也有主干，就是重读词”，都是同一条逻辑——先抓骨架，再看修饰。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">认人法。</span>记单词像认人，认的是单词本身的特征：词形、发音、词根词缀、词性变化、常见搭配、易混词。多打招呼、重复遇见，单词卡、认人档案、艾宾浩斯复习（第 1、2、4、7、15、30 天）都是这条逻辑长出来的功能，不是零散加的。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">框架地图。</span>6 层 12 个节点，从零基础到进阶，每个节点有大白话解释、例子、易混点和自测。地图是骨架，语法、单词、写作、发音、阅读这些模块都挂在它上面，知识不是模块孤立的。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">发音三个层次。</span>音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。发音篇的两条主线——48 个国际音标和自然拼读——只解决第一层“音”，重音和节奏在后面的路线图里。所以大标题后接“发音的三个层次”那一行，不是装饰，是把整篇的地图先亮出来。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">每日三篇难度递进。</span>同一组目标词在三篇里以不同词形、不同时态、不同语法、不同句法位置出现：第一篇最简单（一般现在时、简单句），第二篇换时态或句式，第三篇再难一点（完成时、从句、被动语态、非谓语）；每次出现都标时态和语法点并讲清为什么用这个形式，三篇末尾附“同一词三种用法”对照表。难度是设计出来的，不是随便找三篇文章拼在一起。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">长难句主谓宾色块。</span>21 句逐句手写分段：主语金、谓语红底白字、宾语蓝、从句浅紫、修饰浅绿，下面再配一条主干栏，只拼主语、谓语、宾语。颜色不是装饰，是把“一词一谓抓骨架”这条逻辑画在句子上。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">分级阅读坡道。</span>RAZ 分 29 级、牛津阅读树分 20 级，两体系级别对照表；三个坡度：自然拼读到分级阅读、分级阅读到广泛阅读、广泛阅读到学术英语。坡道的意思是：每一级都知道自己从哪来、往哪去，零基础的人不会一脚踩空。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">三、做判断时用的方法</h3>
+          <p className="text-sm text-gray-700 mt-1">专业问题交给专业工具，但最终判断自己做：代码让 AI 写，/iː/ 的音高和共振峰让 Praat 检测，整句让男声 TTS 录——但“读成 ai、带疑问的‘疑’，要读成坚定平稳的长音 yi”这个判断，是我用耳朵听出来的；“难易度说明是 11px 加粗红色 pill”这个标准，是我对照原空间找出来的；“菜单栏高度回到约 85px”这个数，是我量出来、盯着改回去的。工具给的是执行和证据，判断给的是方向和标准。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">四、为什么这就是优点</h3>
+          <p className="text-sm text-gray-700 mt-1">非专业人士 + 底层结构 + 严格把控，三样合在一起才是这个项目的样子：不懂代码，所以不纠结实现细节，只盯“做出来对不对”；有底层结构，所以每个细节改动都有依据，不是一处一处碰运气；严格把控，所以实测不过就再修一轮，修到亲眼看到才算过。成品区别于 AI 一键生成的模板，也完全符合我个人的使用习惯和需求——因为它从头到尾都是按我的判断长出来的。</p>
+        </section>
+      </article>
+      <article className="rounded border bg-white p-5 mt-6">
         <h2 className="text-lg font-bold">复盘：面对困难时，我是怎么做事的</h2>
         <section className="mt-3">
           <h3 className="font-bold">一、定位问题：说得准，才修得准</h3>

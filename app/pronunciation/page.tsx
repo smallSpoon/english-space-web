@@ -191,11 +191,34 @@ export default function PronunciationPage() {
   }, [ipaQuery]);
 
   return (
-    <div className="pron-page">
+    // 根因（89ffeb1 为什么没生效）——上一轮算式的前提全是猜的数字：
+    // 它按导航 85px、页脚 64–80px 算容器高，想让“页面能滚的距离 ≤
+    // 吸顶活动距离”。实测导航底边在 y=108–115px（不是 85px），且容器
+    // 根本没走到吸顶位置：容器自然顶约 y=225，吸顶 top 是 112px，
+    // 要滚 113px 页面它才吸住，可页面最多只能滚约 81px——所以容器
+    // 从头到尾就没吸住过，一直在正常文档流里跟着页面上下滑。
+    // 用户说的“自由滑动三屏”其实是右侧内部滚动在走：/ʃ/、/ʒ/ 卡是
+    // 被内部滚动区的顶边（约 y=182）拦腰截断的，不是被菜单栏
+    // （y=108–115）切的；大标题上半部被遮，是那约 40px 页面滚动
+    // 把页首推到了固定菜单栏底边下面。两处都是“页面滚动 + 内部
+    // 滚动”两套滚动打架，调 top、调容器高都只能换一个数字，修不掉。
+    // 本轮改法：整页不再产生页面滚动——根元素定高
+    // （桌面 100dvh−16rem、手机 100dvh−24rem，留的余量大于
+    // 导航+main 内边距+页脚之和，短了只留一点空底、长了才出问题，
+    // 所以往短里取），overflow-hidden；标题和容器是根里的 flex 列，
+    // 标题 flex-none、本质展开时容器 flex-1 自动变矮，页面高度永
+    // 远不超过视口，标题永远滑不到菜单栏下面，容器顶永远不动，
+    // 不再需要 sticky（已去掉）。唯一能滚的是右侧内部滚动区。
+    // 卡片半截停在内部顶边：内部区加 scroll-snap proximity，
+    // 卡片 snap-start，滚停时半截的卡会自动吸到整张可见（或整张
+    // 滚出去），不再停在只剩半张的状态。左右对齐：容器统一 pt-2，
+    // 侧栏和右侧不再各自留上边距，首个按钮顶和首张卡片顶同一高度。
+    // 内容、菜单栏单行、展开/收起、入口切换一处不动。
+    <div className="pron-page flex flex-col overflow-hidden h-[calc(100dvh-24rem)] lg:h-[calc(100dvh-16rem)]">
       {/* 页首大标题：和其他页面同一格式（语法篇 / 写作篇等都是
           <h1 className="text-3xl font-bold">），不要空着。
           大标题在金框外面，金框里不再另起一行小标题，避免重复。 */}
-      <div className="flex items-center gap-3 flex-wrap">
+      <div className="flex shrink-0 items-center gap-3 flex-wrap">
         <h1 className="text-3xl font-bold">发音篇：本质逻辑</h1>
         <button
           onClick={() => setEssenceOpen(!essenceOpen)}
@@ -206,12 +229,12 @@ export default function PronunciationPage() {
         </button>
       </div>
       {/* 大标题后接着显示的一行：一直显示、不折叠；两段本质文字仍在下面默认折叠。 */}
-      <p className="mt-2 text-sm leading-relaxed">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
+      <p className="mt-2 shrink-0 text-sm leading-relaxed">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
       {/* 先讲本质放在大标题下面、页面最前面，再进三条入口。
           默认收起：点大标题旁的“展开 ↓”才显示，再点“收起 ↑”收回；
           大标题始终留在外面，不跟着藏。内容一字不改，样式原样。 */}
       {essenceOpen && (
-      <div className="mt-4 rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
+      <div className="mt-4 shrink-0 rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
           <p className="text-sm leading-relaxed">
             发音篇的本质：语言先是声音，后是文字。发音连着两头：往下连单词篇——认人先听清名字，声音认错词就认错；往上连听说——句子在声音里也有主干，就是重读词，和一词一谓在文字里找谓语是同一种抓骨架的本事。先从下面的系统模块从 0 到 1 建好声音系统（音标线 + 拼读线），再走后面的重音与句子层路线图。
           </p>
@@ -228,44 +251,17 @@ export default function PronunciationPage() {
       {/* 侧边切换：桌面在左侧、手机在顶部；三个入口点一下切换，
           只显示选中的那一个，其余收起。辅助资料也是左侧入口之一，
           不再放在两条主线下面、滑到底才看得到。 */}
-      {/* 左右两栏整个包成一个吸顶容器：左侧栏和右侧模块是同一个容器
-          的两边，top 一起改、一起向下，顶部天然上下对齐。
-          吸顶位置按实测导航高度定，不再猜数字：桌面导航高 85px
-          （py-7 上下各 28 + 标题行 28 + 底边 1），这里 top-28 = 112px，
-          留 27px 空隙；手机导航换行后约 119–149px，top-44 = 176px，
-          同样留 27px 以上空隙。左右顶部都在菜单栏下方、不被切、不被遮。
-          高度必须跟着 top 走，而且不能只按“顶 + 底边 16px”算——
-          之前就是这么算的，结果自由滑动时容器顶还是被菜单栏切掉：
-          吸顶能吸住的距离 = 父级高度 − 容器高度（父级只比容器高出
-          页首那一小截，约 80px），页面能滚的距离 = 整页高度 − 视口，
-          后者比前者多约 88px，多出来的这段页面滚动会把容器顶推到
-          菜单栏底边下面去，右侧卡片上半截就被切掉（左侧栏顶因为
-          离容器顶还有 8px，看着只被切一点，不易察觉）。
-          算式：多推距离 = 容器高 + 主内容下边距 24 + 页脚高 − 视口高
-          + 吸顶 top；想让它 ≤ 0，容器高必须 ≤ 视口高 − 吸顶 top
-          −（24 + 页脚高）。页脚桌面约 64–80px、手机换行约 128px，
-          所以底边预留桌面 120px、手机 160px：桌面
-          h = 100dvh − 112 − 120 = 100dvh − 14.5rem，手机
-          h = 100dvh − 176 − 160 = 100dvh − 21rem。
-          这样页面最多滚到吸顶范围的尽头、容器顶刚好停在吸顶位置，
-          再往下滚只能滚右侧内部滚动区，自由滑动时右侧内容永远
-          不会被菜单栏切。层级：容器 z-10，导航 z-40 且不透明底色，
-          万一贴到也只会是导航压住容器、绝不会是容器盖住导航字。
-          为什么不能只给右侧加 sticky：右侧内容本身就是最高的、撑满
-          父容器的那一项，sticky 在父容器里没有活动空间，顶上去就
-          跟着页面一起滚走了；容器高度固定后，父级（整页）比容器高
-          得多，容器才能在菜单栏下吸住不动、顶部位置始终不变。
-          左侧栏不再自己吸顶——容器吸住后，左侧栏就在容器顶部跟着吸住了。
-          左右顶部对齐：左侧栏上下各留 8px（py-2，桌面也是 lg:py-2，
-          不再是 lg:py-0），右侧滚动区顶部也留 8px（pt-2），三条入口
-          的首行内容不再各自留不同的上边距（48 音标网格的 mt-2、
-          自然拼读的 pt-6/上边框都已去掉，改由右侧 pt-2 统一留），
-          左侧按钮顶和右侧首行顶在同一高度。 */}
-      <div className="mt-4 sticky top-44 lg:top-28 z-10 flex flex-col lg:flex-row lg:gap-6 lg:items-stretch h-[calc(100dvh-21rem)] lg:h-[calc(100dvh-14.5rem)]" ref={mainRef}>
+      {/* 左右两栏：不再吸顶——根元素定高且不产生页面滚动，容器顶
+          永远在页首下面不动，sticky 已无用、去掉。容器 flex-1
+          min-h-0 占满根元素剩下的高度，本质展开时它自动变矮。
+          左右顶部对齐：容器统一 pt-2，侧栏和右侧不再各自留上边距，
+          首个按钮顶和首张卡片顶同一高度。层级：导航 z-40 且不透
+          明底色，容器不盖导航字。 */}
+      <div className="mt-4 flex-1 min-h-0 flex flex-col lg:flex-row lg:gap-6 lg:items-stretch pt-2" ref={mainRef}>
         {/* 侧栏回到文档流里、紧贴内容左侧：≥1440px 时整页收成 920px
             居中块（见 globals.css 的 .pron-page），侧栏不再 fixed 贴
             左边缘，占位块已删。 */}
-        <aside className="mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:bg-transparent lg:py-2" aria-label="发音篇切换">
+        <aside className="mb-4 shrink-0 bg-[#F7F3EB]/95 lg:mb-0 lg:w-52 lg:shrink-0 lg:bg-transparent" aria-label="发音篇切换">
           <div className="flex gap-2 lg:flex-col">
             <button
               onClick={() => switchView("ipa")}
@@ -293,7 +289,7 @@ export default function PronunciationPage() {
         {/* 右侧模块：容器里内部滚动（min-h-0 + overflow-y-auto），
             顶部始终贴在容器顶、也就是菜单栏下方，页面怎么滑都不动；
             滑到底继续滚页面，才能看到下面的来源说明。 */}
-        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto pt-2 pr-1" ref={rightRef}>
+        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto pr-1 [scroll-snap-type:y_proximity] [scroll-padding-top:8px]" ref={rightRef}>
       {/* 第一主线：48 个国际音标——独立分区，只放音标网格本身。
           分组讲解、路线图、其余音标、455 词不在本区，都收进辅助资料入口。 */}
       {view === "ipa" && (
@@ -327,7 +323,7 @@ export default function PronunciationPage() {
                 const s = PRON_SOUNDS.find((x: any) => x.id === id);
                 if (!s) return null;
                 return (
-                  <article key={id} id={`sound-${id}`} className={dimmed ? "opacity-50" : ""}>
+                  <article key={id} id={`sound-${id}`} className={`snap-start ${dimmed ? "opacity-50" : ""}`}>
                     <button
                       onClick={() => openSound(id)}
                       onMouseEnter={() => setHoverGroup(layer.name)}
@@ -378,7 +374,7 @@ export default function PronunciationPage() {
           {PHONICS_STAGES.map((st: any, si: number) => {
             const open = phonicsOpen === st.id;
             return (
-              <article key={st.id} className="rounded border border-t-4 border-t-[#9A7414]/30 bg-white p-4">
+              <article key={st.id} className="snap-start rounded border border-t-4 border-t-[#9A7414]/30 bg-white p-4">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="rounded-full bg-[#9A7414] px-2.5 py-0.5 text-xs font-bold text-white">第 {si + 1} / 7 阶段</span>
                   <h3 className="font-bold">{st.name}</h3>

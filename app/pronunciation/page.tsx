@@ -76,19 +76,19 @@ export default function PronunciationPage() {
   const [hoverOn, setHoverOn] = useState(false);
   // 一步一步展开：一次只展开一步（null = 全部收起，回到干净状态）。
   const [openStep, setOpenStep] = useState<string | null>(null);
-  // 侧边切换：两条主线只显示一条，另一条收起、不混在一起。
-  // 选中状态写进地址栏 hash（#ipa / #phonics）：刷新、返回/前进都停在
-  // 当前选中的主线，不回到默认；点切换用 pushState，浏览器后退能回到上一条。
-  const [view, setView] = useState<"ipa" | "phonics">("ipa");
+  // 侧边切换：三条入口只显示一条，其余收起、不混在一起。
+  // 选中状态写进地址栏 hash（#ipa / #phonics / #aux）：刷新、返回/前进都停在
+  // 当前选中的入口，不回到默认；点切换用 pushState，浏览器后退能回到上一条。
+  const [view, setView] = useState<"ipa" | "phonics" | "aux">("ipa");
   const mainRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    const fromHash = () => (window.location.hash === "#phonics" ? "phonics" as const : "ipa" as const);
+    const fromHash = () => (window.location.hash === "#phonics" ? "phonics" as const : window.location.hash === "#aux" ? "aux" as const : "ipa" as const);
     setView(fromHash());
     const onPop = () => setView(fromHash());
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
-  const switchView = (v: "ipa" | "phonics") => {
+  const switchView = (v: "ipa" | "phonics" | "aux") => {
     if (v === view) return;
     setView(v);
     window.history.pushState(null, "", `#${v}`);
@@ -185,19 +185,31 @@ export default function PronunciationPage() {
 
   return (
     <div className="pron-page">
-      {/* 本页两条独立主线，互不混淆：第一主线 48 音标网格在上，第二主线
-          自然拼读 7 阶段在下，各有分区标题和分界；自然拼读 7 个阶段的标题
-          一直可见，卡片一次只展开一个阶段（第 1 阶段默认打开）。
-          其他辅助内容（读音说明、本质、5 层讲解、路线图、其余音标、455 词、
-          费曼）全部收进两条主线之后的“辅助资料”区，默认折叠、一次只展开一步。 */}
-      <h1 className="text-3xl font-bold">发音篇 · 48 个国际音标 + 口腔图</h1>
+      {/* 本页没有大标题（重复的标题已删）；
+          最前面是先讲本质，往下是三个并排入口（左侧栏切换，只显示一个）：
+          音标线 48 音标网格、拼读线 7 个阶段、辅助资料（读音说明、5 层讲解、
+          路线图、其余音标、455 词、费曼，6 个折叠入口，默认折叠、一次只展开一步）。
+          辅助资料不再放在页面底部、滑到底才看得到。 */}
+      {/* 先讲本质放在页面最前面：大标题已删，打开页面先看到本质，
+          再进三条入口。内容一字不改，直接展示，不折叠、不藏在辅助资料里。 */}
+      <div className="rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
+        <p className="text-xs font-black tracking-[0.18em] text-[var(--gold)]">先讲本质 · 底层逻辑</p>
+
+          <p className="text-sm leading-relaxed">
+            发音篇的本质：语言先是声音，后是文字。发音连着两头：往下连单词篇——认人先听清名字，声音认错词就认错；往上连听说——句子在声音里也有主干，就是重读词，和一词一谓在文字里找谓语是同一种抓骨架的本事。先从下面的系统模块从 0 到 1 建好声音系统（音标线 + 拼读线），再走后面的重音与句子层路线图。
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-gray-700">
+            第四篇 · 发音：先有系统，再谈口音。发音不是天赋，是三个层次的系统：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。哪一层出问题，听感就坏在哪一层——先定位，再练。
+          </p>
+        </div>
 
       {/* 48 音标网格：悬浮前是干净的一个网格；悬停时 48 个音同时分成 5 组，
           每组有组名、组内音标在一起、组与组之间有分界，悬停的那组高亮、
           其余组变淡但仍看得见；移开鼠标恢复干净网格。分组开关按钮已去掉，
           分组只靠悬停显示。点卡片读该音标本身并弹出口腔图。 */}
-      {/* 侧边切换：桌面在左侧、手机在顶部；两个入口点一下切换主线，
-          另一条收起。辅助资料区仍在两条主线之后、不参与切换。 */}
+      {/* 侧边切换：桌面在左侧、手机在顶部；三个入口点一下切换，
+          只显示选中的那一个，其余收起。辅助资料也是左侧入口之一，
+          不再放在两条主线下面、滑到底才看得到。 */}
       <div className="mt-4 lg:flex lg:gap-6 lg:items-start" ref={mainRef}>
         {/* 侧栏回到文档流里、紧贴内容左侧：≥1440px 时整页收成 920px
             居中块（见 globals.css 的 .pron-page），侧栏不再 fixed 贴
@@ -221,11 +233,18 @@ export default function PronunciationPage() {
             >
               拼读线 · 7 个阶段
             </button>
+            <button
+              onClick={() => switchView("aux")}
+              aria-pressed={view === "aux"}
+              className={`flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "aux" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
+            >
+              辅助资料
+            </button>
           </div>
         </aside>
         <div className="flex-1 min-w-0">
       {/* 第一主线：48 个国际音标——独立分区，只放音标网格本身。
-          分组讲解、路线图、其余音标、455 词不在本区，都收进后面的辅助资料区。 */}
+          分组讲解、路线图、其余音标、455 词不在本区，都收进辅助资料入口。 */}
       {view === "ipa" && (
       <section aria-label="第一主线：48 个国际音标">
       {/* 一个统一网格：没分组时 48 张卡连续排（每行 6 个），不按 5 层拆成
@@ -382,13 +401,10 @@ export default function PronunciationPage() {
         </div>
       </section>
       )}
-        </div>
-      </div>
-
-
-      {/* 辅助资料区：两条主线之后单独的区。7 个折叠入口按归属分组，
-          一次只展开一步；本区不插在两条主线中间，不和主线卡片混排。 */}
-      <section className="mt-10 border-t-2 border-gray-300 pt-6" aria-label="辅助资料">
+      {/* 第三入口：辅助资料——和音标线、拼读线并排在左侧栏里，点一下
+          只显示本区，音标和拼读都收起；内容一处不改（6 个折叠入口，本质已移到页首）。 */}
+      {view === "aux" && (
+      <section aria-label="辅助资料">
         <h2 className="text-xl font-bold">辅助资料</h2>
         <h3 className="mt-4 text-sm font-bold text-gray-600">与 48 音标相关</h3>
       <Step open={openStep === "note"} onToggle={() => toggleStep("note")} title="读音说明" sub="现在用什么声音读 · /iː/ 和 bed 的 /e/ 怎么读">
@@ -460,17 +476,6 @@ export default function PronunciationPage() {
       </Step>
 
         <h3 className="mt-6 text-sm font-bold text-gray-600">发音系统 · 通用</h3>
-      <Step open={openStep === "essence"} onToggle={() => toggleStep("essence")} title="先讲本质 · 底层逻辑" sub="发音不是天赋，是三个层次的系统">
-        <div className="rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
-          <p className="text-sm leading-relaxed">
-            发音篇的本质：语言先是声音，后是文字。发音连着两头：往下连单词篇——认人先听清名字，声音认错词就认错；往上连听说——句子在声音里也有主干，就是重读词，和一词一谓在文字里找谓语是同一种抓骨架的本事。先从下面的系统模块从 0 到 1 建好声音系统（音标线 + 拼读线），再走后面的重音与句子层路线图。
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-gray-700">
-            第四篇 · 发音：先有系统，再谈口音。发音不是天赋，是三个层次的系统：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。哪一层出问题，听感就坏在哪一层——先定位，再练。
-          </p>
-        </div>
-      </Step>
-
       <Step open={openStep === "route"} onToggle={() => toggleStep("route")} title="系统发音路线图 · 3 段 8 课" sub="地基先听见区别 → 单词层重音是骨架 → 句子层美式连读的真相">
         <div className="rounded border bg-white p-4">
           <LessonList stages={PRON_STAGES} pillar="pronunciation" socratic={SOCRATIC} links={LESSON_LINKS} />
@@ -481,6 +486,9 @@ export default function PronunciationPage() {
         <FeynmanBox refKey="pronunciation" label="发音篇" pillar="pronunciation" />
       </Step>
       </section>
+      )}
+        </div>
+      </div>
 
 
       <div className="mt-6">

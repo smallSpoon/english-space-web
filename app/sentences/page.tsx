@@ -1,6 +1,7 @@
 import { LONG_SENTENCES_FULL, LONG_DAYS } from "../../lib/content";
 import { PlainReader, HiddenDetails } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
+import LongDayHeader from "../../components/LongDayHeader";
 import { SourceCredit } from "../../components/SourceCredit";
 
 function LongItem({ s }: { s: any }) {
@@ -48,10 +49,7 @@ export default function SentencesPage() {
       <div className="mt-4 space-y-6">
         {LONG_DAYS.map((d: any) => (
           <section key={d.day}>
-            <h2 className="text-lg font-bold">
-              第 {d.day} 天（{d.date}）· {d.theme} · 目标词 {d.word?.w} {d.word?.phonetic ?? ""}（{d.word?.zh ?? ""}）
-            </h2>
-            <p className="text-sm text-gray-600 mt-1">{d.word?.f}</p>
+            <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
             <div className="space-y-4 mt-3">
               {LONG_SENTENCES_FULL.filter((s: any) => s.day === d.day).map((s: any) => (
                 <LongItem key={`${s.day}-${s.index}`} s={s} />

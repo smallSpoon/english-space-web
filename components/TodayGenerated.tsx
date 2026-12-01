@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import { ArticleReader, PlainReader, HiddenDetails } from "./reader";
 import AudioButton from "./AudioButton";
 import DailyPackView from "./DailyPackView";
+import LongDayHeader from "./LongDayHeader";
 
 type TodayItem = { kind: string; level: string | null; title: string; payload: any; audio: any };
 
@@ -37,8 +38,7 @@ function GeneratedRamp({ p }: { p: any }) {
 function GeneratedLong({ p }: { p: any }) {
   return (
     <section>
-      <h3 className="font-bold text-lg">{p.theme} · 目标词 {p.word?.w} {p.word?.ph ?? ""}（{p.word?.zh ?? ""}）</h3>
-      <p className="text-sm text-gray-600 mt-1">{p.word?.f}</p>
+      <LongDayHeader theme={p.theme} word={p.word} variant="generated" />
       <div className="space-y-4 mt-3">
         {(p.sentences ?? []).map((s: any, i: number) => (
           <article key={i} className="rounded border bg-white p-4">

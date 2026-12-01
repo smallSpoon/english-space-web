@@ -27,10 +27,11 @@ export function packWords(pack: any) {
 export default function DailyPackView({ pack }: { pack: any }) {
   return (
     <article className="rounded border bg-white p-4">
-      <h2 className="font-bold text-lg">
-        {pack.level}
-        {pack.day ? ` · 第 ${pack.day} 天` : ""}
-        {pack.date ? `（${pack.date}）` : ""} · {pack.theme}
+      {/* 包头照搬原空间 daily.tsx:204：h4 宋体 18px / font-black，
+          “{level} · Day {day}（{date}）— {theme}”（网站沿用中文“第 X 天”说法）。
+          网站旧版漏了日期、用了 font-bold 且无宋体，7 天 × 6 级共 42 组同改。 */}
+      <h2 className="font-serif-d text-lg font-black">
+        {pack.level} · 第 {pack.day} 天{pack.date ? `（${pack.date}）` : ""} — {pack.theme}
       </h2>
       <p className="aux mt-1">
         {pack.levelDesc ?? ""} {pack.lengthNote ?? ""} · 每组 {(pack.targetWords ?? []).length} 个目标词

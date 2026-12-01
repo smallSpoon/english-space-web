@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LONG_SENTENCES_FULL, LONG_DAYS, ANATOMIES, GRAMMAR_STAGES, SOCRATIC, LESSON_LINKS, REVIEW_CATALOG } from "../../lib/content";
 import { PlainReader, HiddenDetails, TappableText } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
+import LongDayHeader from "../../components/LongDayHeader";
 import FeynmanBox from "../../components/FeynmanBox";
 import LessonList from "../../components/LessonList";
 import PredicateQuiz from "../../components/PredicateQuiz";
@@ -91,10 +92,7 @@ export default function GrammarPage() {
       <div className="mt-4 space-y-6">
         {LONG_DAYS.map((d: any) => (
           <section key={d.day}>
-            <h3 className="text-lg font-bold">
-              第 {d.day} 天（{d.date}）· {d.theme} · 目标词 {d.word?.w} {d.word?.phonetic ?? ""}（{d.word?.zh ?? ""}）
-            </h3>
-            <p className="text-sm text-gray-600 mt-1">{d.word?.f}</p>
+            <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
             <div className="space-y-4 mt-3">
               {LONG_SENTENCES_FULL.filter((s: any) => s.day === d.day).map((s: any) => (
                 <article key={`${s.day}-${s.index}`} className="rounded border bg-white p-4">

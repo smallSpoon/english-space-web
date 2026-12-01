@@ -5,6 +5,7 @@ import Link from "next/link";
 import SpeakButton from "./SpeakButton";
 import AudioButton from "./AudioButton";
 import { analyzePlainSentence, hasRoleSegmentation, type PlainSeg } from "../lib/plain-segment";
+import { longTrunkSegments } from "../lib/long-segments";
 import { findOccurrences } from "../lib/occurrences";
 import { COMMON_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA } from "../lib/content";
 import { speakText } from "../lib/speak";
@@ -80,6 +81,27 @@ export function SentRoleLegend() {
   return (
     <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
       <span className="font-bold text-[var(--dim)]">原文里这句已整句托底，色块是：</span>
+      {items.map((it) => (
+        <span key={it.role} className="rounded px-2 py-0.5 font-bold" style={{ backgroundColor: ROLE_STYLE[it.role]?.backgroundColor, color: ROLE_STYLE[it.role]?.color ?? "#1a1a1a" }}>
+          {it.label}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** 紧凑版色块图例：只有五个色块 + 名字，没有说明句，供默认就显示色块的
+ * 页面（长难句）放在页首一行；颜色与句子卡、原文色块同一套。 */
+export function RoleLegendCompact() {
+  const items: { role: string; label: string }[] = [
+    { role: "subj", label: "主语" },
+    { role: "pred", label: "谓语" },
+    { role: "obj", label: "宾语 / 表语" },
+    { role: "clause", label: "从句" },
+    { role: "mod", label: "修饰语" },
+  ];
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]" aria-label="主谓宾色块图例">
       {items.map((it) => (
         <span key={it.role} className="rounded px-2 py-0.5 font-bold" style={{ backgroundColor: ROLE_STYLE[it.role]?.backgroundColor, color: ROLE_STYLE[it.role]?.color ?? "#1a1a1a" }}>
           {it.label}
@@ -761,6 +783,12 @@ export { splitSentences };
  * A selected sentence is segmented at render time by the original's
  * rule-based analyser (one-word-one-predicate); when it finds no
  * predicate the sentence gets only the light block — no colours invented.
+ * Long sentences pass `alwaysSegments` (lib/long-segments.ts: hand-checked
+ * against each sentence's backbone, because the analyser mislabels most
+ * long sentences): then the role colours are on by default — no need to
+ * tap the sentence dot first — and a trunk strip (subj/pred/obj only, same
+ * colours) sits under the sentence. Word tap, the dot, the sentence card
+ * and the audio buttons all keep working exactly as before.
  */
 export function PlainReader({
   text,
@@ -769,6 +797,7 @@ export function PlainReader({
   cardNote,
   showSpeakAll,
   sentenceAudio,
+  alwaysSegments,
 }: {
   text: string;
   words: FocusWord[];
@@ -776,6 +805,7 @@ export function PlainReader({
   cardNote?: string;
   showSpeakAll?: boolean;
   sentenceAudio?: (string | null)[];
+  alwaysSegments?: PlainSeg[] | null;
 }) {
   const { activeWord, anchor, handleSelect } = useWordTap(words);
   const [selected, setSelected] = useState<number | null>(null);
@@ -785,6 +815,11 @@ export function PlainReader({
     [selected, sentences]
   );
   const selHasRoles = selSegs ? hasRoleSegmentation(selSegs) : false;
+  // Long sentences: verified segments, always on (single-sentence text only).
+  const alwaysSegs = alwaysSegments && sentences.length === 1 ? alwaysSegments : null;
+  const alwaysHasRoles = alwaysSegs ? hasRoleSegmentation(alwaysSegs) : false;
+  const cardHasRoles = selected === 0 && alwaysSegs ? alwaysHasRoles : selHasRoles;
+  const trunkSegs = useMemo(() => (alwaysSegs ? longTrunkSegments(alwaysSegs) : []), [alwaysSegs]);
   const counts = useMemo(() => {
     const map = new Map<string, number>();
     for (const w of words) map.set(w.w.toLowerCase(), countWords(w.w, [text]));
@@ -794,10 +829,14 @@ export function PlainReader({
   const renderPlainSentence = (s: string, i: number) => {
     const isSel = selected === i;
     let inner: ReactNode;
-    if (isSel && selSegs && selHasRoles) {
+    // Long sentences: verified segments, colours on by default.
+    // Other plain text: colours only inside the selected sentence.
+    const segs = alwaysSegs && i === 0 ? alwaysSegs : isSel ? selSegs : null;
+    const coloured = alwaysSegs && i === 0 ? alwaysHasRoles : isSel && selSegs !== null && selHasRoles;
+    if (coloured && segs) {
       inner = (
         <>
-          {selSegs.map((seg, j) => (
+          {segs.map((seg, j) => (
             <span key={j} className={ROLE_CLASS} style={ROLE_STYLE[seg.role] ?? {}}>
               <FocusText text={seg.t} words={words} activeWord={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} />
             </span>
@@ -826,6 +865,16 @@ export function PlainReader({
       <p className="en text-[15px] leading-[1.95]">
         {sentences.map((s, i) => renderPlainSentence(s, i))}
       </p>
+      {alwaysSegs && trunkSegs.length > 0 && (
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-1 text-[15px] leading-[1.95]" aria-label="主干">
+          <span className="mr-1 shrink-0 text-[11px] font-bold text-[var(--dim)]">主干</span>
+          {trunkSegs.map((seg, j) => (
+            <span key={j} className={ROLE_CLASS} style={ROLE_STYLE[seg.role] ?? {}}>
+              {seg.t}
+            </span>
+          ))}
+        </p>
+      )}
       {showSpeakAll && (
         <div className="mt-2">
           <AudioButton src={sentenceAudio && sentenceAudio.length === 1 ? sentenceAudio[0] : null} text={text} label="🔊 全文朗读" />
@@ -837,13 +886,13 @@ export function PlainReader({
             <span className="text-[var(--dim)]">选中句：</span>
             {sentences[selected]}
           </p>
-          {selHasRoles && <SentRoleLegend />}
+          {cardHasRoles && <SentRoleLegend />}
           <div className="mt-2">
             <AudioButton src={sentenceAudio?.[selected] ?? null} text={sentences[selected]} label="🔊 点读这句" />
           </div>
           {sentenceZh?.[selected] && <p className="mt-2">单句翻译：{sentenceZh[selected]}</p>}
           {cardNote && <p className="mt-1 text-[var(--dim)]">{cardNote}</p>}
-          {!selHasRoles && (
+          {!cardHasRoles && (
             <p className="mt-1 text-xs text-[var(--dim)]">
               这句按一词一谓没能找到主干，只加浅色块，未硬凑分色。
             </p>

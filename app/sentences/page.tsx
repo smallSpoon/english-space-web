@@ -1,5 +1,6 @@
 import { LONG_SENTENCES_FULL, LONG_DAYS } from "../../lib/content";
-import { PlainReader, HiddenDetails } from "../../components/reader";
+import { longSegmentsFor } from "../../lib/long-segments";
+import { PlainReader, HiddenDetails, RoleLegendCompact } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
 import LongDayHeader from "../../components/LongDayHeader";
 import { SourceCredit } from "../../components/SourceCredit";
@@ -12,6 +13,7 @@ function LongItem({ s }: { s: any }) {
         text={s.text}
         words={[{ w: s.targetWord?.w, pos: s.targetWord?.pos, zh: s.targetWord?.zh, f: s.targetWord?.f }]}
         cardNote={s.grammar?.backbone}
+        alwaysSegments={longSegmentsFor(s.day, s.index)}
       />
       <div className="flex gap-2 mt-2">
         <AudioButton text={s.text} label="🔊 点读整句" />
@@ -43,6 +45,7 @@ export default function SentencesPage() {
         每日 3 句长难句，三句共用一个目标词。语法分析（一词一谓主干 + 修饰/从句/非谓语）与翻译默认隐藏。
         全量 21 句（7 天 × 3 句）。
       </p>
+      <RoleLegendCompact />
       <div className="mt-3">
         <SourceCredit compact />
       </div>

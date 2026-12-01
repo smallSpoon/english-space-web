@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, Fragment, type ReactNode } from "react";
 import { PRON_SOUNDS, PRON_LAYERS, PHONICS_STAGES, TONGUE_PRESETS, WORD_IPA, PRON_STAGES, SOCRATIC, LESSON_LINKS, COMMON_GLOSS } from "../../lib/content";
 import MouthDiagram from "../../components/MouthDiagram";
 import { speakPhoneme, speakText } from "../../lib/speak";
@@ -52,7 +52,9 @@ export default function PronunciationPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const [speakNote, setSpeakNote] = useState("");
   const [ipaQuery, setIpaQuery] = useState("");
-  const [phonicsOpen, setPhonicsOpen] = useState<string | null>(null);
+  const [phonicsOpen, setPhonicsOpen] = useState<string | null>(PHONICS_STAGES[0]?.id ?? null);
+  // 自然拼读第 1 阶段默认打开，其余阶段一次只展开一个；讲法是阶段里的第二层折叠。
+  const [phLessonOpen, setPhLessonOpen] = useState<string | null>(null);
   // 自然拼读：点中的卡片（阶段 + 序号）与本次读了什么的说明。
   const [phSelected, setPhSelected] = useState<{ stage: string; idx: number } | null>(null);
   const [phPlayNote, setPhPlayNote] = useState("");
@@ -141,7 +143,8 @@ export default function PronunciationPage() {
   return (
     <div>
       {/* 本页两条独立主线，互不混淆：第一主线 48 音标网格在上，第二主线
-          自然拼读 7 阶段在下，各有分区标题和分界，都直接可见、不折叠。
+          自然拼读 7 阶段在下，各有分区标题和分界；自然拼读 7 个阶段的标题
+          一直可见，卡片一次只展开一个阶段（第 1 阶段默认打开）。
           其他辅助内容（读音说明、本质、5 层讲解、路线图、其余音标、455 词、
           费曼）全部收进两条主线之后的“辅助资料”区，默认折叠、一次只展开一步。 */}
       <h1 className="text-3xl font-bold">发音篇 · 48 个国际音标 + 口腔图</h1>
@@ -168,8 +171,12 @@ export default function PronunciationPage() {
           {groupLock ? "分组：开（再点关掉）" : "分组：关（点开看分组）"}
         </button>
       </div>
+      {/* 一个统一网格：没分组时 48 张卡连续排（每行 6 个），不按 5 层拆成
+          5 个小网格；分组时每组前面出现一行整宽组名（col-span-full），组名
+          就是分界，卡片本身不重新挂载，焦点不会丢。悬停组高亮、其余组变淡
+          但都看得见；移开鼠标组名消失，恢复干净网格。触屏用“分组”开关锁定。 */}
       <div
-        className="mt-2 space-y-3"
+        className="mt-2 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3"
         onMouseEnter={() => setHoverOn(true)}
         onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
       >
@@ -178,53 +185,49 @@ export default function PronunciationPage() {
           const active = hoverGroup === layer.name;
           const dimmed = showGroups && hoverGroup !== null && !active;
           return (
-            <div
-              key={layer.name}
-              onMouseEnter={() => setHoverGroup(layer.name)}
-              onTouchStart={() => { setHoverOn(true); setHoverGroup(layer.name); }}
-              className={`rounded-lg border p-2 transition-all ${showGroups ? (active ? "border-[#9A7414] bg-[#FDFBF7]" : "border-gray-200 bg-white") : "border-transparent bg-transparent"} ${dimmed ? "opacity-50" : ""}`}
-            >
-              <div className={`grid transition-all ${showGroups ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                <div className="overflow-hidden">
-                  <p className="pb-1.5 text-sm">
-                    <span className={`font-bold ${active ? "text-[#9A7414]" : "text-gray-700"}`}>{meta?.short}</span>
-                    <span className="text-gray-500"> · {meta?.count} 个音</span>
-                    {active && meta?.sub && <span className="text-gray-500"> · {meta.sub}</span>}
-                  </p>
+            <Fragment key={layer.name}>
+              {showGroups && (
+                <div
+                  className={`col-span-full flex items-baseline gap-2 flex-wrap border-l-4 pl-2 pt-1 ${active ? "border-[#9A7414]" : "border-gray-300"}`}
+                  onMouseEnter={() => setHoverGroup(layer.name)}
+                >
+                  <span className={`text-sm font-bold ${active ? "text-[#9A7414]" : "text-gray-700"}`}>{meta?.short}</span>
+                  <span className="text-xs text-gray-500">· {meta?.count} 个音</span>
+                  {active && meta?.sub && <span className="text-xs text-gray-500">· {meta.sub}</span>}
                 </div>
-              </div>
-              <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-                {layer.ids.map((id: string) => {
-                  const s = PRON_SOUNDS.find((x: any) => x.id === id);
-                  if (!s) return null;
-                  return (
-                    <article key={id} id={`sound-${id}`}>
-                      <button
-                        onClick={() => openSound(id)}
-                        onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
-                        className="w-full rounded border bg-white p-3 text-center hover:bg-[#F7F3EB]"
-                        title={`点按读 /${id}/ 本身，弹出口腔图与相关单词`}
-                        aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
-                      >
-                        <span className="block text-2xl leading-none">/{id}/</span>
-                        <span className="mt-1.5 block text-xs font-bold">{s.name}</span>
-                        <span className="mt-0.5 block text-[11px] text-gray-500">{s.kind} · {(s.words ?? []).slice(0, 2).map((w: any) => w.w).join(" / ")}</span>
-                      </button>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
+              )}
+              {layer.ids.map((id: string) => {
+                const s = PRON_SOUNDS.find((x: any) => x.id === id);
+                if (!s) return null;
+                return (
+                  <article key={id} id={`sound-${id}`} className={dimmed ? "opacity-50" : ""}>
+                    <button
+                      onClick={() => openSound(id)}
+                      onMouseEnter={() => setHoverGroup(layer.name)}
+                      onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
+                      className={`w-full rounded border bg-white p-3 text-center hover:bg-[#F7F3EB] ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
+                      title={`点按读 /${id}/ 本身，弹出口腔图与相关单词`}
+                      aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
+                    >
+                      <span className="block text-2xl leading-none">/{id}/</span>
+                      <span className="mt-1.5 block text-xs font-bold">{s.name}</span>
+                      <span className="mt-0.5 block text-[11px] text-gray-500">{s.kind} · {(s.words ?? []).slice(0, 2).map((w: any) => w.w).join(" / ")}</span>
+                    </button>
+                  </article>
+                );
+              })}
+            </Fragment>
           );
         })}
       </div>
       {speakNote && <p className="mt-2 text-xs text-gray-500" role="status">{speakNote}</p>}
       </section>
 
-      {/* 第二主线：自然拼读 7 个阶段——独立分区，紧接第一主线下方，直接可见，
-          不折叠、不藏在入口里。7 个阶段的卡片网格全部直接展开，点卡片即读；
-          每阶段的“展开讲法”只是该阶段的讲法/追问/自测详情，卡片本身不受影响。
-          本区只放自然拼读，不放 48 音标的分组讲解、路线图、455 词。 */}
+      {/* 第二主线：自然拼读 7 个阶段——独立分区，紧接第一主线下方。7 个阶段的
+          标题、规则、张数全部直接可见；卡片一次只展开一个阶段（第 1 阶段默认
+          打开，其余点开再看），92 张卡不再一次全摊开；每阶段的讲法/追问/自测
+          是该阶段里的第二层折叠。本区只放自然拼读，不放 48 音标的分组讲解、
+          路线图、455 词。 */}
       <section className="mt-10 border-t-2 border-[#9A7414]/40 pt-6" aria-label="第二主线：自然拼读">
         <h2 className="text-xl font-bold">第二主线 · 自然拼读 7 个阶段</h2>
         <p className="lede mt-1">和上面 48 音标网格同款：点卡片就读该字母/字母组合的音。</p>
@@ -241,12 +244,19 @@ export default function PronunciationPage() {
                   <h3 className="font-bold">{st.name}</h3>
                   <span className="text-xs text-gray-500">{st.cefr}</span>
                   <span className="text-xs rounded-full bg-[#F5ECD2] text-[#9A7414] px-2.5 py-0.5">{(st.items ?? []).length} 张卡片</span>
-                  <button onClick={() => setPhonicsOpen(open ? null : st.id)} className="text-xs rounded-full border px-3 py-1 bg-white ml-auto">
-                    {open ? "收起讲法 ↑" : "展开讲法 ↓"}
+                  <button onClick={() => setPhonicsOpen(open ? null : st.id)} className="text-xs rounded-full border px-3 py-1 bg-white ml-auto" aria-expanded={open}>
+                    {open ? "收起卡片 ↑" : "展开卡片 ↓"}
                   </button>
                 </div>
                 <p className="text-sm mt-1 text-gray-700">{st.rule}</p>
-                {/* 卡片网格：不藏在展开区里，7 个阶段全部直接可见，点按即读。 */}
+                {/* 7 个阶段的标题、规则、张数一直可见；卡片一次只展开一个阶段，
+                    第 1 阶段默认打开，其余点开再看——92 张卡不再一次全摊开。 */}
+                {!open && (
+                  <p className="mt-2 text-xs text-gray-500">本阶段 {(st.items ?? []).length} 张卡片，点上面“展开卡片”再一张一张读。</p>
+                )}
+                {open && (
+                <>
+                {/* 卡片网格：只在展开的阶段里出现，点按即读。 */}
                 <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 mt-3">
                   {(st.items ?? []).map((it: any, i: number) => {
                     const isSel = selIdx === i;
@@ -290,7 +300,12 @@ export default function PronunciationPage() {
                     <p className="mt-1 text-xs text-gray-400">点卡片读的是组合音本身；上面“例词”点一下就读这个词。{String(sel.speak ?? "").includes(" ") ? "这张卡片是整句，读的是整句。" : ""}</p>
                   </div>
                 )}
-                {open && (
+                <div className="mt-3">
+                  <button onClick={() => setPhLessonOpen(phLessonOpen === st.id ? null : st.id)} className="text-xs rounded-full border px-3 py-1 bg-white" aria-expanded={phLessonOpen === st.id}>
+                    {phLessonOpen === st.id ? "收起讲法 ↑" : "展开讲法 ↓"}
+                  </button>
+                </div>
+                {phLessonOpen === st.id && (
                   <div className="mt-3 text-sm space-y-2 border-t pt-3">
                     {(st.lessons ?? []).map((l: any) => (
                       <div key={l.key}>
@@ -307,6 +322,8 @@ export default function PronunciationPage() {
                     <p className="text-gray-500">{st.practiceTitle}</p>
                     {st.selfTest && <p className="text-gray-600">自测：{st.selfTest}</p>}
                   </div>
+                )}
+                </>
                 )}
               </article>
             );

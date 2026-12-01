@@ -7,8 +7,8 @@ import { SourceCredit } from "../../components/SourceCredit";
 export default function WritingPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold">写作篇</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">写作篇</h1>
+      <p className="lede mt-2">
         第三篇 · 写作：先立主干，再挂修饰。写作的底层逻辑和读长句是同一件事的正反面：读的时候拆到主干，写的时候从主干长出来。句子写不长、写不对，病根几乎都在主干还没立稳。
       </p>
       <div className="mt-3">
@@ -24,7 +24,7 @@ export default function WritingPage() {
             <h2 className="font-bold text-lg">
               第 {c.day} 天（{c.date}）· {c.title}（{c.level}）
             </h2>
-            <p className="text-sm text-gray-500 mt-1">{c.mapLayer}</p>
+            <p className="aux mt-1">{c.mapLayer}</p>
             <p className="mt-2 text-sm"><span className="text-gray-500">任务：</span>{c.task}</p>
             <p className="mt-1 text-sm"><span className="text-gray-500">要求：</span>{c.requirement}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -70,7 +70,7 @@ export default function WritingPage() {
         ))}
       </div>
       <FeynmanBox refKey="writing" label="写作篇" />
-      <p className="mt-4 text-sm text-gray-500">
+      <p className="mt-4 aux">
         整句读音当前为浏览器语音（自然男声内置录音待迁移）；超过一句话的文本已有“全文朗读”按钮。
       </p>
     </div>

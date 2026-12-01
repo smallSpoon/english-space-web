@@ -24,8 +24,8 @@ export default function DailyPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">每日三篇</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">每日三篇</h1>
+      <p className="lede mt-2">
         同一组目标单词在三篇中以不同时态和语法出现、难度依次增加：第 1 篇最简单（一般现在时、简单句），第 2 篇换时态或句式，第 3 篇再难一点（完成时、从句、被动、非谓语）。三篇末尾附“同一词三种用法”对照表。
         全量 42 组（6 级 × 7 天），共 126 篇。
       </p>
@@ -37,11 +37,11 @@ export default function DailyPage() {
       </p>
 
       <section className="mt-6">
-        <h2 className="font-bold text-lg">今日生成</h2>
+        <h2 className="font-bold text-xl">今日生成</h2>
         <TodayGenerated />
       </section>
 
-      <h2 className="font-bold text-lg mt-8">静态存档 · 每日三篇全量</h2>
+      <h2 className="font-bold text-xl mt-8">静态存档 · 每日三篇全量</h2>
       <div className="flex flex-wrap gap-2 mt-4 items-center text-sm">
         <span>级别：</span>
         {LEVELS.map((l) => (
@@ -61,7 +61,7 @@ export default function DailyPage() {
       </div>
 
       <section className="rounded border bg-white p-4 mt-6">
-        <h2 className="font-bold">每日定时生成 · 仅 2026-12-01 一期真实</h2>
+        <h2 className="text-xl font-bold">每日定时生成 · 仅 2026-12-01 一期真实</h2>
         <p className="mt-1 text-sm text-gray-600">
           以下是 2026-12-01 当天真实生成的一期（4 条）。12-02 至 12-07 在原空间只会回落返回这一期，不是新内容，故不在此按日期展示。
         </p>

@@ -143,8 +143,8 @@ export default function PronunciationPage() {
       {/* 首屏只留最少的东西：标题 + 一句说明 + 48 音标干净网格。
           其他所有内容（本质、5 层讲解、路线图、自然拼读、455 词、费曼）
           默认全部折叠在下面，点开再看下一步，每次只展开一步。 */}
-      <h1 className="text-2xl font-bold">发音篇 · 48 个国际音标 + 口腔图</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">发音篇 · 48 个国际音标 + 口腔图</h1>
+      <p className="lede mt-2">
         点一个音标就读一个音标，像日语五十音一样。悬停看分组，点卡片弹出口腔图。
       </p>
 
@@ -265,7 +265,7 @@ export default function PronunciationPage() {
 
       <Step open={openStep === "quick"} onToggle={() => toggleStep("quick")} title="其余音标 · 按音类快速点读" sub="单元音 12 · 双元音 8 · 辅音 28">
         <div className="rounded border bg-white p-4">
-          <p className="text-sm text-gray-500">上面按 5 层分组展示全部 48 音；下方按音类快速点读。</p>
+          <p className="aux">上面按 5 层分组展示全部 48 音；下方按音类快速点读。</p>
           {KIND_ORDER.map((kind) => (
             <div key={kind} className="mt-3">
               <p className="text-sm font-bold">{kind}</p>
@@ -282,7 +282,7 @@ export default function PronunciationPage() {
               </div>
             </div>
           ))}
-          <p className="text-sm text-gray-500 mt-2">共 {PRON_SOUNDS.length} 个音标：单元音 12、双元音 8、辅音 28。塞音/擦音/鼻音/流音等分组按每音标自身的气流（airflow）字段划分，见各卡片口腔图里的气流标注。</p>
+          <p className="aux mt-2">共 {PRON_SOUNDS.length} 个音标：单元音 12、双元音 8、辅音 28。塞音/擦音/鼻音/流音等分组按每音标自身的气流（airflow）字段划分，见各卡片口腔图里的气流标注。</p>
         </div>
       </Step>
 
@@ -452,7 +452,7 @@ export default function PronunciationPage() {
                   );
                 })}
                 {(selectedSound.words ?? []).length === 0 && (
-                  <p className="text-sm text-gray-500">这个音标暂无已提取的例词。</p>
+                  <p className="aux">这个音标暂无已提取的例词。</p>
                 )}
               </div>
             </div>

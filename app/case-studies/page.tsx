@@ -86,8 +86,8 @@ const CASES: Case[] = [
 export default function CaseStudiesPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold">项目复盘 / 解决思路</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">项目复盘 / 解决思路</h1>
+      <p className="lede mt-2">
         这里讲的不是“做了什么”，而是“怎么解决问题”：每个案例都按同一条思路链条写——
         {STEPS.join(" → ")}。案例全部来自英语学习空间的真实修复过程，数字与结论以构建记录为准，
         留证缺口如实写出，不冒充已验证。

@@ -20,8 +20,8 @@ export default function GrammarPage() {
   const grammarPoints = REVIEW_CATALOG.filter((c: any) => c.kind === "grammar");
   return (
     <div>
-      <h1 className="text-2xl font-bold">语法篇 · 一词一谓</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">语法篇 · 一词一谓</h1>
+      <p className="lede mt-2">
         第一篇 · 语法：一词一谓：谓语只有一个。为什么成立？因为英语的时态、语气、否定、提问全都挂在谓语这一个点上——一个小句只能有一个「开关」。多出来的动作没有位置，只能降级或另起小句。这一条推出从句和非谓语的全部存在理由。
       </p>
       <div className="mt-3">
@@ -34,7 +34,7 @@ export default function GrammarPage() {
         </p>
       </div>
 
-      <h2 className="text-lg font-bold mt-8">句子解剖演示 · 先看三句怎么拆</h2>
+      <h2 className="text-xl font-bold mt-8">句子解剖演示 · 先看三句怎么拆</h2>
       <div className="mt-3 space-y-3">
         {ANATOMIES.map((a: any) => (
           <article key={a.id} className="rounded border bg-white p-4">
@@ -58,18 +58,18 @@ export default function GrammarPage() {
         ))}
       </div>
 
-      <h2 className="text-lg font-bold mt-8">谓语自测 · 4 题找谓语</h2>
+      <h2 className="text-xl font-bold mt-8">谓语自测 · 4 题找谓语</h2>
       <p className="mt-1 text-sm text-gray-600">每句只有一个谓语（组）。先自己找，再点选项看解析。</p>
       <div className="mt-3">
         <PredicateQuiz />
       </div>
 
-      <h2 className="text-lg font-bold mt-8">课程 · 6 层 17 课（先问后讲）</h2>
+      <h2 className="text-xl font-bold mt-8">课程 · 6 层 17 课（先问后讲）</h2>
       <div className="mt-3">
         <LessonList stages={GRAMMAR_STAGES} pillar="grammar" socratic={SOCRATIC} links={LESSON_LINKS} />
       </div>
 
-      <h2 className="text-lg font-bold mt-8">语法点 · 16 项（与复习目录同源）</h2>
+      <h2 className="text-xl font-bold mt-8">语法点 · 16 项（与复习目录同源）</h2>
       <p className="mt-1 text-sm text-gray-600">每一项都是一道先自测、再看底层逻辑答案的复习题，也在复习·错题页按艾宾浩斯排期。</p>
       <div className="mt-3 space-y-3">
         {grammarPoints.map((g: any) => (
@@ -83,8 +83,8 @@ export default function GrammarPage() {
         ))}
       </div>
 
-      <h2 className="text-lg font-bold mt-8">每日长难句 · 21 句全量</h2>
-      <p className="mt-2 text-gray-700">
+      <h2 className="text-xl font-bold mt-8">每日长难句 · 21 句全量</h2>
+      <p className="lede mt-2">
         一句话先找一词一谓，再挂修饰。每日长难句：每天 3 句，三句共用一个目标词，语法分析与翻译默认隐藏、点开对照。
         全量 21 句（7 天 × 3 句），与 <Link href="/sentences" className="underline">长难句页</Link> 同源。
       </p>

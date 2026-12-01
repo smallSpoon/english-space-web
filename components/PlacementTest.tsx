@@ -176,7 +176,7 @@ export function StatsSection({ totalLessons }: { totalLessons: number }) {
           <li>课程打卡已完成：{stats.done} / {totalLessons} 课（语法 17 + 发音 8 + 国外体系 9）</li>
         </ul>
       ) : (
-        <p className="mt-2 text-sm text-gray-500">正在读取统计…</p>
+        <p className="mt-2 aux">正在读取统计…</p>
       )}
       {err && <p className="mt-1 text-sm text-red-700" role="alert">{err}</p>}
     </div>

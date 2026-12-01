@@ -92,8 +92,8 @@ export default function WordsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">单词篇 · 认人法</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">单词篇 · 认人法</h1>
+      <p className="lede mt-2">
         第二篇 · 单词：记单词，就是认人。浪叶轩特别篇的核心推导：你记住一个人，从来不是靠背他的身份证号。是先打个照面、多遇见几次、慢慢知道他的脾气和特征、再多和他交往——熟了，自然就记住了。单词完全一样。下面这套档案，就是把「认人」的每一步落成动作。
       </p>
       <div className="mt-3">
@@ -115,7 +115,7 @@ export default function WordsPage() {
         </ul>
         <p className="mt-1 text-gray-500">认人法五步：打招呼 → 重复遇见 → 渐渐熟悉 → 摸清单词本身的特征 → 多交往（自己造句用出来）。</p>
       </div>
-      <p className="mt-1 text-sm text-gray-500">
+      <p className="mt-1 aux">
         熟悉度保存：{user ? "已登录，保存到 Supabase word_progress 表。" : "未登录，仅保存在本机浏览器（localStorage），页面上标注“仅本机”。"}
       </p>
       {saveMsg && <p className="text-sm text-green-700 mt-1">{saveMsg}</p>}
@@ -134,7 +134,7 @@ export default function WordsPage() {
         <div className="flex items-center gap-3 flex-wrap">
           <span className="text-2xl">{mode === "zh-en" || mode === "listen" ? (revealed ? w.word : "？？？") : w.word}</span>
           <SpeakButton text={w.word} label="🔊 发音" />
-          <span className="text-sm text-gray-500">{w.uk} / {w.us} · {w.pos}</span>
+          <span className="aux">{w.uk} / {w.us} · {w.pos}</span>
         </div>
         <p className="mt-2">{mode === "en-zh" ? (revealed ? w.zh : "先想想中文意思…") : mode === "zh-en" ? w.zh : mode === "listen" ? "先听发音猜词…" : (revealed ? w.zh : "点翻转看释义")}</p>
         <button onClick={() => setRevealed(!revealed)} className="mt-3 rounded border px-3 py-1 text-sm bg-white">
@@ -169,7 +169,7 @@ export default function WordsPage() {
               <div className="flex items-center gap-3 flex-wrap">
                 <span className="text-xl">{f.word}</span>
                 <SpeakButton text={f.word} label="🔊 发音" />
-                <span className="text-sm text-gray-500">{f.phonetic || "（原空间未填音标）"} · {f.meaning}</span>
+                <span className="aux">{f.phonetic || "（原空间未填音标）"} · {f.meaning}</span>
                 <span className="rounded-full bg-[#F5ECD2] px-2.5 py-0.5 text-[11px] font-bold text-[#9A7414]">
                   {fam.label} · 遇见 {f.encounter_count ?? 0} 次
                 </span>
@@ -177,14 +177,14 @@ export default function WordsPage() {
               {f.personal_hook ? (
                 <p className="mt-2 text-sm text-gray-700">单词本身的特征：{f.personal_hook}</p>
               ) : (
-                <p className="mt-2 text-sm text-gray-500">单词本身的特征：原空间该档案未填。</p>
+                <p className="mt-2 aux">单词本身的特征：原空间该档案未填。</p>
               )}
               {f.example_sentence ? (
                 <p className="mt-1 text-sm">例句：{f.example_sentence}</p>
               ) : (
-                <p className="mt-1 text-sm text-gray-500">例句：原空间该档案未填例句。</p>
+                <p className="mt-1 aux">例句：原空间该档案未填例句。</p>
               )}
-              <p className="mt-1 text-sm text-gray-500">本空间出现记录：{occ} 次（分级阅读 / 每日三篇 / 长难句 / 写作打卡 / 兴趣阅读合计）。</p>
+              <p className="mt-1 aux">本空间出现记录：{occ} 次（分级阅读 / 每日三篇 / 长难句 / 写作打卡 / 兴趣阅读合计）。</p>
               <div className="mt-3">{famButtons(f.word)}</div>
             </article>
           );
@@ -209,7 +209,7 @@ export default function WordsPage() {
             <div className="flex items-center gap-3 flex-wrap">
               <span className="text-xl">{x.word}</span>
               <SpeakButton text={x.word} label="🔊 发音" />
-              <span className="text-sm text-gray-500">{x.phonetic_uk} / {x.phonetic_us} · {x.pos} · {x.theme}</span>
+              <span className="aux">{x.phonetic_uk} / {x.phonetic_us} · {x.pos} · {x.theme}</span>
             </div>
             <p className="mt-2 text-sm">{x.meaning_zh}</p>
             <p className="text-sm text-gray-600">{x.meaning_en}</p>
@@ -228,7 +228,7 @@ export default function WordsPage() {
             <div className="mt-3">{famButtons(x.word)}</div>
           </article>
         ))}
-        {filtered.length === 0 && <p className="text-sm text-gray-500">没有匹配的词，换个关键词或主题试试。</p>}
+        {filtered.length === 0 && <p className="aux">没有匹配的词，换个关键词或主题试试。</p>}
       </div>
     </div>
   );

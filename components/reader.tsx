@@ -336,7 +336,7 @@ export function WordCardSheet({ active, onClose }: { active: ResolvedWord | null
         {active.hasGloss && active.zh ? (
           <p className="mt-1 text-sm">{active.zh}</p>
         ) : (
-          <p className="mt-1 text-sm text-gray-500">暂无释义——这个词不在已提取的释义表里，没有现编意思。发音照常，仍可存进认人档案。</p>
+          <p className="mt-1 aux">暂无释义——这个词不在已提取的释义表里，没有现编意思。发音照常，仍可存进认人档案。</p>
         )}
         {active.f && <p className="mt-1 text-sm text-gray-600">{active.f}</p>}
         {active.colloc && active.colloc.length > 0 && (

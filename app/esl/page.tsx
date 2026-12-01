@@ -42,8 +42,8 @@ const SMALL_MOVES = [
 export default function EslPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold">国外体系 · 外国人学英文</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">国外体系 · 外国人学英文</h1>
+      <p className="lede mt-2">
         第五篇 · 国外体系：外国人学英文：手把手，生怕你没学会。国内不少教材的默认姿势是「规则给你，例题给你，剩下的靠你悟」；国外主流 ESL 体系的默认姿势正相反：先告诉你学完能做什么，再示范一遍、带你做一遍、看你做一遍、逐条告诉你错在哪——把「学会」拆成小到不可能失败的台阶。这一篇把这套体系完整拆开，再嫁接到浪叶轩的四篇上。
       </p>
       <div className="mt-3">
@@ -56,7 +56,7 @@ export default function EslPage() {
         </p>
       </div>
 
-      <h2 className="text-lg font-bold mt-8">一、五个核心理念：先懂他们为什么这样教</h2>
+      <h2 className="text-xl font-bold mt-8">一、五个核心理念：先懂他们为什么这样教</h2>
       <div className="mt-3 space-y-3">
         {ESL_IDEAS.map((idea: any) => (
           <div key={idea.name} className="rounded border bg-white p-4">
@@ -68,14 +68,14 @@ export default function EslPage() {
       </div>
       <p className="mt-3 text-[13px] text-gray-600">
         理念出处：
-        <a href={URL_CEFR_TABLE} target="_blank" rel="noreferrer" className="font-bold text-[#C8432B] underline">CEFR 官方量表（欧洲委员会）</a>
+        <a href={URL_CEFR_TABLE} target="_blank" rel="noreferrer" className="ext-link">CEFR 官方量表（欧洲委员会）</a>
         {" · "}
-        <a href={URL_KRASHEN_WIKI} target="_blank" rel="noreferrer" className="font-bold text-[#C8432B] underline">Krashen 输入假说概览</a>
+        <a href={URL_KRASHEN_WIKI} target="_blank" rel="noreferrer" className="ext-link">Krashen 输入假说概览</a>
         {" · "}
-        <a href={URL_SCAFFOLD_2} target="_blank" rel="noreferrer" className="font-bold text-[#C8432B] underline">脚手架教学策略（圣地亚哥大学）</a>
+        <a href={URL_SCAFFOLD_2} target="_blank" rel="noreferrer" className="ext-link">脚手架教学策略（圣地亚哥大学）</a>
       </p>
 
-      <h2 className="text-lg font-bold mt-8">二、CEFR 六级：每一级到底「能做什么」</h2>
+      <h2 className="text-xl font-bold mt-8">二、CEFR 六级：每一级到底「能做什么」</h2>
       <p className="mt-1 text-sm text-gray-600">下表按欧洲委员会官方全球量表的大白话转述，每级附一句自测和对应的剑桥考试。先给自己定级，再往下学。</p>
       <div className="mt-3 space-y-2">
         {CEFR_LEVELS.map((c: any) => (
@@ -90,7 +90,7 @@ export default function EslPage() {
         ))}
       </div>
 
-      <h2 className="text-lg font-bold mt-8">三、成长路径：从拼读到学术英语，一条不断档的坡道</h2>
+      <h2 className="text-xl font-bold mt-8">三、成长路径：从拼读到学术英语，一条不断档的坡道</h2>
       <div className="mt-3 space-y-2">
         {RAMPS.map((s) => (
           <div key={s.n} className="flex gap-3 rounded bg-[#EFE9DC] p-4">
@@ -105,7 +105,7 @@ export default function EslPage() {
       <p className="mt-2 text-[13px] text-gray-600">四技能（听说读写）在每一级坡道上是同时长的，不存在「先把语法学完再开口」——这是国外体系和「按科目排课」最根本的排法差别。</p>
       <Link href="/reading" className="mt-3 inline-block rounded-full bg-black px-4 py-2 text-xs font-bold text-white">坡道 2 已单独成篇：去分级阅读（对照表 + 每日一篇）→</Link>
 
-      <h2 className="text-lg font-bold mt-8">四、手把手四步：每一课为什么这样安排</h2>
+      <h2 className="text-xl font-bold mt-8">四、手把手四步：每一课为什么这样安排</h2>
       <p className="mt-1 text-sm text-gray-600">这就是教育学里的「渐进释放责任」（Gradual Release of Responsibility）：责任从老师手里一格一格交到学生手里。国外课堂几乎每节课都按这个骨架走，自学时照着套任何一个知识点都行。</p>
       <div className="mt-3 space-y-3">
         {HAND_STEPS.map((s: any) => (
@@ -129,18 +129,18 @@ export default function EslPage() {
         </ul>
         <p className="mt-2 text-[13px] text-gray-600">
           参考：
-          <a href={URL_SCAFFOLD_1} target="_blank" rel="noreferrer" className="font-bold text-[#C8432B] underline">I Do, We Do, You Do 渐进释放模型详解</a>
+          <a href={URL_SCAFFOLD_1} target="_blank" rel="noreferrer" className="ext-link">I Do, We Do, You Do 渐进释放模型详解</a>
           {" · "}
-          <a href={URL_SCAFFOLD_2} target="_blank" rel="noreferrer" className="font-bold text-[#C8432B] underline">脚手架策略清单</a>
+          <a href={URL_SCAFFOLD_2} target="_blank" rel="noreferrer" className="ext-link">脚手架策略清单</a>
         </p>
       </div>
 
-      <h2 className="text-lg font-bold mt-8">五、按这条路走：可勾选的进度</h2>
+      <h2 className="text-xl font-bold mt-8">五、按这条路走：可勾选的进度</h2>
       <div className="mt-3">
         <LessonList stages={ESL_STAGES} pillar="esl" socratic={SOCRATIC} links={LESSON_LINKS} />
       </div>
 
-      <h2 className="text-lg font-bold mt-8">六、对照中国教材：差在哪，各适合谁</h2>
+      <h2 className="text-xl font-bold mt-8">六、对照中国教材：差在哪，各适合谁</h2>
       <p className="mt-1 text-sm text-gray-600">下面只写可观察的事实差异和适用场景，不给两边打分——两种教材本来就是为不同的目标和考场设计的。</p>
       <div className="mt-3 space-y-3">
         {COMPARE_ROWS.map((r: any) => (
@@ -153,7 +153,7 @@ export default function EslPage() {
         ))}
       </div>
 
-      <h2 className="text-lg font-bold mt-8">七、嫁接：把国外方法装到浪叶轩的四篇上</h2>
+      <h2 className="text-xl font-bold mt-8">七、嫁接：把国外方法装到浪叶轩的四篇上</h2>
       <div className="mt-3 space-y-2">
         {GRAFT_ROWS.map((g: any) => (
           <div key={g.from} className="rounded bg-[#EFE9DC] p-4">
@@ -163,18 +163,18 @@ export default function EslPage() {
         ))}
       </div>
 
-      <h2 className="text-lg font-bold mt-8">八、经典教材与资源：只给合法入口</h2>
+      <h2 className="text-xl font-bold mt-8">八、经典教材与资源：只给合法入口</h2>
       <p className="mt-1 text-sm text-gray-600">标「可下载」的是官方免费提供的 PDF（量表、指南、讲义）；其余只给官方页、免费在线读或购买/借阅入口，不提供任何盗版下载。</p>
       <div className="mt-3 space-y-3">
         {ESL_RESOURCES.map((r: any) => (
           <div key={r.name} className="rounded border bg-white p-4">
             <p className="font-bold">{r.name}</p>
-            <p className="text-xs text-gray-500">{r.from}</p>
+            <p className="aux-weak">{r.from}</p>
             <p className="mt-1 text-[13px] leading-relaxed text-gray-600">{r.desc}</p>
-            <p className="mt-1 text-xs font-bold">{r.meta}</p>
+            <p className="mt-1 aux-weak font-bold">{r.meta}</p>
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              <a href={r.url} target="_blank" rel="noreferrer" className="font-bold text-[#C8432B] underline">{r.linkLabel}</a>
-              {r.download && <a href={r.download} target="_blank" rel="noreferrer" className="font-bold text-[#9A7414] underline">官方 PDF · 可下载 ↓</a>}
+              <a href={r.url} target="_blank" rel="noreferrer" className="ext-link">{r.linkLabel}</a>
+              {r.download && <a href={r.download} target="_blank" rel="noreferrer" className="ext-link">官方 PDF · 可下载</a>}
             </p>
           </div>
         ))}

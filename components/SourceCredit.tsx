@@ -14,9 +14,9 @@ export function SourceCredit({ compact = false }: { compact?: boolean }) {
     return (
       <p className="text-sm text-gray-600">
         {CREDIT_LINE}（语法核心一词一谓，单词认人法）·{" "}
-        <a className="underline" href={BILI_MAIN} target="_blank" rel="noreferrer">主合集《真·零基础英语》</a>
+        <a className="ext-link" href={BILI_MAIN} target="_blank" rel="noreferrer">主合集《真·零基础英语》</a>
         {" · "}
-        <a className="underline" href={BILI_RENREN} target="_blank" rel="noreferrer">认人法视频《记单词就是“认人”》</a>
+        <a className="ext-link" href={BILI_RENREN} target="_blank" rel="noreferrer">认人法视频《记单词就是“认人”》</a>
       </p>
     );
   }
@@ -29,9 +29,9 @@ export function SourceCredit({ compact = false }: { compact?: boolean }) {
         本站是原英语学习空间的公开动态版：内容原样搬运、结构与功能原样保留，只做网页屏幕自适应。
       </p>
       <p className="mt-2 text-sm">
-        <a className="underline" href={BILI_MAIN} target="_blank" rel="noreferrer">B站主合集《真·零基础英语》（BV11tBLYWEch）</a>
+        <a className="ext-link" href={BILI_MAIN} target="_blank" rel="noreferrer">B站主合集《真·零基础英语》（BV11tBLYWEch）</a>
         {" · "}
-        <a className="underline" href={BILI_RENREN} target="_blank" rel="noreferrer">认人法视频《记单词就是“认人”》（BV1erJizfEbv）</a>
+        <a className="ext-link" href={BILI_RENREN} target="_blank" rel="noreferrer">认人法视频《记单词就是“认人”》（BV1erJizfEbv）</a>
       </p>
     </section>
   );
@@ -41,9 +41,9 @@ export function CreditLine() {
   return (
     <span>
       {CREDIT_LINE} ·{" "}
-      <Link href={BILI_MAIN} className="underline" target="_blank" rel="noreferrer">主合集 BV11tBLYWEch</Link>
+      <Link href={BILI_MAIN} className="ext-link" target="_blank" rel="noreferrer">主合集 BV11tBLYWEch</Link>
       {" · "}
-      <Link href={BILI_RENREN} className="underline" target="_blank" rel="noreferrer">认人法 BV1erJizfEbv</Link>
+      <Link href={BILI_RENREN} className="ext-link" target="_blank" rel="noreferrer">认人法 BV1erJizfEbv</Link>
     </span>
   );
 }

@@ -143,15 +143,15 @@ export default function ReviewPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">复习·错题</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">复习·错题</h1>
+      <p className="lede mt-2">
         第九篇 · 复习与测评：学过的，要按遗忘曲线再遇见。记忆不是仓库，是关系——而关系靠在对的时机重逢来维持。艾宾浩斯遗忘曲线说：学完后第 1、2、4、7、15、30 天各复习一次，记忆留存会一级级焊牢。本篇把单词卡、长难句、语法点、写作必用词全部排进同一套曲线；做错的题进错题本，按错因归类，连续答对两次才放行；再配定级测试和学习统计，让你随时知道自己在哪、错在哪一类。
       </p>
       <div className="mt-3">
         <SourceCredit compact />
       </div>
       <div className="rounded border bg-white p-4 mt-4">
-        <h2 className="font-bold">复习间隔</h2>
+        <h2 className="text-xl font-bold">复习间隔</h2>
         <p className="mt-2 text-sm">{REVIEW_INTERVALS.map((d) => `第 ${d} 天`).join(" → ")}</p>
       </div>
       {!isSupabaseConfigured && (
@@ -167,7 +167,7 @@ export default function ReviewPage() {
 
       <div className="rounded border bg-white p-4 mt-4">
         <div className="flex items-center gap-3 flex-wrap">
-          <h2 className="font-bold">今日到期（{user ? `${due.length} 项` : "登录后查看"}）</h2>
+          <h2 className="text-xl font-bold">今日到期（{user ? `${due.length} 项` : "登录后查看"}）</h2>
           {user ? (
             <button onClick={seedCatalog} disabled={busy} className="rounded border px-3 py-1 text-sm bg-white disabled:opacity-50">
               {busy ? "加入中…" : "加入今日复习目录（75 项）"}
@@ -176,7 +176,7 @@ export default function ReviewPage() {
             <a href="/login" className="rounded border px-3 py-1 text-sm bg-white underline">登录后加入今日复习目录（75 项）→</a>
           )}
         </div>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="aux mt-1">
           从 review_items 拉取 due_at ≤ 今天的项目。首次使用请点“加入今日复习目录”，把原空间 75 项复习目录（长难句 28 / 语法 16 / 写作 31）加入你的账号。
           {!isSupabaseConfigured && "（本地 Supabase 未配置，按钮上线后可用。）"}
         </p>
@@ -211,7 +211,7 @@ export default function ReviewPage() {
           </div>
 
           <div className="rounded border bg-white p-4 mt-4">
-            <h2 className="font-bold">错题本（{mistakes.length} 条）</h2>
+            <h2 className="text-xl font-bold">错题本（{mistakes.length} 条）</h2>
             <div className="mt-3 space-y-2">
               <div className="flex flex-wrap gap-2 text-sm items-center">
                 <select value={mSource} onChange={(e) => setMSource(e.target.value)} className="rounded border px-2 py-1.5">

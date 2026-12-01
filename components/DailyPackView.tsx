@@ -32,7 +32,7 @@ export default function DailyPackView({ pack }: { pack: any }) {
         {pack.day ? ` · 第 ${pack.day} 天` : ""}
         {pack.date ? `（${pack.date}）` : ""} · {pack.theme}
       </h2>
-      <p className="text-sm text-gray-500 mt-1">
+      <p className="aux mt-1">
         {pack.levelDesc ?? ""} {pack.lengthNote ?? ""} · 每组 {(pack.targetWords ?? []).length} 个目标词
       </p>
       <div className="mt-3 space-y-5">
@@ -40,7 +40,7 @@ export default function DailyPackView({ pack }: { pack: any }) {
           <section key={ps.index ?? pi}>
             <h3 className="font-bold">
               第 {ps.index ?? pi + 1} 篇 · {ps.title}
-              <span className="font-normal text-sm text-gray-500"> — {ps.ladder} · {ps.gist}</span>
+              <span className="font-normal aux"> — {ps.ladder} · {ps.gist}</span>
             </h3>
             <div className="mt-2">
               <PlainReader

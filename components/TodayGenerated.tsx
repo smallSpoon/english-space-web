@@ -17,7 +17,7 @@ type TodayItem = { kind: string; level: string | null; title: string; payload: a
 function GeneratedRamp({ p }: { p: any }) {
   return (
     <article className="rounded border bg-white p-4">
-      <h3 className="font-bold text-lg">{p.title} <span className="font-normal text-sm text-gray-500">{p.titleZh} · {p.levelLabel}</span></h3>
+      <h3 className="font-bold text-lg">{p.title} <span className="font-normal aux">{p.titleZh} · {p.levelLabel}</span></h3>
       <p className="text-sm text-gray-600 mt-1">{p.intro}</p>
       <div className="mt-2">
         <ArticleReader
@@ -134,11 +134,11 @@ export default function TodayGenerated() {
   }, []);
 
   if (state.status === "loading") {
-    return <p className="mt-2 text-sm text-gray-500">今日生成加载中…</p>;
+    return <p className="mt-2 aux">今日生成加载中…</p>;
   }
   if (state.status === "empty" || !state.items?.length) {
     return (
-      <p className="mt-2 text-sm text-gray-500">
+      <p className="mt-2 aux">
         今日生成尚未发布{state.note ? `（${state.note}）` : ""}先看下面的静态存档；新一期发布后会在这里出现。
       </p>
     );

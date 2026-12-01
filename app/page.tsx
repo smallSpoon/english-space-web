@@ -34,7 +34,7 @@ export default function Home() {
       </div>
 
       <section className="rounded border bg-white p-4 mt-4">
-        <h2 className="font-bold">学习闭环 · 每天怎么用这个空间</h2>
+        <h2 className="text-xl font-bold">学习闭环 · 每天怎么用这个空间</h2>
         <ol className="mt-2 list-decimal pl-5 space-y-1 text-sm leading-relaxed text-gray-700">
           <li>早上：看<Link href="/daily" className="underline">今日更新</Link>（每日三篇 / 长难句 / 写作打卡 / 分级阅读各一篇，07:30 定时生成）。</li>
           <li>按<Link href="/map" className="underline">框架地图</Link>走：从当前层开始，每课先追问、再讲逻辑、最后费曼输出。</li>
@@ -61,7 +61,7 @@ export default function Home() {
         每日 07:30 定时生成管线已写、尚未上线实测（仅 2026-12-01 一期真实生成内容）。
         Supabase {isSupabaseConfigured ? "已配置" : "未配置（本地构建回落）"}；登录见 <Link href="/login" className="underline">/login</Link>。
       </p>
-      <p className="mt-2 text-sm text-gray-500">
+      <p className="mt-2 aux">
         每日定时生成：库里仅有 2026-12-01 一期（分级阅读、每日三篇 C2、长难句、写作 A2 各 1 条），12-02 至 12-07 的请求在原空间会回落返回 12-01 的同一期内容，本站不把回落内容当成当日内容展示。
       </p>
       <div className="grid sm:grid-cols-2 gap-4 mt-6">
@@ -72,7 +72,7 @@ export default function Home() {
           </Link>
         ))}
       </div>
-      <p className="mt-6 text-sm text-gray-500">
+      <p className="mt-6 aux">
         搬运核对：见项目根目录 <span className="en">MIGRATION-CHECKLIST.md</span>（原空间 11 个标签页 + 今日生成 + 定级测试逐项打勾，缺项如实列出）。
         样式与配色保持原空间原样（浅金色重点词不加粗、点亮红色、干净正文、隐形按钮），只做了手机/电脑响应式适配。
       </p>

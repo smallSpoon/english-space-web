@@ -19,8 +19,8 @@ const TAB_ROUTES: Record<string, string> = {
 export default function MapPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold">框架地图</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">框架地图</h1>
+      <p className="lede mt-2">
         英语这门学科，整张图长这样。本质先行：英语是用有限规则组合无限句子的系统——声音是地面，单词是零件，一词一谓是骨架，时态/从句/非谓语是骨架的生长方式，阅读写作听说是在骨架上用，CEFR 是量整栋楼高度的尺。从第 0 层开始往上点，不假设你会任何东西。
       </p>
       <div className="mt-3">
@@ -32,7 +32,7 @@ export default function MapPage() {
           const nodes = MAP_NODES.filter((n: any) => n.layer === layer.name);
           return (
             <section key={layer.name}>
-              <h2 className="text-lg font-bold">{layer.name} · {layer.cefr}</h2>
+              <h2 className="text-xl font-bold">{layer.name} · {layer.cefr}</h2>
               <p className="text-sm text-gray-600 mt-1">{layer.hint}</p>
               <div className="mt-3 space-y-4">
                 {nodes.map((n: any) => {

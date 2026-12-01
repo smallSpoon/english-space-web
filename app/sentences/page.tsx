@@ -37,8 +37,8 @@ function LongItem({ s }: { s: any }) {
 export default function SentencesPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold">长难句</h1>
-      <p className="mt-2 text-gray-700">
+      <h1 className="text-3xl font-bold">长难句</h1>
+      <p className="lede mt-2">
         每日 3 句长难句，三句共用一个目标词。先自己拆，再点开对照：语法分析（一词一谓主干 + 修饰/从句/非谓语）与翻译默认隐藏。
         全量 21 句（7 天 × 3 句）。点句末小点可选中整句（浅色块）；选中句的主谓宾分色由原空间的一词一谓规则识别（analyzePlainSentence）实时算出，找不到主干时只加浅色块、不硬凑。
       </p>

@@ -55,12 +55,12 @@ export default function LoginPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">登录 / 注册</h1>
+      <h1 className="text-3xl font-bold">登录 / 注册</h1>
       <p className="mt-2 text-sm text-gray-700">
         用邮箱 + 密码登录后，单词进度、复习、错题、笔记与费曼输出才会真正保存到 Supabase（你的账号下）。
         Supabase 状态：{isSupabaseConfigured ? "已配置" : "未配置（本地）"}。
       </p>
-      <p className="mt-1 text-sm text-gray-500">
+      <p className="lede mt-1 text-[15px]">
         注意：Email 登录需在 Supabase Dashboard → Authentication → Providers 确认 Email 已启用；如未启用请手动开启，否则登录会失败。本站无法访问 Dashboard，未核实 Email 是否已启用。
       </p>
 
@@ -69,7 +69,7 @@ export default function LoginPage() {
       ) : user ? (
         <div className="rounded border bg-white p-4 mt-4">
           <p className="text-sm">已登录：{user.email}</p>
-          <p className="text-sm text-gray-500 mt-1">用户 ID：{user.id}</p>
+          <p className="aux mt-1">用户 ID：{user.id}</p>
           <button onClick={signOut} className="mt-3 rounded bg-black text-white px-4 py-2 text-sm">
             退出登录
           </button>

@@ -193,7 +193,7 @@ export default function PronunciationPage() {
       {/* 先讲本质放在页面最前面：大标题已删，打开页面先看到本质，
           再进三条入口。内容一字不改，直接展示，不折叠、不藏在辅助资料里。 */}
       <div className="rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
-        <p className="text-xs font-black tracking-[0.18em] text-[var(--gold)]">先讲本质 · 底层逻辑</p>
+        <p className="text-xs font-black tracking-[0.18em] text-[var(--gold)]">发音篇：先讲本质，底层逻辑</p>
 
           <p className="text-sm leading-relaxed">
             发音篇的本质：语言先是声音，后是文字。发音连着两头：往下连单词篇——认人先听清名字，声音认错词就认错；往上连听说——句子在声音里也有主干，就是重读词，和一词一谓在文字里找谓语是同一种抓骨架的本事。先从下面的系统模块从 0 到 1 建好声音系统（音标线 + 拼读线），再走后面的重音与句子层路线图。

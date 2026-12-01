@@ -221,14 +221,14 @@ export default function PronunciationPage() {
               aria-pressed={view === "ipa"}
               className={`flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "ipa" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
             >
-              音标线 · 48 音
+              国际音标
             </button>
             <button
               onClick={() => switchView("phonics")}
               aria-pressed={view === "phonics"}
               className={`flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "phonics" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
             >
-              拼读线 · 7 个阶段
+              自然拼读
             </button>
             <button
               onClick={() => switchView("aux")}

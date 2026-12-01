@@ -122,6 +122,25 @@ export default function CaseStudiesPage() {
         </section>
       </article>
       <article className="rounded border bg-white p-5 mt-6">
+        <h2 className="text-lg font-bold">复盘：从个人出发，到目标建构框架，再填充血肉</h2>
+        <section className="mt-3">
+          <h3 className="font-bold">一、出发点：从个人思维、学习习惯和弱点出发</h3>
+          <p className="text-sm text-gray-700 mt-1">这个项目不是从技术出发，不是从展示出发，是从我自己的思维、学习习惯和弱点出发的。<span className="font-bold">注意力不集中</span>，所以阅读材料里重点词和谓语要有可见标记，让注意力有落点——重点词不加粗、正常字重、浅金色，点亮变红；但也不能全是无差别单词，点开词卡密密麻麻会引起畏难情绪。<span className="font-bold">学习要从底层逻辑和本质出发，知识要显式连通，不是碎片化浏览</span>，所以要有框架地图、苏格拉底追问加费曼输出、长难句主谓宾色块——每一处都在回答“它和前面什么连上了”。<span className="font-bold">发音要从 0 到 1 系统学</span>，所以要有 48 个国际音标加口腔图、自然拼读两条线，而不是零散的发音技巧。每一个功能背后，都先有一个“我这个人是怎么学的、哪里会卡住”。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">二、清晰的目标建构了整个框架</h3>
+          <p className="text-sm text-gray-700 mt-1">目标不是模糊的“学英语”，是清晰的：<span className="font-bold">随时可以配套学习、系统性的学习工具，不是展示站</span>；从零基础到进阶、从底层逻辑到应用输出；按浪叶轩一词一谓加认人法体系，配框架地图、每日三篇、长难句、写作打卡、发音两条线、复习错题。这个清晰的目标决定了整个框架长什么样，每个模块为什么在那里：框架地图是总纲，一词一谓是语法骨架，认人法是单词方法，每日三篇、长难句、写作打卡是每天的练习，发音两条线是从 0 到 1 的声音系统，复习错题是闭环。目标一变，框架就得变；目标清楚，框架才立得住。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">三、框架搭好后，再一层一层填充血肉</h3>
+          <p className="text-sm text-gray-700 mt-1">框架是骨架，血肉是具体内容，没有血肉，框架就是空的。血肉是按目标一层一层填进去的，不是堆上去的：42 组每日三篇、21 句长难句、7 篇写作打卡、58 个雅思词、7 篇分级阅读、6 篇听说、48 个音标加口腔图、92 张自然拼读卡、3 篇 AO3 兴趣阅读、复习错题 75 项。每一块血肉都挂在框架的某一层上：每日三篇挂在“每天练”上，长难句挂在“一词一谓”上，分级阅读挂在“坡道”上，复习错题挂在“闭环”上。数得出来，才算填进去了；数不出来，就是空架子。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">四、对视觉和阅读的要求</h3>
+          <p className="text-sm text-gray-700 mt-1">正文干净、符合文字阅读习惯；重点词不加粗、正常字重、浅金色，点亮变红；日期括号变小变灰，主题英文变红；每日三篇难易度说明是 11px 加粗红色小字。全站删掉“点这里、点卡片”类点击说明，靠视觉让人一看就知道能点；发音篇大标题后接“发音的三个层次”那一行，大标题才不突兀。阅读材料中重点词和谓语要有可见标记，让注意力有落点，但不能全是无差别单词——点开词卡密密麻麻会引起畏难情绪。视觉要求就一条：干净、有层级、注意力有落点，不给学习增加负担。</p>
+        </section>
+      </article>
+      <article className="rounded border bg-white p-5 mt-6">
         <h2 className="text-lg font-bold">复盘：面对困难时，我是怎么做事的</h2>
         <section className="mt-3">
           <h3 className="font-bold">一、定位问题：说得准，才修得准</h3>

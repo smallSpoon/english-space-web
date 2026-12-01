@@ -50,7 +50,7 @@ function diphthongEndPreset(id: string): string | null {
   return null;
 }
 
-export default function MouthDiagram({ sound, presets }: { sound: any; presets: Record<string, any> }) {
+export default function MouthDiagram({ sound, presets, autoPlay = false }: { sound: any; presets: Record<string, any>; autoPlay?: boolean }) {
   const target = presets[sound.preset] ?? presets.neutral;
   const neutral = presets.neutral;
   const endKey = sound.kind === "双元音" ? diphthongEndPreset(sound.id) : null;
@@ -58,49 +58,103 @@ export default function MouthDiagram({ sound, presets }: { sound: any; presets: 
 
   const [step, setStep] = useState(0); // 0 准备 / 1 发声 / 2 收尾
   const [slide, setSlide] = useState(0); // diphthong slide progress during 发声
+  const [blend, setBlend] = useState(0); // 0..1 舌头/嘴唇从中立位摆到目标位的进度
+  const [relax, setRelax] = useState(0); // 0..1 收尾时舌头从目标位放松回落的进度
+  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [rot, setRot] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [speakNote, setSpeakNote] = useState("");
   const timers = useRef<number[]>([]);
+  const intervals = useRef<number[]>([]);
 
-  useEffect(() => () => { timers.current.forEach((t) => window.clearTimeout(t)); }, []);
+  // 发声阶段的停留时长按该音自己的气流类型定（不是所有音一个数）：
+  // 塞音爆破短、擦音/鼻音/元音长、双元音最长（要滑完）。
+  const holdMs = endPreset ? 1200 : sound.airflow === "burst" ? 600 : sound.airflow === "approx" ? 700 : sound.airflow === "nasal" ? 900 : sound.airflow === "friction" ? 900 : 1000;
+  const prepMs = sound.airflow === "burst" ? 150 : 300; // 塞音准备短，贴合爆破时机
 
-  const relaxed = {
-    tip: [target.tip[0], target.tip[1] + 6] as Pt,
-    blade: [target.blade[0], target.blade[1] + 8] as Pt,
-    dorsum: [target.dorsum[0], target.dorsum[1] + 10] as Pt,
+  const clearAll = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    intervals.current.forEach((t) => window.clearInterval(t));
+    timers.current = [];
+    intervals.current = [];
+  };
+  useEffect(() => () => { clearAll(); }, []);
+
+  // 在 duration 内把一个 0..1 的进度从 from 播到 to，每 50ms 一帧。
+  const animate = (setter: (v: number) => void, from: number, to: number, duration: number) => {
+    const start = Date.now();
+    const id = window.setInterval(() => {
+      const p = Math.min(1, (Date.now() - start) / duration);
+      setter(from + (to - from) * p);
+      if (p >= 1) window.clearInterval(id);
+    }, 50);
+    intervals.current.push(id);
   };
 
-  let pose = neutral;
-  if (step === 1) {
-    pose = endPreset ? lerpPreset(target, endPreset, slide) : target;
-  } else if (step === 2) {
-    pose = relaxed;
-  }
+  // 完整时间线：准备 → 发声（舌头摆到位，气流/声带跟上）→ 收尾。
+  // 读音由点卡片的手势里已经触发（父组件 openSound 先读该音标本身），
+  // 这里只播动画，不再重复发音——动画与那一声读音同步开始。
+  const runTimeline = (fromStep = 0) => {
+    clearAll();
+    setPaused(false);
+    setPlaying(true);
+    if (fromStep === 0) {
+      setStep(0); setBlend(0); setRelax(0); setSlide(0);
+      timers.current.push(window.setTimeout(() => {
+        setStep(1);
+        animate(setBlend, 0, 1, sound.airflow === "burst" ? 200 : 400);
+        if (endPreset) animate(setSlide, 0, 1, holdMs);
+        timers.current.push(window.setTimeout(() => {
+          setStep(2); setSlide(0);
+          animate(setRelax, 0, 1, 400);
+          timers.current.push(window.setTimeout(() => setPlaying(false), 450));
+        }, 400 + holdMs));
+      }, prepMs));
+    } else if (fromStep === 1) {
+      // 从发声阶段继续：补播剩余停留，再进收尾。
+      timers.current.push(window.setTimeout(() => {
+        setStep(2); setSlide(0);
+        animate(setRelax, 0, 1, 400);
+        timers.current.push(window.setTimeout(() => setPlaying(false), 450));
+      }, 600));
+    } else {
+      setPlaying(false);
+    }
+  };
 
-  const jawDrop = (sound.lipOpen ?? 1) * 5;
-  const lipRound = sound.lipRound ?? 1;
+  // 打开弹层就自动开始，不用再点播放；换一个音标（sound.id 变）重新播。
+  // 父组件用 key={sound.id} 挂载，换音 = 重新挂载，同样自动播。
+  useEffect(() => {
+    if (autoPlay) runTimeline(0);
+    return () => { clearAll(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sound.id, autoPlay]);
 
-  const playAnimation = () => {
-    timers.current.forEach((t) => window.clearTimeout(t));
-    timers.current = [];
-    setStep(0);
+  const pause = () => { clearAll(); setPaused(true); setPlaying(false); };
+  const resume = () => {
+    setPaused(false);
+    if (step === 2) { setPlaying(false); return; } // 已播完，继续 = 停在收尾
+    setPlaying(true);
+    runTimeline(step);
+  };
+
+  // “再播一次”：是用户手势，先读该音标本身，再从头播动画，两者同步开始。
+  const replay = () => {
+    const r = speakPhoneme(sound.id);
+    setSpeakNote(r.note);
+    runTimeline(0);
+  };
+
+  // 手动点步骤：暂停自动播放，跳到该步的定格姿态。
+  const jumpToStep = (i: number) => {
+    clearAll();
+    setPaused(true);
+    setPlaying(false);
+    setStep(i);
+    setBlend(i === 1 ? 1 : 0);
+    setRelax(i === 2 ? 1 : 0);
     setSlide(0);
-    timers.current.push(window.setTimeout(() => {
-      setStep(1);
-      const r = speakPhoneme(sound.id);
-      setSpeakNote(r.note);
-      if (endPreset) {
-        const start = Date.now();
-        const tick = () => {
-          const p = Math.min(1, (Date.now() - start) / 900);
-          setSlide(p);
-          if (p < 1) timers.current.push(window.setTimeout(tick, 50));
-        };
-        tick();
-      }
-    }, 700));
-    timers.current.push(window.setTimeout(() => { setStep(2); setSlide(0); }, endPreset ? 2200 : 1600));
   };
 
   const onSpeak = () => {
@@ -108,16 +162,50 @@ export default function MouthDiagram({ sound, presets }: { sound: any; presets: 
     setSpeakNote(r.note);
   };
 
+  const relaxed = {
+    tip: [target.tip[0], target.tip[1] + 6] as Pt,
+    blade: [target.blade[0], target.blade[1] + 8] as Pt,
+    dorsum: [target.dorsum[0], target.dorsum[1] + 10] as Pt,
+  };
+
+  // 每一步的舌头姿态：准备=中立位；发声=中立→目标插值（双元音再滑向终点）；
+  // 收尾=目标→放松插值。舌位坐标全部来自该音自己的 preset。
+  let pose = neutral;
+  if (step === 1) {
+    const arrived = lerpPreset(neutral, target, blend);
+    pose = endPreset ? lerpPreset(arrived, endPreset, slide) : arrived;
+  } else if (step === 2) {
+    pose = lerpPreset(target, relaxed, relax);
+  }
+
+  // 嘴唇/下巴也跟着每一步实时变：准备时自然微张，摆到位后到该音的唇形，
+  // 收尾放松回落。唇形数值（lipRound/lipOpen）是该音自己的数据。
+  const jawTarget = (sound.lipOpen ?? 1) * 5;
+  const jawDrop = step === 0 ? 1.5 : step === 1 ? jawTarget * blend : jawTarget * (1 - relax * 0.7);
+  const lipRoundTarget = sound.lipRound ?? 1;
+  const lipRound = step === 0 ? 1 : step === 1 ? (blend < 0.5 ? 1 : lipRoundTarget) : (relax < 0.5 ? lipRoundTarget : 1);
+  // 软腭：静息时抬起；只有发声阶段按该音的数据来（鼻音才下垂走鼻腔）。
+  const velumDown = step === 1 && sound.velum === "down";
+  // 声带：只有发声阶段、且该音是浊音时才震动；准备/收尾不震动。
+  const voicingNow = step === 1 && sound.voicing;
+
   const stepLabel = ["准备：舌头回到中立位，摆好嘴型", "发声：舌头到达目标位置，气流通过", "收尾：舌头放松回落，准备下一个音"][step];
-  const velumDown = sound.velum === "down";
 
   return (
     <div>
       <p className="text-xs text-gray-500">
         代码画的交互式 SVG 口腔透视图（侧面剖面，脸朝左），不是真人照片/视频。舌位、唇形、软腭、声带、气流均为该音标的提取数据；“准备/收尾”姿态与双元音滑动终点为按音类给出的通用示意。
       </p>
+      <p className="mt-2 text-xs text-gray-500">
+        打开弹层自动播放：准备 → 发声 → 收尾，舌头、气流、软腭、声带、嘴唇跟着每一步实时变；动画与点卡片时读的那一声同步开始。{playing ? "播放中…" : paused ? "已暂停。" : step === 2 ? "播完了，可以再播一次。" : ""}
+      </p>
       <div className="flex flex-wrap gap-2 mt-2 text-xs items-center">
-        <button onClick={playAnimation} className="rounded-full border px-3 py-1 bg-white">▶ 播放步骤动画（准备→发声→收尾）</button>
+        <button onClick={replay} className="rounded-full border px-3 py-1 bg-white">↻ 再播一次（读音标 + 重播动画）</button>
+        {paused ? (
+          <button onClick={resume} className="rounded-full border px-3 py-1 bg-white">▶ 继续</button>
+        ) : (
+          <button onClick={pause} className="rounded-full border px-3 py-1 bg-white" disabled={!playing && step === 0}>⏸ 暂停</button>
+        )}
         <button onClick={onSpeak} className="rounded-full border px-3 py-1 bg-white">🔊 点图读 /{sound.id}/ 本身</button>
         <label className="flex items-center gap-1">
           旋转
@@ -135,7 +223,7 @@ export default function MouthDiagram({ sound, presets }: { sound: any; presets: 
         {["准备", "发声", "收尾"].map((s, i) => (
           <button
             key={s}
-            onClick={() => { setStep(i); if (i !== 1) setSlide(0); }}
+            onClick={() => jumpToStep(i)}
             className={`rounded-full border px-3 py-1 ${step === i ? "bg-black text-white" : "bg-white"}`}
           >
             {i + 1} · {s}
@@ -190,34 +278,35 @@ export default function MouthDiagram({ sound, presets }: { sound: any; presets: 
             <circle cx={pose.tip[0]} cy={pose.tip[1]} r="3" fill="#c9a227" />
             <text x={pose.tip[0] - 22} y={pose.tip[1] - 6} fontSize="8" fill="#8a6d00">舌尖</text>
             <text x={pose.dorsum[0] - 6} y={pose.dorsum[1] + 26} fontSize="8" fill="#8a6d00">舌根/舌面</text>
-            {/* articulation point */}
-            <circle cx={sound.point[0]} cy={sound.point[1]} r="4" fill="none" stroke="#dc2626" strokeWidth="2" />
-            <circle cx={sound.point[0]} cy={sound.point[1]} r="1.5" fill="#dc2626" />
+            {/* articulation point: only highlighted while sounding */}
+            <circle cx={sound.point[0]} cy={sound.point[1]} r={step === 1 ? 5 : 4} fill="none" stroke="#dc2626" strokeWidth="2" opacity={step === 1 ? 1 : 0.45} />
+            <circle cx={sound.point[0]} cy={sound.point[1]} r="1.5" fill="#dc2626" opacity={step === 1 ? 1 : 0.45} />
             <text x={sound.point[0] - 10} y={sound.point[1] - 10} fontSize="8" fill="#dc2626">发音点</text>
-            {/* airflow arrows */}
-            {sound.airflow === "nasal" && (
-              <path d="M176 140 C 172 110, 160 84, 168 52" fill="none" stroke="#059669" strokeWidth="2" strokeDasharray="5 3" markerEnd="url(#arrN)" />
+            {/* airflow arrows: only during 发声 (step 1), fading in as the
+                tongue arrives; nothing flows while preparing or finishing. */}
+            {step === 1 && sound.airflow === "nasal" && (
+              <path d="M176 140 C 172 110, 160 84, 168 52" fill="none" stroke="#059669" strokeWidth="2" strokeDasharray="5 3" markerEnd="url(#arrN)" opacity={0.4 + 0.6 * blend} />
             )}
-            {sound.airflow === "vowel" && (
-              <path d="M178 142 C 140 140, 90 132, 44 112" fill="none" stroke="#2563eb" strokeWidth="2" strokeDasharray="5 3" markerEnd="url(#arr)" />
+            {step === 1 && sound.airflow === "vowel" && (
+              <path d="M178 142 C 140 140, 90 132, 44 112" fill="none" stroke="#2563eb" strokeWidth="2" strokeDasharray="5 3" markerEnd="url(#arr)" opacity={0.4 + 0.6 * blend} />
             )}
-            {sound.airflow === "burst" && (
-              <path d={`M ${sound.point[0] + 26} ${sound.point[1] + 18} L ${sound.point[0] + 4} ${sound.point[1] + 2}`} stroke="#2563eb" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arr)" />
+            {step === 1 && sound.airflow === "burst" && (
+              <path d={`M ${sound.point[0] + 26} ${sound.point[1] + 18} L ${sound.point[0] + 4} ${sound.point[1] + 2}`} stroke="#2563eb" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arr)" opacity={0.4 + 0.6 * blend} />
             )}
-            {(sound.airflow === "friction" || sound.airflow === "approx") && (
-              <path d={`M ${sound.point[0] + 30} ${sound.point[1] + 6} q 6 -6, 12 0 q 6 6, 12 0`} fill="none" stroke="#2563eb" strokeWidth="2" markerEnd="url(#arr)" />
+            {step === 1 && (sound.airflow === "friction" || sound.airflow === "approx") && (
+              <path d={`M ${sound.point[0] + 30} ${sound.point[1] + 6} q 6 -6, 12 0 q 6 6, 12 0`} fill="none" stroke="#2563eb" strokeWidth="2" markerEnd="url(#arr)" opacity={0.4 + 0.6 * blend} />
             )}
-            <text x="118" y="172" fontSize="8" fill="#2563eb">气流：{sound.airflow}</text>
-            {/* vocal folds */}
+            <text x="118" y="172" fontSize="8" fill="#2563eb">气流：{sound.airflow}{step === 1 ? "（发声中）" : "（未发声）"}</text>
+            {/* vocal folds: vibrate only while sounding and only if voiced */}
             <g>
-              <line x1="172" y1="146" x2="186" y2="142" stroke={sound.voicing ? "#dc2626" : "#94a3b8"} strokeWidth="2" />
-              <line x1="172" y1="152" x2="186" y2="156" stroke={sound.voicing ? "#dc2626" : "#94a3b8"} strokeWidth="2" />
-              {sound.voicing && (
+              <line x1="172" y1="146" x2="186" y2="142" stroke={voicingNow ? "#dc2626" : "#94a3b8"} strokeWidth="2" />
+              <line x1="172" y1="152" x2="186" y2="156" stroke={voicingNow ? "#dc2626" : "#94a3b8"} strokeWidth="2" />
+              {voicingNow && (
                 <path d="M168 140 q 3 4, 0 8 q -3 4, 0 8" fill="none" stroke="#dc2626" strokeWidth="1.5" />
               )}
             </g>
-            <text x="150" y="168" fontSize="8" fill={sound.voicing ? "#dc2626" : "#64748b"}>
-              声带{sound.voicing ? "震动" : "不震动"}
+            <text x="150" y="168" fontSize="8" fill={voicingNow ? "#dc2626" : "#64748b"}>
+              声带{step === 1 ? (sound.voicing ? "震动" : "不震动") : "静息"}
             </text>
           </svg>
         </div>

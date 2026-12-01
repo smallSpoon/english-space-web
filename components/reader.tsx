@@ -6,7 +6,7 @@ import SpeakButton from "./SpeakButton";
 import AudioButton from "./AudioButton";
 import { analyzePlainSentence, hasRoleSegmentation, type PlainSeg } from "../lib/plain-segment";
 import { findOccurrences } from "../lib/occurrences";
-import { COMMON_GLOSS, WORD_FRIENDS, WORD_IPA } from "../lib/content";
+import { COMMON_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA } from "../lib/content";
 import { speakText } from "../lib/speak";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
@@ -112,10 +112,16 @@ export function splitByFocusWords(text: string, words: FocusWord[]) {
 
 /**
  * Word lookup — real extracted data only, never invented.
- * Priority: (1) this article's focus-word list, (2) the 6-word 认人档案
+ * IPA priority: (1) this article's focus-word phonetic field, (2) WORD_IPA
+ * (455 words' IPA), (3) the phonics stage-7 exception list (自然拼读阶段 7
+ * 例外词速认 — the, was, said, of, … — whose notes carry the word's own
+ * IPA, e.g. the → /ðə/), (4) a /…/ embedded in the word's own讲解句 f
+ * (e.g. giant's f starts "发音 /ˈdʒaɪənt/ …"). If none of these has an
+ * IPA, the card shows "音标待核对" — never an invented IPA.
+ * Meaning priority: (1) focus-word list, (2) the 6-word 认人档案
  * (WORD_FRIENDS, meaning + personal_hook), (3) COMMON_GLOSS (139 common
- * words) + WORD_IPA (455 words' IPA). Inflected forms are looked up by
- * stripping a suffix and checking the base form in the same tables.
+ * words). Inflected forms are looked up by stripping a suffix and
+ * checking the base form in the same tables.
  * A word with no entry still gets a card ("暂无释义") and is still spoken.
  */
 export type ResolvedWord = {
@@ -144,28 +150,68 @@ function lemmaCandidates(key: string): string[] {
   return [...new Set(out)];
 }
 
+/** IPA from a word's own讲解句, e.g. giant's f "发音 /ˈdʒaɪənt/ …". */
+function extractIpa(text?: string): string | undefined {
+  const m = String(text ?? "").match(/\/[^/\s][^/]*\//);
+  return m ? m[0] : undefined;
+}
+
+/**
+ * Word IPA from the phonics stage-7 exception list only (phG, 例外词速认).
+ * Only this stage's notes are whole-word IPA (the → "/ðə/ 最高频"); other
+ * stages' notes describe a letter combination (sh=/ʃ/), not the word, so
+ * they must not be used as a word's IPA.
+ */
+const PHONICS_EXCEPTION_IPA: Record<string, string> = (() => {
+  const m: Record<string, string> = {};
+  for (const st of (PHONICS_STAGES as any[]) ?? []) {
+    if (st?.id !== "phG") continue;
+    for (const it of st?.items ?? []) {
+      const w = String(it?.show ?? "").toLowerCase().trim();
+      const mm = String(it?.note ?? "").match(/^\/([^/]+)\//);
+      if (w && mm && !w.includes(" ")) m[w] = `/${mm[1]}/`;
+    }
+  }
+  return m;
+})();
+
+function lookupPhonetic(cands: string[], explicit?: string, f?: string): string | undefined {
+  if (explicit) return explicit;
+  for (const cand of cands) {
+    const ipa = (WORD_IPA as Record<string, any>)[cand]?.[0] as string | undefined;
+    if (ipa) return ipa;
+  }
+  for (const cand of cands) {
+    if (PHONICS_EXCEPTION_IPA[cand]) return PHONICS_EXCEPTION_IPA[cand];
+  }
+  return extractIpa(f);
+}
+
 export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedWord {
   const key = display.toLowerCase();
   const focus = focusWords.find((w) => w.w.toLowerCase() === key);
   if (focus) {
-    return { display, key, pos: focus.pos, zh: focus.zh, f: focus.f, phonetic: focus.phonetic, colloc: focus.colloc, isFocus: true, hasGloss: Boolean(focus.zh) };
+    // Focus words previously returned before WORD_IPA was ever consulted,
+    // so giant (no phonetic field, IPA only inside its f) had no IPA.
+    return { display, key, pos: focus.pos, zh: focus.zh, f: focus.f, phonetic: lookupPhonetic([key], focus.phonetic, focus.f), colloc: focus.colloc, isFocus: true, hasGloss: Boolean(focus.zh) };
   }
   const friend = (WORD_FRIENDS as any[]).find((w: any) => String(w.word ?? "").toLowerCase() === key);
   if (friend) {
-    return { display, key, zh: friend.meaning, f: friend.personal_hook || undefined, phonetic: friend.phonetic || undefined, isFocus: false, hasGloss: Boolean(friend.meaning) };
+    return { display, key, zh: friend.meaning, f: friend.personal_hook || undefined, phonetic: lookupPhonetic(lemmaCandidates(key), friend.phonetic, friend.personal_hook), isFocus: false, hasGloss: Boolean(friend.meaning) };
   }
   for (const cand of lemmaCandidates(key)) {
     const g = (COMMON_GLOSS as Record<string, any>)[cand];
     const ipa = (WORD_IPA as Record<string, any>)[cand]?.[0] as string | undefined;
-    if (g || ipa) {
+    const phIpa = PHONICS_EXCEPTION_IPA[cand];
+    if (g || ipa || phIpa) {
       return {
-        display, key: cand, pos: g?.pos, zh: g?.zh, phonetic: ipa,
+        display, key: cand, pos: g?.pos, zh: g?.zh, phonetic: ipa ?? phIpa,
         isFocus: false, hasGloss: Boolean(g?.zh),
         baseForm: cand !== key ? cand : undefined,
       };
     }
   }
-  return { display, key, isFocus: false, hasGloss: false };
+  return { display, key, phonetic: lookupPhonetic(lemmaCandidates(key)), isFocus: false, hasGloss: false };
 }
 
 /** Tokenise keeping punctuation/spaces; every English word becomes one token. */
@@ -272,7 +318,11 @@ export function WordCardSheet({ active, onClose }: { active: ResolvedWord | null
       <div className="mx-auto max-w-3xl rounded-xl border bg-white p-4 shadow-2xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-lg">{active.display}</span>
-          {active.phonetic && <span className="text-gray-500">{active.phonetic}</span>}
+          {active.phonetic ? (
+            <span className="text-gray-500">{active.phonetic}</span>
+          ) : (
+            <span className="text-gray-400">音标待核对</span>
+          )}
           {active.pos && <span className="text-gray-500">{active.pos}</span>}
           {active.baseForm && <span className="text-xs text-gray-400">（{active.display} 是 {active.baseForm} 的词形变化）</span>}
           <SpeakButton text={active.display} label="🔊 读音" />

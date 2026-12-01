@@ -55,6 +55,13 @@ export default function PronunciationPage() {
     setPhPlayNote(played);
   };
 
+  // 点详情里的例词：读的是例词本身（不是组合音），状态文字必须跟着
+  // 改——之前点例词 apple 后仍显示“正在读组合音 /æ/ 本身”。
+  const onExampleWord = (word: string) => {
+    speakText(word);
+    setPhPlayNote(String(word).includes(" ") ? `正在读整句：${word}` : `正在读例词 ${word}。`);
+  };
+
   const onSpeakSymbol = (id: string) => {
     const r = speakPhoneme(id);
     setSpeakNote(r.note);
@@ -99,7 +106,7 @@ export default function PronunciationPage() {
       </div>
       <p className="mt-3 text-gray-700">
         点一个音标就读一个音标，像日语五十音一样。分国际音标和自然拼读两条线。
-        点任意音标卡片，会弹出它的口腔图和相关单词：代码画的交互式 SVG 人体口腔 360 度透视图（可旋转/缩放、分步骤动画），标出舌头摆放位置、气流走向、舌头如何动起来、软腭与声带，附对错对比与最小对立对；不是传统张开嘴巴的示意图，也不是真人照片/视频。关掉弹层就回到干净的音标网格。
+        点任意音标卡片，会弹出它的口腔图和相关单词：代码画的交互式 SVG 人体口腔 360 度透视图（可旋转/缩放、分步骤动画），标出舌头摆放位置、气流走向、舌头如何动起来、软腭与声带，附对错对比与最小对立对；不是传统张开嘴巴的示意图，也不是真人照片/视频。弹层打开就自动播放准备 → 发声 → 收尾的动画（与点卡片时读的那一声同步），可以暂停/继续，也可以再播一次；关掉弹层动画停止，回到干净的音标网格。
       </p>
       <p className="mt-2 text-sm rounded border bg-white px-3 py-2">
         内置录音待迁移（原空间音频文件数待核对：提取报告称 9,680 个，与此前记忆 1,936 个不一致，未搬运）。
@@ -226,7 +233,7 @@ export default function PronunciationPage() {
                     <p className="mt-2"><span className="text-gray-500">组合说明：</span>{sel.note}</p>
                     <div className="mt-2 flex gap-3 items-center flex-wrap">
                       <span className="text-gray-500">例词：</span>
-                      <button onClick={() => speakText(sel.speak)} className="hover:bg-[#f7e9b8] rounded-sm px-1 font-bold" title={`听 ${sel.speak} 的读音`}>{sel.speak} 🔊</button>
+                      <button onClick={() => onExampleWord(sel.speak)} className="hover:bg-[#f7e9b8] rounded-sm px-1 font-bold" title={`听 ${sel.speak} 的读音`}>{sel.speak} 🔊</button>
                       {(WORD_IPA as Record<string, any>)[String(sel.speak ?? "").toLowerCase().split(" ")[0]]?.[0] && (
                         <span className="text-gray-600">{(WORD_IPA as Record<string, any>)[String(sel.speak ?? "").toLowerCase().split(" ")[0]][0]}</span>
                       )}
@@ -235,7 +242,7 @@ export default function PronunciationPage() {
                       ) : (
                         <span className="text-gray-500">暂无释义（只用已提取数据，不现编意思）</span>
                       )}
-                      <button onClick={() => speakText(sel.speak)} className="rounded-full border px-3 py-1 text-xs bg-white">🔊 再听一遍例词</button>
+                      <button onClick={() => onExampleWord(sel.speak)} className="rounded-full border px-3 py-1 text-xs bg-white">🔊 再听一遍例词</button>
                     </div>
                     <p className="mt-1 text-xs text-gray-400">点卡片读的是组合音本身；上面“例词”点一下就读这个词。{String(sel.speak ?? "").includes(" ") ? "这张卡片是整句，读的是整句。" : ""}</p>
                   </div>
@@ -307,7 +314,9 @@ export default function PronunciationPage() {
               <span className="self-center text-gray-400">点图本身同样读该音标，不是例词。</span>
             </div>
             <div className="mt-3 border-t pt-3">
-              <MouthDiagram sound={selectedSound} presets={TONGUE_PRESETS} />
+              {/* 打开弹层即自动播准备→发声→收尾（与点卡片时读的那一声同步）；
+                  换一个音标就重新挂载、重新自动播；关掉弹层即卸载、动画停止。 */}
+              <MouthDiagram key={selectedSound.id} sound={selectedSound} presets={TONGUE_PRESETS} autoPlay />
               <div className="mt-3 text-sm space-y-1">
                 <p><span className="text-gray-500">读错会怎样：</span>{selectedSound.wrong}</p>
                 <p><span className="text-gray-500">读对是这样：</span>{selectedSound.right}</p>

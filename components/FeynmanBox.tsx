@@ -145,7 +145,7 @@ return (
 <h2 className="font-bold">费曼输出 · {label}</h2>
 <p className="mt-1 text-sm text-gray-600">
 模板：①它到底在解决什么问题（一句大白话）→ ②打个比方或举个例子 → ③最容易搞错的地方 → ④它和前面哪一课连上了。
-先自己讲给零基础的人听，再对照。实际运用与参考学习答案填在下面，保存后默认折叠、点开才显示。
+先自己讲给零基础的人听，再对照。
 </p>
 {!user && (
 <p className="mt-2 text-sm text-gray-600">
@@ -181,7 +181,7 @@ value={reference}
 onValueChange={setReference}
 ariaLabel="参考学习答案"
 rows={2}
-placeholder="参考学习答案（可选）：自己讲完后用来对照的参考讲法，先写、保存后默认隐藏。"
+placeholder="参考学习答案（可选）：自己讲完后用来对照的参考讲法。"
 className="w-full rounded border px-3 py-2 text-sm"
 />
 <VoiceInput
@@ -222,7 +222,7 @@ className="h-4 w-4 accent-[#C8432B]"
 <div className="mt-4 space-y-2">
 <div className="rounded-lg border border-dashed">
 <details>
-<summary className="cursor-pointer px-3 py-2 text-left text-[13px] font-bold">🛠 实际运用（先自己讲完再点开）</summary>
+<summary className="cursor-pointer px-3 py-2 text-left text-[13px] font-bold">🛠 实际运用</summary>
 <ul className="list-disc space-y-1 px-5 pb-3 text-[13px] leading-relaxed text-gray-600">
 {(extra.apply?? []).map((a: string) => (
 <li key={a}>{a}</li>
@@ -232,7 +232,7 @@ className="h-4 w-4 accent-[#C8432B]"
 </div>
 <div className="rounded-lg border border-dashed border-[#9A7414]">
 <details>
-<summary className="cursor-pointer px-3 py-2 text-left text-[13px] font-bold text-[#9A7414]">📖 参考学习答案（对照找差距，默认隐藏）</summary>
+<summary className="cursor-pointer px-3 py-2 text-left text-[13px] font-bold text-[#9A7414]">📖 参考学习答案</summary>
 <p className="px-3 pb-3 text-[13px] leading-relaxed text-gray-600">{extra.reference}</p>
 </details>
 </div>
@@ -253,7 +253,7 @@ className="h-4 w-4 accent-[#C8432B]"
 {(s.application || s.reference) && (
 <details className="mt-2">
 <summary className="cursor-pointer text-gray-400">
-实际运用与参考学习答案（默认隐藏，点开对照）
+实际运用与参考学习答案
 </summary>
 {s.application && <p className="mt-2 whitespace-pre-wrap">实际运用：{s.application}</p>}
 {s.reference && <p className="mt-1 whitespace-pre-wrap">参考学习答案：{s.reference}</p>}

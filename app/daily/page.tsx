@@ -33,7 +33,7 @@ export default function DailyPage() {
         <SourceCredit compact />
       </div>
       <p className="mt-2 text-sm rounded border bg-white px-3 py-2">
-        每日 07:30 定时生成已接通（Vercel Cron → /api/cron/daily，见 README）：新一期（分级阅读 / 每日三篇 / 长难句 / 写作打卡各一篇）发布后出现在下方“今日生成”，点读为内置男声录音。原空间库里仅有 2026-12-01 一期真实生成内容（见本页底部），12-02 至 12-07 的请求会回落返回 12-01 的同一期内容，本站不把回落内容当成当日内容展示。
+        每日 07:30 定时生成：新一期出现在下方“今日生成”。原空间库里仅有 2026-12-01 一期真实生成内容（见本页底部）。
       </p>
 
       <section className="mt-6">

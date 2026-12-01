@@ -52,7 +52,7 @@ export default function DailyPackView({ pack }: { pack: any }) {
                 showSpeakAll
               />
             </div>
-            <HiddenDetails label="逐句翻译（点开）">
+            <HiddenDetails label="逐句翻译">
               <ol className="list-decimal pl-5 space-y-1">
                 {(ps.sentenceZh ?? []).map((z: string, i: number) => (
                   <li key={i}>{z}</li>
@@ -62,7 +62,7 @@ export default function DailyPackView({ pack }: { pack: any }) {
           </section>
         ))}
       </div>
-      <HiddenDetails label="同一词三种用法对照表（点开）">
+      <HiddenDetails label="同一词三种用法对照表">
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <thead>
@@ -100,7 +100,7 @@ export default function DailyPackView({ pack }: { pack: any }) {
         </div>
       </HiddenDetails>
       {(pack.imitate || pack.para || pack.apply || pack.ref) && (
-        <HiddenDetails label="仿写 / 写一段 / 运用 / 参考讲法（点开）">
+        <HiddenDetails label="仿写 / 写一段 / 运用 / 参考讲法">
           {pack.imitate && <p className="text-sm"><span className="text-gray-500">仿写：</span>{pack.imitate}</p>}
           {pack.para && <p className="text-sm mt-1"><span className="text-gray-500">写一段：</span>{pack.para}</p>}
           {pack.apply && <p className="text-sm mt-1"><span className="text-gray-500">运用：</span>{pack.apply}</p>}

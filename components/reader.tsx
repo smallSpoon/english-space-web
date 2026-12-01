@@ -397,7 +397,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
       >
         <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡 · 点空白处收起</span>
+          <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡</span>
           <button onClick={onClose} className="min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起单词卡">
             收起 ✕
           </button>
@@ -552,7 +552,7 @@ export function FocusWordPanel({
 }) {
   return (
     <div className="mt-3 rounded-lg bg-[var(--bg)] p-3">
-      <p className="text-sm">{title ?? "目标词 · 点词或点文中词，弹出词卡并定位到原文那句话（可存进单词认人档案）"}</p>
+      <p className="text-sm">{title ?? "目标词"}</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {words.map((w) => {
           const lit = active?.key === w.w.toLowerCase();
@@ -595,7 +595,6 @@ function SentenceDot({ selected, onToggle }: { selected: boolean; onToggle: () =
     <button
       onClick={onToggle}
       aria-label={selected ? "取消选中整句" : "选中整句"}
-      title={selected ? "取消选中整句" : "点小点选中整句"}
       className={`inline-block w-4 text-center align-baseline leading-none ${selected ? "font-black text-[var(--accent)] opacity-100" : "text-[var(--dim)] opacity-45"}`}
     >
       •
@@ -719,8 +718,8 @@ export function ArticleReader({
       )}
       {fullZh && (
         <details className="mt-3">
-          <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">
-            · · · 全文翻译 / 解析答案（先自己读完再点开）
+          <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4 hover:text-[var(--accent)]">
+            · · · 全文翻译 / 解析答案
           </summary>
           <div className="mt-2 rounded-lg bg-[var(--bg)] p-3">
             <p className="text-[11px] font-black tracking-wide text-[var(--gold)]">整篇翻译（大白话）</p>
@@ -730,7 +729,7 @@ export function ArticleReader({
       )}
       {quiz && quiz.length > 0 && (
         <details className="mt-2 text-sm">
-          <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">理解自测（点开）</summary>
+          <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4 hover:text-[var(--accent)]">理解自测</summary>
           <div className="mt-2 space-y-3">
             {quiz.map((q, i) => (
               <div key={i}>
@@ -863,7 +862,7 @@ export function PlainReader({
 export function HiddenDetails({ label, children }: { label: string; children: ReactNode }) {
   return (
     <details className="mt-2 text-sm">
-      <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">{label}</summary>
+      <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4 hover:text-[var(--accent)]">{label}</summary>
       <div className="mt-2">{children}</div>
     </details>
   );

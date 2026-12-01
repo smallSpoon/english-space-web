@@ -15,8 +15,7 @@ export default function WritingPage() {
         <SourceCredit compact />
       </div>
       <p className="mt-3 text-gray-700">
-        每日写作打卡：给出当天重复运用的单词并附音标读音，7 篇按 A1–C2 分层。写作五步支架 + 费曼输出，参考范文与全文翻译默认隐藏。
-        全量 7 篇打卡；7 篇范文按引号内句号亦算句界的切分法共 39 句（任务目标称 38 句，1 句为切分口径差，正文无缺失）。
+        每日写作打卡：7 篇，按 A1–C2 分层。范文共 39 句（1 句为切分口径差，正文无缺失）。
       </p>
       <div className="space-y-6 mt-4">
         {WRITING_CHECKINS.map((c: any) => (
@@ -34,14 +33,14 @@ export default function WritingPage() {
                 </span>
               ))}
             </div>
-            <HiddenDetails label="苏格拉底追问（点开）">
+            <HiddenDetails label="苏格拉底追问">
               <ul className="text-sm list-disc pl-5 space-y-1">
                 {(c.socratic ?? []).map((q: string, i: number) => (
                   <li key={i}>{q}</li>
                 ))}
               </ul>
             </HiddenDetails>
-            <HiddenDetails label="五步支架（点开）">
+            <HiddenDetails label="五步支架">
               <ol className="text-sm list-decimal pl-5 space-y-1">
                 {(c.steps ?? []).map((s: string, i: number) => (
                   <li key={i}>{s}</li>
@@ -56,10 +55,10 @@ export default function WritingPage() {
                 showSpeakAll
               />
             </div>
-            <HiddenDetails label="范文全文翻译（点开）">
+            <HiddenDetails label="范文全文翻译">
               <p className="text-sm leading-7">{c.sampleZh}</p>
             </HiddenDetails>
-            <HiddenDetails label="批改要点（点开）">
+            <HiddenDetails label="批改要点">
               <ul className="text-sm list-disc pl-5 space-y-1">
                 {(c.points ?? []).map((p: string, i: number) => (
                   <li key={i}>{p}</li>
@@ -70,9 +69,6 @@ export default function WritingPage() {
         ))}
       </div>
       <FeynmanBox refKey="writing" label="写作篇" />
-      <p className="mt-4 aux">
-        整句读音当前为浏览器语音（自然男声内置录音待迁移）；超过一句话的文本已有“全文朗读”按钮。
-      </p>
     </div>
   );
 }

@@ -177,7 +177,7 @@ export default function ReviewPage() {
           )}
         </div>
         <p className="aux mt-1">
-          从 review_items 拉取 due_at ≤ 今天的项目。首次使用请点“加入今日复习目录”，把原空间 75 项复习目录（长难句 28 / 语法 16 / 写作 31）加入你的账号。
+          原空间 75 项复习目录（长难句 28 / 语法 16 / 写作 31）。
           {!isSupabaseConfigured && "（本地 Supabase 未配置，按钮上线后可用。）"}
         </p>
       </div>

@@ -31,7 +31,7 @@ export default function GrammarPage() {
       <div className="mt-4 rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
         <p className="text-xs font-bold tracking-widest text-[#9A7414]">先讲本质 · 底层逻辑</p>
         <p className="mt-1 text-sm leading-relaxed">
-          语法篇的本质：先有骨架，再有规则。不要把语法当规则清单。语法的本质是回答一个问题：一句话的承重结构是什么？答案是一词一谓——每个小句只有一个谓语撑起时间、否定和提问。下面每一课都先用苏格拉底追问让你自己猜，再讲底层逻辑，最后一课的费曼输出里要说清它和前面什么连上了。点开任意一课开始。
+          语法篇的本质：先有骨架，再有规则。不要把语法当规则清单。语法的本质是回答一个问题：一句话的承重结构是什么？答案是一词一谓——每个小句只有一个谓语撑起时间、否定和提问。下面每一课都先用苏格拉底追问让你自己猜，再讲底层逻辑，最后一课的费曼输出里要说清它和前面什么连上了。
         </p>
       </div>
 
@@ -60,7 +60,7 @@ export default function GrammarPage() {
       </div>
 
       <h2 className="text-xl font-bold mt-8">谓语自测 · 4 题找谓语</h2>
-      <p className="mt-1 text-sm text-gray-600">每句只有一个谓语（组）。先自己找，再点选项看解析。</p>
+      <p className="mt-1 text-sm text-gray-600">每句只有一个谓语（组）。</p>
       <div className="mt-3">
         <PredicateQuiz />
       </div>
@@ -71,13 +71,13 @@ export default function GrammarPage() {
       </div>
 
       <h2 className="text-xl font-bold mt-8">语法点 · 16 项（与复习目录同源）</h2>
-      <p className="mt-1 text-sm text-gray-600">每一项都是一道先自测、再看底层逻辑答案的复习题，也在复习·错题页按艾宾浩斯排期。</p>
+      <p className="mt-1 text-sm text-gray-600">也在复习·错题页按艾宾浩斯排期。</p>
       <div className="mt-3 space-y-3">
         {grammarPoints.map((g: any) => (
           <article key={g.key} className="rounded border bg-white p-4">
             <h3 className="font-bold">{g.title}</h3>
             <p className="mt-1 text-sm text-gray-700">先自测：{g.prompt}</p>
-            <HiddenDetails label="底层逻辑答案（点开）">
+            <HiddenDetails label="底层逻辑答案">
               <p className="text-sm whitespace-pre-wrap">{g.answer}</p>
             </HiddenDetails>
           </article>
@@ -86,7 +86,7 @@ export default function GrammarPage() {
 
       <h2 className="text-xl font-bold mt-8">每日长难句 · 21 句全量</h2>
       <p className="lede mt-2">
-        一句话先找一词一谓，再挂修饰。每日长难句：每天 3 句，三句共用一个目标词，语法分析与翻译默认隐藏、点开对照。
+        一句话先找一词一谓，再挂修饰。每日长难句：每天 3 句，三句共用一个目标词，语法分析与翻译默认隐藏。
         全量 21 句（7 天 × 3 句），与 <Link href="/sentences" className="underline">长难句页</Link> 同源。
       </p>
       <div className="mt-4 space-y-6">
@@ -104,7 +104,7 @@ export default function GrammarPage() {
                   <div className="flex gap-2 mt-2">
                     <AudioButton text={s.text} label="🔊 点读整句" />
                   </div>
-                  <HiddenDetails label="先自己拆，再点开对照：翻译 / 主干 / 拆解 / 追问">
+                  <HiddenDetails label="翻译 / 主干 / 拆解 / 追问">
                     <p className="text-sm">翻译：{s.translation}</p>
                     <p className="text-sm mt-1">主干：{s.grammar?.backbone}</p>
                     <ul className="text-sm mt-1 list-disc pl-5 space-y-1">

@@ -17,7 +17,7 @@ function LongItem({ s }: { s: any }) {
         <AudioButton text={s.text} label="🔊 点读整句" />
         <AudioButton text={s.text} label="🐢 慢速跟读" rate={0.55} />
       </div>
-      <HiddenDetails label="先自己拆，再点开对照：翻译 / 主干 / 拆解 / 追问">
+      <HiddenDetails label="翻译 / 主干 / 拆解 / 追问">
         <p className="text-sm">翻译：{s.translation}</p>
         <p className="text-sm mt-1">主干：{s.grammar?.backbone}</p>
         {analysisParts.length > 0 && (
@@ -40,8 +40,8 @@ export default function SentencesPage() {
     <div>
       <h1 className="text-3xl font-bold">长难句</h1>
       <p className="lede mt-2">
-        每日 3 句长难句，三句共用一个目标词。先自己拆，再点开对照：语法分析（一词一谓主干 + 修饰/从句/非谓语）与翻译默认隐藏。
-        全量 21 句（7 天 × 3 句）。点句末小点可选中整句（浅色块）；选中句的主谓宾分色由原空间的一词一谓规则识别（analyzePlainSentence）实时算出，找不到主干时只加浅色块、不硬凑。
+        每日 3 句长难句，三句共用一个目标词。语法分析（一词一谓主干 + 修饰/从句/非谓语）与翻译默认隐藏。
+        全量 21 句（7 天 × 3 句）。
       </p>
       <div className="mt-3">
         <SourceCredit compact />

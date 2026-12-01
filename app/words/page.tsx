@@ -102,7 +102,7 @@ export default function WordsPage() {
       <div className="mt-4 rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
         <p className="text-xs font-bold tracking-widest text-[#9A7414]">先讲本质 · 底层逻辑</p>
         <p className="mt-1 text-sm leading-relaxed">
-          单词篇的本质：记忆是关系，不是仓库。它和前后都连着：往前连发音篇——认人先听清名字（发音）和看清长相（拼读）；往后连阅读——分级读物负责让词反复来遇见你（i+1）；再往后连写作和听说——自己造句用出来才算真交往。先答下方的追问，再看五步法。
+          单词篇的本质：记忆是关系，不是仓库。它和前后都连着：往前连发音篇——认人先听清名字（发音）和看清长相（拼读）；往后连阅读——分级读物负责让词反复来遇见你（i+1）；再往后连写作和听说——自己造句用出来才算真交往。
         </p>
       </div>
       <p className="mt-3 text-sm text-gray-700">个人特征 = 单词本身的特征：词形、发音、词根词缀、词性变化、常见搭配、易混词。不是学习者本人的特质。</p>
@@ -136,7 +136,7 @@ export default function WordsPage() {
           <SpeakButton text={w.word} label="🔊 发音" />
           <span className="aux">{w.uk} / {w.us} · {w.pos}</span>
         </div>
-        <p className="mt-2">{mode === "en-zh" ? (revealed ? w.zh : "先想想中文意思…") : mode === "zh-en" ? w.zh : mode === "listen" ? "先听发音猜词…" : (revealed ? w.zh : "点翻转看释义")}</p>
+        <p className="mt-2">{mode === "en-zh" ? (revealed ? w.zh : "先想想中文意思…") : mode === "zh-en" ? w.zh : mode === "listen" ? "先听发音猜词…" : (revealed ? w.zh : "？？？")}</p>
         <button onClick={() => setRevealed(!revealed)} className="mt-3 rounded border px-3 py-1 text-sm bg-white">
           {revealed ? "遮住" : "揭晓 / 翻转"}
         </button>
@@ -157,8 +157,7 @@ export default function WordsPage() {
 
       <h2 className="text-lg font-bold mt-8">认人档案（原空间 6 词）</h2>
       <p className="mt-1 text-sm text-gray-600">
-        原空间单词篇的认人档案原样搬运：每个词含音标、意思、单词本身的特征（personal_hook）、遇见次数与熟悉度。熟悉度按四级阶梯显示。
-        注意：档案里的例句在原空间数据库中为空（6 词均未填例句），此处如实留空、未编造；个人数据（4 条错题、11 条进度标记）未迁移。
+        档案里的例句在原空间数据库中为空（6 词均未填例句），此处如实留空、未编造；个人数据（4 条错题、11 条进度标记）未迁移。
       </p>
       <div className="space-y-3 mt-3">
         {WORD_FRIENDS.map((f: any) => {
@@ -194,7 +193,6 @@ export default function WordsPage() {
       <h2 className="text-lg font-bold mt-8">雅思 58 词专区</h2>
       <p className="mt-1 text-sm text-gray-600">
         来源：雅思单词空间（独立空间 ya-si-dan-ci-kong-jian），不是英语空间原创内容。共 58 词，分研究与方法 16、经济与社会 17、结构与过程 25。
-        每词含英式与美式音标、中英文释义、词性、词根词缀与词源、常见搭配、同义词与反义词、2 句带中文翻译和语境标注的例句。
       </p>
       <div className="flex flex-wrap gap-2 mt-3 items-center text-sm">
         <input className="rounded border px-3 py-1.5 text-sm w-56" placeholder="搜索单词 / 中文 / 英文释义…" value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -218,7 +216,7 @@ export default function WordsPage() {
               {x.etymology ? ` · 词源：${x.etymology}` : ""}
             </p>
             {x.mnemonic && <p className="text-sm mt-1 text-gray-600">记忆法：{x.mnemonic}</p>}
-            <HiddenDetails label="搭配 / 同反义词 / 例句（点开）">
+            <HiddenDetails label="搭配 / 同反义词 / 例句">
               <p className="text-sm">常见搭配：{(x.collocations ?? []).join("；")}</p>
               <p className="text-sm mt-1">同义词：{(x.synonyms ?? []).join("、") || "—"}　反义词：{(x.antonyms ?? []).join("、") || "—"}</p>
               {(x.examples ?? []).map((e: any, i: number) => (

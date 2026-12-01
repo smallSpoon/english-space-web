@@ -21,7 +21,7 @@ export default function MapPage() {
     <div>
       <h1 className="text-3xl font-bold">框架地图</h1>
       <p className="lede mt-2">
-        英语这门学科，整张图长这样。本质先行：英语是用有限规则组合无限句子的系统——声音是地面，单词是零件，一词一谓是骨架，时态/从句/非谓语是骨架的生长方式，阅读写作听说是在骨架上用，CEFR 是量整栋楼高度的尺。从第 0 层开始往上点，不假设你会任何东西。
+        英语这门学科，整张图长这样。本质先行：英语是用有限规则组合无限句子的系统——声音是地面，单词是零件，一词一谓是骨架，时态/从句/非谓语是骨架的生长方式，阅读写作听说是在骨架上用，CEFR 是量整栋楼高度的尺。
       </p>
       <div className="mt-3">
         <SourceCredit compact />
@@ -61,7 +61,7 @@ export default function MapPage() {
                         <span className="font-bold text-gray-700">对应课程：</span>{n.course}
                       </p>
                       <details className="mt-3 text-sm">
-                        <summary className="cursor-pointer text-gray-400">先讲本质 · 大白话（点开）</summary>
+                        <summary className="cursor-pointer text-gray-400">先讲本质 · 大白话</summary>
                         <div className="mt-2 space-y-2 leading-relaxed">
                           <p><span className="font-bold">本质：</span>{n.essence}</p>
                           <p>{n.plain}</p>
@@ -73,7 +73,7 @@ export default function MapPage() {
                         </div>
                       </details>
                       <details className="mt-2 text-sm">
-                        <summary className="cursor-pointer text-gray-400">苏格拉底追问（点开，自己先猜）</summary>
+                        <summary className="cursor-pointer text-gray-400">苏格拉底追问</summary>
                         <ul className="mt-2 list-disc pl-5 space-y-1">
                           {qs.length > 0 ? qs.map((q, i) => <li key={i}>{q}</li>) : <li>{n.coreQuestion}</li>}
                         </ul>
@@ -81,13 +81,13 @@ export default function MapPage() {
                       {extra && (
                         <div className="mt-2 space-y-2 text-sm">
                           <details>
-                            <summary className="cursor-pointer text-gray-400">费曼输出 · 实际运用（先自己讲完再点开）</summary>
+                            <summary className="cursor-pointer text-gray-400">费曼输出 · 实际运用</summary>
                             <ul className="mt-2 list-disc pl-5 space-y-1 text-gray-600">
                               {(extra.apply ?? []).map((a: string) => <li key={a}>{a}</li>)}
                             </ul>
                           </details>
                           <details>
-                            <summary className="cursor-pointer text-[#9A7414]">费曼输出 · 参考学习答案（默认隐藏，点开对照）</summary>
+                            <summary className="cursor-pointer text-[#9A7414]">费曼输出 · 参考学习答案</summary>
                             <p className="mt-2 text-gray-600 leading-relaxed">{extra.reference}</p>
                           </details>
                         </div>
@@ -109,8 +109,7 @@ export default function MapPage() {
       </div>
 
       <p className="mt-6 text-sm text-gray-600">
-        地图共 6 层 12 个节点（第 0 层地基 2 节点 · 第 1 层骨架 1 节点 · 第 2 层谓语长大 2 节点 · 第 3 层句子长大 3 节点 · 第 4 层用起来 3 节点 · 第 5 层标尺与远方 1 节点），全部已搬运。
-        每课末尾都标了它和前面什么连上了；每站都有苏格拉底追问与费曼输出入口。
+        地图共 6 层 12 个节点（第 0 层地基 2 节点 · 第 1 层骨架 1 节点 · 第 2 层谓语长大 2 节点 · 第 3 层句子长大 3 节点 · 第 4 层用起来 3 节点 · 第 5 层标尺与远方 1 节点）。
       </p>
       <FeynmanBox refKey="map" label="框架地图" pillar="esl" idKey="m-cefr" />
     </div>

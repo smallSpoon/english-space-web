@@ -52,7 +52,7 @@ function GeneratedLong({ p }: { p: any }) {
               <AudioButton src={s.audioUrl ?? null} text={s.text} label="🔊 点读整句" />
               <AudioButton src={s.audioUrl ?? null} text={s.text} label="🐢 慢速跟读" rate={0.55} />
             </div>
-            <HiddenDetails label="先自己拆，再点开对照：翻译 / 主干 / 拆解 / 追问">
+            <HiddenDetails label="翻译 / 主干 / 拆解 / 追问">
               <p className="text-sm">翻译：{s.translation}</p>
               <p className="text-sm mt-1">主干：{s.backbone}</p>
               {(s.analysis ?? []).length > 0 && (
@@ -84,12 +84,12 @@ function GeneratedWriting({ p }: { p: any }) {
           </span>
         ))}
       </div>
-      <HiddenDetails label="苏格拉底追问（点开）">
+      <HiddenDetails label="苏格拉底追问">
         <ul className="text-sm list-disc pl-5 space-y-1">
           {(p.socratic ?? []).map((q: string, i: number) => <li key={i}>{q}</li>)}
         </ul>
       </HiddenDetails>
-      <HiddenDetails label="五步支架（点开）">
+      <HiddenDetails label="五步支架">
         <ol className="text-sm list-decimal pl-5 space-y-1">
           {(p.steps ?? []).map((s: string, i: number) => <li key={i}>{s}</li>)}
         </ol>
@@ -103,10 +103,10 @@ function GeneratedWriting({ p }: { p: any }) {
           showSpeakAll
         />
       </div>
-      <HiddenDetails label="范文全文翻译（点开）">
+      <HiddenDetails label="范文全文翻译">
         <p className="text-sm leading-7">{p.sampleZh}</p>
       </HiddenDetails>
-      <HiddenDetails label="批改要点（点开）">
+      <HiddenDetails label="批改要点">
         <ul className="text-sm list-disc pl-5 space-y-1">
           {(p.points ?? []).map((x: string, i: number) => <li key={i}>{x}</li>)}
         </ul>
@@ -139,7 +139,7 @@ export default function TodayGenerated() {
   if (state.status === "empty" || !state.items?.length) {
     return (
       <p className="mt-2 aux">
-        今日生成尚未发布{state.note ? `（${state.note}）` : ""}先看下面的静态存档；新一期发布后会在这里出现。
+        今日生成尚未发布{state.note ? `（${state.note}）` : ""}新一期发布后会在这里出现。
       </p>
     );
   }

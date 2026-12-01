@@ -81,7 +81,7 @@ export default function EslPage() {
       </p>
 
       <h3 className="font-serif-d mt-8 text-lg font-bold">二、CEFR 六级：每一级到底「能做什么」</h3>
-      <p className="mt-1 text-sm text-[var(--dim)]">下表按欧洲委员会官方全球量表的大白话转述，每级附一句自测和对应的剑桥考试。先给自己定级，再往下学。</p>
+      <p className="mt-1 text-sm text-[var(--dim)]">下表按欧洲委员会官方全球量表的大白话转述，每级附一句自测和对应的剑桥考试。</p>
       <div className="mt-3 space-y-2">
         {CEFR_LEVELS.map((c: any) => (
           <div key={c.lv} className="flex gap-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
@@ -111,7 +111,7 @@ export default function EslPage() {
       <Link href="/reading" className="mt-3 inline-block rounded-full bg-[var(--ink)] px-4 py-2 text-xs font-bold text-[var(--bg)]">坡道 2 已单独成篇：去分级阅读（对照表 + 每日一篇）→</Link>
 
       <h3 className="font-serif-d mt-8 text-lg font-bold">四、手把手四步：每一课为什么这样安排</h3>
-      <p className="mt-1 text-sm text-[var(--dim)]">这就是教育学里的「渐进释放责任」（Gradual Release of Responsibility）：责任从老师手里一格一格交到学生手里。国外课堂几乎每节课都按这个骨架走，自学时照着套任何一个知识点都行。</p>
+      <p className="mt-1 text-sm text-[var(--dim)]">这就是教育学里的「渐进释放责任」（Gradual Release of Responsibility）：责任从老师手里一格一格交到学生手里。国外课堂几乎每节课都按这个骨架走，</p>
       <div className="mt-3 space-y-3">
         {HAND_STEPS.map((s: any) => (
           <div key={s.n} className="flex gap-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">

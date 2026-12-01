@@ -35,7 +35,7 @@ function RecordCompare({ target }: { target: string }) {
 
   const toggle = async () => {
     if (recording) { try { recRef.current?.stop(); } catch { /* done */ } return; }
-    if (!supported) { setNote("此设备或浏览器不支持录音（需要麦克风权限与 MediaRecorder），这次先用「听标准音 → 出声跟读 → 再听一遍对照」完成自评——不是你的操作问题。"); return; }
+    if (!supported) { setNote("此设备或浏览器不支持录音（需要麦克风权限与 MediaRecorder），不是你的操作问题。"); return; }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const rec = new MediaRecorder(stream);
@@ -46,7 +46,7 @@ function RecordCompare({ target }: { target: string }) {
         setRecording(false);
         const blob = new Blob(chunksRef.current, { type: rec.mimeType || "audio/webm" });
         setUrl((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(blob); });
-        setNote("录好了。先听一遍标准音，再播自己的录音，对照三点：重读词有没有突出、谓语的时态尾音（-ed / -s）有没有读出来、长句有没有在从句边界停顿。");
+        setNote("录好了。对照三点：重读词有没有突出、谓语的时态尾音（-ed / -s）有没有读出来、长句有没有在从句边界停顿。");
       };
       recRef.current = rec;
       setNote("");
@@ -145,7 +145,7 @@ function ReadingAssess({ target, onSave }: { target: string; onSave: (title: str
           <p><span className="font-bold">逐词命中率 {result.score}%</span>（机器把你的朗读转成文字后与原句逐词比对——衡量的是「读准了多少个词」，语调和流利度不在这个分数里，别把它当总分）。</p>
           <p className="en mt-1 text-gray-600">机器听到的：{result.heard}</p>
           {result.missed.length > 0
-            ? <p className="mt-1">没读准 / 漏掉的词：<span className="en font-bold">{[...new Set(result.missed)].join(" · ")}</span>——先点标准音听这几个词，再整句重读一次。</p>
+            ? <p className="mt-1">没读准 / 漏掉的词：<span className="en font-bold">{[...new Set(result.missed)].join(" · ")}</span>。</p>
             : <p className="mt-1 font-bold text-green-700">每个词都被机器听清了，这一遍读得很准。</p>}
           <button type="button" disabled={saved} onClick={() => { onSave("朗读测评", `原句：${target}\n命中率：${result.score}%\n机器听到：${result.heard}\n没读准的词：${[...new Set(result.missed)].join(", ") || "无"}`); setSaved(true); }}
             className="mt-2 rounded-full border px-3.5 py-1 text-xs font-bold bg-white disabled:opacity-40">{saved ? "已保存 ✓" : "保存这次测评"}</button>
@@ -201,7 +201,7 @@ function ListenCard({
       <div className="mt-3 flex flex-wrap gap-2">
         <AudioButton text={fullText} label="▶ 播放全篇（正常）" />
         <AudioButton text={fullText} label="🐢 慢速全篇" rate={0.55} />
-        <button type="button" aria-expanded={showText} onClick={() => setShowText(!showText)} className="rounded-full border px-4 py-2 text-sm font-bold bg-white">{showText ? "收起原文 ↑" : "看原文（先听两遍再打开）↓"}</button>
+        <button type="button" aria-expanded={showText} onClick={() => setShowText(!showText)} className="rounded-full border px-4 py-2 text-sm font-bold bg-white">{showText ? "收起原文 ↑" : "看原文 ↓"}</button>
       </div>
 
       {showText && (
@@ -222,12 +222,12 @@ function ListenCard({
               )}
             </div>
           ))}
-          <HiddenDetails label="全文翻译 / 解析答案（点开）">
+          <HiddenDetails label="全文翻译 / 解析答案">
             <p className="text-sm leading-7">{zh.join("")}</p>
             <p className="mt-3 text-sm font-bold">逐句对照 · 原句 → 翻译 → 解析</p>
             <ol className="mt-1 list-decimal pl-5 space-y-1 text-sm">
               {it.lines.map((l, i) => (
-                <li key={i}><span className="en">{l.speaker ? `${l.speaker}: ` : ""}<WordTokens text={l.text} words={[]} activeKey={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} /></span> → {zh[i] ?? "（这句的翻译暂缺，先自己试着翻）"}</li>
+                <li key={i}><span className="en">{l.speaker ? `${l.speaker}: ` : ""}<WordTokens text={l.text} words={[]} activeKey={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} /></span> → {zh[i] ?? "（这句的翻译暂缺）"}</li>
               ))}
             </ol>
             <p className="mt-3 text-sm font-bold">解析答案</p>
@@ -257,7 +257,7 @@ function ListenCard({
                   );
                 })}
               </div>
-              {picks[qi] !== undefined && <p className="mt-1 text-xs leading-relaxed text-gray-600">{picks[qi] === q.answer ? "✓ 对了。" : "✗ 答错了，已自动记进错题本——回原文那句再听一遍。"}{q.explain}</p>}
+              {picks[qi] !== undefined && <p className="mt-1 text-xs leading-relaxed text-gray-600">{picks[qi] === q.answer ? "✓ 对了。" : "✗ 答错了，已自动记进错题本。"}{q.explain}</p>}
             </div>
           ))}
         </div>
@@ -282,7 +282,7 @@ function ShadowStudio({ onSaveOutput }: { onSaveOutput: (title: string, content:
       <p className="text-xs font-bold tracking-widest text-[#9A7414]">口语跟读 · 整句影子跟读</p>
       <h3 className="mt-1 text-lg font-bold">拿长难句练嘴：听 → 跟 → 录 → 测</h3>
       <p className="mt-1 text-[13px] leading-relaxed text-gray-600">
-        跟读的句子就用语法篇的每日长难句——拆过的句子读起来才知道在哪儿停顿：主干一口气读完，从句和修饰在边界处轻轻一顿。流程固定四步：① 听标准音（正常 + 慢速）→ ② 出声跟读 → ③ 录下来和标准音对比 → ④ 做朗读测评逐词验收。发音篇 48 个音素的单音录音和口腔透视图是这里的底层工具：某个音总读不准，回去点那个音的图。
+        跟读的句子就用语法篇的每日长难句——拆过的句子读起来才知道在哪儿停顿：主干一口气读完，从句和修饰在边界处轻轻一顿。流程固定四步：① 听标准音（正常 + 慢速）→ ② 出声跟读 → ③ 录下来和标准音对比 → ④ 做朗读测评逐词验收。
       </p>
       <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="选长难句的天">
         {(LONG_DAYS as any[]).map((x: any) => (
@@ -304,7 +304,7 @@ function ShadowStudio({ onSaveOutput }: { onSaveOutput: (title: string, content:
           </div>
         ))}
       </div>
-      <HiddenDetails label="全文翻译 / 解析答案（点开）">
+      <HiddenDetails label="全文翻译 / 解析答案">
         <p className="text-sm leading-7">{(d?.sentences ?? []).map((s: any) => s.translation).join("")}</p>
         <ol className="mt-2 list-decimal pl-5 space-y-1 text-sm">
           {(d?.sentences ?? []).map((s: any, i: number) => (
@@ -395,7 +395,7 @@ export default function ListeningClient() {
         <p className="text-xs font-bold tracking-widest text-[#9A7414]">听说篇 · 耳朵和嘴不再掉队</p>
         <h3 className="mt-1 text-xl font-bold">先听懂，再说出</h3>
         <p className="mt-1 text-sm leading-relaxed text-gray-600">
-          读写已经走了很远，听说从这里补齐。听力按 CEFR 分级（A1 对话 → C1 讲座），每篇先听后看原文，理解题答错自动进错题本；口语走整句跟读：标准音（正常 + 慢速）→ 录音对比 → 朗读测评逐词验收。单个音读不准，去发音篇点那个音的口腔透视图——48 个音的单音录音都在那儿。材料均为本空间原创练习文本（新闻体/讲座体是仿真实体裁的练习稿，不是真实播报），已听完 {heard} / {LISTEN_ITEMS.length} 篇。
+          读写已经走了很远，听说从这里补齐。听力按 CEFR 分级（A1 对话 → C1 讲座）；口语走整句跟读：标准音（正常 + 慢速）→ 录音对比 → 朗读测评逐词验收。材料均为本空间原创练习文本（新闻体/讲座体是仿真实体裁的练习稿，不是真实播报），已听完 {heard} / {LISTEN_ITEMS.length} 篇。
         </p>
         <p className="mt-2 text-sm text-gray-600">
           播放说明：原空间的内置逐句录音尚未迁移，本页播放目前走设备语音（按钮旁标注「设备语音（内置录音缺失）」）；每日管线合成的新句子录音上线后会自动优先播放。
@@ -405,7 +405,7 @@ export default function ListeningClient() {
             <button key={lv} type="button" aria-pressed={level === lv} onClick={() => setLevel(lv)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold ${level === lv ? "bg-black text-white" : "border border-gray-300 bg-white"}`}>{lv}</button>
           ))}
-          <Link href="/pronunciation" className="ml-auto rounded-full bg-[#F5ECD2] px-3.5 py-1.5 text-xs font-bold text-[#9A7414]">单个音不准？去发音篇点音标图 →</Link>
+          <Link href="/pronunciation" className="ml-auto rounded-full bg-[#F5ECD2] px-3.5 py-1.5 text-xs font-bold text-[#9A7414]">去发音篇 →</Link>
         </div>
       </div>
       {msg && <p className="text-sm text-green-700 mt-3">{msg}</p>}

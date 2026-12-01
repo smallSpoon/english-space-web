@@ -33,7 +33,7 @@ function Ao3Meta({ work }: { work: any }) {
         <div className="sm:col-span-2"><dt className="inline font-bold">标签：</dt><dd className="inline">{(work.tags ?? []).join(" · ")}</dd></div>
       </dl>
       <a href={work.workUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">去 AO3 免费阅读全文 ↗</a>
-      <p className="mt-2 text-xs leading-relaxed text-[var(--dim)]">全文由作者本人在 AO3 免费发布；本页正文只放原文开头节选（节选范围见正文上方标注），完整版点上方按钮去 AO3 读，读完回来打卡。</p>
+      <p className="mt-2 text-xs leading-relaxed text-[var(--dim)]">全文由作者本人在 AO3 免费发布；本页只放原文开头节选。</p>
     </div>
   );
 }
@@ -60,7 +60,6 @@ export default function InterestPage() {
         <h3 className="font-serif-d mt-1 text-xl font-black">两条线：你爱看的故事，和你正在学的理财</h3>
         <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
           两大类：<strong className="text-[var(--text)]">故事类</strong>（BL 小说，AO3 作者免费发布作品）与<strong className="text-[var(--text)]">非虚构和商业写作</strong>（理财类非虚构 + 商业写作范文）。
-          排版与分级阅读同一套规则：正文干净、按钮隐形、重点词浅金色不加粗、点亮红色、语法分色与翻译是隐形入口、句末小点选中整句加浅色块分色。
           故事类只放自写中文导读 + 英文原文短节选，完整版走 AO3 原文入口，绝不转载全文。
         </p>
       </div>
@@ -71,7 +70,6 @@ export default function InterestPage() {
 
       <SectionHead
         title="AO3 作品精选（作者免费发布）"
-        note={`共 ${stories.length} 篇。每篇导读为原空间自写中文导读（单段，约 200 字：讲故事讲什么、主角、看点、为什么值得读、难度），正文字数以原文件为准——《In Another Life》196 字、《Slow Show》206 字、《All the Young Dudes》236 字（第三篇略超 200 字，原样保留，未改写压缩）。`}
       />
       <div className="mt-3 space-y-4">
         {stories.map((m: any) => {
@@ -86,7 +84,7 @@ export default function InterestPage() {
               <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
               {/* 中文导读（v10 简洁版）：照搬原空间的浅金底导读块，标签 12px 加粗金字、正文 13px */}
               <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
-                <p className="text-xs font-black tracking-wide text-[var(--gold)]">中文导读 · 先看这里，再读英文原文（不剧透结局）</p>
+                <p className="text-xs font-black tracking-wide text-[var(--gold)]">中文导读 · 不剧透结局</p>
                 <p className="mt-1 text-[13px] leading-relaxed">{m.intro}</p>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">来源：{m.source}</p>
@@ -103,7 +101,6 @@ export default function InterestPage() {
                   sentenceNotes={AO3_NOTES[m.id]}
                   grammar={m.grammar}
                   quiz={m.quiz}
-                  note="点句末小点选中整句；点浅金色重点词看词卡，单词卡与正文同词点击同步。"
                 />
               </div>
               <div className="mt-3">
@@ -112,7 +109,7 @@ export default function InterestPage() {
                   label="🔊 节选朗读"
                 />
               </div>
-              <HiddenDetails label="仿写 / 追问（点开）">
+              <HiddenDetails label="仿写 / 追问">
                 {m.imitate && <p className="text-[13px] leading-relaxed text-[var(--dim)]">仿写：{m.imitate}</p>}
                 {m.inquiry && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">追问：{m.inquiry}</p>}
                 {m.gist && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">大意：{m.gist}</p>}
@@ -134,7 +131,7 @@ export default function InterestPage() {
 
       <SectionHead
         title="理财类非虚构 + 商业写作范文"
-        note={`共 ${nonfic.length} 篇：公版《巴比伦最富有的人》节选 1 篇、原创理财短文 2 篇、商业写作范文 1 篇。每篇附来源与全文翻译（默认隐藏）。`}
+        note={`共 ${nonfic.length} 篇：公版《巴比伦最富有的人》节选 1 篇、原创理财短文 2 篇、商业写作范文 1 篇。`}
       />
       <div className="mt-3 space-y-4">
         {nonfic.map((m: any) => {
@@ -148,7 +145,7 @@ export default function InterestPage() {
               </div>
               <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
               <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
-                <p className="text-xs font-black tracking-wide text-[var(--gold)]">导读 · 先看这里</p>
+                <p className="text-xs font-black tracking-wide text-[var(--gold)]">导读</p>
                 <p className="mt-1 text-[13px] leading-relaxed">{m.intro}</p>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">来源：{m.source}</p>
@@ -166,13 +163,13 @@ export default function InterestPage() {
               <div className="mt-3">
                 <AudioButton text={(m.paragraphs ?? []).join(" ")} label="🔊 全文朗读" />
               </div>
-              <HiddenDetails label="全文翻译（点开）">
+              <HiddenDetails label="全文翻译">
                 {(fullZh ?? []).map((z: string, i: number) => (
                   <p key={i} className="mt-1 text-[13px] leading-relaxed">{z}</p>
                 ))}
               </HiddenDetails>
               {m.concepts && (
-                <HiddenDetails label="概念讲解（点开）">
+                <HiddenDetails label="概念讲解">
                   <ul className="list-disc pl-5 space-y-1 text-[13px] leading-relaxed text-[var(--dim)]">
                     {m.concepts.map((c: any, i: number) => (
                       <li key={i}>{typeof c === "string" ? c : `${c.term ?? ""}：${c.explain ?? c.desc ?? ""}`}</li>
@@ -181,7 +178,7 @@ export default function InterestPage() {
                 </HiddenDetails>
               )}
               {m.grammar && (
-                <HiddenDetails label="语法解析（点开）">
+                <HiddenDetails label="语法解析">
                   <ul className="list-disc pl-5 space-y-1 text-[13px] leading-relaxed text-[var(--dim)]">
                     {m.grammar.map((g: string, i: number) => (
                       <li key={i}>{g}</li>
@@ -190,7 +187,7 @@ export default function InterestPage() {
                 </HiddenDetails>
               )}
               {m.quiz && (
-                <HiddenDetails label="理解自测（点开）">
+                <HiddenDetails label="理解自测">
                   {m.quiz.map((q: any, i: number) => (
                     <div key={i} className="mt-1 text-sm">
                       <p>{i + 1}. {q.q}</p>

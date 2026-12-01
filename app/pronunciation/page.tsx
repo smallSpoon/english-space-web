@@ -49,7 +49,7 @@ function Step({ open, onToggle, title, sub, children }: { open: boolean; onToggl
         <span className="flex items-center gap-2 flex-wrap">
           <span className="font-bold">{title}</span>
           <span className="text-xs text-gray-500">{sub}</span>
-          <span className="ml-auto text-xs text-gray-500">{open ? "收起 ↑" : "点开 ↓"}</span>
+          <span className="ml-auto text-xs text-gray-500">{open ? "收起 ↑" : "展开 ↓"}</span>
         </span>
       </button>
       {open && <div className="mt-2">{children}</div>}
@@ -70,11 +70,10 @@ export default function PronunciationPage() {
   const [phSelected, setPhSelected] = useState<{ stage: string; idx: number } | null>(null);
   const [phPlayNote, setPhPlayNote] = useState("");
   // 悬浮分组：悬停在网格上时，48 个音同时分成 5 组显示；移开恢复干净网格。
-  // hoverGroup = 悬停的那一组（高亮），hoverOn = 指针在网格上，groupLock =
-  // 触屏用的“分组”锁定开关（手指没有悬停，点一下锁定分组、再点关掉）。
+  // hoverGroup = 悬停的那一组（高亮），hoverOn = 指针在网格上。
+  // 分组开关按钮已按用户要求去掉：分组只靠悬停显示，不靠按钮锁定。
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
   const [hoverOn, setHoverOn] = useState(false);
-  const [groupLock, setGroupLock] = useState(false);
   // 一步一步展开：一次只展开一步（null = 全部收起，回到干净状态）。
   const [openStep, setOpenStep] = useState<string | null>(null);
   // 侧边切换：两条主线只显示一条，另一条收起、不混在一起。
@@ -115,7 +114,7 @@ export default function PronunciationPage() {
       }),
     []
   );
-  const showGroups = hoverOn || groupLock;
+  const showGroups = hoverOn;
 
   // 点自然拼读卡片：有单音近似读法就读组合音本身（/…/），没有（如 /kw/、/ks/
   // 是两个音拼成）就直接读例词，并如实说明——不硬编一个单音读法。
@@ -192,14 +191,11 @@ export default function PronunciationPage() {
           其他辅助内容（读音说明、本质、5 层讲解、路线图、其余音标、455 词、
           费曼）全部收进两条主线之后的“辅助资料”区，默认折叠、一次只展开一步。 */}
       <h1 className="text-3xl font-bold">发音篇 · 48 个国际音标 + 口腔图</h1>
-      <p className="lede mt-2">
-        点一个音标就读一个音标，像日语五十音一样。悬停看分组，点卡片弹出口腔图。
-      </p>
 
       {/* 48 音标网格：悬浮前是干净的一个网格；悬停时 48 个音同时分成 5 组，
           每组有组名、组内音标在一起、组与组之间有分界，悬停的那组高亮、
-          其余组变淡但仍看得见；移开鼠标恢复干净网格。触屏没有悬停，
-          用“分组”开关锁定/关掉分组显示。点卡片读该音标本身并弹出口腔图。 */}
+          其余组变淡但仍看得见；移开鼠标恢复干净网格。分组开关按钮已去掉，
+          分组只靠悬停显示。点卡片读该音标本身并弹出口腔图。 */}
       {/* 侧边切换：桌面在左侧、手机在顶部；两个入口点一下切换主线，
           另一条收起。辅助资料区仍在两条主线之后、不参与切换。 */}
       <div className="mt-4 lg:flex lg:gap-6 lg:items-start" ref={mainRef}>
@@ -226,29 +222,16 @@ export default function PronunciationPage() {
               拼读线 · 7 个阶段
             </button>
           </div>
-          <p className="mt-2 hidden text-xs text-[var(--dim)] lg:block">点上面切换，只显示一条主线，另一条收起。</p>
         </aside>
         <div className="flex-1 min-w-0">
       {/* 第一主线：48 个国际音标——独立分区，只放音标网格本身。
           分组讲解、路线图、其余音标、455 词不在本区，都收进后面的辅助资料区。 */}
       {view === "ipa" && (
       <section aria-label="第一主线：48 个国际音标">
-        <h2 className="text-xl font-bold">第一主线 · 48 个国际音标</h2>
-        <p className="lede mt-1">干净网格：悬停看分组，点卡片弹出口腔图、自动播发音。</p>
-      <div className="mt-3 flex items-center gap-2 text-xs text-gray-500">
-        <span>悬停一个组，看它属于哪一组</span>
-        <button
-          onClick={() => setGroupLock(!groupLock)}
-          aria-pressed={groupLock}
-          className="ml-auto rounded-full border px-3 py-1 bg-white"
-        >
-          {groupLock ? "分组：开（再点关掉）" : "分组：关（点开看分组）"}
-        </button>
-      </div>
       {/* 一个统一网格：没分组时 48 张卡连续排（每行 6 个），不按 5 层拆成
           5 个小网格；分组时每组前面出现一行整宽组名（col-span-full），组名
           就是分界，卡片本身不重新挂载，焦点不会丢。悬停组高亮、其余组变淡
-          但都看得见；移开鼠标组名消失，恢复干净网格。触屏用“分组”开关锁定。 */}
+          但都看得见；移开鼠标组名消失，恢复干净网格。分组只靠悬停显示。 */}
       <div
         className="mt-2 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3"
         onMouseEnter={() => setHoverOn(true)}
@@ -279,8 +262,7 @@ export default function PronunciationPage() {
                       onClick={() => openSound(id)}
                       onMouseEnter={() => setHoverGroup(layer.name)}
                       onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
-                      className={`w-full h-full flex flex-col items-center justify-center rounded border bg-white p-3 text-center hover:bg-[#F7F3EB] ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
-                      title={`点按读 /${id}/ 本身，弹出口腔图与相关单词`}
+                      className={`w-full h-full flex flex-col items-center justify-center rounded border bg-white p-3 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
                       aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
                     >
                       {/* 音标符号必须用原空间的正体 IPA 字体 .en（Georgia / Times，
@@ -322,8 +304,6 @@ export default function PronunciationPage() {
           路线图、455 词。 */}
       {view === "phonics" && (
       <section className="border-t-2 border-[#9A7414]/40 pt-6 lg:border-t-0 lg:pt-0" aria-label="第二主线：自然拼读">
-        <h2 className="text-xl font-bold">第二主线 · 自然拼读 7 个阶段</h2>
-        <p className="lede mt-1">和上面 48 音标网格同款：点卡片就读该字母/字母组合的音。</p>
         <div className="space-y-6 mt-3">
           {PHONICS_STAGES.map((st: any, si: number) => {
             const open = phonicsOpen === st.id;
@@ -341,9 +321,6 @@ export default function PronunciationPage() {
                 <p className="text-sm mt-1 text-gray-700">{st.rule}</p>
                 {/* 7 个阶段的标题、规则、张数一直可见；卡片一次只展开一个阶段，
                     第 1 阶段默认打开，其余点开再看——92 张卡不再一次全摊开。 */}
-                {!open && (
-                  <p className="mt-2 text-xs text-gray-500">本阶段 {(st.items ?? []).length} 张卡片，点上面“展开卡片”再一张一张读。</p>
-                )}
                 {open && (
                 <>
                 {/* 卡片网格：只在展开的阶段里出现，点按即读。 */}
@@ -355,8 +332,7 @@ export default function PronunciationPage() {
                       <button
                         key={i}
                         onClick={() => onPhonicsCard(st, i, it)}
-                        className={`h-full flex flex-col items-center justify-center rounded border bg-white p-3 text-center hover:bg-[#F7F3EB] ${long ? "col-span-3" : ""}`}
-                        title={`${it.show}：${it.note ?? ""}。点按读该组合的音，弹出卡片`}
+                        className={`h-full flex flex-col items-center justify-center rounded border bg-white p-3 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
                         aria-label={`自然拼读 ${it.show}，${it.note ?? ""}，点按弹出卡片`}
                       >
                         {/* 例词/字母组合本身加粗（原空间拼读条目 show 就是 en font-bold），注文是辅助说明 */}
@@ -414,7 +390,6 @@ export default function PronunciationPage() {
           一次只展开一步；本区不插在两条主线中间，不和主线卡片混排。 */}
       <section className="mt-10 border-t-2 border-gray-300 pt-6" aria-label="辅助资料">
         <h2 className="text-xl font-bold">辅助资料</h2>
-        <p className="lede mt-1">两条主线之外的补充：读音说明、本质讲解、分组讲解、路线图、快速点读、455 词对照、费曼输出。点开再看，一次只展开一步。</p>
         <h3 className="mt-4 text-sm font-bold text-gray-600">与 48 音标相关</h3>
       <Step open={openStep === "note"} onToggle={() => toggleStep("note")} title="读音说明" sub="现在用什么声音读 · /iː/ 和 bed 的 /e/ 怎么读">
         <div className="rounded border bg-white p-4 text-sm leading-relaxed">
@@ -423,7 +398,6 @@ export default function PronunciationPage() {
             当前仍是浏览器 SpeechSynthesis 先行：点大音标字母/口腔图读的是该音标本身（TTS 近似音节，不是例词），但无法保证 TTS 的音高/音质与原空间内置录音完全一致，内置录音待迁移、未声称已验证。
           </p>
           <p className="mt-2">/iː/ 请读平稳肯定的长音；bed 的 /e/ 以本页 /e/ 卡片的图音为准（舌面中部抬起、嘴半开），TTS 近似读法不能替代内置录音复核。</p>
-          <p className="mt-2 text-gray-600">点任意音标卡片，会弹出它的口腔图和相关单词：代码画的交互式 SVG 人体口腔 360 度透视图（可旋转/缩放、分步骤动画），标出舌头摆放位置、气流走向、舌头如何动起来、软腭与声带，附对错对比与最小对立对；不是传统张开嘴巴的示意图，也不是真人照片/视频。弹层打开就自动播放准备 → 发声 → 收尾的动画（与点卡片时读的那一声同步），可以暂停/继续，也可以再播一次；关掉弹层动画停止，回到干净的音标网格。</p>
         </div>
       </Step>
 
@@ -434,7 +408,7 @@ export default function PronunciationPage() {
               <h3 className="font-bold">{layer.name}</h3>
               <p className="text-sm text-gray-600 mt-1">{layer.hint}</p>
               {(layer.socratic ?? []).length > 0 && (
-                <HiddenDetails label="追问（点开）">
+                <HiddenDetails label="追问">
                   <ul className="text-sm list-disc pl-5 space-y-1">
                     {layer.socratic.map((q: string, i: number) => (
                       <li key={i}>{q}</li>
@@ -449,7 +423,6 @@ export default function PronunciationPage() {
 
       <Step open={openStep === "quick"} onToggle={() => toggleStep("quick")} title="其余音标 · 按音类快速点读" sub="单元音 12 · 双元音 8 · 辅音 28">
         <div className="rounded border bg-white p-4">
-          <p className="aux">上面按 5 层分组展示全部 48 音；下方按音类快速点读。</p>
           {KIND_ORDER.map((kind) => (
             <div key={kind} className="mt-3">
               <p className="text-sm font-bold">{kind}</p>
@@ -458,7 +431,7 @@ export default function PronunciationPage() {
                   <button
                     key={s.id}
                     onClick={() => openSound(s.id)}
-                    className="en rounded border bg-white px-2 py-1 text-sm not-italic"
+                    className="en rounded border bg-white px-2 py-1 text-sm not-italic shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow hover:border-[#9A7414]/60"
                   >
                     /{s.id}/
                   </button>
@@ -470,7 +443,7 @@ export default function PronunciationPage() {
         </div>
       </Step>
 
-      <Step open={openStep === "words"} onToggle={() => toggleStep("words")} title="455 词音标对照" sub="输入单词或音标片段搜索；点词可听例词读音">
+      <Step open={openStep === "words"} onToggle={() => toggleStep("words")} title="455 词音标对照" sub="">
         <div className="rounded border bg-white p-4">
           <input className="rounded border px-3 py-2 text-sm w-72" placeholder="搜索单词或音标，如 accurate / æ…" value={ipaQuery} onChange={(e) => setIpaQuery(e.target.value)} />
           <div className="mt-2 space-y-1 text-sm">
@@ -504,7 +477,7 @@ export default function PronunciationPage() {
         </div>
       </Step>
 
-      <Step open={openStep === "feynman"} onToggle={() => toggleStep("feynman")} title="费曼输出 · 发音篇" sub="先自己讲给零基础的人听，再对照">
+      <Step open={openStep === "feynman"} onToggle={() => toggleStep("feynman")} title="费曼输出 · 发音篇" sub="">
         <FeynmanBox refKey="pronunciation" label="发音篇" pillar="pronunciation" />
       </Step>
       </section>
@@ -523,7 +496,6 @@ export default function PronunciationPage() {
               <button
                 onClick={() => onSpeakSymbol(selectedSound.id)}
                 className="en text-3xl not-italic leading-none px-1 rounded-sm hover:bg-[#f7e9b8]"
-                title={`点按读 /${selectedSound.id}/ 本身（浏览器语音近似），不是例词`}
                 aria-label={`读音标 /${selectedSound.id}/ 本身`}
               >
                 /{selectedSound.id}/
@@ -553,7 +525,7 @@ export default function PronunciationPage() {
               </div>
             </div>
             <div className="mt-4 border-t pt-3">
-              <p className="font-bold text-sm">相关单词 · 点单词听读音</p>
+              <p className="font-bold text-sm">相关单词</p>
               <div className="mt-2 space-y-1">
                 {(selectedSound.words ?? []).map((w: any, i: number) => {
                   const ipa = (WORD_IPA as Record<string, any>)[String(w.w ?? "").toLowerCase()]?.[0] as string | undefined;
@@ -586,7 +558,6 @@ export default function PronunciationPage() {
               <button
                 onClick={() => onPhonicsCard(phSelectedStage, phSelected!.idx, phSelectedItem)}
                 className="en text-3xl font-bold not-italic leading-none px-1 rounded-sm hover:bg-[#f7e9b8]"
-                title="点按再读这个组合音本身"
                 aria-label="再读这个组合音本身"
               >
                 {phSelectedItem.show}
@@ -603,7 +574,7 @@ export default function PronunciationPage() {
             {phPlayNote && <p className="mt-2 text-xs text-gray-500" role="status">{phPlayNote}</p>}
             <p className="mt-2 text-sm"><span className="text-gray-500">组合说明：</span>{phSelectedItem.note}</p>
             <div className="mt-3 border-t pt-3">
-              <p className="font-bold text-sm">例词 · 点单词听读音</p>
+              <p className="font-bold text-sm">例词</p>
               <div className="mt-2 flex gap-3 items-center flex-wrap text-sm">
                 <button onClick={() => onExampleWord(phSelectedItem.speak)} className="hover:bg-[#f7e9b8] rounded-sm px-1 font-bold" title={`听 ${phSelectedItem.speak} 的读音`}>{phSelectedItem.speak} 🔊</button>
                 {(WORD_IPA as Record<string, any>)[String(phSelectedItem.speak ?? "").toLowerCase().split(" ")[0]]?.[0] && (
@@ -616,7 +587,6 @@ export default function PronunciationPage() {
                 )}
                 <button onClick={() => onExampleWord(phSelectedItem.speak)} className="rounded-full border px-3 py-1 text-xs bg-white">🔊 再听一遍例词</button>
               </div>
-              <p className="mt-1 text-xs text-gray-400">点卡片读的是组合音本身；上面“例词”点一下就读这个词。{String(phSelectedItem.speak ?? "").includes(" ") ? "这张卡片是整句，读的是整句。" : ""}</p>
             </div>
             {(phSelectedStage.lessons ?? []).length > 0 && (
               <div className="mt-3 border-t pt-3 text-sm space-y-2">

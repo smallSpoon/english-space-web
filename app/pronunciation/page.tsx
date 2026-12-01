@@ -76,6 +76,8 @@ export default function PronunciationPage() {
   const [hoverOn, setHoverOn] = useState(false);
   // 一步一步展开：一次只展开一步（null = 全部收起，回到干净状态）。
   const [openStep, setOpenStep] = useState<string | null>(null);
+  // 页首本质块默认收起，点大标题旁的展开才显示，再点收起。
+  const [essenceOpen, setEssenceOpen] = useState(false);
   // 侧边切换：三条入口只显示一条，其余收起、不混在一起。
   // 选中状态写进地址栏 hash（#ipa / #phonics / #aux）：刷新、返回/前进都停在
   // 当前选中的入口，不回到默认；点切换用 pushState，浏览器后退能回到上一条。
@@ -193,9 +195,20 @@ export default function PronunciationPage() {
       {/* 页首大标题：和其他页面同一格式（语法篇 / 写作篇等都是
           <h1 className="text-3xl font-bold">），不要空着。
           大标题在金框外面，金框里不再另起一行小标题，避免重复。 */}
-      <h1 className="text-3xl font-bold">发音篇：本质逻辑</h1>
+      <div className="flex items-center gap-3 flex-wrap">
+        <h1 className="text-3xl font-bold">发音篇：本质逻辑</h1>
+        <button
+          onClick={() => setEssenceOpen(!essenceOpen)}
+          aria-expanded={essenceOpen}
+          className="ml-auto rounded-full border px-3 py-1 text-xs bg-white"
+        >
+          {essenceOpen ? "收起 ↑" : "展开 ↓"}
+        </button>
+      </div>
       {/* 先讲本质放在大标题下面、页面最前面，再进三条入口。
-          内容一字不改，直接展示，不折叠、不藏在辅助资料里。 */}
+          默认收起：点大标题旁的“展开 ↓”才显示，再点“收起 ↑”收回；
+          大标题始终留在外面，不跟着藏。内容一字不改，样式原样。 */}
+      {essenceOpen && (
       <div className="mt-4 rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
           <p className="text-sm leading-relaxed">
             发音篇的本质：语言先是声音，后是文字。发音连着两头：往下连单词篇——认人先听清名字，声音认错词就认错；往上连听说——句子在声音里也有主干，就是重读词，和一词一谓在文字里找谓语是同一种抓骨架的本事。先从下面的系统模块从 0 到 1 建好声音系统（音标线 + 拼读线），再走后面的重音与句子层路线图。
@@ -204,6 +217,7 @@ export default function PronunciationPage() {
             第四篇 · 发音：先有系统，再谈口音。发音不是天赋，是三个层次的系统：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。哪一层出问题，听感就坏在哪一层——先定位，再练。
           </p>
         </div>
+      )}
 
       {/* 48 音标网格：悬浮前是干净的一个网格；悬停时 48 个音同时分成 5 组，
           每组有组名、组内音标在一起、组与组之间有分界，悬停的那组高亮、

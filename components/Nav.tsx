@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useAuth } from "../lib/auth";
 
 const LINKS = [
@@ -22,6 +23,18 @@ const LINKS = [
 
 export default function Nav() {
   const { user, loading, signOut } = useAuth();
+  const pathname = usePathname();
+  // 悬浮红色样式按原空间的选中态照搬（App.tsx:1094）：
+  // 红色文字 text-[var(--accent)]（#C8432B）+ 3px 红色底边，
+  // 悬浮时是这套，当前所在页的菜单项保持这套选中态。
+  // 所有链接先占 3px 透明底边，悬浮/选中只换颜色不换高度，
+  // 版面不跳动；原先的 hover:text-black + 下划线已去掉。
+  const linkClass = (active: boolean) =>
+    `text-[13px] lg:text-sm font-bold border-b-[3px] pb-0.5 whitespace-nowrap shrink-0 ${
+      active
+        ? "border-[var(--accent)] text-[var(--accent)]"
+        : "border-transparent text-gray-700 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+    }`;
   return (
     <header className="border-b bg-white/80 sticky top-0 z-10">
       {/* 14 个链接 + 登录必须同处首屏导航第一行、不用换行找：
@@ -31,7 +44,7 @@ export default function Nav() {
       <nav className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap lg:flex-nowrap lg:overflow-x-auto gap-x-3 gap-y-2 items-center">
         <Link href="/" className="font-bold text-lg mr-1 shrink-0 whitespace-nowrap">英语学习空间</Link>
         {LINKS.slice(1).map((l) => (
-          <Link key={l.href} href={l.href} className="text-[13px] lg:text-sm text-gray-700 hover:text-black underline-offset-4 hover:underline whitespace-nowrap shrink-0">
+          <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} className={linkClass(pathname === l.href)}>
             {l.label}
           </Link>
         ))}
@@ -44,7 +57,7 @@ export default function Nav() {
               <button onClick={signOut} className="rounded border px-2 py-0.5 bg-white">退出</button>
             </>
           ) : (
-            <Link href="/login" className="rounded border px-2 py-0.5 bg-white">登录</Link>
+            <Link href="/login" aria-current={pathname === "/login" ? "page" : undefined} className={`rounded border px-2 py-0.5 bg-white ${pathname === "/login" ? "border-[var(--accent)] font-bold text-[var(--accent)]" : "hover:border-[var(--accent)] hover:text-[var(--accent)]"}`}>登录</Link>
           )}
         </span>
       </nav>

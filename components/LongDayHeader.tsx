@@ -10,8 +10,10 @@
 // 已有的 text-sm 14px / 正常字重 / dim 色；主题主词前加目标词英文（即 word.w，
 // 7 天逐一核对过正好就是主题词的英文：bridge 桥 / memory 记忆 / promise 承诺 /
 // journey 旅程 / silence 沉默 / evidence 证据 / curious 好奇），英文用原空间
-// 红色 --accent #C8432B 显示，其他部分颜色不动。只改静态版（长难句 7 天），
-// 每日生成版主题结构不同，不动。
+// 红色 --accent #C8432B 显示，其他部分颜色不动。2026-12-02 用户再要求：标题里
+// 主题词前面的英文首字母大写（Memory / Bridge / Promise / Journey / Silence /
+// Evidence / Curious），只改标题那一处，目标词卡里的词本身保持小写原样。
+// 只改静态版（长难句 7 天），每日生成版主题结构不同，不动。
 function splitTheme(theme: string): { main: string; sub: string } {
   const i = theme.search(/[：:]/);
   if (i < 0) return { main: theme, sub: "" };
@@ -53,6 +55,8 @@ export default function LongDayHeader({
 }) {
   const [speakNote, setSpeakNote] = useState("");
   const w = word?.w ?? "";
+  // 标题里主题词前面的英文首字母大写（Memory / Bridge …），目标词卡仍用原样小写。
+  const capW = w ? w.charAt(0).toUpperCase() + w.slice(1) : "";
   const phonetic = word?.phonetic ?? word?.ph ?? "";
   const sound = w ? (WORD_IPA as Record<string, any>)[w.toLowerCase()]?.[1] : undefined;
   const hear = (rate: number) => {
@@ -75,7 +79,7 @@ export default function LongDayHeader({
           <>
             第 {day} 天
             {date ? <span className="text-sm font-normal text-[var(--dim)]">（{date}）</span> : ""} —{" "}
-            {w ? <span className="en text-[var(--accent)]">{w}</span> : ""}
+            {w ? <span className="en text-[var(--accent)]">{capW}</span> : ""}
             {w ? " " : ""}
             {themeMain}
             {themeSub && <span className="text-base font-normal text-[var(--dim)]">{themeSub}</span>}

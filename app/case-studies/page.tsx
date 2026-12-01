@@ -82,6 +82,10 @@ export default function CaseStudiesPage() {
       <article className="rounded border bg-white p-5 mt-6">
         <h2 className="text-lg font-bold">二、复盘：隐藏的知识结构——非专业人士是怎么做到的</h2>
         <section className="mt-3">
+          <h3 className="font-bold">隐藏的知识结构是指什么</h3>
+          <p className="text-sm text-gray-700 mt-1">隐藏的知识结构，是指对项目内容的专业了解深浅程度，和项目需求的选取。也就是对内容的筛选和把控，是人的审美。此英文学习网站，就是结合个人的系统的学习思维模式和中式英文苦手的痛点，找到了匹配个人思维模式的学习教程——浪叶轩的一词一谓加认人法——搭建而成。</p>
+        </section>
+        <section className="mt-3">
           <h3 className="font-bold">一个前提：非专业人士</h3>
           <p className="text-sm text-gray-700 mt-1">先把事实说清楚：我不是程序员，不是设计师，不是英语老师，代码不是我写的。这个系统性的英语学习动态网站，是我用嘴说的——提要求、讲问题、做判断，一轮一轮改出来的。非专业不是短板，是这个项目的前提：正因为不懂代码、不懂设计、不教英语，我才只能靠把问题说精准、靠审美和知识结构做判断、靠反复调试和耐心收口，而这恰恰是这个项目最大的优点。</p>
         </section>

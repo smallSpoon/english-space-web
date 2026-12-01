@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, Fragment, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, Fragment, type ReactNode } from "react";
 import { PRON_SOUNDS, PRON_LAYERS, PHONICS_STAGES, TONGUE_PRESETS, WORD_IPA, PRON_STAGES, SOCRATIC, LESSON_LINKS, COMMON_GLOSS } from "../../lib/content";
 import MouthDiagram from "../../components/MouthDiagram";
 import { speakPhoneme, speakText } from "../../lib/speak";
@@ -66,6 +66,25 @@ export default function PronunciationPage() {
   const [groupLock, setGroupLock] = useState(false);
   // 一步一步展开：一次只展开一步（null = 全部收起，回到干净状态）。
   const [openStep, setOpenStep] = useState<string | null>(null);
+  // 侧边切换：两条主线只显示一条，另一条收起、不混在一起。
+  // 选中状态写进地址栏 hash（#ipa / #phonics）：刷新、返回/前进都停在
+  // 当前选中的主线，不回到默认；点切换用 pushState，浏览器后退能回到上一条。
+  const [view, setView] = useState<"ipa" | "phonics">("ipa");
+  const mainRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const fromHash = () => (window.location.hash === "#phonics" ? "phonics" as const : "ipa" as const);
+    setView(fromHash());
+    const onPop = () => setView(fromHash());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  const switchView = (v: "ipa" | "phonics") => {
+    if (v === view) return;
+    setView(v);
+    window.history.pushState(null, "", `#${v}`);
+    // 切换后回到主线开头，不用手动往上翻。
+    mainRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const toggleStep = (k: string) => setOpenStep(openStep === k ? null : k);
 
   // 每组的短名 + 个数 + 细分（细分只按每音标自身的气流字段统计，不现编）。
@@ -156,8 +175,32 @@ export default function PronunciationPage() {
           每组有组名、组内音标在一起、组与组之间有分界，悬停的那组高亮、
           其余组变淡但仍看得见；移开鼠标恢复干净网格。触屏没有悬停，
           用“分组”开关锁定/关掉分组显示。点卡片读该音标本身并弹出口腔图。 */}
+      {/* 侧边切换：桌面在左侧、手机在顶部；两个入口点一下切换主线，
+          另一条收起。辅助资料区仍在两条主线之后、不参与切换。 */}
+      <div className="mt-4 lg:flex lg:gap-6 lg:items-start" ref={mainRef}>
+        <aside className="sticky top-0 z-20 mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:top-4 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
+          <div className="flex gap-2 lg:flex-col">
+            <button
+              onClick={() => switchView("ipa")}
+              aria-pressed={view === "ipa"}
+              className={`flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "ipa" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
+            >
+              音标线 · 48 音
+            </button>
+            <button
+              onClick={() => switchView("phonics")}
+              aria-pressed={view === "phonics"}
+              className={`flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "phonics" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
+            >
+              拼读线 · 7 个阶段
+            </button>
+          </div>
+          <p className="mt-2 hidden text-xs text-[var(--dim)] lg:block">点上面切换，只显示一条主线，另一条收起。</p>
+        </aside>
+        <div className="flex-1 min-w-0">
       {/* 第一主线：48 个国际音标——独立分区，只放音标网格本身。
           分组讲解、路线图、其余音标、455 词不在本区，都收进后面的辅助资料区。 */}
+      {view === "ipa" && (
       <section aria-label="第一主线：48 个国际音标">
         <h2 className="text-xl font-bold">第一主线 · 48 个国际音标</h2>
         <p className="lede mt-1">干净网格：悬停看分组，点卡片弹出口腔图、自动播发音。</p>
@@ -222,13 +265,15 @@ export default function PronunciationPage() {
       </div>
       {speakNote && <p className="mt-2 text-xs text-gray-500" role="status">{speakNote}</p>}
       </section>
+      )}
 
       {/* 第二主线：自然拼读 7 个阶段——独立分区，紧接第一主线下方。7 个阶段的
           标题、规则、张数全部直接可见；卡片一次只展开一个阶段（第 1 阶段默认
           打开，其余点开再看），92 张卡不再一次全摊开；每阶段的讲法/追问/自测
           是该阶段里的第二层折叠。本区只放自然拼读，不放 48 音标的分组讲解、
           路线图、455 词。 */}
-      <section className="mt-10 border-t-2 border-[#9A7414]/40 pt-6" aria-label="第二主线：自然拼读">
+      {view === "phonics" && (
+      <section className="border-t-2 border-[#9A7414]/40 pt-6 lg:border-t-0 lg:pt-0" aria-label="第二主线：自然拼读">
         <h2 className="text-xl font-bold">第二主线 · 自然拼读 7 个阶段</h2>
         <p className="lede mt-1">和上面 48 音标网格同款：点卡片就读该字母/字母组合的音。</p>
         <div className="space-y-6 mt-3">
@@ -330,6 +375,9 @@ export default function PronunciationPage() {
           })}
         </div>
       </section>
+      )}
+        </div>
+      </div>
 
 
       {/* 辅助资料区：两条主线之后单独的区。7 个折叠入口按归属分组，

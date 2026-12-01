@@ -21,7 +21,8 @@ export default function WritingPage() {
         {WRITING_CHECKINS.map((c: any) => (
           <article key={c.day} className="rounded border bg-white p-4">
             <h2 className="font-bold text-lg">
-              第 {c.day} 天（{c.date}）· {c.title}（{c.level}）
+              第 {c.day} 天
+              <span className="text-sm font-normal text-[var(--dim)]">（{c.date}）</span>· {c.title}（{c.level}）
             </h2>
             <p className="aux mt-1">{c.mapLayer}</p>
             <p className="mt-2 text-sm"><span className="text-gray-500">任务：</span>{c.task}</p>

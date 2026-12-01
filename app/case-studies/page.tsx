@@ -92,6 +92,29 @@ export default function CaseStudiesPage() {
         {STEPS.join(" → ")}。案例全部来自英语学习空间的真实修复过程，数字与结论以构建记录为准，
         留证缺口如实写出，不冒充已验证。
       </p>
+      <article className="rounded border bg-white p-5 mt-6">
+        <h2 className="text-lg font-bold">复盘：难在后期的细节更改</h2>
+        <p className="text-sm text-gray-700 mt-1">项目复盘 其实难在后期的细节更改，靠的是个人的判断，而判断来自于个人的审美和知识结构的完整，细节的补充，内容的取舍，做出区别于ai自动生成的作品，完完全全符合个人的使用习惯和需求，前期指令可以保留空间和余地，后期的更改指令就需要精准，清晰和明确。也就是沟通能根据专业给出精准的描述，不停的调试需要耐心和对成品的最终把控</p>
+      </article>
+      <article className="rounded border bg-white p-5 mt-6">
+        <h2 className="text-lg font-bold">复盘：调试、跨平台适配与视觉设计</h2>
+        <section className="mt-3">
+          <h3 className="font-bold">一、调试的本质：先定位，再动手</h3>
+          <p className="text-sm text-gray-700 mt-1">问题先复现，再分层：是部署没生效、还是代码问题、还是实测环境问题，分不清层就白修。发音篇本质块折叠，03:19 实测看不到“展开 ↓”，不是代码错了——e2bea8b 是 03:19:11 才推上去，Vercel 构建约 1 分钟还没好，实测看到的是上一版。另一例：实测里看到的本质文字“发音就是肌肉运动……”，全仓库、全部 git 历史、提取数据和线上页面里一处都没有，不存在“部署缓存混了另一套文字”，是实测看错了，代码里的本质两段后来逐字核对无误。先查证据再下结论，修错方向比不修更费时间。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">二、跨平台适配：桌面和手机不是同一张纸</h3>
+          <p className="text-sm text-gray-700 mt-1">同一页在 1920px 桌面和手机上，尺寸、交互、遮挡关系全不一样，要按平台分开算。菜单栏 00:56 从两行改单行后，高度从约 86px 掉到约 53px，后来只把桌面内边距改成 lg:py-7，回到约 85px，只差 1px，但仍是单行——高度回来了，行数没改回去。发音篇吸顶容器桌面 top-28（112px）、手机 top-44（176px），容器高度按吸顶范围重算，左右顶部才都在菜单栏下方。触屏没有悬停，48 音标悬停分组在触屏上看不到，只能直接点卡片；单词卡桌面在词旁边，手机在词的上方或下方，屏内自适应、不被边缘切掉。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">三、视觉设计：先分重点，再谈样式</h3>
+          <p className="text-sm text-gray-700 mt-1">视觉设计不是堆样式，是分清重点、次重点、辅助资料，再给每一级一个固定的尺寸和颜色。每日三篇难易度说明，原空间是 11px 加粗红色 pill，网站旧版把它塞进篇标题后面，红色和字号全丢了；照搬回来后，每篇标题下方单独一行，只放这个红色小字。重点词不加粗、正常字重、浅金色，点亮变红；长难句日期括号变小变灰、主题英文变红加粗大写；发音篇大标题后接“发音的三个层次”那一行，大标题才不突兀。全站删掉“点这里、点卡片”类点击说明，靠视觉让人一看就知道能点——好的网站不需要说明才会点击。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">四、结构性思维：前期留余地，后期要精准</h3>
+          <p className="text-sm text-gray-700 mt-1">前期指令可以保留空间和余地，后期的更改指令就需要精准、清晰和明确：沟通能根据专业给出精准的描述，不停的调试需要耐心和对成品的最终把控。只改用户点名的那处，其他地方保持不变；改错了要恢复，并逐项列出改了什么、没改什么、恢复了什么。每一轮修复都按同一条链条走——发现问题、定位原因、提出方案、动手修复、验证结果、复盘收获，验证没过的如实写出来，不冒充已完成。</p>
+        </section>
+      </article>
       <div className="space-y-6 mt-6">
         {CASES.map((c) => (
           <article key={c.id} className="rounded border bg-white p-5">
@@ -125,10 +148,6 @@ export default function CaseStudiesPage() {
           </article>
         ))}
       </div>
-      <article className="rounded border bg-white p-5 mt-6">
-        <h2 className="text-lg font-bold">复盘：难在后期的细节更改</h2>
-        <p className="text-sm text-gray-700 mt-1">项目复盘 其实难在后期的细节更改，靠的是个人的判断，而判断来自于个人的审美和知识结构的完整，细节的补充，内容的取舍，做出区别于ai自动生成的作品，完完全全符合个人的使用习惯和需求，前期指令可以保留空间和余地，后期的更改指令就需要精准，清晰和明确。也就是沟通能根据专业给出精准的描述，不停的调试需要耐心和对成品的最终把控</p>
-      </article>
     </div>
   );
 }

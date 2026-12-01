@@ -4,55 +4,45 @@ import AudioButton from "../../components/AudioButton";
 import FeynmanBox from "../../components/FeynmanBox";
 import { SourceCredit } from "../../components/SourceCredit";
 
+function wordCountOfSentences(sentences: any[]): number {
+  return (sentences ?? [])
+    .flatMap((s: any) => s.parts.map((p: any) => p.t))
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+function wordCountOfParagraphs(paragraphs: string[]): number {
+  return (paragraphs ?? []).join(" ").split(/\s+/).filter(Boolean).length;
+}
+
+/* AO3 作品信息面板：照搬原空间 reading.tsx（dl 两栏、13px、红底白字入口按钮） */
 function Ao3Meta({ work }: { work: any }) {
   if (!work) return null;
-  const rows: [string, string][] = [
-    ["作者", work.author],
-    ["评级", work.rating],
-    ["状态", work.status],
-    ["字数", work.totalWords],
-    ["章节", work.chapters],
-    ["同人圈", work.fandom],
-    ["配对", work.ship],
-    ["警告", work.warnings],
-  ];
   return (
-    <div className="mt-6 rounded-xl border border-[#e7decb] bg-[#f7f3eb]/70 px-5 py-4">
-      <dl className="space-y-1.5">
-        {rows.map(([label, value]) => (
-          <div key={label} className="grid grid-cols-[3.5rem_1fr] gap-3 text-sm leading-6">
-            <dt className="read-eyebrow pt-0.5 normal-case tracking-[0.14em]">{label}</dt>
-            <dd className="text-[#4a564f]">{value}</dd>
-          </div>
-        ))}
+    <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
+      <p className="text-xs font-black tracking-wide text-[var(--dim)]">AO3 作品信息（据 AO3 作品页与 Fanlore / AO3Wiki 交叉核对，2026-12-01）</p>
+      <dl className="mt-2 grid grid-cols-1 gap-x-4 gap-y-1 text-[13px] leading-relaxed sm:grid-cols-2">
+        <div><dt className="inline font-bold">作者：</dt><dd className="inline">{work.author}</dd></div>
+        <div><dt className="inline font-bold">评级：</dt><dd className="inline">{work.rating}</dd></div>
+        <div><dt className="inline font-bold">状态：</dt><dd className="inline">{work.status} · {work.chapters}</dd></div>
+        <div><dt className="inline font-bold">字数：</dt><dd className="inline">{work.totalWords}</dd></div>
+        <div><dt className="inline font-bold">原作圈：</dt><dd className="inline">{work.fandom}</dd></div>
+        <div><dt className="inline font-bold">配对：</dt><dd className="inline">{work.ship}</dd></div>
+        <div className="sm:col-span-2"><dt className="inline font-bold">内容警告：</dt><dd className="inline">{work.warnings}</dd></div>
+        <div className="sm:col-span-2"><dt className="inline font-bold">标签：</dt><dd className="inline">{(work.tags ?? []).join(" · ")}</dd></div>
       </dl>
-      {(work.tags ?? []).length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[#e7decb] pt-3">
-          {(work.tags ?? []).map((t: string, i: number) => (
-            <span key={i} className="rounded-full bg-[#f5ecd2] px-2.5 py-0.5 text-xs text-[#9a7414]">
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-      <p className="mt-3 text-xs leading-relaxed text-gray-400">{work.excerptNote}</p>
-      <p className="mt-2 text-sm">
-        <a href={work.workUrl} target="_blank" rel="noreferrer" className="ext-link">
-          去 AO3 读完整版原文 →
-        </a>
-        <span className="text-xs text-gray-400">（完整版只走原文入口，本页不转载全文）</span>
-      </p>
+      <a href={work.workUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">去 AO3 免费阅读全文 ↗</a>
+      <p className="mt-2 text-xs leading-relaxed text-[var(--dim)]">全文由作者本人在 AO3 免费发布；本页正文只放原文开头节选（节选范围见正文上方标注），完整版点上方按钮去 AO3 读，读完回来打卡。</p>
     </div>
   );
 }
 
-function SectionHead({ eyebrow, title, note }: { eyebrow: string; title: string; note?: string }) {
+function SectionHead({ title, note }: { title: string; note?: string }) {
   return (
-    <div className="mx-auto max-w-[44rem] text-center">
-      <p className="read-eyebrow">{eyebrow}</p>
-      <h2 className="mt-3 text-[22px] leading-snug sm:text-2xl">{title}</h2>
-      {note && <p className="read-meta mt-3">{note}</p>}
-      <hr className="read-rule mt-6" />
+    <div>
+      <h3 className="font-serif-d mt-8 text-lg font-black">{title}</h3>
+      {note && <p className="mt-0.5 text-[13px] leading-relaxed text-[var(--dim)]">{note}</p>}
     </div>
   );
 }
@@ -63,117 +53,107 @@ export default function InterestPage() {
   const ao3ById = new Map(AO3_WORKS.map((w: any) => [w.id, w]));
 
   return (
-    <div className="reading-page">
-      <header className="mx-auto max-w-[44rem] text-center">
-        <p className="read-eyebrow">兴趣阅读 · Reading for Pleasure</p>
-        <h1 className="mt-3 text-3xl leading-snug">兴趣阅读</h1>
-        <p className="guide-zh mt-4 text-left">
-          两大类：故事类（BL 小说，AO3 作者免费发布作品）与非虚构和商业写作（理财类非虚构 + 商业写作范文）。
+    <div>
+      {/* 页首总纲：照搬原空间 reading.tsx 的金边大框 */}
+      <div className="rounded-[var(--radius)] border-2 border-[var(--gold)] bg-[var(--surface)] p-4">
+        <p className="text-xs font-black tracking-[0.18em] text-[var(--gold)]">按你的兴趣选材料 · 读得下去，才读得进去</p>
+        <h3 className="font-serif-d mt-1 text-xl font-black">两条线：你爱看的故事，和你正在学的理财</h3>
+        <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+          两大类：<strong className="text-[var(--text)]">故事类</strong>（BL 小说，AO3 作者免费发布作品）与<strong className="text-[var(--text)]">非虚构和商业写作</strong>（理财类非虚构 + 商业写作范文）。
           排版与分级阅读同一套规则：正文干净、按钮隐形、重点词浅金色不加粗、点亮红色、语法分色与翻译是隐形入口、句末小点选中整句加浅色块分色。
           故事类只放自写中文导读 + 英文原文短节选，完整版走 AO3 原文入口，绝不转载全文。
         </p>
-      </header>
+      </div>
 
       <div className="mt-5 flex justify-center">
         <SourceCredit compact />
       </div>
 
-      <div className="mt-12">
-        <SectionHead
-          eyebrow="故事类 · AO3 作品精选"
-          title="AO3 作品精选（作者免费发布）"
-          note={`共 ${stories.length} 篇。每篇导读为原空间自写中文导读（单段，约 200 字：讲故事讲什么、主角、看点、为什么值得读、难度），正文字数以原文件为准——《In Another Life》196 字、《Slow Show》206 字、《All the Young Dudes》236 字（第三篇略超 200 字，原样保留，未改写压缩）。`}
-        />
-      </div>
-      <div className="mt-10 space-y-12">
+      <SectionHead
+        title="AO3 作品精选（作者免费发布）"
+        note={`共 ${stories.length} 篇。每篇导读为原空间自写中文导读（单段，约 200 字：讲故事讲什么、主角、看点、为什么值得读、难度），正文字数以原文件为准——《In Another Life》196 字、《Slow Show》206 字、《All the Young Dudes》236 字（第三篇略超 200 字，原样保留，未改写压缩）。`}
+      />
+      <div className="mt-3 space-y-4">
         {stories.map((m: any) => {
           const work = ao3ById.get(m.id) ?? m.ao3;
-          const introLen = (m.intro ?? "").length;
           return (
-            <article key={m.id} className="rounded-[20px] border border-[#e7decb] bg-[#fdfbf7] px-5 py-8 shadow-[0_1px_2px_rgba(20,35,30,0.04)] sm:px-10 sm:py-10">
-              <header className="mx-auto max-w-[44rem] text-center">
-                <p className="read-eyebrow">
-                  {m.kind} · 难度 {m.level}
-                </p>
-                <h3 className="mt-3 font-serif text-[24px] font-bold leading-snug sm:text-[27px]">{m.title}</h3>
-              </header>
-              <div className="mx-auto mt-7 max-w-[44rem]">
-                <p className="read-eyebrow">中文导读 · {introLen} 字</p>
-                <div className="mt-3 rounded-r-xl border-l-[3px] border-[#9a7414]/60 bg-[#f7f3eb] px-5 py-4">
-                  <p className="guide-zh">{m.intro}</p>
-                </div>
-                <Ao3Meta work={work} />
+            <article key={m.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--accent)]">{m.kind}</span>
+                <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {m.level}</span>
+                <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">AO3 全文 {work?.totalWords} · 本页节选约 {wordCountOfSentences(m.sentences)} 词</span>
               </div>
-              <hr className="read-rule mx-auto mt-7 max-w-[44rem]" />
-              <div className="mx-auto mt-6 max-w-[44rem]">
-                <p className="read-eyebrow">英文节选 · {m.sentences?.length ?? 0} 句</p>
-                <p className="read-meta mt-2">
-                  {m.excerptNote}
-                  <br />
-                  节选 {m.sentences?.length ?? 0} 句 · 全文 {work?.totalWords ?? ""} · 来源：{m.source}
-                </p>
-                <div className="mt-5">
-                  <ArticleReader
-                    sentences={m.sentences ?? []}
-                    words={(m.words ?? []).map((w: any) => ({ w: w.w, pos: w.pos, zh: w.zh, f: w.f, colloc: w.colloc }))}
-                    sentenceNotes={AO3_NOTES[m.id]}
-                    grammar={m.grammar}
-                    quiz={m.quiz}
-                    note="点句末小点选中整句；点浅金色重点词看词卡，单词卡与正文同词点击同步。"
-                  />
-                </div>
-                <div className="mt-7 flex gap-2 border-t border-[#e7decb] pt-5">
-                  <AudioButton
-                    text={(m.sentences ?? []).map((s: any) => s.parts.map((p: any) => p.t).join("")).join(" ")}
-                    label="🔊 节选朗读"
-                  />
-                </div>
-                <HiddenDetails label="仿写 / 追问（点开）">
-                  {m.imitate && <p className="text-sm">仿写：{m.imitate}</p>}
-                  {m.inquiry && <p className="text-sm mt-1">追问：{m.inquiry}</p>}
-                  {m.gist && <p className="text-sm mt-1">大意：{m.gist}</p>}
-                  {(SOCRATIC[m.id] ?? []).length > 0 && (
-                    <div className="mt-2">
-                      <p className="text-sm font-bold">苏格拉底追问（自己先猜）：</p>
-                      <ul className="text-sm list-disc pl-5 space-y-1 mt-1">
-                        {SOCRATIC[m.id].map((q: string, i: number) => (
-                          <li key={i}>{q}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </HiddenDetails>
+              <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
+              {/* 中文导读（v10 简洁版）：照搬原空间的浅金底导读块，标签 12px 加粗金字、正文 13px */}
+              <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
+                <p className="text-xs font-black tracking-wide text-[var(--gold)]">中文导读 · 先看这里，再读英文原文（不剧透结局）</p>
+                <p className="mt-1 text-[13px] leading-relaxed">{m.intro}</p>
               </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">来源：{m.source}</p>
+              <Ao3Meta work={work} />
+              <p className="mt-3 text-xs font-black tracking-wide text-[var(--dim)]">英文原文节选（AO3 原文 · 不是翻译）</p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">{m.excerptNote}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
+                节选 {m.sentences?.length ?? 0} 句 · 全文 {work?.totalWords ?? ""} · 来源：{m.source}
+              </p>
+              <div className="mt-3">
+                <ArticleReader
+                  sentences={m.sentences ?? []}
+                  words={(m.words ?? []).map((w: any) => ({ w: w.w, pos: w.pos, zh: w.zh, f: w.f, colloc: w.colloc }))}
+                  sentenceNotes={AO3_NOTES[m.id]}
+                  grammar={m.grammar}
+                  quiz={m.quiz}
+                  note="点句末小点选中整句；点浅金色重点词看词卡，单词卡与正文同词点击同步。"
+                />
+              </div>
+              <div className="mt-3">
+                <AudioButton
+                  text={(m.sentences ?? []).map((s: any) => s.parts.map((p: any) => p.t).join("")).join(" ")}
+                  label="🔊 节选朗读"
+                />
+              </div>
+              <HiddenDetails label="仿写 / 追问（点开）">
+                {m.imitate && <p className="text-[13px] leading-relaxed text-[var(--dim)]">仿写：{m.imitate}</p>}
+                {m.inquiry && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">追问：{m.inquiry}</p>}
+                {m.gist && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">大意：{m.gist}</p>}
+                {(SOCRATIC[m.id] ?? []).length > 0 && (
+                  <div className="mt-2">
+                    <p className="text-sm font-bold">苏格拉底追问（自己先猜）：</p>
+                    <ul className="list-disc pl-5 space-y-1 text-sm">
+                      {SOCRATIC[m.id].map((q: string, i: number) => (
+                        <li key={i}>{q}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </HiddenDetails>
             </article>
           );
         })}
       </div>
 
-      <div className="mt-16">
-        <SectionHead
-          eyebrow="非虚构和商业写作"
-          title="理财类非虚构 + 商业写作范文"
-          note={`共 ${nonfic.length} 篇：公版《巴比伦最富有的人》节选 1 篇、原创理财短文 2 篇、商业写作范文 1 篇。每篇附来源与全文翻译（默认隐藏）。`}
-        />
-      </div>
-      <div className="mt-10 space-y-12">
+      <SectionHead
+        title="理财类非虚构 + 商业写作范文"
+        note={`共 ${nonfic.length} 篇：公版《巴比伦最富有的人》节选 1 篇、原创理财短文 2 篇、商业写作范文 1 篇。每篇附来源与全文翻译（默认隐藏）。`}
+      />
+      <div className="mt-3 space-y-4">
         {nonfic.map((m: any) => {
           const fullZh: string[] = MATERIAL_FULL_ZH[m.id] ?? [];
           return (
-            <article key={m.id} className="rounded-[20px] border border-[#e7decb] bg-[#fdfbf7] px-5 py-8 shadow-[0_1px_2px_rgba(20,35,30,0.04)] sm:px-10 sm:py-10">
-              <header className="mx-auto max-w-[44rem] text-center">
-                <p className="read-eyebrow">
-                  {m.kind} · 难度 {m.level}
-                </p>
-                <h3 className="mt-3 font-serif text-[24px] font-bold leading-snug sm:text-[27px]">{m.title}</h3>
-                <p className="read-meta mt-3">来源：{m.source}</p>
-              </header>
-              <hr className="read-rule mx-auto mt-7 max-w-[44rem]" />
-              <div className="mx-auto mt-6 max-w-[44rem]">
-                <p className="guide-zh">{m.intro}</p>
-                {m.gist && <p className="guide-zh mt-4 text-[#5c6b64]">{m.gist}</p>}
+            <article key={m.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--gold)]">{m.kind}</span>
+                <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {m.level}</span>
+                <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">约 {wordCountOfParagraphs(m.paragraphs)} 词</span>
               </div>
-              <div className="mx-auto mt-7 max-w-[44rem] space-y-7">
+              <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
+              <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
+                <p className="text-xs font-black tracking-wide text-[var(--gold)]">导读 · 先看这里</p>
+                <p className="mt-1 text-[13px] leading-relaxed">{m.intro}</p>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">来源：{m.source}</p>
+              {m.gist && <p className="mt-2 text-[13px] leading-relaxed text-[var(--dim)]">{m.gist}</p>}
+              <div className="mt-3 space-y-2.5">
                 {(m.paragraphs ?? []).map((para: string, i: number) => (
                   <PlainReader
                     key={i}
@@ -183,76 +163,75 @@ export default function InterestPage() {
                   />
                 ))}
               </div>
-              <div className="mx-auto mt-7 flex max-w-[44rem] gap-2 border-t border-[#e7decb] pt-5">
+              <div className="mt-3">
                 <AudioButton text={(m.paragraphs ?? []).join(" ")} label="🔊 全文朗读" />
               </div>
-              <div className="mx-auto max-w-[44rem]">
-                <HiddenDetails label="全文翻译（点开）">
-                  {(fullZh ?? []).map((z: string, i: number) => (
-                    <p key={i} className="text-sm leading-7 mt-1">{z}</p>
+              <HiddenDetails label="全文翻译（点开）">
+                {(fullZh ?? []).map((z: string, i: number) => (
+                  <p key={i} className="mt-1 text-[13px] leading-relaxed">{z}</p>
+                ))}
+              </HiddenDetails>
+              {m.concepts && (
+                <HiddenDetails label="概念讲解（点开）">
+                  <ul className="list-disc pl-5 space-y-1 text-[13px] leading-relaxed text-[var(--dim)]">
+                    {m.concepts.map((c: any, i: number) => (
+                      <li key={i}>{typeof c === "string" ? c : `${c.term ?? ""}：${c.explain ?? c.desc ?? ""}`}</li>
+                    ))}
+                  </ul>
+                </HiddenDetails>
+              )}
+              {m.grammar && (
+                <HiddenDetails label="语法解析（点开）">
+                  <ul className="list-disc pl-5 space-y-1 text-[13px] leading-relaxed text-[var(--dim)]">
+                    {m.grammar.map((g: string, i: number) => (
+                      <li key={i}>{g}</li>
+                    ))}
+                  </ul>
+                </HiddenDetails>
+              )}
+              {m.quiz && (
+                <HiddenDetails label="理解自测（点开）">
+                  {m.quiz.map((q: any, i: number) => (
+                    <div key={i} className="mt-1 text-sm">
+                      <p>{i + 1}. {q.q}</p>
+                      <p className="text-[var(--dim)]">{(q.options ?? []).join(" / ")}</p>
+                      <details className="mt-1">
+                        <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">答案</summary>
+                        <p className="mt-1">{q.options?.[q.answer]}{q.explain ? ` —— ${q.explain}` : ""}</p>
+                      </details>
+                    </div>
                   ))}
                 </HiddenDetails>
-                {m.concepts && (
-                  <HiddenDetails label="概念讲解（点开）">
-                    <ul className="text-sm list-disc pl-5 space-y-1">
-                      {m.concepts.map((c: any, i: number) => (
-                        <li key={i}>{typeof c === "string" ? c : `${c.term ?? ""}：${c.explain ?? c.desc ?? ""}`}</li>
-                      ))}
-                    </ul>
-                  </HiddenDetails>
-                )}
-                {m.grammar && (
-                  <HiddenDetails label="语法解析（点开）">
-                    <ul className="text-sm list-disc pl-5 space-y-1">
-                      {m.grammar.map((g: string, i: number) => (
-                        <li key={i}>{g}</li>
-                      ))}
-                    </ul>
-                  </HiddenDetails>
-                )}
-                {m.quiz && (
-                  <HiddenDetails label="理解自测（点开）">
-                    {m.quiz.map((q: any, i: number) => (
-                      <div key={i} className="text-sm mt-1">
-                        <p>{i + 1}. {q.q}</p>
-                        <p className="text-gray-600">{(q.options ?? []).join(" / ")}</p>
-                        <details className="mt-1">
-                          <summary className="cursor-pointer text-gray-400">答案</summary>
-                          <p className="mt-1">{q.options?.[q.answer]}{q.explain ? ` —— ${q.explain}` : ""}</p>
-                        </details>
-                      </div>
-                    ))}
-                  </HiddenDetails>
-                )}
-              </div>
+              )}
             </article>
           );
         })}
       </div>
 
-      <div className="mt-16">
-        <SectionHead
-          eyebrow="书单"
-          title={`书单 · ${INTEREST_BOOKS.length} 本`}
-          note="只附书目信息与购买/借阅入口，不转载受版权保护的全文。"
-        />
-      </div>
-      <div className="mx-auto mt-8 grid max-w-[44rem] gap-6">
+      <SectionHead
+        title={`书单 · ${INTEREST_BOOKS.length} 本`}
+        note="只附书目信息与购买/借阅入口，不转载受版权保护的全文。"
+      />
+      <div className="mt-3 space-y-3">
         {INTEREST_BOOKS.map((b: any, i: number) => (
-          <article key={i} className="rounded-[20px] border border-[#e7decb] bg-[#fdfbf7] px-6 py-6 shadow-[0_1px_2px_rgba(20,35,30,0.04)] sm:px-8">
-            <h3 className="font-serif text-xl font-bold leading-snug">{b.title}</h3>
-            <p className="read-meta mt-2">
-              {b.author} · {b.publisher} · {b.year} · 难度 {b.level} · {b.rights}
-            </p>
-            <p className="guide-zh mt-3 text-[15px]">{b.intro}</p>
-            {b.tip && <p className="mt-2 text-sm leading-7 text-gray-600">读法：{b.tip}</p>}
-            <div className="mt-3 flex flex-wrap gap-3 text-sm">
+          <article key={i} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${b.cat === "story" ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "bg-[var(--gold-soft)] text-[var(--gold)]"}`}>{b.cat === "story" ? "故事类 · BL" : "非虚构 · 理财"}</span>
+              <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {b.level}（本空间估计）</span>
+              <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">{b.rights}</span>
+            </div>
+            <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{b.title}</p>
+            <p className="mt-0.5 text-xs text-[var(--dim)]">作者：{b.author} · 出版社：{b.publisher} · 出版年份：{b.year}</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--dim)]">{b.intro}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">读法建议：{b.tip}</p>
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {(b.links ?? []).map((l: any, j: number) => (
-                <a key={j} href={l.url} target="_blank" rel="noreferrer" className="ext-link">
+                <a key={j} href={l.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">
                   {l.label} →
                 </a>
               ))}
-            </div>
+            </p>
+            {b.authorNote && <p className="mt-1 text-xs text-[var(--dim)]">{b.authorNote}</p>}
           </article>
         ))}
       </div>

@@ -3,86 +3,54 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Original space palette (client/src/theme.css), kept as-is. Only the
-   page layout is responsive; colours, fonts and weights are unchanged.
-   --bg #F7F3EB, --surface #FDFBF7, --text #14231E, --dim #5C6B64,
-   --border #DDD5C2, --accent #C8432B, --gold #9A7414, --key-bg #F5ECD2. */
-body { background: #F7F3EB; color: #14231E; font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif; }
-h1, h2 { font-family: "Noto Serif SC", "Songti SC", Georgia, serif; }
+/* 样式表照搬原空间 client/src/theme.css（只取亮色一组；原空间另有
+   prefers-color-scheme: dark 一组暗色变量，因网站其余页面用的是亮色
+   十六进制写死、不是全站变量，单抄暗色变量会让阅读页半暗半亮，
+   故暗色组未抄、待核对）。
+   原空间字号刻度（@theme）：xs 12 / sm 14 / base 16 / lg 18 / xl 20 /
+   2xl 24 / 3xl 30，与 Tailwind 默认刻度一致，直接用 text-xs 等类名，
+   不再写新的任意字号。 */
+:root {
+  --bg: #F7F3EB;
+  --surface: #FDFBF7;
+  --surface2: #EFE9DC;
+  --text: #14231E;
+  --dim: #5C6B64;
+  --border: #DDD5C2;
+  --accent: #C8432B;
+  --accent-soft: #F9E8E2;
+  --gold: #9A7414;
+  --gold-soft: #F5ECD2;
+  /* 重点词统一色：未点浅金底 + 金棕字，字重正常不加粗；点亮红底白字。 */
+  --key-bg: #F5ECD2;
+  --key-text: #9A7414;
+  --ink: #14231E;
+  --radius: 14px;
+  --serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+  --sans: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+}
+
+body { background: var(--bg); color: var(--text); font-family: var(--sans); }
+h1, h2 { font-family: var(--serif); }
+.font-serif-d { font-family: var(--serif); }
 .en { font-family: Georgia, "Times New Roman", serif; }
 
-/* Reading pages only (/reading + /interest): the original space's reading
-   typography, kept scoped behind .reading-page so no other page changes.
-   Palette unchanged (#F7F3EB bg, #FDFBF7 surface, #C8432B accent,
-   #9A7414 gold, #F5ECD2 key bg). Settled rules are NOT restyled here:
-   focus words stay pale gold / lit red, normal weight; grammar colouring,
-   translations and sentence cards stay invisible entries; only the
-   measure, type scale, spacing and hierarchy of the reading column change.
-   - English body: book serif, 18px / 1.9, measure ~44rem, so long text
-     reads like a book page instead of a full-width card dump.
-   - Chinese guide/intro: Noto Serif SC, 16px / 1.95, slightly softer ink.
-   - Eyebrow labels: small, letterspaced, gold — hierarchy without noise. */
-.reading-page .en {
-  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
-  font-size: 1.125rem;
-  line-height: 1.9;
-  letter-spacing: 0.01em;
-  color: #22312b;
-  text-wrap: pretty;
-}
-.reading-page .guide-zh {
-  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
-  font-size: 1rem;
-  line-height: 1.95;
-  color: #39463f;
-}
-.reading-page .read-eyebrow {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  color: #9a7414;
-  text-transform: uppercase;
-}
-.reading-page .read-rule {
-  border: 0;
-  border-top: 1px solid #e7decb;
-}
-.reading-page .read-meta {
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  color: #7a847d;
-}
-.reading-page .read-meta b { color: #5c6b64; font-weight: 500; }
-
-/* Visual hierarchy, whole site (audit 2026-12-02). Palette unchanged.
-   Three text tiers, one rule everywhere:
-   - Primary: page/section/card titles + English body (largest, ink #14231E).
-   - Secondary: lede / guide / key explanation (.lede) — serif, 16px/1.9,
-     softer ink #39463F. Reading pages use .guide-zh, same tier.
-   - Auxiliary: source, difficulty, tags, counts, hints (.aux, 13px,
-     #7A847D) and footnotes (.aux-weak, 12px, #9AA39C) — smallest, faintest.
-   Links: internal links stay a plain ink underline (class `underline`);
-   external links are always .ext-link — gold #9A7414 + ↗ marker, new tab.
-   Auxiliary links never shout louder than body text. */
+/* 以下三类是网站其他页沿用的旧类，阅读页（/reading、/interest）已不再
+   使用，保留只为不破坏其他页：
+   .lede —— 其他页的页首导读（16px，网站旧设定，非原空间样式）；
+   .ext-link —— 外链。原空间的外链一律是红色加粗下划线（见
+   reading.tsx / ramp.tsx：font-bold text-[var(--accent)] underline，
+   链接文字自带 →），不带金色、不带 ↗ 角标；此处按原空间改回红字，
+   全站外链统一，不再分金色外链。 */
 .lede {
   font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
   font-size: 1rem;
   line-height: 1.9;
   color: #39463f;
 }
-.aux { font-size: 0.8125rem; line-height: 1.7; color: #7a847d; }
-.aux-weak { font-size: 0.75rem; line-height: 1.6; color: #9aa39c; }
 .ext-link {
-  color: #9a7414;
+  color: var(--accent);
+  font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: rgba(154, 116, 20, 0.45);
-  text-underline-offset: 3px;
+  text-underline-offset: 2px;
 }
-.ext-link::after {
-  content: "\2197";
-  display: inline-block;
-  margin-left: 2px;
-  font-size: 0.8em;
-  text-decoration: none;
-}
-.ext-link:hover { color: #c8432b; text-decoration-color: rgba(200, 67, 43, 0.6); }

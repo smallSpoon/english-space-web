@@ -18,9 +18,9 @@ import { useAuth } from "../lib/auth";
  * --accent #C8432B, --gold #9A7414, --key-bg #F5ECD2.
  * - Clean body text; focus words are pills: pale gold bg + gold-brown
  *   text before tap, red bg + white text when lit. Normal weight, never bold.
- * - Predicate in clean text: red underline only (no bold — the settled
- *   user rule; the original's bold+underline pred mark was revised by
- *   the user to no-bold light gold / red underline).
+ * - Predicate in clean text: bold + red underline — the original's
+ *   PRED_WORD (cleanread.tsx), restored verbatim. An earlier website
+ *   build had dropped the bold; the verbatim-copy instruction restores it.
  * - No visible buttons: translations / grammar / full-text translation are
  *   <details> (invisible entries), shown only on tap.
  * - Sentence dot: tapping the small "•" after a sentence selects the whole
@@ -79,7 +79,7 @@ export function SentRoleLegend() {
   ];
   return (
     <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-      <span className="font-bold text-gray-500">原文里这句已整句托底，色块是：</span>
+      <span className="font-bold text-[var(--dim)]">原文里这句已整句托底，色块是：</span>
       {items.map((it) => (
         <span key={it.role} className="rounded px-2 py-0.5 font-bold" style={{ backgroundColor: ROLE_STYLE[it.role]?.backgroundColor, color: ROLE_STYLE[it.role]?.color ?? "#1a1a1a" }}>
           {it.label}
@@ -314,21 +314,24 @@ export function WordCardSheet({ active, onClose }: { active: ResolvedWord | null
   };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 px-2 pb-2" role="dialog" aria-label={`单词卡：${active.display}`} data-testid="word-card">
-      <div className="mx-auto max-w-3xl rounded-xl border bg-white p-4 shadow-2xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-lg">{active.display}</span>
-          {active.phonetic ? (
-            <span className="text-gray-500">{active.phonetic}</span>
-          ) : (
-            <span className="text-gray-400">音标待核对</span>
-          )}
-          {active.pos && <span className="text-gray-500">{active.pos}</span>}
-          {active.baseForm && <span className="text-xs text-gray-400">（{active.display} 是 {active.baseForm} 的词形变化）</span>}
-          <SpeakButton text={active.display} label="🔊 读音" />
-          <button onClick={onClose} className="ml-auto rounded-full border px-3 py-1 text-xs bg-white" aria-label="收起单词卡">
+    <div className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-2xl px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]" role="dialog" aria-label={`单词卡：${active.display}`} data-testid="word-card">
+      <div className="max-h-[64vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_-10px_44px_rgba(0,0,0,0.35)]">
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡 · 点空白处收起</span>
+          <button onClick={onClose} className="min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起单词卡">
             收起 ✕
           </button>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="en text-lg font-bold">{active.display}</span>
+          {active.phonetic ? (
+            <span className="text-[var(--dim)]">{active.phonetic}</span>
+          ) : (
+            <span className="text-xs text-[var(--dim)]">音标待核对</span>
+          )}
+          {active.pos && <span className="text-[var(--dim)]">{active.pos}</span>}
+          {active.baseForm && <span className="text-xs text-gray-400">（{active.display} 是 {active.baseForm} 的词形变化）</span>}
+          <SpeakButton text={active.display} label="🔊 读音" />
         </div>
         {active.speakOk === false && (
           <p className="mt-1 text-xs text-[#C8432B]">当前浏览器不支持语音朗读，所以这次没能自动发音。</p>
@@ -336,22 +339,21 @@ export function WordCardSheet({ active, onClose }: { active: ResolvedWord | null
         {active.hasGloss && active.zh ? (
           <p className="mt-1 text-sm">{active.zh}</p>
         ) : (
-          <p className="mt-1 aux">暂无释义——这个词不在已提取的释义表里，没有现编意思。发音照常，仍可存进认人档案。</p>
+          <p className="mt-1 text-xs text-[var(--dim)]">暂无释义——这个词不在已提取的释义表里，没有现编意思。发音照常，仍可存进认人档案。</p>
         )}
         {active.f && <p className="mt-1 text-sm text-gray-600">{active.f}</p>}
         {active.colloc && active.colloc.length > 0 && (
           <p className="mt-1 text-sm text-gray-600">搭配：{active.colloc.join("；")}</p>
         )}
         <details className="mt-2">
-          <summary className="cursor-pointer text-gray-400 text-sm">展开更多：去学发音 / 存档 / 出现记录</summary>
+          <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">展开更多：去学发音 / 存档 / 出现记录</summary>
           <div className="mt-2 space-y-2 text-sm">
-            <p>
-              <Link href="/pronunciation" className="underline">去学这个音（发音篇）→</Link>
-              {" · "}
-              <Link href="/words" className="underline">看单词卡介绍（单词篇）→</Link>
+            <p className="flex flex-wrap gap-1.5">
+              <Link href="/pronunciation" className="rounded-full bg-[var(--gold-soft)] px-3 py-1 text-xs font-bold text-[var(--gold)]">去学这个音（发音篇）→</Link>
+              <Link href="/words" className="rounded-full bg-[var(--gold-soft)] px-3 py-1 text-xs font-bold text-[var(--gold)]">看单词卡介绍（单词篇）→</Link>
             </p>
             <p>
-              <button onClick={saveWord} className="rounded-full border px-3 py-1 text-xs bg-white">存进认人档案</button>
+              <button onClick={saveWord} className="rounded-full bg-[var(--ink)] px-4 py-1.5 text-xs font-bold text-[var(--bg)]">存进认人档案</button>
               {saveMsg && <span className="ml-2 text-xs text-gray-600">{saveMsg}</span>}
             </p>
             <div>
@@ -361,7 +363,7 @@ export function WordCardSheet({ active, onClose }: { active: ResolvedWord | null
               ) : (
                 <div className="mt-1 flex flex-wrap gap-1.5">
                   {occs.map((o, i) => (
-                    <Link key={i} href={o.href} className="rounded-full border px-2.5 py-1 text-xs bg-white hover:bg-[#F7F3EB]">
+                    <Link key={i} href={o.href} className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-bold">
                       回到原文：{o.label} <span className="text-gray-500">×{o.count}</span> →
                     </Link>
                   ))}
@@ -401,29 +403,57 @@ export function TappableText({ text, words = [], className }: { text: string; wo
   );
 }
 
+/* 目标词的全部表面形式（规则变形 + 少量不规则），高亮与出现次数共用一套口径
+   —— 照搬原空间 reading.tsx wordForms / IRR。 */
+const IRR: Record<string, string[]> = {
+  save: ["saved", "saves", "saving", "savings"], lend: ["lent", "lends", "lending"], borrow: ["borrowed", "borrows", "borrowing"],
+  grow: ["grew", "grows", "growing", "growth"], earn: ["earned", "earns", "earning", "earnings"],
+  quiet: ["quietly"],
+  leave: ["left"], spend: ["spent", "spends", "spending"], fee: ["fees"], expense: ["expenses"],
+};
+function wordForms(word: string): Set<string> {
+  const b = word.toLowerCase();
+  const s = new Set<string>([b, b + "s", b + "es", b + "ed", b + "d", b + "ing", ...(IRR[b] ?? [])]);
+  if (b.endsWith("e")) { const st = b.slice(0, -1); s.add(st + "ing"); s.add(st + "d"); s.add(st + "ed"); }
+  if (b.endsWith("y")) { const st = b.slice(0, -1); s.add(st + "ies"); s.add(st + "ied"); }
+  return s;
+}
+export function countWords(word: string, texts: string[]): number {
+  const forms = wordForms(word);
+  let n = 0;
+  for (const t of texts) for (const tk of t.toLowerCase().match(/[a-z]+/g) ?? []) if (forms.has(tk)) n++;
+  return n;
+}
+
+/* 目标词列表（原空间 MaterialCard / ArticleCard 的目标词区，原样）：
+   浅金圆角 chip（与正文同款），点中变红底白字；chip 上带 ×出现次数。 */
 export function FocusWordPanel({
   words,
   active,
   onSelect,
+  counts,
+  title,
 }: {
   words: FocusWord[];
   active: ResolvedWord | null;
   onSelect: (w: string | null) => void;
+  counts?: Map<string, number>;
+  title?: string;
 }) {
   return (
-    <div className="mt-3">
-      <div className="flex flex-wrap gap-1.5">
+    <div className="mt-3 rounded-lg bg-[var(--bg)] p-3">
+      <p className="text-sm">{title ?? "目标词 · 点词或点文中词，弹出词卡并定位到原文那句话（可存进单词认人档案）"}</p>
+      <div className="mt-2 flex flex-wrap gap-1.5">
         {words.map((w) => {
           const lit = active?.key === w.w.toLowerCase();
           return (
             <button
               key={w.w}
               onClick={() => onSelect(w.w)}
-              className={`text-sm px-2.5 py-1 rounded-full ${lit ? "bg-[#C8432B] text-white" : "bg-[#F5ECD2] text-[#9A7414]"}`}
+              className={`en rounded-full px-3 py-1.5 text-sm ${lit ? "bg-[var(--accent)] text-white" : "bg-[var(--key-bg)] text-[var(--key-text)]"}`}
               title={w.zh ?? ""}
             >
-              {w.w}
-              {w.pos ? <span className="opacity-70"> {w.pos}</span> : ""}
+              {w.w} <span className="text-[11px] font-black">×{counts?.get(w.w.toLowerCase()) ?? 0}</span>
             </button>
           );
         })}
@@ -456,7 +486,7 @@ function SentenceDot({ selected, onToggle }: { selected: boolean; onToggle: () =
       onClick={onToggle}
       aria-label={selected ? "取消选中整句" : "选中整句"}
       title={selected ? "取消选中整句" : "点小点选中整句"}
-      className={`inline-block w-4 text-center align-baseline leading-none ${selected ? "text-[#C8432B]" : "text-gray-300 hover:text-gray-500"}`}
+      className={`inline-block w-4 text-center align-baseline leading-none ${selected ? "font-black text-[var(--accent)] opacity-100" : "text-[var(--dim)] opacity-45"}`}
     >
       •
     </button>
@@ -483,6 +513,7 @@ export function ArticleReader({
   quiz,
   note,
   sentenceAudio,
+  panelTitle,
 }: {
   sentences: ReaderSentence[];
   words: FocusWord[];
@@ -492,6 +523,7 @@ export function ArticleReader({
   quiz?: { q: string; options: string[]; answer: number; explain?: string }[];
   note?: string;
   sentenceAudio?: (string | null)[];
+  panelTitle?: string;
 }) {
   const { activeWord, handleSelect } = useWordTap(words);
   const [selected, setSelected] = useState<number | null>(null);
@@ -503,9 +535,9 @@ export function ArticleReader({
         const ft = (
           <FocusText key={i} text={p.t} words={words} activeWord={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} />
         );
-        // Clean text: predicate gets a red underline (normal weight, no bold).
+        // Clean text: predicate bold + red underline — original PRED_WORD.
         return p.role === "pred" ? (
-          <span key={i} className="underline decoration-[#C8432B] decoration-2 underline-offset-[3px]">{ft}</span>
+          <span key={i} className="font-bold underline decoration-[var(--accent)] decoration-2 underline-offset-[3px]">{ft}</span>
         ) : (
           ft
         );
@@ -534,16 +566,22 @@ export function ArticleReader({
 
   const selNote = selected !== null ? sentenceNotes?.[selected] : undefined;
   const selText = selected !== null && sentences[selected] ? sentences[selected].parts.map((p) => p.t).join("") : "";
+  const bodyTexts = useMemo(() => sentences.map((s) => s.parts.map((p) => p.t).join("")), [sentences]);
+  const counts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const w of words) map.set(w.w.toLowerCase(), countWords(w.w, bodyTexts));
+    return map;
+  }, [words, bodyTexts]);
   return (
     <div>
-      <p className="en leading-8">
+      <p className="en text-[15px] leading-[2.05]">
         {sentences.map((s, i) => renderSentence(s, i))}
       </p>
-      {note && <p className="mt-1 text-xs text-gray-400">{note}</p>}
+      {note && <p className="mt-1 text-xs text-[var(--dim)]">{note}</p>}
       {selected !== null && sentences[selected] && (
-        <div className="mt-3 rounded border bg-white p-3 text-sm" role="status">
+        <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 text-sm" role="status">
           <p>
-            <span className="text-gray-500">选中句：</span>
+            <span className="text-[var(--dim)]">选中句：</span>
             {selText}
           </p>
           <SentRoleLegend />
@@ -553,38 +591,43 @@ export function ArticleReader({
           {sentences[selected].zh && <p className="mt-2">单句翻译：{sentences[selected].zh}</p>}
           {selNote?.g && <p className="mt-1">语法：{selNote.g}</p>}
           {selNote?.s && <p className="mt-1">讲法：{selNote.s}</p>}
-          <button onClick={() => setSelected(null)} className="mt-2 text-xs text-gray-400 underline underline-offset-2">
+          <button onClick={() => setSelected(null)} className="mt-2 text-xs text-[var(--dim)] underline underline-offset-2">
             收起句子卡
           </button>
         </div>
       )}
-      <FocusWordPanel words={words} active={activeWord} onSelect={handleSelect} />
+      <FocusWordPanel words={words} active={activeWord} onSelect={handleSelect} counts={counts} title={panelTitle} />
       {grammar && grammar.length > 0 && (
-        <details className="mt-3 text-sm">
-          <summary className="cursor-pointer text-gray-400">语法解析（点开）</summary>
-          <ul className="mt-2 list-disc pl-5 space-y-1">
+        <div className="mt-3">
+          <p className="text-sm font-bold">本篇语法点（都连回语法篇）</p>
+          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-[var(--dim)]">
             {grammar.map((g, i) => (
               <li key={i}>{g}</li>
             ))}
           </ul>
-        </details>
+        </div>
       )}
       {fullZh && (
-        <details className="mt-2 text-sm">
-          <summary className="cursor-pointer text-gray-400">整篇翻译（点开）</summary>
-          <p className="mt-2 leading-7">{fullZh}</p>
+        <details className="mt-3">
+          <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">
+            · · · 全文翻译 / 解析答案（先自己读完再点开）
+          </summary>
+          <div className="mt-2 rounded-lg bg-[var(--bg)] p-3">
+            <p className="text-[11px] font-black tracking-wide text-[var(--gold)]">整篇翻译（大白话）</p>
+            <p className="mt-1 text-sm leading-relaxed">{fullZh}</p>
+          </div>
         </details>
       )}
       {quiz && quiz.length > 0 && (
         <details className="mt-2 text-sm">
-          <summary className="cursor-pointer text-gray-400">理解自测（点开）</summary>
+          <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">理解自测（点开）</summary>
           <div className="mt-2 space-y-3">
             {quiz.map((q, i) => (
               <div key={i}>
                 <p>
                   {i + 1}. {q.q}
                 </p>
-                <p className="text-gray-600">{q.options.join(" / ")}</p>
+                <p className="text-[var(--dim)]">{q.options.join(" / ")}</p>
                 <details className="mt-1">
                   <summary className="cursor-pointer text-gray-400">答案</summary>
                   <p className="mt-1">
@@ -633,6 +676,11 @@ export function PlainReader({
     [selected, sentences]
   );
   const selHasRoles = selSegs ? hasRoleSegmentation(selSegs) : false;
+  const counts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const w of words) map.set(w.w.toLowerCase(), countWords(w.w, [text]));
+    return map;
+  }, [words, text]);
 
   const renderPlainSentence = (s: string, i: number) => {
     const isSel = selected === i;
@@ -666,7 +714,7 @@ export function PlainReader({
 
   return (
     <div>
-      <p className="en leading-8">
+      <p className="en text-[15px] leading-[1.95]">
         {sentences.map((s, i) => renderPlainSentence(s, i))}
       </p>
       {showSpeakAll && (
@@ -675,9 +723,9 @@ export function PlainReader({
         </div>
       )}
       {selected !== null && sentences[selected] && (
-        <div className="mt-3 rounded border bg-white p-3 text-sm" role="status">
+        <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 text-sm" role="status">
           <p>
-            <span className="text-gray-500">选中句：</span>
+            <span className="text-[var(--dim)]">选中句：</span>
             {sentences[selected]}
           </p>
           {selHasRoles && <SentRoleLegend />}
@@ -685,18 +733,18 @@ export function PlainReader({
             <AudioButton src={sentenceAudio?.[selected] ?? null} text={sentences[selected]} label="🔊 点读这句" />
           </div>
           {sentenceZh?.[selected] && <p className="mt-2">单句翻译：{sentenceZh[selected]}</p>}
-          {cardNote && <p className="mt-1 text-gray-600">{cardNote}</p>}
+          {cardNote && <p className="mt-1 text-[var(--dim)]">{cardNote}</p>}
           {!selHasRoles && (
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-[var(--dim)]">
               这句按一词一谓没能找到主干，只加浅色块，未硬凑分色。
             </p>
           )}
-          <button onClick={() => setSelected(null)} className="mt-2 text-xs text-gray-400 underline underline-offset-2">
+          <button onClick={() => setSelected(null)} className="mt-2 text-xs text-[var(--dim)] underline underline-offset-2">
             收起句子卡
           </button>
         </div>
       )}
-      <FocusWordPanel words={words} active={activeWord} onSelect={handleSelect} />
+      <FocusWordPanel words={words} active={activeWord} onSelect={handleSelect} counts={counts} />
     </div>
   );
 }
@@ -705,7 +753,7 @@ export function PlainReader({
 export function HiddenDetails({ label, children }: { label: string; children: ReactNode }) {
   return (
     <details className="mt-2 text-sm">
-      <summary className="cursor-pointer text-gray-400">{label}</summary>
+      <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">{label}</summary>
       <div className="mt-2">{children}</div>
     </details>
   );

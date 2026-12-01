@@ -94,10 +94,11 @@ export default function PronunciationPage() {
     if (v === view) return;
     setView(v);
     window.history.pushState(null, "", `#${v}`);
-    // 切换后回到主线开头，不用手动往上翻：页面滚到容器顶部，
-    // 右侧内部滚动也回到顶部，新模块从头开始看。
+    // 切换后只把右侧内部滚动回到顶部，新模块从头开始看。
+    // 不要再对整个容器 scrollIntoView：那会把页面滚到容器顶部贴住视口
+    // 上沿，和吸顶 top 抢位置，是左侧栏顶到菜单栏、盖住导航字的另一
+    // 个来源；容器本身吸在菜单栏下方不动，页面不跳。
     rightRef.current?.scrollTo({ top: 0 });
-    mainRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const toggleStep = (k: string) => setOpenStep(openStep === k ? null : k);
 
@@ -211,16 +212,25 @@ export default function PronunciationPage() {
       {/* 侧边切换：桌面在左侧、手机在顶部；三个入口点一下切换，
           只显示选中的那一个，其余收起。辅助资料也是左侧入口之一，
           不再放在两条主线下面、滑到底才看得到。 */}
-      {/* 左右两栏整个包成一个吸顶容器：容器本身 sticky 在菜单栏下方
-          （手机 top-36 = 144px，刚好让开换行后约 137px 高的导航；桌面
-          lg:top-24 = 96px，让开一两行导航），高度锁成视口高减去
-          顶部偏移（下面留 16px 底边），右侧内容在容器里内部滚动。
-          为什么不能只给右侧加 sticky：右侧内容本身就是最高的、撑满
-          父容器的那一项，sticky 在父容器里没有活动空间，顶上去就
-          跟着页面一起滚走了；容器高度固定后，父级（整页）比容器高
-          得多，容器才能在菜单栏下吸住不动、顶部位置始终不变。
-          左侧栏不再自己吸顶——容器吸住后，左侧栏就在容器顶部跟着吸住了。 */}
-      <div className="mt-4 sticky top-36 lg:top-24 z-20 flex flex-col lg:flex-row lg:gap-6 lg:items-stretch h-[calc(100dvh-10rem)] lg:h-[calc(100dvh-7rem)]" ref={mainRef}>
+      {/* 左右两栏整个包成一个吸顶容器：左侧栏和右侧模块是同一个容器
+          的两边，top 一起改、一起向下，顶部天然上下对齐。
+          吸顶位置（2026-12-02 截图复核后改大）：手机 top-40 = 160px，
+          桌面 lg:top-28 = 112px——导航本身约 53px（一行）/ 手机换行
+          后约 137px，之前 top-36/lg:top-24 在这台宽屏上只留了约
+          40px，容器一吸住就贴着导航、红色入口按钮盖住了“语法篇 /
+          单词篇 / 写作篇 / 发音篇”那行字；现在桌面留 59px、手机留
+          约 23px 空隙，左侧栏顶部和右侧模块顶部都在菜单栏下方。
+          层级也反过来：容器 z-10，导航 z-40 且不透明底色，万一贴到
+          也只会是导航压住容器、绝不会是容器盖住导航字。
+          高度跟着 top 走（top + 下面 16px 底边）：手机
+          h-[calc(100dvh-11rem)]、桌面 lg:h-[calc(100dvh-8rem)]，
+          容器底边不超出视口。为什么不能只给右侧加 sticky：右侧内容
+          本身就是最高的、撑满父容器的那一项，sticky 在父容器里没有
+          活动空间，顶上去就跟着页面一起滚走了；容器高度固定后，父级
+          （整页）比容器高得多，容器才能在菜单栏下吸住不动、顶部位置
+          始终不变。左侧栏不再自己吸顶——容器吸住后，左侧栏就在容器
+          顶部跟着吸住了。 */}
+      <div className="mt-4 sticky top-40 lg:top-28 z-10 flex flex-col lg:flex-row lg:gap-6 lg:items-stretch h-[calc(100dvh-11rem)] lg:h-[calc(100dvh-8rem)]" ref={mainRef}>
         {/* 侧栏回到文档流里、紧贴内容左侧：≥1440px 时整页收成 920px
             居中块（见 globals.css 的 .pron-page），侧栏不再 fixed 贴
             左边缘，占位块已删。 */}
@@ -496,12 +506,15 @@ export default function PronunciationPage() {
       </Step>
       </section>
       )}
+        {/* 来源说明收进右侧内部滚动区底部：之前它在吸顶容器外面、正常
+            文档流里，页面往下滚时它会从容器底下滑进来、被吸住的白色
+            网格卡片盖住、只露半行（截图底部那行被压住的来源文字就是
+            它）。现在它跟着右侧内容一起在容器里滚动，滚到底才出现，
+            再也不会被容器压住；三个入口切换时它都在。 */}
+        <div className="mt-6 pb-2">
+          <SourceCredit compact />
         </div>
-      </div>
-
-
-      <div className="mt-6">
-        <SourceCredit compact />
+        </div>
       </div>
 
       {/* 音标弹层：点任意音标卡片后弹出，关掉回到网格。 */}

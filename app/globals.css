@@ -73,8 +73,8 @@ h1, h2 { font-family: var(--serif); }
    30px，可再改成满幅方案。
    1440px 以下侧栏本来就在居中的 max-w-5xl 内容区里、两边已对称，
    不动。切换逻辑、内容、配色、字号、单词卡本身及锚点均未改；
-   侧栏吸顶仍是 sticky top-24（96px），让开一两行导航、不顶菜单栏，
-   之前 fixed 的 top: 7rem / z-index: 5 随 fixed 一起去掉。 */
+   侧栏随整页吸顶容器吸在菜单栏下方（手机 top-40 / 桌面 lg:top-28），
+   不顶菜单栏，之前 fixed 的 top: 7rem / z-index: 5 随 fixed 一起去掉。 */
 @media (min-width: 1440px) {
   /* 整页块在 main 内容盒（宽 992px = 1024 − 两边 px-4 各 16px）里的
      左偏移 = (1024 − 920) / 2 − 16 = 36px，算出来块左缘正好是

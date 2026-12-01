@@ -36,7 +36,7 @@ export default function Nav() {
         : "border-transparent text-gray-700 hover:border-[var(--accent)] hover:text-[var(--accent)]"
     }`;
   return (
-    <header className="border-b bg-white/80 sticky top-0 z-10">
+    <header className="border-b bg-white sticky top-0 z-40">
       {/* 14 个链接 + 登录必须同处首屏导航第一行、不用换行找：
           导航容器比正文宽（max-w-7xl），链接间距收紧、字号略小，
           lg 以上单行不换行（不够宽时横向滚动，绝不换到第二行）；

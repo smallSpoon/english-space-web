@@ -125,6 +125,10 @@ export default function CaseStudiesPage() {
           </article>
         ))}
       </div>
+      <article className="rounded border bg-white p-5 mt-6">
+        <h2 className="text-lg font-bold">复盘：难在后期的细节更改</h2>
+        <p className="text-sm text-gray-700 mt-1">项目复盘 其实难在后期的细节更改，靠的是个人的判断，而判断来自于个人的审美和知识结构的完整，细节的补充，内容的取舍，做出区别于ai自动生成的作品，完完全全符合个人的使用习惯和需求，前期指令可以保留空间和余地，后期的更改指令就需要精准，清晰和明确。也就是沟通能根据专业给出精准的描述，不停的调试需要耐心和对成品的最终把控</p>
+      </article>
     </div>
   );
 }

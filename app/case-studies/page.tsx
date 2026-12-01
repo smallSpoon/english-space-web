@@ -74,11 +74,12 @@ export default function CaseStudiesPage() {
   // 客观分析小节默认折叠，点大标题旁的“展开 ↓”才显示，再点“收起 ↑”收回；
   // 折叠样式照搬发音篇本质块（rounded-full border px-3 py-1 text-xs bg-white）。
   const [analysisOpen, setAnalysisOpen] = useState(false);
+  const [aiEvalOpen, setAiEvalOpen] = useState(false);
   return (
     <div>
       <h1 className="text-3xl font-bold">项目复盘 / 解决思路</h1>
       <p className="lede mt-2">
-        这里讲的不是“做了什么”，而是“怎么解决问题”。复盘分七节：最核心的一段原话、隐藏的知识结构、从个人出发到框架与血肉、面对困难的做法、调试与适配、五条规矩，最后是三个案例。每个案例都按同一条链条写，数字与结论以构建记录为准，留证缺口如实写出，不冒充已验证。最后是总结，和一个默认折叠的客观分析小节。
+        这里讲的不是“做了什么”，而是“怎么解决问题”。复盘分七节：最核心的一段原话、隐藏的知识结构、从个人出发到框架与血肉、面对困难的做法、调试与适配、五条规矩，最后是三个案例。每个案例都按同一条链条写，数字与结论以构建记录为准，留证缺口如实写出，不冒充已验证。最后是总结，和两个默认折叠的小节：客观分析、AI 评价。
       </p>
 
       <article className="rounded border bg-white p-5 mt-6">
@@ -321,6 +322,64 @@ export default function CaseStudiesPage() {
           <h3 className="font-bold">困难三：内容完整性和样式统一</h3>
           <p className="text-sm text-gray-700 mt-1">网站第一版只有 12 个页面，漏了兴趣阅读和发音口腔图；每日三篇难易度说明丢了红色和字号；分级阅读和兴趣阅读被改成发明的层级；单词卡释义覆盖率只有 17.4%，近七成点开是“暂无释义”；历史音频没迁移、每日 07:30 管道没真正跑过。</p>
           <p className="text-sm text-gray-700 mt-1">解决：拿原空间当标准逐项对照。兴趣阅读补成第 13 个模块，AO3 只放 3 篇作品的中文导读加英文节选、完整版走 AO3 原文入口；发音口腔图补上，每个音标配可旋转缩放、分步骤动的 360 度透视图。每日三篇照搬原空间，难易度说明改回 11px 加粗红色 pill，42 组 × 3 篇 = 126 个，词组卡补回、全文翻译改回隐形入口。单词卡建 GLOBAL_GLOSS 803 条加 extra-gloss 395 条加不规则变化表，覆盖率修到 73.6%、90.4%，512 个一次词仍如实显示暂无释义，不编造。没做完的如实写在页脚和复盘里，不假装完美。</p>
+        </section>
+        </div>
+        )}
+      </article>
+
+      <article className="rounded border bg-white p-5 mt-6">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h2 className="text-lg font-bold">AI 评价：和 AI 完成该项目后，秉持客观严谨公正的态度</h2>
+          <button
+            onClick={() => setAiEvalOpen(!aiEvalOpen)}
+            aria-expanded={aiEvalOpen}
+            className="ml-auto rounded-full border px-3 py-1 text-xs bg-white"
+          >
+            {aiEvalOpen ? "收起 ↑" : "展开 ↓"}
+          </button>
+        </div>
+        {aiEvalOpen && (
+        <div>
+        <p className="text-sm text-gray-700 mt-1">下面这节是和 AI 完成该项目后，秉持客观、严谨、公正的态度写的评价：优点如实写，不足也如实写，事实和数字照搬已有复盘内容。</p>
+        <section className="mt-3">
+          <h3 className="font-bold">优点一：学习能力强</h3>
+          <p className="text-sm text-gray-700 mt-1">零基础起步，自己找老师、找体系，分辨哪套教程匹配自己的思维模式，再按框架地图从零到进阶一层一层搭，不是碎片化浏览，是系统学习。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">优点二：内容判断准</h3>
+          <p className="text-sm text-gray-700 mt-1">资料素材一块一块收集、筛选、把控，每一块核对来源，不能编造，不能直接抓取受版权保护的全文，能用的才用，用了的写清从哪来，缺的如实写缺着。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">优点三：产品思维清晰</h3>
+          <p className="text-sm text-gray-700 mt-1">目标是随时可以配套学习、系统性的学习工具，不是展示站；从个人思维、学习习惯和弱点出发，先定框架、再填血肉。用户视角，点单词就显示意思、词性、音标和读音，全站删掉点击说明，靠视觉让人一看就知道能点。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">优点四：审美能力好</h3>
+          <p className="text-sm text-gray-700 mt-1">重点词不加粗、正常字重、浅金色、点亮变红，日期括号变小变灰、主题英文变红大写、音标卡中文 11px 正常字重变淡、例词加粗，这些细节都不是 AI 自动生成的，是一个一个判出来的。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">优点五：工程判断力强</h3>
+          <p className="text-sm text-gray-700 mt-1">作为非专业人士，代码不是自己写的，但能把问题说精准，先复现、再分层、再查证据、再动手修：部署没生效是推完等一分钟再测，吸顶吸不住是不猜数字、先量出来再定，样式不统一是拿原空间当标准逐项对照。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">优点六：AI 协作能力强</h3>
+          <p className="text-sm text-gray-700 mt-1">前期指令保留空间和余地，后期更改指令精准、清晰、明确，AI 做执行、人做判断：发现问题、定位原因、提出方案、动手修复、验证结果、复盘收获，六步走完才算过。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">不足一：一开始对技术实现没有概念</h3>
+          <p className="text-sm text-gray-700 mt-1">不知道部署、不知道音频迁移、不知道每日 07:30 管道要怎么跑，靠一轮一轮试错才摸清，不是缺点，是非专业人士的正常起点，但前期会多走弯路。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">不足二：初期对“完整”的期待偏高</h3>
+          <p className="text-sm text-gray-700 mt-1">第一版只有 12 个页面、漏了兴趣阅读和发音口腔图，单词卡释义覆盖率只有 17.4%，不是一上来就能做到完整、丰富，是后来一层一层补起来的。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">不足三：时间管理偏紧</h3>
+          <p className="text-sm text-gray-700 mt-1">经常凌晨 03:00 多还在测，测完才睡，靠耐心和毅力扛下来了，但长期这样对身体不好，下次可以把验证拆到白天做。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">总体评价</h3>
+          <p className="text-sm text-gray-700 mt-1">作为非专业人士，完成了一个系统性的英语学习动态网站：42 组每日三篇、21 句长难句、7 篇写作打卡、58 个雅思词、7 篇分级阅读、6 篇听说、48 个音标、92 张自然拼读卡、3 篇 AO3 兴趣阅读、复习错题 75 项，全部核对来源、照搬原空间、不编造、不假装完美。综合性能力是学习、内容、产品、审美、工程判断、AI 协作六种合在一起用，不是只会一个点。</p>
         </section>
         </div>
         )}

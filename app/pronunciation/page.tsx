@@ -25,6 +25,17 @@ function exampleMeaning(it: any): string | null {
   return /[\u4e00-\u9fa5]/.test(rest) ? rest : null;
 }
 
+/** 拼读卡片注文里“例词 + 中文”的拆分：只有注文以例词（speak）开头时才拆
+    （如阶段 1 的 "apple 苹果" → 词 apple + 中文 苹果），其余阶段注文是规则说明
+    （"-at 家族"、"sh=/ʃ/"、"ba-na-na，三拍"），不以例词开头，不拆、不硬编。 */
+function noteWordSplit(it: any): { word: string; rest: string } | null {
+  const speak = String(it.speak ?? "").trim();
+  const note = String(it.note ?? "").trim();
+  if (!speak || !note.toLowerCase().startsWith(speak.toLowerCase())) return null;
+  const rest = note.slice(speak.length).trim();
+  return rest ? { word: speak, rest } : null;
+}
+
 /** 气流字段 → 中文（沿用本站已有映射：burst 塞音、friction 擦音、nasal 鼻音、approx 近音）。 */
 const AIRFLOW_CN: Record<string, string> = { burst: "塞音", friction: "擦音", nasal: "鼻音", approx: "近音", vowel: "元音" };
 /** 5 组的短名（按原有 5 层，不改分组本身）。 */
@@ -253,8 +264,18 @@ export default function PronunciationPage() {
                       aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
                     >
                       <span className="block text-2xl leading-none">/{id}/</span>
-                      <span className="mt-1.5 block text-xs font-bold">{s.name}</span>
-                      <span className="mt-0.5 block text-[11px] text-gray-500">{s.kind} · {(s.words ?? []).slice(0, 2).map((w: any) => w.w).join(" / ")}</span>
+                      {/* 中文说明只是辅助说明：原空间辅助刻度 11px 淡色（var(--dim) #5C6B64），
+                          正常字重、不加粗；音标本身（24px）仍是卡片里最大最显眼的。 */}
+                      <span className="mt-1 block text-[11px] font-normal leading-snug text-[var(--dim)]">{s.name}</span>
+                      <span className="mt-0.5 block text-[11px] text-[var(--dim)]">
+                        {s.kind} · {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
+                          <Fragment key={w.w}>
+                            {i > 0 && <span> / </span>}
+                            {/* 例词单词本身加粗（原空间例词就是加粗的），其余部分保持辅助样式 */}
+                            <span className="font-bold text-[var(--ink)]">{w.w}</span>
+                          </Fragment>
+                        ))}
+                      </span>
                     </button>
                   </article>
                 );
@@ -306,6 +327,7 @@ export default function PronunciationPage() {
                   {(st.items ?? []).map((it: any, i: number) => {
                     const isSel = selIdx === i;
                     const long = String(it.show ?? "").length > 12;
+                    const noteSplit = noteWordSplit(it);
                     return (
                       <button
                         key={i}
@@ -314,8 +336,18 @@ export default function PronunciationPage() {
                         title={`${it.show}：${it.note ?? ""}。点按读该组合的音`}
                         aria-label={`自然拼读 ${it.show}，${it.note ?? ""}`}
                       >
-                        <span className="block text-lg leading-snug">{it.show}</span>
-                        <span className={`mt-1 block text-[11px] ${isSel ? "text-white/80" : "text-gray-500"}`}>{it.note}</span>
+                        {/* 例词/字母组合本身加粗（原空间拼读条目 show 就是 font-bold），注文是辅助说明 */}
+                        <span className="block text-lg font-bold leading-snug">{it.show}</span>
+                        <span className={`mt-1 block text-[11px] font-normal ${isSel ? "text-white/80" : "text-[var(--dim)]"}`}>
+                          {noteSplit ? (
+                            <>
+                              <span className={`font-bold ${isSel ? "text-white" : "text-[var(--ink)]"}`}>{noteSplit.word}</span>{" "}
+                              {noteSplit.rest}
+                            </>
+                          ) : (
+                            it.note
+                          )}
+                        </span>
                       </button>
                     );
                   })}

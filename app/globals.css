@@ -54,3 +54,15 @@ h1, h2 { font-family: var(--serif); }
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* 发音篇左侧切换：视口 ≥1440px 时贴浏览器左边缘。
+   1440px 是几何下限：正文容器 max-w-5xl（1024px）居中，左右边距各
+   (1440-1024)/2 = 208px，正好放下 w-52（208px）的侧栏，贴左边缘
+   且不碰内容区；1440px 以下边距不够，侧栏保持原位（内容区内），
+   避免挤压或遮住正文。侧栏脱离文档流后由 .pron-side-spacer 占位，
+   内容区宽度/位置、单词位置、单词卡锚点一点不动；切换逻辑、内容、
+   配色、字号均未改。top: 4.5rem 用于让开顶部 sticky 导航（约 52px 高）。 */
+@media (min-width: 1440px) {
+  .pron-side { position: fixed; left: 0; top: 4.5rem; z-index: 30; }
+  .pron-side-spacer { display: block; width: 13rem; flex-shrink: 0; }
+}

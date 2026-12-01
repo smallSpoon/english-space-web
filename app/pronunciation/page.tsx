@@ -203,7 +203,11 @@ export default function PronunciationPage() {
       {/* 侧边切换：桌面在左侧、手机在顶部；两个入口点一下切换主线，
           另一条收起。辅助资料区仍在两条主线之后、不参与切换。 */}
       <div className="mt-4 lg:flex lg:gap-6 lg:items-start" ref={mainRef}>
-        <aside className="sticky top-0 z-20 mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:top-4 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
+        {/* 占位块：≥1440px 时左侧栏脱离文档流贴到浏览器左边缘，
+            本块占住它原来的位置（w-52 + gap-6），内容区宽度/位置、
+            单词位置、单词卡锚点一点不动。1440px 以下不显示。 */}
+        <div aria-hidden="true" className="pron-side-spacer hidden" />
+        <aside className="pron-side sticky top-0 z-20 mb-4 bg-[#F7F3EB]/95 py-2 lg:mb-0 lg:w-52 lg:shrink-0 lg:top-4 lg:bg-transparent lg:py-0" aria-label="发音篇切换">
           <div className="flex gap-2 lg:flex-col">
             <button
               onClick={() => switchView("ipa")}

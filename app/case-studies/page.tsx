@@ -227,6 +227,31 @@ export default function CaseStudiesPage() {
           </article>
         ))}
       </div>
+
+      <article className="rounded border bg-white p-5 mt-6">
+        <h2 className="text-lg font-bold">总结</h2>
+        <p className="text-sm text-gray-700 mt-1">总结起来，这个项目就是一句话：<span className="font-bold">大胆试错，先完成再完美，先动手做出垃圾，在错误中迭代学习。</span></p>
+        <section className="mt-3">
+          <h3 className="font-bold">先完成，再完美</h3>
+          <p className="text-sm text-gray-700 mt-1">先搭出骨架再全量迁移：骨架搭好就先推上线，让网站先能打开、能点、能用，再把 42 组每日三篇、21 句长难句、7 篇写作打卡这些血肉一层一层填进去。第一版不是成品，是一个能动手改的起点；等它立住了，再一轮一轮修。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">先动手做出垃圾，在错误中迭代</h3>
+          <p className="text-sm text-gray-700 mt-1">第一版里有不少错：发音篇吸顶修了一轮又一轮，上一轮的算式前提全是猜的数字，两个都错了；每日三篇照搬原空间也修了两轮，第一版把难易度说明塞进标题里，红色和字号全丢了；单词卡释义覆盖率一开始只有 17.4%，近七成点开是“暂无释义”。这些错不是藏起来，是一个一个找出来、修掉，修完再测，测完如实写过没过。覆盖率从 17.4% 到 73.6%，就是这样一轮一轮修出来的。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">版权的来源：只用能用的，写清从哪来</h3>
+          <p className="text-sm text-gray-700 mt-1">语法框架来自 B 站温州浪叶轩《真·零基础英语》体系，一词一谓加认人法，已在首页、框架地图、语法篇注明名字，并附主合集 BV11tBLYWEch 与认人法视频 BV1erJizfEbv 的链接。兴趣阅读故事类只放 AO3 上作者免费发布的 3 篇作品的中文导读加英文节选，完整版走 AO3 原文入口，不转载受版权保护的全文；非虚构类只放公版《巴比伦最富有的人》节选、原创理财与商业写作范文，都附来源链接。书籍推荐只链合法来源，受版权保护的书保留官方购买或图书馆借阅入口，不链盗版全文。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">音频抓取上：先说清楚现在的声音从哪来</h3>
+          <p className="text-sm text-gray-700 mt-1">网站上的音频目前是浏览器 SpeechSynthesis 先行，内置录音待迁移——原空间音频文件数待核对，提取报告称 9,680 个，与此前记忆的 1,936 个不一致，还没搬运。/iː/ 和 bed 的 /e/ 是用 Praat 检测过的内置录音，不是从网上随便抓的。每日新生成的句子没有预录音，点读会退回设备语音。发音篇 48 个音标点按即读，点大音标字母、口腔图读的是该音标本身，不是例词。如果以后要改用网上权威音标音频，要在合法可公开播放的前提下评估，不要直接抓取。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">错误是最好的老师</h3>
+          <p className="text-sm text-gray-700 mt-1">每一轮错误都留下了东西：部署没生效，学会了推完等一分钟再测；吸顶吸不住，学会了不猜数字、先量出来再定；样式不统一，学会了拿原空间当标准逐项对照。先动手，错了再改，改了再测——这个项目就是这么走过来的，现在也还在这么走：每日 07:30、历史音频、登录实测这三件事还没做完，继续按这个办法往下做。</p>
+        </section>
+      </article>
     </div>
   );
 }

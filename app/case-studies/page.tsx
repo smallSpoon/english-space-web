@@ -204,7 +204,7 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">下一步：三件事还没做完，不假装项目已经完美了</h3>
-          <p className="text-sm text-gray-700 mt-1">下一步就三件事，按顺序是：<span className="font-bold">每日 07:30 真正跑起来</span>——在生产环境里跑通一轮定时生成，看到新一期真的出现在“今日生成”里；<span className="font-bold">历史音频迁移</span>——把原空间的内置录音搬过来，让点读不再走浏览器语音；<span className="font-bold">登录实测</span>——拿真实账号注册、登录，验证一次真实保存真的写进了数据库。三件事做完一项，勾掉一项；没做完的，继续如实标注，不假装项目已经完美了。</p>
+          <p className="text-sm text-gray-700 mt-1">下一步就三件事，按顺序是：<span className="font-bold">每日 07:30 真正跑起来</span>——在生产环境里跑通一轮定时生成，看到新一期真的出现在“今日生成”里；<span className="font-bold">历史音频迁移</span>——把原空间的内置录音搬过来，让点读不再走浏览器语音；<span className="font-bold">登录实测</span>——拿真实账号注册、登录，验证一次真实保存真的写进了数据库。三件事做完一项，勾掉一项；没做完的，继续如实标注，不假装项目已经完美了。另外还有一件：<span className="font-bold">手机端适配主流手机模型</span>——手机端发现不适配的地方很多，下一步要按主流手机模型逐项适配，每个页面都要在手机上实测，菜单、音标卡、单词卡、长难句色块、每日三篇、项目复盘折叠，都要在手机上能点、能看、不被切、不遮挡；这件事也还没做完，同样如实标注。</p>
         </section>
       </article>
 
@@ -268,6 +268,10 @@ export default function CaseStudiesPage() {
         <section className="mt-3">
           <h3 className="font-bold">错误是最好的老师</h3>
           <p className="text-sm text-gray-700 mt-1">每一轮错误都留下了东西：部署没生效，学会了推完等一分钟再测；吸顶吸不住，学会了不猜数字、先量出来再定；样式不统一，学会了拿原空间当标准逐项对照。先动手，错了再改，改了再测——这个项目就是这么走过来的，现在也还在这么走：每日 07:30、历史音频、登录实测这三件事还没做完，继续按这个办法往下做。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">手机端适配主流手机模型</h3>
+          <p className="text-sm text-gray-700 mt-1">手机端发现不适配的地方很多，下一步要按主流手机模型逐项适配：iPhone 14 / 15 / 16、主流安卓 6.1–6.8 英寸，375px、390px、412px、430px 宽。每个页面都要在手机上实测，菜单、音标卡、单词卡、长难句色块、每日三篇、项目复盘折叠，都要在手机上能点、能看、不被切、不遮挡。这件事还没做完，只写下一步要做，不说成已经适配完了。</p>
         </section>
       </article>
 

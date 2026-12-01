@@ -1,5 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body { background: #faf7f0; color: #1a1a1a; }
+/* Original space palette (client/src/theme.css), kept as-is. Only the
+   page layout is responsive; colours, fonts and weights are unchanged.
+   --bg #F7F3EB, --surface #FDFBF7, --text #14231E, --dim #5C6B64,
+   --border #DDD5C2, --accent #C8432B, --gold #9A7414, --key-bg #F5ECD2. */
+body { background: #F7F3EB; color: #14231E; font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif; }
+h1, h2 { font-family: "Noto Serif SC", "Songti SC", Georgia, serif; }
+.en { font-family: Georgia, "Times New Roman", serif; }

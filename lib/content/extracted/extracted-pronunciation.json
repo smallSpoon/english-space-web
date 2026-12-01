@@ -1,0 +1,4957 @@
+{
+  "meta": {
+    "source": "Muse 原空间 ying-yu-xue-xi-kong-jian（~/workspace/ts-spaces/ying-yu-xue-xi-kong-jian）",
+    "source_files": [
+      "client/src/pron-data.ts (SOUNDS 48 音, IPA_LAYERS, PHONICS_STAGES, TONGUE)",
+      "client/src/word-ipa.ts (WORD_IPA)"
+    ],
+    "extracted_at": "2026-12-01",
+    "note": "任务清单之外的附加提取：48 个国际音标发音数据 + 自然拼读阶段 + 455 个单词的英/美音标，供迁移时复用。音频文件本身未搬运（见 extraction-report.md 音频说明）。",
+    "sound_count": 48,
+    "word_ipa_count": 455
+  },
+  "sounds": [
+    {
+      "id": "iː",
+      "kind": "单元音",
+      "name": "长衣音：拉长、绷紧的「衣」",
+      "preset": "frontHigh",
+      "lipRound": 0,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        96,
+        94
+      ],
+      "pointLabel": "舌面前部抬高，靠近硬腭但不接触",
+      "steps": [
+        "嘴角向两边咧开，像微笑一样，先摆出「衣」的嘴型。",
+        "舌尖轻抵下牙背面，舌面前部往上抬，整个舌头是绷紧的、用力的。",
+        "声带震动，把音拉长——ee——，至少拖一秒，中间不松劲。"
+      ],
+      "wrong": "读得又短又松，就变成了 ɪ（sheep 读成 ship，羊读成船）。",
+      "right": "长而紧：嘴角咧开、舌面绷紧、拖够长度，sheep 才是羊。",
+      "pair": {
+        "a": "sheep",
+        "aIpa": "/ʃiːp/",
+        "b": "ship",
+        "bIpa": "/ʃɪp/",
+        "note": "只差元音的长短松紧：一个拉长绷紧，一个短促放松。"
+      },
+      "words": [
+        {
+          "w": "sheep",
+          "zh": "羊"
+        },
+        {
+          "w": "see",
+          "zh": "看见"
+        },
+        {
+          "w": "key",
+          "zh": "钥匙"
+        }
+      ]
+    },
+    {
+      "id": "ɪ",
+      "kind": "单元音",
+      "name": "短衣音：短促、放松的小「衣」",
+      "preset": "frontNearHigh",
+      "lipRound": 0,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        100,
+        100
+      ],
+      "pointLabel": "舌面抬高但比 iː 低一点、松一点",
+      "steps": [
+        "嘴型和 iː 差不多，但全身放松，别绷着。",
+        "舌面抬起的位置比 iː 稍低、稍靠后，舌尖仍轻抵下牙。",
+        "短促地发一声就停——像被针扎了一下那么短。"
+      ],
+      "wrong": "拖成长音或读成中文「衣」，ship 就变回 sheep 了。",
+      "right": "短而松：一下就收，舌头不使劲，ship 才是船。",
+      "pair": {
+        "a": "ship",
+        "aIpa": "/ʃɪp/",
+        "b": "sheep",
+        "bIpa": "/ʃiːp/",
+        "note": "同一组词反过来听：短的是船，长的是羊。"
+      },
+      "words": [
+        {
+          "w": "ship",
+          "zh": "船"
+        },
+        {
+          "w": "fish",
+          "zh": "鱼"
+        },
+        {
+          "w": "big",
+          "zh": "大的"
+        }
+      ]
+    },
+    {
+      "id": "e",
+      "kind": "单元音",
+      "name": "短「哎」音：嘴半开的 e",
+      "preset": "frontMid",
+      "lipRound": 1,
+      "lipOpen": 2,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        102,
+        108
+      ],
+      "pointLabel": "舌面中部抬起，嘴半开",
+      "steps": [
+        "嘴巴半开，上下牙之间能塞进一根手指。",
+        "舌尖抵下牙，舌面抬到中间高度，不高不低。",
+        "短促发声，像轻轻答应一声「哎」就停。"
+      ],
+      "wrong": "读成双元音 eɪ（带滑动尾巴），bed 就听着像在喊 bade。",
+      "right": "干脆利落一个点，没有滑动，bed 就是床。",
+      "pair": {
+        "a": "bed",
+        "aIpa": "/bed/",
+        "b": "bad",
+        "bIpa": "/bæd/",
+        "note": "e 嘴开得小，æ 嘴开得大——开大开小之差。"
+      },
+      "words": [
+        {
+          "w": "bed",
+          "zh": "床"
+        },
+        {
+          "w": "ten",
+          "zh": "十"
+        },
+        {
+          "w": "head",
+          "zh": "头"
+        }
+      ]
+    },
+    {
+      "id": "æ",
+      "kind": "单元音",
+      "name": "大嘴音：把嘴张到最大的 æ",
+      "preset": "frontLow",
+      "lipRound": 0,
+      "lipOpen": 2,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        104,
+        122
+      ],
+      "pointLabel": "舌面压低，下巴掉下来，口腔大开",
+      "steps": [
+        "下巴往下掉，嘴张到能塞进两根手指——比 e 开大得多。",
+        "舌尖抵下牙背面，舌面整个压低、放平。",
+        "发出介于「哎」和「啊」之间的音，像羊叫的开头。"
+      ],
+      "wrong": "嘴开得不够，只读出 e，bad（坏）就变成 bed（床）。",
+      "right": "嘴张满、舌压低，bad 才是「坏」。",
+      "pair": {
+        "a": "bad",
+        "aIpa": "/bæd/",
+        "b": "bed",
+        "bIpa": "/bed/",
+        "note": "同一位置的辅音，只靠嘴张开的程度分意思。"
+      },
+      "words": [
+        {
+          "w": "cat",
+          "zh": "猫"
+        },
+        {
+          "w": "bad",
+          "zh": "坏的"
+        },
+        {
+          "w": "map",
+          "zh": "地图"
+        }
+      ]
+    },
+    {
+      "id": "ɑː",
+      "kind": "单元音",
+      "name": "长「啊」音：医生让你张嘴的那个啊",
+      "preset": "backLow",
+      "lipRound": 1,
+      "lipOpen": 2,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        140,
+        124
+      ],
+      "pointLabel": "舌身后部压低，口腔后部打开",
+      "steps": [
+        "嘴巴大张，像看牙医时说「啊」那样。",
+        "舌头整体往后缩、压低，舌尖离开下牙往后退。",
+        "声带震动，把「啊」拉长，声音从喉咙深处出来。"
+      ],
+      "wrong": "读得短，或舌头不后缩读成前面的 æ，car 就发飘了。",
+      "right": "长而靠后：舌根下沉，car 才是车。",
+      "pair": {
+        "a": "cart",
+        "aIpa": "/kɑːt/",
+        "b": "cut",
+        "bIpa": "/kʌt/",
+        "note": "ɑː 在口腔后下方拉长，ʌ 在中央短促——位置和长度都不同。"
+      },
+      "words": [
+        {
+          "w": "car",
+          "zh": "汽车"
+        },
+        {
+          "w": "heart",
+          "zh": "心"
+        },
+        {
+          "w": "father",
+          "zh": "父亲"
+        }
+      ]
+    },
+    {
+      "id": "ɒ",
+      "kind": "单元音",
+      "name": "短圆唇「哦」：短促的小圆嘴",
+      "preset": "backLowRound",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        140,
+        116
+      ],
+      "pointLabel": "舌身后部抬起一点，嘴唇收圆",
+      "steps": [
+        "嘴唇收成一个小圆圈，像含着一颗糖。",
+        "舌头后部微微抬起，舌尖不碰任何东西。",
+        "短促地「哦」一声就收，别拖长。"
+      ],
+      "wrong": "拖成长音就成了 ɔː，hot 听起来像在喊 haught。",
+      "right": "短而圆：一下收住，hot 才是热。",
+      "pair": {
+        "a": "cot",
+        "aIpa": "/kɒt/",
+        "b": "caught",
+        "bIpa": "/kɔːt/",
+        "note": "ɒ 短、ɔː 长，嘴唇都圆，靠长度分。"
+      },
+      "words": [
+        {
+          "w": "hot",
+          "zh": "热的"
+        },
+        {
+          "w": "dog",
+          "zh": "狗"
+        },
+        {
+          "w": "watch",
+          "zh": "手表；观看"
+        }
+      ]
+    },
+    {
+      "id": "ɔː",
+      "kind": "单元音",
+      "name": "长圆唇「哦」：拉长的圆嘴音",
+      "preset": "backMid",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        140,
+        104
+      ],
+      "pointLabel": "舌身后部抬高，嘴唇圆而突出",
+      "steps": [
+        "嘴唇向前突出成圆圈，像要吹蜡烛又忍住。",
+        "舌身后部往上抬，口腔后部空间变小。",
+        "把圆唇的「哦」拉长发出来，中间唇形不变。"
+      ],
+      "wrong": "嘴唇不圆、舌不后抬，会滑向 ɑː，door 读成 dar。",
+      "right": "圆唇突出 + 拉长，door 才是门。",
+      "pair": {
+        "a": "caught",
+        "aIpa": "/kɔːt/",
+        "b": "cot",
+        "bIpa": "/kɒt/",
+        "note": "和 ɒ 同一组：长的是 caught，短的是 cot。"
+      },
+      "words": [
+        {
+          "w": "door",
+          "zh": "门"
+        },
+        {
+          "w": "all",
+          "zh": "全部"
+        },
+        {
+          "w": "water",
+          "zh": "水"
+        }
+      ]
+    },
+    {
+      "id": "ʊ",
+      "kind": "单元音",
+      "name": "短「乌」音：放松的小圆嘴",
+      "preset": "backNearHigh",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        142,
+        96
+      ],
+      "pointLabel": "舌身后部抬高但放松，唇圆而松",
+      "steps": [
+        "嘴唇轻轻收圆，不用使劲往前突。",
+        "舌身后部抬起，但比 uː 的位置低一点、松一点。",
+        "短促地发一声就收，像轻轻应一声「唔」。"
+      ],
+      "wrong": "绷紧拉长就成了 uː，full（满）读成 fool（傻瓜）。",
+      "right": "短而松：唇圆但不用力，full 才是满。",
+      "pair": {
+        "a": "full",
+        "aIpa": "/fʊl/",
+        "b": "fool",
+        "bIpa": "/fuːl/",
+        "note": "又一组长短松紧之差：短松是满，长紧是傻瓜。"
+      },
+      "words": [
+        {
+          "w": "good",
+          "zh": "好的"
+        },
+        {
+          "w": "book",
+          "zh": "书"
+        },
+        {
+          "w": "put",
+          "zh": "放"
+        }
+      ]
+    },
+    {
+      "id": "uː",
+      "kind": "单元音",
+      "name": "长「乌」音：嘟嘴拉长的 uː",
+      "preset": "backHigh",
+      "lipRound": 2,
+      "lipOpen": 0,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        144,
+        90
+      ],
+      "pointLabel": "舌身后部高高抬起，嘴唇用力收圆前突",
+      "steps": [
+        "嘴唇用力收成小圆孔向前突出，像嘟嘴吹口哨。",
+        "舌身后部高高抬起，接近软腭但不接触。",
+        "把「乌」拉长发出来，全程嘟着嘴不松。"
+      ],
+      "wrong": "嘴唇不够圆或音太短，会掉回 ʊ，food 读得像 foot。",
+      "right": "圆孔小、拉得长，food 才是食物。",
+      "pair": {
+        "a": "fool",
+        "aIpa": "/fuːl/",
+        "b": "full",
+        "bIpa": "/fʊl/",
+        "note": "长紧 vs 短松，和 sheep/ship 是同一种对立。"
+      },
+      "words": [
+        {
+          "w": "food",
+          "zh": "食物"
+        },
+        {
+          "w": "blue",
+          "zh": "蓝色的"
+        },
+        {
+          "w": "two",
+          "zh": "二"
+        }
+      ]
+    },
+    {
+      "id": "ʌ",
+      "kind": "单元音",
+      "name": "短「啊」音：中央冒出来的短促 ʌ",
+      "preset": "centralLow",
+      "lipRound": 1,
+      "lipOpen": 2,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        120,
+        120
+      ],
+      "pointLabel": "舌身中央偏低，嘴自然张开",
+      "steps": [
+        "嘴巴自然张开，不咧不圆，怎么省力怎么来。",
+        "舌头放在口腔中央偏低的位置，舌尖不碰下牙。",
+        "短促地从嗓子眼蹦出一个「啊」，立刻停。"
+      ],
+      "wrong": "拉成长音或舌头后缩，就成了 ɑː，cut 读成 cart。",
+      "right": "短、靠中央，cut 才是切。",
+      "pair": {
+        "a": "cut",
+        "aIpa": "/kʌt/",
+        "b": "cart",
+        "bIpa": "/kɑːt/",
+        "note": "ʌ 短而靠前中央，ɑː 长而靠后——先分位置，再分长短。"
+      },
+      "words": [
+        {
+          "w": "cup",
+          "zh": "杯子"
+        },
+        {
+          "w": "love",
+          "zh": "爱"
+        },
+        {
+          "w": "money",
+          "zh": "钱"
+        }
+      ]
+    },
+    {
+      "id": "ɜː",
+      "kind": "单元音",
+      "name": "长中央音：不动嘴的 ɜː",
+      "preset": "centralMid",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        120,
+        110
+      ],
+      "pointLabel": "舌身中央抬起，全程不滑动",
+      "steps": [
+        "嘴巴微开，嘴唇自然，不圆不咧。",
+        "舌身中央微微抬起，舌尖不碰任何地方。",
+        "把这个不动的音拉长——像思考时拖长的「呃——」，但要干净稳定。"
+      ],
+      "wrong": "读的时候嘴巴滑动或加上 r 的卷舌（英式不卷），bird 就变味了。",
+      "right": "全程不动、拉长，bird 才是鸟。",
+      "pair": {
+        "a": "fur",
+        "aIpa": "/fɜː/",
+        "b": "far",
+        "bIpa": "/fɑː/",
+        "note": "ɜː 在中央，ɑː 在后面——舌头位置前后之差。"
+      },
+      "words": [
+        {
+          "w": "bird",
+          "zh": "鸟"
+        },
+        {
+          "w": "work",
+          "zh": "工作"
+        },
+        {
+          "w": "her",
+          "zh": "她的"
+        }
+      ]
+    },
+    {
+      "id": "ə",
+      "kind": "单元音",
+      "name": "弱读之王 ə：最省力的音",
+      "preset": "centralMid",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        120,
+        110
+      ],
+      "pointLabel": "和 ɜː 同位置，但更轻、更短、永远不重读",
+      "steps": [
+        "整张嘴彻底放松，像刚睡醒哼一声。",
+        "舌头躺在口腔中央，哪个部位都不使劲。",
+        "轻轻带出一个几乎听不见的「呃」，一带而过。"
+      ],
+      "wrong": "把每个 ə 都读成饱满的元音，about 读成「阿包特」，节奏全毁。",
+      "right": "轻、短、含糊带过，about 的开头才是地道的 ə。",
+      "pair": {
+        "a": "panda",
+        "aIpa": "/ˈpændə/",
+        "b": "pan",
+        "bIpa": "/pæn/",
+        "note": "对比听辨：panda 词尾那个最轻的音就是 ə，它永远躲在不重读的位置。"
+      },
+      "words": [
+        {
+          "w": "about",
+          "zh": "关于"
+        },
+        {
+          "w": "teacher",
+          "zh": "老师"
+        },
+        {
+          "w": "China",
+          "zh": "中国"
+        }
+      ]
+    },
+    {
+      "id": "eɪ",
+      "kind": "双元音",
+      "name": "「哎」滑向「衣」：eɪ",
+      "preset": "frontMid",
+      "presetTo": "frontNearHigh",
+      "lipRound": 1,
+      "lipOpen": 2,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        102,
+        108
+      ],
+      "pointLabel": "舌面从 e 的位置滑向 ɪ 的位置",
+      "steps": [
+        "先摆好 e 的口型：嘴半开，舌面在中间高度。",
+        "发声的同时舌面缓缓往上滑，嘴角微微咧开。",
+        "滑到接近 ɪ 的位置收住——是一个滑动的过程，不是一个静止的音。"
+      ],
+      "wrong": "只读一个干巴巴的 e 不滑动，day 听起来像「爹」没读完。",
+      "right": "从 e 滑到 ɪ，一口气滑完，day 才是白天。",
+      "pair": {
+        "a": "late",
+        "aIpa": "/leɪt/",
+        "b": "light",
+        "bIpa": "/laɪt/",
+        "note": "eɪ 滑动幅度小（e→ɪ），aɪ 滑动幅度大（a→ɪ）。"
+      },
+      "words": [
+        {
+          "w": "day",
+          "zh": "白天"
+        },
+        {
+          "w": "name",
+          "zh": "名字"
+        },
+        {
+          "w": "rain",
+          "zh": "雨"
+        }
+      ]
+    },
+    {
+      "id": "aɪ",
+      "kind": "双元音",
+      "name": "大滑梯「爱」：aɪ",
+      "preset": "frontLow",
+      "presetTo": "frontNearHigh",
+      "lipRound": 1,
+      "lipOpen": 2,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        104,
+        122
+      ],
+      "pointLabel": "舌面从低位大幅滑向高位，嘴由大开到半合",
+      "steps": [
+        "嘴巴大开，先摆出 ɑ 的低舌位。",
+        "发声时舌面一路往上滑，下巴跟着慢慢合上。",
+        "滑到接近 ɪ 时收住，整个滑动要饱满、到位。"
+      ],
+      "wrong": "滑得太省力、嘴没合上，my 读成中文「买」的半截。",
+      "right": "从大开滑到半合，幅度做满，my 才是我的。",
+      "pair": {
+        "a": "light",
+        "aIpa": "/laɪt/",
+        "b": "late",
+        "bIpa": "/leɪt/",
+        "note": "aɪ 起点低、滑得远；eɪ 起点高、滑得近。"
+      },
+      "words": [
+        {
+          "w": "my",
+          "zh": "我的"
+        },
+        {
+          "w": "time",
+          "zh": "时间"
+        },
+        {
+          "w": "night",
+          "zh": "夜晚"
+        }
+      ]
+    },
+    {
+      "id": "ɔɪ",
+      "kind": "双元音",
+      "name": "圆唇滑向扁唇：ɔɪ",
+      "preset": "backMid",
+      "presetTo": "frontNearHigh",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        140,
+        104
+      ],
+      "pointLabel": "从 ɔ 的圆唇高位滑向 ɪ，嘴唇由圆变扁",
+      "steps": [
+        "先摆 ɔː 的圆唇：嘴唇突出成圈，舌后部抬起。",
+        "发声时嘴唇慢慢松开变扁，舌面往前上方滑。",
+        "滑到接近 ɪ 收住，圆→扁的变化要看得见。"
+      ],
+      "wrong": "全程圆着嘴不松开，boy 读成一个闷闷的「哦」。",
+      "right": "圆唇起、扁唇收，boy 才是男孩。",
+      "pair": {
+        "a": "coin",
+        "aIpa": "/kɔɪn/",
+        "b": "corn",
+        "bIpa": "/kɔːn/",
+        "note": "ɔɪ 会滑动，ɔː 静止拉长——动与不动之差。"
+      },
+      "words": [
+        {
+          "w": "boy",
+          "zh": "男孩"
+        },
+        {
+          "w": "coin",
+          "zh": "硬币"
+        },
+        {
+          "w": "noise",
+          "zh": "噪音"
+        }
+      ]
+    },
+    {
+      "id": "əʊ",
+      "kind": "双元音",
+      "name": "从中央滑向圆唇：əʊ",
+      "preset": "centralMid",
+      "presetTo": "backNearHigh",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        120,
+        110
+      ],
+      "pointLabel": "从 ə 的中央位滑向 ʊ，嘴唇慢慢收圆",
+      "steps": [
+        "先摆 ə 的放松中央位，嘴唇自然。",
+        "发声时舌身慢慢往后上方滑，嘴唇一点点收圆。",
+        "滑到接近 ʊ 的圆唇位置收住。"
+      ],
+      "wrong": "读成中文「欧」——起点太靠前、太用力，go 听着像在喊口号。",
+      "right": "起点放松在中央，慢慢收圆，go 才自然。",
+      "pair": {
+        "a": "goat",
+        "aIpa": "/ɡəʊt/",
+        "b": "got",
+        "bIpa": "/ɡɒt/",
+        "note": "əʊ 是滑的，ɒ 是短促一个点——滑与不滑之差。"
+      },
+      "words": [
+        {
+          "w": "go",
+          "zh": "去"
+        },
+        {
+          "w": "home",
+          "zh": "家"
+        },
+        {
+          "w": "no",
+          "zh": "不"
+        }
+      ]
+    },
+    {
+      "id": "aʊ",
+      "kind": "双元音",
+      "name": "大开滑向圆唇：aʊ",
+      "preset": "frontLow",
+      "presetTo": "backNearHigh",
+      "lipRound": 1,
+      "lipOpen": 2,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        104,
+        122
+      ],
+      "pointLabel": "从低位大开滑向 ʊ，嘴唇由扁变圆",
+      "steps": [
+        "嘴巴大开，先摆出 ɑ 的低位。",
+        "发声时下巴上合，舌身往后上方滑，嘴唇开始收圆。",
+        "滑到 ʊ 的圆唇位置收住，开→合、扁→圆都做满。"
+      ],
+      "wrong": "嘴唇不收圆，只滑舌头，now 读成「闹」的一半。",
+      "right": "最后一定要嘟嘴收圆，now 才是现在。",
+      "pair": {
+        "a": "now",
+        "aIpa": "/naʊ/",
+        "b": "no",
+        "bIpa": "/nəʊ/",
+        "note": "aʊ 起点低、幅度大；əʊ 起点在中央、幅度小。"
+      },
+      "words": [
+        {
+          "w": "now",
+          "zh": "现在"
+        },
+        {
+          "w": "house",
+          "zh": "房子"
+        },
+        {
+          "w": "out",
+          "zh": "出"
+        }
+      ]
+    },
+    {
+      "id": "ɪə",
+      "kind": "双元音",
+      "name": "从 ɪ 滑向 ə：ɪə",
+      "preset": "frontNearHigh",
+      "presetTo": "centralMid",
+      "lipRound": 0,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        100,
+        100
+      ],
+      "pointLabel": "舌面从 ɪ 的位置放松滑回中央 ə",
+      "steps": [
+        "先摆 ɪ 的位置：舌面稍高、放松。",
+        "发声时舌面缓缓落回口腔中央，整张嘴越来越松。",
+        "落在 ə 上收住——终点是最省力的那个音。"
+      ],
+      "wrong": "在后面硬加一个卷舌 r（英式读法不加），here 读成美式卷舌版混着来。",
+      "right": "滑到 ə 轻轻收住，here 才是这里（英式）。",
+      "pair": {
+        "a": "here",
+        "aIpa": "/hɪə/",
+        "b": "hair",
+        "bIpa": "/heə/",
+        "note": "ɪə 起点高，eə 起点低——起点高度之差。注：美式发音 here 带 r 音，本表按英式 48 音标体系。"
+      },
+      "words": [
+        {
+          "w": "here",
+          "zh": "这里"
+        },
+        {
+          "w": "idea",
+          "zh": "想法"
+        },
+        {
+          "w": "near",
+          "zh": "近的"
+        }
+      ]
+    },
+    {
+      "id": "eə",
+      "kind": "双元音",
+      "name": "从 e 滑向 ə：eə",
+      "preset": "frontMid",
+      "presetTo": "centralMid",
+      "lipRound": 1,
+      "lipOpen": 2,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        102,
+        108
+      ],
+      "pointLabel": "舌面从 e 的位置放松滑回中央 ə",
+      "steps": [
+        "先摆 e 的半开口型，舌面在中间高度。",
+        "发声时舌面慢慢放松、落回中央。",
+        "落在 ə 上收住，滑动要慢而清楚。"
+      ],
+      "wrong": "读成一个拉长的 e 不滑动，hair 听起来像平读的「黑尔」。",
+      "right": "从 e 滑到 ə，hair 才是头发。",
+      "pair": {
+        "a": "hair",
+        "aIpa": "/heə/",
+        "b": "here",
+        "bIpa": "/hɪə/",
+        "note": "eə 起点是 e，ɪə 起点是 ɪ，先摆对起点再滑。"
+      },
+      "words": [
+        {
+          "w": "hair",
+          "zh": "头发"
+        },
+        {
+          "w": "care",
+          "zh": "关心"
+        },
+        {
+          "w": "where",
+          "zh": "哪里"
+        }
+      ]
+    },
+    {
+      "id": "ʊə",
+      "kind": "双元音",
+      "name": "从 ʊ 滑向 ə：ʊə",
+      "preset": "backNearHigh",
+      "presetTo": "centralMid",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "vowel",
+      "point": [
+        142,
+        96
+      ],
+      "pointLabel": "从 ʊ 的圆唇高位放松滑回中央 ə，唇由圆变松",
+      "steps": [
+        "先摆 ʊ 的小圆唇，舌后部抬起。",
+        "发声时嘴唇慢慢松开，舌身落回中央。",
+        "落在 ə 上收住。这个音在现代英式里常被 ɔː 替代，认识即可。"
+      ],
+      "wrong": "滑到一半加上卷舌或读成两个分开的音，tour 读成「图-尔」。",
+      "right": "一口气滑完、终点放松，tour 才是旅行。",
+      "pair": {
+        "a": "tour",
+        "aIpa": "/tʊə/",
+        "b": "two",
+        "bIpa": "/tuː/",
+        "note": "ʊə 会滑动并放松收尾，uː 全程圆唇绷紧拉长。"
+      },
+      "words": [
+        {
+          "w": "tour",
+          "zh": "旅行"
+        },
+        {
+          "w": "pure",
+          "zh": "纯的"
+        },
+        {
+          "w": "cure",
+          "zh": "治愈"
+        }
+      ]
+    },
+    {
+      "id": "p",
+      "kind": "辅音",
+      "name": "双唇爆破（清）：憋气再放开的 p",
+      "preset": "labial",
+      "lipRound": 1,
+      "lipOpen": 0,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "burst",
+      "point": [
+        40,
+        97
+      ],
+      "pointLabel": "双唇紧闭，气流在唇后憋住",
+      "steps": [
+        "双唇紧紧闭上，舌头在嘴里躺平，不用管它。",
+        "用气流在嘴唇后面憋住一股气，脸颊微微鼓起，声带不震动。",
+        "双唇突然放开，气「啪」地冲出来——拿张纸放嘴前，纸要被吹动。"
+      ],
+      "wrong": "气流太弱、纸都不动，pen 听起来像 ben 的近亲。",
+      "right": "先憋住、再爆开，送气足，pen 才是笔。",
+      "pair": {
+        "a": "pat",
+        "aIpa": "/pæt/",
+        "b": "bat",
+        "bIpa": "/bæt/",
+        "note": "p 不震声带、送气强；b 震声带、送气弱。手放喉咙上摸：读 bat 能摸到震动。"
+      },
+      "words": [
+        {
+          "w": "pen",
+          "zh": "笔"
+        },
+        {
+          "w": "happy",
+          "zh": "开心的"
+        },
+        {
+          "w": "top",
+          "zh": "顶部"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "kind": "辅音",
+      "name": "双唇爆破（浊）：带震动的 b",
+      "preset": "labial",
+      "lipRound": 1,
+      "lipOpen": 0,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "burst",
+      "point": [
+        40,
+        97
+      ],
+      "pointLabel": "双唇紧闭，声带先震动起来",
+      "steps": [
+        "双唇闭上，和 p 的准备一模一样。",
+        "还没张嘴，先让声带震动起来，喉咙里「嗡」一声。",
+        "双唇放开，气流轻轻带出，不要像 p 那样喷气。"
+      ],
+      "wrong": "喷气太足就成了 p，book 听起来像 pook。",
+      "right": "声带先震、送气弱，book 才是书。",
+      "pair": {
+        "a": "bat",
+        "aIpa": "/bæt/",
+        "b": "pat",
+        "bIpa": "/pæt/",
+        "note": "同一组反过来：摸喉咙，bat 有震动，pat 没有。"
+      },
+      "words": [
+        {
+          "w": "book",
+          "zh": "书"
+        },
+        {
+          "w": "baby",
+          "zh": "婴儿"
+        },
+        {
+          "w": "job",
+          "zh": "工作"
+        }
+      ]
+    },
+    {
+      "id": "t",
+      "kind": "辅音",
+      "name": "舌尖爆破（清）：舌尖弹齿龈的 t",
+      "preset": "alveolar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "burst",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "舌尖紧贴上齿龈（上牙后面的小山坡）",
+      "steps": [
+        "张开嘴，舌尖抬起来，轻轻碰上齿龈——就是上牙根后面那道小坎。",
+        "舌尖用力顶住，气流在舌尖后面憋住，声带不震动。",
+        "舌尖猛地弹开，气流冲出，发出清脆的「特」——注意别拖出长长的 s 音。"
+      ],
+      "wrong": "舌尖碰的是牙齿（读成中文「特」的靠前版），或弹开太慢拖成 ts。",
+      "right": "碰齿龈、弹得脆，ten 才是十。",
+      "pair": {
+        "a": "ten",
+        "aIpa": "/ten/",
+        "b": "den",
+        "bIpa": "/den/",
+        "note": "t 清、d 浊，老规矩：摸喉咙验震动。"
+      },
+      "words": [
+        {
+          "w": "ten",
+          "zh": "十"
+        },
+        {
+          "w": "water",
+          "zh": "水"
+        },
+        {
+          "w": "cat",
+          "zh": "猫"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "kind": "辅音",
+      "name": "舌尖爆破（浊）：带震动的 d",
+      "preset": "alveolar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "burst",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "舌尖抵上齿龈，声带震动",
+      "steps": [
+        "舌尖抵住上齿龈，位置和 t 完全一样。",
+        "气流憋住的同时，让声带震动起来。",
+        "舌尖弹开，气流带着震动出来，送气比 t 弱。"
+      ],
+      "wrong": "不震声带读成 t，dog 和 tog 就分不开了。",
+      "right": "舌尖到位 + 声带震动，dog 才是狗。",
+      "pair": {
+        "a": "den",
+        "aIpa": "/den/",
+        "b": "ten",
+        "bIpa": "/ten/",
+        "note": "位置一模一样，只差声带震不震。"
+      },
+      "words": [
+        {
+          "w": "dog",
+          "zh": "狗"
+        },
+        {
+          "w": "day",
+          "zh": "白天"
+        },
+        {
+          "w": "good",
+          "zh": "好的"
+        }
+      ]
+    },
+    {
+      "id": "k",
+      "kind": "辅音",
+      "name": "舌根爆破（清）：后舌顶软腭的 k",
+      "preset": "velar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "burst",
+      "point": [
+        146,
+        68
+      ],
+      "pointLabel": "舌后部（舌根）抬起，顶住软腭",
+      "steps": [
+        "嘴巴微张，舌尖老实待在下牙后面别动。",
+        "舌头后部往上拱，顶住口腔后上方的软腭，把气堵在后面。",
+        "舌根突然放开，气从喉咙深处「咔」地爆出来，声带不震动。"
+      ],
+      "wrong": "舌尖跟着乱动，或堵的位置太靠前，cat 读得含混。",
+      "right": "舌根堵、舌根放，cat 才是猫。",
+      "pair": {
+        "a": "coat",
+        "aIpa": "/kəʊt/",
+        "b": "goat",
+        "bIpa": "/ɡəʊt/",
+        "note": "k 清 ɡ 浊，位置都在舌根。"
+      },
+      "words": [
+        {
+          "w": "cat",
+          "zh": "猫"
+        },
+        {
+          "w": "key",
+          "zh": "钥匙"
+        },
+        {
+          "w": "school",
+          "zh": "学校"
+        }
+      ]
+    },
+    {
+      "id": "ɡ",
+      "kind": "辅音",
+      "name": "舌根爆破（浊）：带震动的 ɡ",
+      "preset": "velar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "burst",
+      "point": [
+        146,
+        68
+      ],
+      "pointLabel": "舌根顶软腭，声带震动",
+      "steps": [
+        "舌根抬起顶住软腭，和 k 同一个位置。",
+        "堵住气流的同时让声带震动，喉咙发麻。",
+        "舌根放开，带着震动轻轻爆出，送气弱。"
+      ],
+      "wrong": "不震声带就成了 k，goat 读成 coat（山羊读成外套）。",
+      "right": "位置对 + 声带震，goat 才是山羊。",
+      "pair": {
+        "a": "goat",
+        "aIpa": "/ɡəʊt/",
+        "b": "coat",
+        "bIpa": "/kəʊt/",
+        "note": "清浊对的第三组：p/b、t/d、k/ɡ 位置从前到后排成一队。"
+      },
+      "words": [
+        {
+          "w": "go",
+          "zh": "去"
+        },
+        {
+          "w": "big",
+          "zh": "大的"
+        },
+        {
+          "w": "dog",
+          "zh": "狗"
+        }
+      ]
+    },
+    {
+      "id": "f",
+      "kind": "辅音",
+      "name": "唇齿摩擦（清）：上牙咬下唇吹气的 f",
+      "preset": "labial",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "friction",
+      "point": [
+        44,
+        104
+      ],
+      "pointLabel": "上牙轻咬下唇，气从牙唇缝里挤出",
+      "steps": [
+        "上排牙齿轻轻咬住下唇内侧，别咬太死，留一条缝。",
+        "舌头躺平别动，声带不震动。",
+        "把气从牙和唇的缝里慢慢挤出去，发出持续的「夫——」摩擦声。"
+      ],
+      "wrong": "双唇直接吹气（那是中文「夫」的靠唇版），或咬太死气出不来。",
+      "right": "上牙咬下唇、气走缝，fish 才是鱼。",
+      "pair": {
+        "a": "fan",
+        "aIpa": "/fæn/",
+        "b": "van",
+        "bIpa": "/væn/",
+        "note": "f 清 v 浊，咬唇的位置完全一样。"
+      },
+      "words": [
+        {
+          "w": "fish",
+          "zh": "鱼"
+        },
+        {
+          "w": "coffee",
+          "zh": "咖啡"
+        },
+        {
+          "w": "leaf",
+          "zh": "叶子"
+        }
+      ]
+    },
+    {
+      "id": "v",
+      "kind": "辅音",
+      "name": "唇齿摩擦（浊）：带震动的 v",
+      "preset": "labial",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "friction",
+      "point": [
+        44,
+        104
+      ],
+      "pointLabel": "上牙咬下唇，声带震动，气带声挤出",
+      "steps": [
+        "上牙轻咬下唇，位置和 f 一样。",
+        "先让声带震动起来，再往外送气。",
+        "气带着震动从牙唇缝挤出，发出「呜——」的摩擦声，手指摸喉咙有震感。"
+      ],
+      "wrong": "读成 w（双唇收圆）或不震声带读成 f，very 听起来像 ferry。",
+      "right": "咬唇 + 震动，very 才是非常。",
+      "pair": {
+        "a": "van",
+        "aIpa": "/væn/",
+        "b": "fan",
+        "bIpa": "/fæn/",
+        "note": "摸喉咙：van 震，fan 不震。"
+      },
+      "words": [
+        {
+          "w": "very",
+          "zh": "非常"
+        },
+        {
+          "w": "love",
+          "zh": "爱"
+        },
+        {
+          "w": "of",
+          "zh": "……的"
+        }
+      ]
+    },
+    {
+      "id": "θ",
+      "kind": "辅音",
+      "name": "咬舌清音 θ：舌尖伸到牙缝里",
+      "preset": "dental",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "friction",
+      "point": [
+        40,
+        99
+      ],
+      "pointLabel": "舌尖伸到上下牙之间，气从舌牙缝挤出",
+      "steps": [
+        "把舌尖轻轻伸出来，放在上下牙齿之间，像被牙轻轻咬住舌尖。",
+        "别缩回去！保持舌尖在牙缝里，声带不震动。",
+        "把气从舌尖和牙齿的缝里吹出去，发出漏气一样的「思」——比 s 靠前、更扁。"
+      ],
+      "wrong": "舌尖缩回嘴里读成 s，think 读成 sink（想，读成下沉）；或读成中文「思」舌尖抵齿龈。",
+      "right": "舌尖必须伸到牙之间，think 才是想。",
+      "pair": {
+        "a": "think",
+        "aIpa": "/θɪŋk/",
+        "b": "sink",
+        "bIpa": "/sɪŋk/",
+        "note": "θ 舌尖在牙缝，s 舌尖在齿龈后——伸出去和缩回来之差，意思天差地别。"
+      },
+      "words": [
+        {
+          "w": "think",
+          "zh": "想"
+        },
+        {
+          "w": "three",
+          "zh": "三"
+        },
+        {
+          "w": "mouth",
+          "zh": "嘴"
+        }
+      ]
+    },
+    {
+      "id": "ð",
+      "kind": "辅音",
+      "name": "咬舌浊音 ð：带震动的咬舌音",
+      "preset": "dental",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "friction",
+      "point": [
+        40,
+        99
+      ],
+      "pointLabel": "舌尖在牙缝之间，声带震动",
+      "steps": [
+        "舌尖伸到上下牙之间，和 θ 同一个位置。",
+        "先让声带震动起来——这是和 θ 唯一的区别。",
+        "气带着震动从舌牙缝挤出，声音闷闷的、带嗡嗡声。"
+      ],
+      "wrong": "不震声带读成 θ，或舌尖缩回去读成 d/z，this 读得四不像。",
+      "right": "舌尖伸出 + 声带震动，this 才是这个。the、this、that、mother 全靠它。",
+      "pair": {
+        "a": "they",
+        "aIpa": "/ðeɪ/",
+        "b": "day",
+        "bIpa": "/deɪ/",
+        "note": "ð 舌尖在牙缝里摩擦，d 舌尖在齿龈上爆破——位置和方式都不同。"
+      },
+      "words": [
+        {
+          "w": "this",
+          "zh": "这个"
+        },
+        {
+          "w": "mother",
+          "zh": "妈妈"
+        },
+        {
+          "w": "the",
+          "zh": "这（定冠词）"
+        }
+      ]
+    },
+    {
+      "id": "s",
+      "kind": "辅音",
+      "name": "齿龈摩擦（清）：气走小槽的 s",
+      "preset": "alveolar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "friction",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "舌尖靠近齿龈（不碰到），舌面中部形成一条小槽",
+      "steps": [
+        "舌尖抬到上齿龈附近，差一毫米碰到——留一条窄缝。",
+        "舌头两侧贴住上牙，中间留一条小槽让气走。",
+        "气从窄缝高速挤出，发出尖细的「丝——」，声带不震动。"
+      ],
+      "wrong": "舌尖伸出去读成 θ，或舌位太靠后读成 ʃ，see 读得含混。",
+      "right": "舌尖悬在齿龈后、气走小槽，see 才是看见。",
+      "pair": {
+        "a": "sink",
+        "aIpa": "/sɪŋk/",
+        "b": "think",
+        "bIpa": "/θɪŋk/",
+        "note": "和 θ 对照：s 的舌尖在嘴里，θ 的舌尖伸出牙缝。"
+      },
+      "words": [
+        {
+          "w": "see",
+          "zh": "看见"
+        },
+        {
+          "w": "bus",
+          "zh": "公交车"
+        },
+        {
+          "w": "city",
+          "zh": "城市"
+        }
+      ]
+    },
+    {
+      "id": "z",
+      "kind": "辅音",
+      "name": "齿龈摩擦（浊）：带震动的 z",
+      "preset": "alveolar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "friction",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "和 s 同位置，声带震动",
+      "steps": [
+        "舌尖悬在齿龈后，和 s 摆一模一样的造型。",
+        "先震动声带，再送气。",
+        "气带震动走小槽挤出，像蜜蜂飞的「嗡嗡」声掺着丝丝声。"
+      ],
+      "wrong": "不震声带就成了 s，zoo 读成 Sue。",
+      "right": "位置照 s、加上震动，zoo 才是动物园。",
+      "pair": {
+        "a": "zoo",
+        "aIpa": "/zuː/",
+        "b": "Sue",
+        "bIpa": "/suː/",
+        "note": "z 和 s 只差声带震不震，是英语复数、第三人称单数读音的关键。"
+      },
+      "words": [
+        {
+          "w": "zoo",
+          "zh": "动物园"
+        },
+        {
+          "w": "easy",
+          "zh": "容易的"
+        },
+        {
+          "w": "dogs",
+          "zh": "狗（复数）"
+        }
+      ]
+    },
+    {
+      "id": "ʃ",
+      "kind": "辅音",
+      "name": "翘舌摩擦（清）：圆唇的 ʃ",
+      "preset": "postalveolar",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "friction",
+      "point": [
+        76,
+        84
+      ],
+      "pointLabel": "舌尖抬向齿龈后部，嘴唇收圆前突",
+      "steps": [
+        "嘴唇先收圆、微微前突，像要说「嘘」。",
+        "舌尖抬起来对着齿龈后方（比 s 的位置靠后），不碰到。",
+        "气从舌尖和硬腭之间的宽缝挤出，发出圆润的「嘘——」，声带不震动。"
+      ],
+      "wrong": "嘴唇不圆、舌位靠前读成 s，she 读成 see。",
+      "right": "圆唇 + 舌位靠后，she 才是她。",
+      "pair": {
+        "a": "share",
+        "aIpa": "/ʃeə/",
+        "b": "chair",
+        "bIpa": "/tʃeə/",
+        "note": "ʃ 是纯摩擦（气一直走），tʃ 先堵后放（有个爆破的开头）。"
+      },
+      "words": [
+        {
+          "w": "she",
+          "zh": "她"
+        },
+        {
+          "w": "fish",
+          "zh": "鱼"
+        },
+        {
+          "w": "nation",
+          "zh": "国家"
+        }
+      ]
+    },
+    {
+      "id": "ʒ",
+      "kind": "辅音",
+      "name": "翘舌摩擦（浊）：带震动的 ʒ",
+      "preset": "postalveolar",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "friction",
+      "point": [
+        76,
+        84
+      ],
+      "pointLabel": "和 ʃ 同位置同唇形，声带震动",
+      "steps": [
+        "摆出 ʃ 的造型：圆唇，舌尖对着齿龈后方。",
+        "先让声带震动起来。",
+        "气带震动挤出，声音比 ʃ 闷、带嗡声——这个音在英语里不多，measure、vision 里有它。"
+      ],
+      "wrong": "读成 dʒ（多了个爆破开头），vision 读得一顿一顿。",
+      "right": "纯摩擦不爆破 + 声带震动，才是 ʒ。",
+      "pair": {
+        "a": "vision",
+        "aIpa": "/ˈvɪʒn/",
+        "b": "pigeon",
+        "bIpa": "/ˈpɪdʒɪn/",
+        "note": "对比听辨：vision 中间是 smooth 的 ʒ，pigeon 中间是先堵后放的 dʒ。"
+      },
+      "words": [
+        {
+          "w": "measure",
+          "zh": "测量"
+        },
+        {
+          "w": "vision",
+          "zh": "视力；愿景"
+        },
+        {
+          "w": "usual",
+          "zh": "通常的"
+        }
+      ]
+    },
+    {
+      "id": "h",
+      "kind": "辅音",
+      "name": "喉音 h：哈一口气",
+      "preset": "glottal",
+      "lipRound": 1,
+      "lipOpen": 2,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "friction",
+      "point": [
+        182,
+        168
+      ],
+      "pointLabel": "声门处气流摩擦，口腔提前摆好下一个元音的形状",
+      "steps": [
+        "嘴巴摆成后面那个元音的形状（he 就先摆 e 的口型）。",
+        "舌头不碰任何地方，声带不震动。",
+        "像冬天哈气暖手一样，把气从喉咙里哈出来，轻轻带出后面的元音。"
+      ],
+      "wrong": "读成中文「喝」的用力版，从喉咙深处挤压，或干脆漏掉它（cockney 式丢 h）。",
+      "right": "轻轻哈气、顺势带出元音，he 才是他。",
+      "pair": {
+        "a": "hat",
+        "aIpa": "/hæt/",
+        "b": "at",
+        "bIpa": "/æt/",
+        "note": "有 h 和没 h 的对比：hat 开头多一口哈气。"
+      },
+      "words": [
+        {
+          "w": "he",
+          "zh": "他"
+        },
+        {
+          "w": "house",
+          "zh": "房子"
+        },
+        {
+          "w": "behind",
+          "zh": "在后面"
+        }
+      ]
+    },
+    {
+      "id": "tʃ",
+      "kind": "辅音",
+      "name": "塞擦音 tʃ：先堵后擦的「吃」",
+      "preset": "postalveolar",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "burst",
+      "point": [
+        76,
+        84
+      ],
+      "pointLabel": "舌尖先堵住齿龈后部，再松开一条缝摩擦",
+      "steps": [
+        "嘴唇收圆，舌尖抬起顶住齿龈后方，先把气完全堵住（像 t 那样）。",
+        "憋一瞬间，声带不震动。",
+        "舌尖只松开一条小缝，气带着摩擦挤出来——先堵后擦，一气呵成，像个短促的「吃」但舌位更靠后、唇更圆。"
+      ],
+      "wrong": "只堵不擦读成 t，或舌尖抵牙齿读成中文「吃」的靠前版。",
+      "right": "堵和擦连成一个音，chair 才是椅子。",
+      "pair": {
+        "a": "chair",
+        "aIpa": "/tʃeə/",
+        "b": "share",
+        "bIpa": "/ʃeə/",
+        "note": "tʃ 开头有个「堵」的动作，ʃ 一上来就摩擦。"
+      },
+      "words": [
+        {
+          "w": "chair",
+          "zh": "椅子"
+        },
+        {
+          "w": "teacher",
+          "zh": "老师"
+        },
+        {
+          "w": "watch",
+          "zh": "手表"
+        }
+      ]
+    },
+    {
+      "id": "dʒ",
+      "kind": "辅音",
+      "name": "塞擦音 dʒ：带震动的 tʃ",
+      "preset": "postalveolar",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "burst",
+      "point": [
+        76,
+        84
+      ],
+      "pointLabel": "和 tʃ 同位置，声带震动",
+      "steps": [
+        "摆 tʃ 的造型：圆唇，舌尖顶住齿龈后方堵住气。",
+        "堵住的同时让声带震动起来。",
+        "松开小缝，气带震动擦出——像短促的「知」但带嗡嗡声。"
+      ],
+      "wrong": "不震声带读成 tʃ，job 读成 chop 的亲戚。",
+      "right": "先堵后擦 + 声带震动，job 才是工作。",
+      "pair": {
+        "a": "joke",
+        "aIpa": "/dʒəʊk/",
+        "b": "yolk",
+        "bIpa": "/jəʊk/",
+        "note": "dʒ 有堵-擦的开头，j 是直接滑过去的近音。"
+      },
+      "words": [
+        {
+          "w": "job",
+          "zh": "工作"
+        },
+        {
+          "w": "bridge",
+          "zh": "桥"
+        },
+        {
+          "w": "age",
+          "zh": "年龄"
+        }
+      ]
+    },
+    {
+      "id": "tr",
+      "kind": "辅音",
+      "name": "组合 tr：t 接上卷舌的 r",
+      "preset": "alveolar",
+      "presetTo": "retroflex",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "burst",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "舌尖从齿龈弹开后顺势往后卷",
+      "steps": [
+        "舌尖先抵上齿龈，摆出 t 的姿势。",
+        "舌尖弹开的瞬间，顺势往后上方卷起来（滑向 r 的位置）。",
+        "两个动作连成一个，不能读成「特-日」的两个字。声带不震动。"
+      ],
+      "wrong": "读成中文「出」或拆成两个音节，tree 读成「特瑞」。",
+      "right": "弹开即卷舌、一气呵成，tree 才是树。",
+      "pair": {
+        "a": "train",
+        "aIpa": "/treɪn/",
+        "b": "drain",
+        "bIpa": "/dreɪn/",
+        "note": "tr 清 dr 浊，卷舌动作一样。"
+      },
+      "words": [
+        {
+          "w": "tree",
+          "zh": "树"
+        },
+        {
+          "w": "train",
+          "zh": "火车"
+        },
+        {
+          "w": "country",
+          "zh": "国家"
+        }
+      ]
+    },
+    {
+      "id": "dr",
+      "kind": "辅音",
+      "name": "组合 dr：带震动的 tr",
+      "preset": "alveolar",
+      "presetTo": "retroflex",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "burst",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "和 tr 同动作，声带震动",
+      "steps": [
+        "舌尖抵齿龈，先摆 d 的姿势。",
+        "弹开瞬间声带震动，舌尖顺势后卷。",
+        "连成一个音滑出去，别读成「德-日」。"
+      ],
+      "wrong": "不震声带读成 tr，dream 读成 tream。",
+      "right": "弹、卷、震动同时完成，dream 才是梦。",
+      "pair": {
+        "a": "drain",
+        "aIpa": "/dreɪn/",
+        "b": "train",
+        "bIpa": "/treɪn/",
+        "note": "和 tr 互为清浊对。"
+      },
+      "words": [
+        {
+          "w": "dream",
+          "zh": "梦"
+        },
+        {
+          "w": "drive",
+          "zh": "驾驶"
+        },
+        {
+          "w": "hundred",
+          "zh": "一百"
+        }
+      ]
+    },
+    {
+      "id": "ts",
+      "kind": "辅音",
+      "name": "组合 ts：t 接上 s 的尾巴",
+      "preset": "alveolar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": false,
+      "airflow": "friction",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "舌尖从齿龈弹开后立刻滑进 s 的窄缝",
+      "steps": [
+        "舌尖抵齿龈，先来一个短促的 t。",
+        "舌尖弹开后别撤远，就停在齿龈后方。",
+        "顺势接上 s 的摩擦——ts 连读，像中文「词」的开头但更紧凑。常在词尾出现（cats、seats）。"
+      ],
+      "wrong": "把 ts 读成一个拖长的 s，丢了 t 的爆破，cats 听着像 cas。",
+      "right": "先爆后擦、紧凑连读，cats 才是猫（复数）。",
+      "pair": {
+        "a": "seats",
+        "aIpa": "/siːts/",
+        "b": "seeds",
+        "bIpa": "/siːdz/",
+        "note": "ts 清 dz 浊——英语复数和三单的读音全靠这对区分。"
+      },
+      "words": [
+        {
+          "w": "cats",
+          "zh": "猫（复数）"
+        },
+        {
+          "w": "seats",
+          "zh": "座位（复数）"
+        },
+        {
+          "w": "students",
+          "zh": "学生（复数）"
+        }
+      ]
+    },
+    {
+      "id": "dz",
+      "kind": "辅音",
+      "name": "组合 dz：带震动的 ts",
+      "preset": "alveolar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "friction",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "和 ts 同动作，摩擦段声带震动",
+      "steps": [
+        "舌尖抵齿龈，来一个带震动的 d。",
+        "弹开后停在齿龈后方。",
+        "接上带震动的 z 摩擦——dz 连成一体。"
+      ],
+      "wrong": "摩擦段不震声带读成 ts，seeds 读成 seats（种子读成座位）。",
+      "right": "爆破和摩擦都带震动，seeds 才是种子。",
+      "pair": {
+        "a": "seeds",
+        "aIpa": "/siːdz/",
+        "b": "seats",
+        "bIpa": "/siːts/",
+        "note": "和 ts 互为清浊对。"
+      },
+      "words": [
+        {
+          "w": "words",
+          "zh": "词（复数）"
+        },
+        {
+          "w": "friends",
+          "zh": "朋友（复数）"
+        },
+        {
+          "w": "hands",
+          "zh": "手（复数）"
+        }
+      ]
+    },
+    {
+      "id": "m",
+      "kind": "辅音",
+      "name": "双唇鼻音 m：气走鼻子的哼声",
+      "preset": "labial",
+      "lipRound": 1,
+      "lipOpen": 0,
+      "velum": "down",
+      "voicing": true,
+      "airflow": "nasal",
+      "point": [
+        40,
+        97
+      ],
+      "pointLabel": "双唇闭合，软腭下垂，气流改走鼻腔",
+      "steps": [
+        "双唇轻轻闭上，和 b 一样的唇形。",
+        "关键一步：软腭垂下来，把口腔后门关上、鼻腔通道打开。",
+        "声带震动，气全部从鼻子出去，发出「嗯——」的哼声，捏住鼻子就立刻发不出这个音。"
+      ],
+      "wrong": "气从嘴里漏出去读成 b，man 读得像 ban。",
+      "right": "闭唇 + 气走鼻子 + 声带震，man 才是男人。",
+      "pair": {
+        "a": "sum",
+        "aIpa": "/sʌm/",
+        "b": "sun",
+        "bIpa": "/sʌn/",
+        "note": "m 在双唇、n 在齿龈：堵的位置不同，鼻音就不同。"
+      },
+      "words": [
+        {
+          "w": "man",
+          "zh": "男人"
+        },
+        {
+          "w": "mother",
+          "zh": "妈妈"
+        },
+        {
+          "w": "time",
+          "zh": "时间"
+        }
+      ]
+    },
+    {
+      "id": "n",
+      "kind": "辅音",
+      "name": "齿龈鼻音 n：舌尖堵、鼻子出气",
+      "preset": "alveolar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "down",
+      "voicing": true,
+      "airflow": "nasal",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "舌尖抵上齿龈堵住口腔，软腭下垂，气走鼻腔",
+      "steps": [
+        "舌尖抵住上齿龈，把口腔通道堵死（和 d 同位置）。",
+        "软腭垂下，打开鼻腔通道。",
+        "声带震动，气从鼻子出去——捏鼻子验证：捏住就发不出 n。"
+      ],
+      "wrong": "舌尖不抵紧、气从嘴漏，n 读得像 d 的含糊版。",
+      "right": "舌尖堵死 + 气走鼻子，no 才是不。",
+      "pair": {
+        "a": "sun",
+        "aIpa": "/sʌn/",
+        "b": "sum",
+        "bIpa": "/sʌm/",
+        "note": "和 m 对照：堵的位置从唇换到齿龈。"
+      },
+      "words": [
+        {
+          "w": "no",
+          "zh": "不"
+        },
+        {
+          "w": "name",
+          "zh": "名字"
+        },
+        {
+          "w": "ten",
+          "zh": "十"
+        }
+      ]
+    },
+    {
+      "id": "ŋ",
+      "kind": "辅音",
+      "name": "舌根鼻音 ŋ：后鼻音，舌尖不许动",
+      "preset": "velar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "down",
+      "voicing": true,
+      "airflow": "nasal",
+      "point": [
+        146,
+        68
+      ],
+      "pointLabel": "舌根顶住软腭堵住口腔，气走鼻腔",
+      "steps": [
+        "舌尖老实待在下牙后面，全程不许抬起来。",
+        "舌根往上顶住软腭，把口腔后门堵上，软腭同时垂下打开鼻腔。",
+        "声带震动，气从鼻子出去，发出后鼻腔的「嗯」——就是中文「昂」的尾巴、sing 的结尾。"
+      ],
+      "wrong": "舌尖忍不住抬到齿龈读成 n，或后面多加一个 ɡ（sing 读成 sin-guh）。",
+      "right": "舌尖不动、舌根堵、鼻子出气，sing 才是唱。",
+      "pair": {
+        "a": "sing",
+        "aIpa": "/sɪŋ/",
+        "b": "sin",
+        "bIpa": "/sɪn/",
+        "note": "ŋ 的堵点在舌根，n 的堵点在舌尖——前后之差。"
+      },
+      "words": [
+        {
+          "w": "sing",
+          "zh": "唱"
+        },
+        {
+          "w": "long",
+          "zh": "长的"
+        },
+        {
+          "w": "thanks",
+          "zh": "谢谢"
+        }
+      ]
+    },
+    {
+      "id": "l",
+      "kind": "辅音",
+      "name": "边音 l：舌尖顶住、气走两边",
+      "preset": "alveolar",
+      "lipRound": 1,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "approx",
+      "point": [
+        60,
+        80
+      ],
+      "pointLabel": "舌尖抵上齿龈，舌头两侧放下，气从两边流出",
+      "steps": [
+        "舌尖轻轻抵住上齿龈（和 n 同位置）。",
+        "关键：舌头两侧要放下来、留出空隙，别把整个舌面都贴上去。",
+        "声带震动，气从舌头两侧溜出去，声音圆润——词尾的 l（如 all）舌尖同样要到位，这叫「暗 l」，别吞掉。"
+      ],
+      "wrong": "词尾 l 被吞掉（milk 读成「谬克」没尾巴），或舌尖不抵齿龈。",
+      "right": "舌尖抵住、气走两边，light 才是光。",
+      "pair": {
+        "a": "light",
+        "aIpa": "/laɪt/",
+        "b": "right",
+        "bIpa": "/raɪt/",
+        "note": "l 舌尖接触齿龈，r 舌尖悬空后卷——中式发音最常混的一对。"
+      },
+      "words": [
+        {
+          "w": "light",
+          "zh": "光"
+        },
+        {
+          "w": "milk",
+          "zh": "牛奶"
+        },
+        {
+          "w": "all",
+          "zh": "全部"
+        }
+      ]
+    },
+    {
+      "id": "r",
+      "kind": "辅音",
+      "name": "卷舌近音 r：舌尖悬空往后卷",
+      "preset": "retroflex",
+      "lipRound": 2,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "approx",
+      "point": [
+        80,
+        88
+      ],
+      "pointLabel": "舌尖往上往后卷起，悬空不碰任何部位，唇微圆",
+      "steps": [
+        "嘴唇微微收圆，舌尖往上抬。",
+        "舌尖往后卷，停在硬腭下方——关键：悬空，不许碰到任何地方。",
+        "声带震动，气从舌尖下方顺畅流出，没有摩擦、没有爆破，像含着一口水说「日」但舌尖不碰。"
+      ],
+      "wrong": "舌尖碰到齿龈读成 l，或读成中文「日」的摩擦音，red 读得刺耳。",
+      "right": "舌尖悬空后卷、气流通畅，red 才是红色。",
+      "pair": {
+        "a": "right",
+        "aIpa": "/raɪt/",
+        "b": "light",
+        "bIpa": "/laɪt/",
+        "note": "和 l 对照：碰到是 l，悬空是 r。"
+      },
+      "words": [
+        {
+          "w": "red",
+          "zh": "红色的"
+        },
+        {
+          "w": "very",
+          "zh": "非常"
+        },
+        {
+          "w": "read",
+          "zh": "读"
+        }
+      ]
+    },
+    {
+      "id": "w",
+      "kind": "辅音",
+      "name": "圆唇近音 w：从 uː 滑出去",
+      "preset": "backHigh",
+      "lipRound": 2,
+      "lipOpen": 0,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "approx",
+      "point": [
+        144,
+        90
+      ],
+      "pointLabel": "双唇收圆 + 舌后部抬高（就是 uː 的姿势），随即滑向下一个元音",
+      "steps": [
+        "先摆 uː 的姿势：嘴唇收成小圆孔，舌后部抬高。",
+        "声带震动，从这个圆唇姿势快速滑向后面的元音。",
+        "整个 w 只是一瞬间——它是滑过去的过渡音，不是停住的「乌」。"
+      ],
+      "wrong": "读成 v（上牙咬唇）或把 w 读满成一个完整的「乌」，we 读成「乌衣」。",
+      "right": "圆唇起手、一滑而过，we 才是我们。",
+      "pair": {
+        "a": "wet",
+        "aIpa": "/wet/",
+        "b": "vet",
+        "bIpa": "/vet/",
+        "note": "w 是双唇圆，v 是上牙咬下唇——唇齿之差。"
+      },
+      "words": [
+        {
+          "w": "we",
+          "zh": "我们"
+        },
+        {
+          "w": "water",
+          "zh": "水"
+        },
+        {
+          "w": "quick",
+          "zh": "快的"
+        }
+      ]
+    },
+    {
+      "id": "j",
+      "kind": "辅音",
+      "name": "硬腭近音 j：从 iː 滑出去",
+      "preset": "palatal",
+      "lipRound": 0,
+      "lipOpen": 1,
+      "velum": "up",
+      "voicing": true,
+      "airflow": "approx",
+      "point": [
+        104,
+        74
+      ],
+      "pointLabel": "舌面前部抬向硬腭（就是 iː 的姿势），随即滑向下一个元音",
+      "steps": [
+        "先摆 iː 的姿势：舌面前部抬高，嘴角咧开。",
+        "声带震动，从这个姿势快速滑向后面的元音。",
+        "j 也只是一瞬间的过渡——yes 的开头不是「衣」停住，而是「衣」滑进 e。"
+      ],
+      "wrong": "读成 dʒ（多了堵-擦），yes 读成 jess；或读成中文「耶」拖太长。",
+      "right": "iː 起手、一滑而过，yes 才是是的。",
+      "pair": {
+        "a": "yam",
+        "aIpa": "/jæm/",
+        "b": "jam",
+        "bIpa": "/dʒæm/",
+        "note": "j 直接滑，dʒ 先堵后擦——开头动作之差。"
+      },
+      "words": [
+        {
+          "w": "yes",
+          "zh": "是的"
+        },
+        {
+          "w": "you",
+          "zh": "你"
+        },
+        {
+          "w": "music",
+          "zh": "音乐"
+        }
+      ]
+    }
+  ],
+  "ipa_layers": [
+    {
+      "name": "第 0 层 · 前元音：长短松紧的第一课",
+      "cefr": "起步",
+      "hint": "英语元音的底层对立先在这一层立住：同一个位置，长短、松紧不同就是两个音。先学这四个，后面全是搬家。",
+      "ids": [
+        "iː",
+        "ɪ",
+        "e",
+        "æ"
+      ],
+      "socratic": [
+        "ship 和 sheep 只差元音，为什么一个是船一个是羊？中文里有靠长短分意思的音吗？",
+        "发 æ 时你的下巴掉了多低？和发 e 时比比看，差多少？"
+      ]
+    },
+    {
+      "name": "第 1 层 · 后元音与中央元音",
+      "cefr": "起步 → A1",
+      "hint": "舌头搬到口腔后部和中央，配上圆唇与否，又是八个音。ə 是全英语出现频率最高的音——所有不重读的元音都在往它塌。",
+      "ids": [
+        "ɑː",
+        "ɒ",
+        "ɔː",
+        "ʊ",
+        "uː",
+        "ʌ",
+        "ɜː",
+        "ə"
+      ],
+      "socratic": [
+        "为什么 about 的第一个音几乎听不见？不重读的元音为什么都爱变成 ə？",
+        "ʊ 和 uː 嘴唇都圆，你摸摸看，哪个更使劲、哪个更长？"
+      ]
+    },
+    {
+      "name": "第 2 层 · 双元音：舌头要滑起来",
+      "cefr": "A1",
+      "hint": "双元音不是两个音拼盘，是一个滑动过程：起点摆对、终点滑到、中间不停。先看透视图里舌头从哪滑到哪。",
+      "ids": [
+        "eɪ",
+        "aɪ",
+        "ɔɪ",
+        "əʊ",
+        "aʊ",
+        "ɪə",
+        "eə",
+        "ʊə"
+      ],
+      "socratic": [
+        "day 如果只读一个静止的 e 不滑动，听起来缺了什么？",
+        "aɪ 和 aʊ 终点分别在哪？一个变扁、一个变圆，你的嘴唇同意吗？"
+      ]
+    },
+    {
+      "name": "第 3 层 · 辅音清浊对：同位置，两兄弟",
+      "cefr": "A1 → A2",
+      "hint": "辅音大多成对出现：发音位置和方式完全一样，只差声带震不震。学会一个，摸着喉咙就能推出它的兄弟。",
+      "ids": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v",
+        "θ",
+        "ð",
+        "s",
+        "z",
+        "ʃ",
+        "ʒ"
+      ],
+      "socratic": [
+        "手放喉咙上读 pat 和 bat，哪个能摸到震动？这个震动就是清浊的全部秘密吗？",
+        "θ 和 s 的舌尖一个伸出牙缝、一个缩在嘴里——位置差一点，think 为什么就变成了 sink？"
+      ]
+    },
+    {
+      "name": "第 4 层 · 塞擦、鼻音与近音",
+      "cefr": "A2",
+      "hint": "最后一层：先堵后擦的塞擦音、气走鼻子的鼻音（软腭要垂下来开门）、舌尖悬空或滑过的近音。ŋ 和 l/r 是中国人最常翻车的地方，重点练。",
+      "ids": [
+        "tʃ",
+        "dʒ",
+        "tr",
+        "dr",
+        "ts",
+        "dz",
+        "h",
+        "m",
+        "n",
+        "ŋ",
+        "l",
+        "r",
+        "w",
+        "j"
+      ],
+      "socratic": [
+        "捏住鼻子读 man 会发生什么？这说明 m 的气是从哪出去的？",
+        "l 和 r 的舌尖，一个碰到齿龈、一个悬空——你读 light 时舌尖在哪？"
+      ]
+    }
+  ],
+  "phonics_stages": [
+    {
+      "id": "phA",
+      "name": "阶段 1 · 字母音：字母的「音」不是「名」",
+      "cefr": "起步",
+      "rule": "每个字母有两个身份：名字（A 读 /eɪ/）和它在单词里发的音（a 在 cat 里读 /æ/）。拼读用的是「音」。先把 26 个字母的音立住，重点是五个元音字母的短音。",
+      "lessons": [
+        {
+          "key": "ph-letters1",
+          "title": "字母名 vs 字母音：拼读拼的是音",
+          "logic": "唱字母歌唱的是名字；拼 cat 时用的是 c=/k/、a=/æ/、t=/t/ 三个音。名字是社交称呼，音才是干活的工具——这和单词篇认人一样：先认它干活时的样子。"
+        },
+        {
+          "key": "ph-letters2",
+          "title": "五个元音字母的短音：a e i o u",
+          "logic": "短音就是它们在 cat、bed、pig、dog、bus 里的读法，也是五个元音音标 æ e ɪ ɒ ʌ——拼读阶段 1 和音标线第 0、1 层在这里第一次握手。"
+        }
+      ],
+      "practiceTitle": "字母音速认（点字母听例词，先自己读再对照）",
+      "items": [
+        {
+          "show": "a /æ/",
+          "speak": "apple",
+          "note": "apple 苹果"
+        },
+        {
+          "show": "b /b/",
+          "speak": "bed",
+          "note": "bed 床"
+        },
+        {
+          "show": "c /k/",
+          "speak": "cat",
+          "note": "cat 猫"
+        },
+        {
+          "show": "d /d/",
+          "speak": "dog",
+          "note": "dog 狗"
+        },
+        {
+          "show": "e /e/",
+          "speak": "egg",
+          "note": "egg 蛋"
+        },
+        {
+          "show": "f /f/",
+          "speak": "fish",
+          "note": "fish 鱼"
+        },
+        {
+          "show": "g /ɡ/",
+          "speak": "go",
+          "note": "go 去"
+        },
+        {
+          "show": "h /h/",
+          "speak": "hat",
+          "note": "hat 帽子"
+        },
+        {
+          "show": "i /ɪ/",
+          "speak": "pig",
+          "note": "pig 猪"
+        },
+        {
+          "show": "j /dʒ/",
+          "speak": "jam",
+          "note": "jam 果酱"
+        },
+        {
+          "show": "k /k/",
+          "speak": "key",
+          "note": "key 钥匙"
+        },
+        {
+          "show": "l /l/",
+          "speak": "leg",
+          "note": "leg 腿"
+        },
+        {
+          "show": "m /m/",
+          "speak": "map",
+          "note": "map 地图"
+        },
+        {
+          "show": "n /n/",
+          "speak": "nose",
+          "note": "nose 鼻子"
+        },
+        {
+          "show": "o /ɒ/",
+          "speak": "dog",
+          "note": "dog 狗（o 的短音）"
+        },
+        {
+          "show": "p /p/",
+          "speak": "pen",
+          "note": "pen 笔"
+        },
+        {
+          "show": "q /kw/",
+          "speak": "queen",
+          "note": "queen 女王（q 后面总跟 u）"
+        },
+        {
+          "show": "r /r/",
+          "speak": "red",
+          "note": "red 红色"
+        },
+        {
+          "show": "s /s/",
+          "speak": "sun",
+          "note": "sun 太阳"
+        },
+        {
+          "show": "t /t/",
+          "speak": "ten",
+          "note": "ten 十"
+        },
+        {
+          "show": "u /ʌ/",
+          "speak": "bus",
+          "note": "bus 公交车"
+        },
+        {
+          "show": "v /v/",
+          "speak": "van",
+          "note": "van 货车"
+        },
+        {
+          "show": "w /w/",
+          "speak": "we",
+          "note": "we 我们"
+        },
+        {
+          "show": "x /ks/",
+          "speak": "box",
+          "note": "box 盒子（x 读两个音）"
+        },
+        {
+          "show": "y /j/",
+          "speak": "yes",
+          "note": "yes 是的（词首读 /j/）"
+        },
+        {
+          "show": "z /z/",
+          "speak": "zoo",
+          "note": "zoo 动物园"
+        }
+      ],
+      "selfTest": "自测：随机指一个字母，能立刻说出它的音（不是名），并读出例词。"
+    },
+    {
+      "id": "phB",
+      "name": "阶段 2 · 短元音 CVC：把音滑成词",
+      "cefr": "起步 → A1",
+      "rule": "辅音+元音+辅音（CVC）是最早能拼的词形。拼读动作是「滑」：/k/→/æ/→/t/ 一口气滑成 cat，不要蹦成「咳-哎-特」三个孤立的音。五个元音各成一个家族，换首尾字母批量认词。",
+      "lessons": [
+        {
+          "key": "ph-cvc1",
+          "title": "拼读动作：滑过去，不蹦跶",
+          "logic": "初学最常见的错是把每个音读得字正腔圆再拼——反而拼不出来。正确动作是让音与音黏住滑动，像溜滑梯。这和句子层的连读是同一个道理：声音本来就是流。"
+        },
+        {
+          "key": "ph-cvc2",
+          "title": "词族批量认：-at -et -ig -og -ub",
+          "logic": "固定韵脚、只换首字母，一个家族一次认五六个词。词族就是单词篇认人法里的「一家人」——认出韵脚这个共同特征，新词见面就脸熟。"
+        }
+      ],
+      "practiceTitle": "词族滑读（先自己滑读，再点词对照）",
+      "items": [
+        {
+          "show": "cat",
+          "speak": "cat",
+          "note": "-at 家族"
+        },
+        {
+          "show": "hat",
+          "speak": "hat",
+          "note": "-at 家族"
+        },
+        {
+          "show": "map",
+          "speak": "map",
+          "note": "-ap 家族"
+        },
+        {
+          "show": "bed",
+          "speak": "bed",
+          "note": "-et 家族：bed"
+        },
+        {
+          "show": "ten",
+          "speak": "ten",
+          "note": "-en 家族"
+        },
+        {
+          "show": "pig",
+          "speak": "pig",
+          "note": "-ig 家族"
+        },
+        {
+          "show": "big",
+          "speak": "big",
+          "note": "-ig 家族"
+        },
+        {
+          "show": "dog",
+          "speak": "dog",
+          "note": "-og 家族"
+        },
+        {
+          "show": "hot",
+          "speak": "hot",
+          "note": "-ot 家族"
+        },
+        {
+          "show": "bus",
+          "speak": "bus",
+          "note": "-us 家族"
+        },
+        {
+          "show": "cup",
+          "speak": "cup",
+          "note": "-up 家族"
+        },
+        {
+          "show": "sun",
+          "speak": "sun",
+          "note": "-un 家族"
+        }
+      ],
+      "selfTest": "自测：拿一个没练过的 CVC 词（如 top、hen、sit），能一次滑读出来，不逐个蹦音。"
+    },
+    {
+      "id": "phC",
+      "name": "阶段 3 · 辅音组合与连缀",
+      "cefr": "A1",
+      "rule": "两个辅音字母站在一起有两种命运：合成一个新音（二合字母 sh ch th wh ph ck ng qu），或各读各的黏在一起（连缀 bl cr st tr…）。先分清是哪一种，再拼。",
+      "lessons": [
+        {
+          "key": "ph-combo1",
+          "title": "二合字母：两个字母，一个音",
+          "logic": "sh=/ʃ/、ch=/tʃ/、th=/θ/ 或 /ð/、ph=/f/、ck=/k/、ng=/ŋ/——它们整体对应音标线的一个音。见到先圈成一个单位，别拆开读。th 的清浊看词：功能词（the、this）多浊，实词（think、three）多清。"
+        },
+        {
+          "key": "ph-combo2",
+          "title": "辅音连缀：两个音，滑着连",
+          "logic": "bl、cl、cr、dr、st、tr、-nd、-st 这类组合里每个音都在，只是要滑连不能加元音：stop 不能读成「斯托普」中间塞 ə。中文没有词首连缀，这是要专门练的肌肉。"
+        }
+      ],
+      "practiceTitle": "组合词拼读（先圈出组合单位，再滑读）",
+      "items": [
+        {
+          "show": "ship",
+          "speak": "ship",
+          "note": "sh=/ʃ/"
+        },
+        {
+          "show": "chair",
+          "speak": "chair",
+          "note": "ch=/tʃ/"
+        },
+        {
+          "show": "this",
+          "speak": "this",
+          "note": "th=/ð/（浊）"
+        },
+        {
+          "show": "three",
+          "speak": "three",
+          "note": "th=/θ/（清）"
+        },
+        {
+          "show": "phone",
+          "speak": "phone",
+          "note": "ph=/f/"
+        },
+        {
+          "show": "duck",
+          "speak": "duck",
+          "note": "ck=/k/"
+        },
+        {
+          "show": "sing",
+          "speak": "sing",
+          "note": "ng=/ŋ/"
+        },
+        {
+          "show": "queen",
+          "speak": "queen",
+          "note": "qu=/kw/"
+        },
+        {
+          "show": "black",
+          "speak": "black",
+          "note": "bl 连缀 + ck"
+        },
+        {
+          "show": "stop",
+          "speak": "stop",
+          "note": "st 连缀，别塞元音"
+        },
+        {
+          "show": "tree",
+          "speak": "tree",
+          "note": "tr=/tr/"
+        },
+        {
+          "show": "hand",
+          "speak": "hand",
+          "note": "-nd 词尾连缀"
+        }
+      ],
+      "selfTest": "自测：读 fish、much、long 三个词，能先说出每个词里的组合单位再读出声。"
+    },
+    {
+      "id": "phD",
+      "name": "阶段 4 · 魔法 e 与长元音",
+      "cefr": "A1 → A2",
+      "rule": "词尾不发音的 e 是个「魔法 e」：它让前面的元音字母改读自己的名字（长音）。cap→cape、kit→kite、hop→hope——有没有这根魔法棒，元音完全换人。长元音组合 ai/ay、ee/ea、oa/ow 同理成组记。",
+      "lessons": [
+        {
+          "key": "ph-magic1",
+          "title": "魔法 e：不发音，却改变别人",
+          "logic": "英语拼写里最重要的一条规则。判断顺序：先看词尾有没有 e，再定前面元音读短还是读长。这和语法里「助动词一来主动词卸妆」是同一种结构感：一个成分的存在改变另一个成分的形态。"
+        },
+        {
+          "key": "ph-magic2",
+          "title": "长元音组合：ai ee ea oa 先认高频组",
+          "logic": "元音组合多，先拿最高频的四组：ai/ay 读 /eɪ/，ee/ea 读 /iː/，oa 读 /əʊ/。位置有规律：ay 多在词尾，ai 多在词中。每组配一组例词成组认，不逐词背。"
+        }
+      ],
+      "practiceTitle": "短长对比读（每对先读短的，再读带魔法 e 的）",
+      "items": [
+        {
+          "show": "cap → cape",
+          "speak": "cape",
+          "note": "a 短→长"
+        },
+        {
+          "show": "kit → kite",
+          "speak": "kite",
+          "note": "i 短→长"
+        },
+        {
+          "show": "hop → hope",
+          "speak": "hope",
+          "note": "o 短→长"
+        },
+        {
+          "show": "cut → cute",
+          "speak": "cute",
+          "note": "u 短→长"
+        },
+        {
+          "show": "rain",
+          "speak": "rain",
+          "note": "ai=/eɪ/"
+        },
+        {
+          "show": "day",
+          "speak": "day",
+          "note": "ay=/eɪ/（词尾）"
+        },
+        {
+          "show": "see",
+          "speak": "see",
+          "note": "ee=/iː/"
+        },
+        {
+          "show": "eat",
+          "speak": "eat",
+          "note": "ea=/iː/"
+        },
+        {
+          "show": "boat",
+          "speak": "boat",
+          "note": "oa=/əʊ/"
+        },
+        {
+          "show": "snow",
+          "speak": "snow",
+          "note": "ow=/əʊ/（也可读 /aʊ/，看词）"
+        }
+      ],
+      "selfTest": "自测：给出生词 made、Pete、note，能先指出魔法 e，再读对长元音。"
+    },
+    {
+      "id": "phE",
+      "name": "阶段 5 · 元音组合进阶与 r 控元音",
+      "cefr": "A2",
+      "rule": "剩下的常见组合：oo 有两读（长 /uː/ 在 food，短 /ʊ/ 在 book），ou/ow 读 /aʊ/，oi/oy 读 /ɔɪ/，aw/au 读 /ɔː/；元音 + r 被 r 带跑：ar=/ɑː/、or=/ɔː/、er/ir/ur 都读 /ɜː/。这一阶段和音标线第 1、2 层完全合流。",
+      "lessons": [
+        {
+          "key": "ph-vowel2",
+          "title": "oo 两读与 ou/ow：成组认，不逐词背",
+          "logic": "oo 的两读没有完美规则，靠词群：food、moon、zoo 是长的一队，book、good、foot 是短的一队——这正是发音篇旧课 p-phonics2 的内容，在这里系统化。和认人法一样：认不出规律时，就认它常和谁在一起。"
+        },
+        {
+          "key": "ph-rcontrol",
+          "title": "r 控元音：r 把元音拽变了声",
+          "logic": "元音字母后面跟 r，读法整体改变：car 的 a 不读 æ 读 ɑː，bird 的 i 和 girl 的 i、her 的 e 都读同一个 ɜː。见到「元音 + r」先当一个整体单位处理（英式读法 r 本身不发音，只改变元音）。"
+        }
+      ],
+      "practiceTitle": "组合分组读（先判断属于哪一组，再读）",
+      "items": [
+        {
+          "show": "food",
+          "speak": "food",
+          "note": "oo 长 /uː/ 组"
+        },
+        {
+          "show": "book",
+          "speak": "book",
+          "note": "oo 短 /ʊ/ 组"
+        },
+        {
+          "show": "house",
+          "speak": "house",
+          "note": "ou=/aʊ/"
+        },
+        {
+          "show": "cow",
+          "speak": "cow",
+          "note": "ow=/aʊ/"
+        },
+        {
+          "show": "boy",
+          "speak": "boy",
+          "note": "oy=/ɔɪ/"
+        },
+        {
+          "show": "coin",
+          "speak": "coin",
+          "note": "oi=/ɔɪ/"
+        },
+        {
+          "show": "car",
+          "speak": "car",
+          "note": "ar=/ɑː/"
+        },
+        {
+          "show": "door",
+          "speak": "door",
+          "note": "or=/ɔː/"
+        },
+        {
+          "show": "bird",
+          "speak": "bird",
+          "note": "ir=/ɜː/"
+        },
+        {
+          "show": "her",
+          "speak": "her",
+          "note": "er=/ɜː/"
+        },
+        {
+          "show": "nurse",
+          "speak": "nurse",
+          "note": "ur=/ɜː/"
+        },
+        {
+          "show": "saw",
+          "speak": "saw",
+          "note": "aw=/ɔː/"
+        }
+      ],
+      "selfTest": "自测：读 moon、cook、car、girl 四个词，能先说出每个属于哪一组再读出声。"
+    },
+    {
+      "id": "phF",
+      "name": "阶段 6 · 多音节与整句拼读",
+      "cefr": "A2 → B1",
+      "rule": "长词不可怕：按音节切开，一块一块拼——每个音节里必有一个元音音。切法先找元音、再定边界；重音落在哪个音节，那个音节读得响而清，其余音节的元音多半塌成 ə。最后把拼读放进整句：词认出来了，还要在句子节奏里读出来。",
+      "lessons": [
+        {
+          "key": "ph-syllable",
+          "title": "拍手分音节：一个元音一组",
+          "logic": "ba-na-na 拍三下、el-e-phant 拍三下。切开之后，每一小块都回到阶段 2–5 的规则里去拼。重音规则先抓大头：多数双音节名词重音在前（TA-ble、PIC-ture），动词在后（be-GIN、ar-RIVE）。"
+        },
+        {
+          "key": "ph-sentence",
+          "title": "从词到句：在节奏里读出来",
+          "logic": "整句读 = 拼读 + 发音篇句子层：重读词撑起来、功能词弱读带过、辅音+元音处连读。拼读解决「读得出」，节奏解决「读得像」——两条线在这一阶段正式合流。"
+        }
+      ],
+      "practiceTitle": "分音节与整句（先拍手切音节，再整句读）",
+      "items": [
+        {
+          "show": "banana",
+          "speak": "banana",
+          "note": "ba-na-na，三拍"
+        },
+        {
+          "show": "elephant",
+          "speak": "elephant",
+          "note": "el-e-phant，重音在前"
+        },
+        {
+          "show": "computer",
+          "speak": "computer",
+          "note": "com-pu-ter，重音在中"
+        },
+        {
+          "show": "beautiful",
+          "speak": "beautiful",
+          "note": "beau-ti-ful，重音在前"
+        },
+        {
+          "show": "The cat is on the mat.",
+          "speak": "The cat is on the mat.",
+          "note": "整句：重读 cat、mat，其余带过"
+        },
+        {
+          "show": "I want to read this book.",
+          "speak": "I want to read this book.",
+          "note": "整句：want、read、book 重读，to 弱读成 /tə/"
+        }
+      ],
+      "selfTest": "自测：拿一个没见过的三音节词，能先切音节、定重音，再整词读出；整句读时重读弱读分明。"
+    },
+    {
+      "id": "phG",
+      "name": "阶段 7 · 例外专区：不守规则的词整词认",
+      "cefr": "全程",
+      "rule": "拼读规则覆盖大约八成词，剩下两成高频词不守规则——它们太常用了，等不起规则，只能整词认（sight words）：看一眼就认出，不拼。这不是失败，是分工：规则管大多数，整词认管最高频的例外。",
+      "lessons": [
+        {
+          "key": "ph-exceptions",
+          "title": "例外词：the、was、said 为什么不能拼",
+          "logic": "the 的 th 读浊音、e 读 ə；was 的 a 读 /ɒ/；said 的 ai 读 /e/——全是例外。但它们是英语里出现最频繁的词，读任何一页都会遇见几十次，靠重复遇见整词认熟，正是认人法对「最熟的人不用看特征也认得」的同一种道理。"
+        }
+      ],
+      "practiceTitle": "例外词速认（不拼，直接认，点词核对读音）",
+      "items": [
+        {
+          "show": "the",
+          "speak": "the",
+          "note": "/ðə/ 最高频"
+        },
+        {
+          "show": "was",
+          "speak": "was",
+          "note": "/wɒz/ a 不读 æ"
+        },
+        {
+          "show": "said",
+          "speak": "said",
+          "note": "/sed/ ai 读 e"
+        },
+        {
+          "show": "one",
+          "speak": "one",
+          "note": "/wʌn/ 开头藏了个 w 音"
+        },
+        {
+          "show": "two",
+          "speak": "two",
+          "note": "/tuː/ w 不发音"
+        },
+        {
+          "show": "of",
+          "speak": "of",
+          "note": "/ɒv/ f 读 v"
+        },
+        {
+          "show": "are",
+          "speak": "are",
+          "note": "/ɑː/ e 不发音"
+        },
+        {
+          "show": "were",
+          "speak": "were",
+          "note": "/wɜː/"
+        },
+        {
+          "show": "come",
+          "speak": "come",
+          "note": "/kʌm/ o 读 ʌ"
+        },
+        {
+          "show": "some",
+          "speak": "some",
+          "note": "/sʌm/ 同上"
+        },
+        {
+          "show": "who",
+          "speak": "who",
+          "note": "/huː/ w 不发音"
+        },
+        {
+          "show": "what",
+          "speak": "what",
+          "note": "/wɒt/ a 读 ɒ"
+        },
+        {
+          "show": "there",
+          "speak": "there",
+          "note": "/ðeə/"
+        },
+        {
+          "show": "eye",
+          "speak": "eye",
+          "note": "/aɪ/ 整个词读一个音"
+        }
+      ],
+      "selfTest": "自测：这组词随机抽 8 个，能不拼、直接读出并说出意思。"
+    }
+  ],
+  "tongue_presets": {
+    "neutral": {
+      "tip": [
+        86,
+        124
+      ],
+      "blade": [
+        104,
+        118
+      ],
+      "dorsum": [
+        132,
+        118
+      ]
+    },
+    "alveolar": {
+      "tip": [
+        58,
+        84
+      ],
+      "blade": [
+        86,
+        102
+      ],
+      "dorsum": [
+        128,
+        118
+      ]
+    },
+    "dental": {
+      "tip": [
+        36,
+        100
+      ],
+      "blade": [
+        78,
+        110
+      ],
+      "dorsum": [
+        126,
+        118
+      ]
+    },
+    "postalveolar": {
+      "tip": [
+        72,
+        88
+      ],
+      "blade": [
+        94,
+        98
+      ],
+      "dorsum": [
+        128,
+        116
+      ]
+    },
+    "velar": {
+      "tip": [
+        88,
+        130
+      ],
+      "blade": [
+        108,
+        122
+      ],
+      "dorsum": [
+        142,
+        76
+      ]
+    },
+    "glottal": {
+      "tip": [
+        84,
+        128
+      ],
+      "blade": [
+        106,
+        124
+      ],
+      "dorsum": [
+        130,
+        126
+      ]
+    },
+    "frontHigh": {
+      "tip": [
+        68,
+        118
+      ],
+      "blade": [
+        88,
+        100
+      ],
+      "dorsum": [
+        96,
+        94
+      ]
+    },
+    "frontNearHigh": {
+      "tip": [
+        68,
+        120
+      ],
+      "blade": [
+        90,
+        106
+      ],
+      "dorsum": [
+        100,
+        100
+      ]
+    },
+    "frontMid": {
+      "tip": [
+        68,
+        124
+      ],
+      "blade": [
+        92,
+        112
+      ],
+      "dorsum": [
+        102,
+        108
+      ]
+    },
+    "frontLow": {
+      "tip": [
+        66,
+        134
+      ],
+      "blade": [
+        94,
+        124
+      ],
+      "dorsum": [
+        104,
+        122
+      ]
+    },
+    "centralMid": {
+      "tip": [
+        76,
+        124
+      ],
+      "blade": [
+        102,
+        114
+      ],
+      "dorsum": [
+        120,
+        110
+      ]
+    },
+    "centralLow": {
+      "tip": [
+        76,
+        130
+      ],
+      "blade": [
+        102,
+        120
+      ],
+      "dorsum": [
+        120,
+        120
+      ]
+    },
+    "backLow": {
+      "tip": [
+        82,
+        132
+      ],
+      "blade": [
+        110,
+        126
+      ],
+      "dorsum": [
+        140,
+        124
+      ]
+    },
+    "backLowRound": {
+      "tip": [
+        82,
+        128
+      ],
+      "blade": [
+        110,
+        120
+      ],
+      "dorsum": [
+        140,
+        116
+      ]
+    },
+    "backMid": {
+      "tip": [
+        80,
+        126
+      ],
+      "blade": [
+        108,
+        114
+      ],
+      "dorsum": [
+        140,
+        104
+      ]
+    },
+    "backNearHigh": {
+      "tip": [
+        78,
+        124
+      ],
+      "blade": [
+        106,
+        108
+      ],
+      "dorsum": [
+        142,
+        96
+      ]
+    },
+    "backHigh": {
+      "tip": [
+        78,
+        122
+      ],
+      "blade": [
+        106,
+        102
+      ],
+      "dorsum": [
+        144,
+        90
+      ]
+    },
+    "retroflex": {
+      "tip": [
+        80,
+        88
+      ],
+      "blade": [
+        98,
+        104
+      ],
+      "dorsum": [
+        128,
+        114
+      ]
+    },
+    "palatal": {
+      "tip": [
+        82,
+        128
+      ],
+      "blade": [
+        96,
+        96
+      ],
+      "dorsum": [
+        104,
+        82
+      ]
+    },
+    "labial": {
+      "tip": [
+        86,
+        126
+      ],
+      "blade": [
+        104,
+        120
+      ],
+      "dorsum": [
+        130,
+        120
+      ]
+    }
+  },
+  "word_ipa": {
+    "accountability": [
+      "/əˌkaʊntəˈbɪləti/",
+      "aʊ"
+    ],
+    "accurate": [
+      "/ˈækjərət/",
+      "æ"
+    ],
+    "achievement": [
+      "/əˈtʃiːvmənt/",
+      "tʃ"
+    ],
+    "addicted": [
+      "/əˈdɪktɪd/",
+      "ɪ"
+    ],
+    "adventure": [
+      "/ədˈventʃə/",
+      "tʃ"
+    ],
+    "ageing": [
+      "/ˈeɪdʒɪŋ/",
+      "eɪ"
+    ],
+    "agree": [
+      "/əˈɡriː/",
+      "iː"
+    ],
+    "alienation": [
+      "/ˌeɪliəˈneɪʃn/",
+      "ʃ"
+    ],
+    "always": [
+      "/ˈɔːlweɪz/",
+      "ɔː"
+    ],
+    "ambivalent": [
+      "/æmˈbɪvələnt/",
+      "ɪ"
+    ],
+    "anonymous": [
+      "/əˈnɒnɪməs/",
+      "ɒ"
+    ],
+    "anticipate": [
+      "/ænˈtɪsɪpeɪt/",
+      "ɪ"
+    ],
+    "argue": [
+      "/ˈɑːɡjuː/",
+      "ɑː"
+    ],
+    "arrive": [
+      "/əˈraɪv/",
+      "aɪ"
+    ],
+    "artificial": [
+      "/ˌɑːtɪˈfɪʃl/",
+      "ʃ"
+    ],
+    "assumption": [
+      "/əˈsʌmpʃn/",
+      "ʌ"
+    ],
+    "attention": [
+      "/əˈtenʃn/",
+      "ʃ"
+    ],
+    "audience": [
+      "/ˈɔːdiəns/",
+      "ɔː"
+    ],
+    "automation": [
+      "/ˌɔːtəˈmeɪʃn/",
+      "ɔː"
+    ],
+    "autumn": [
+      "/ˈɔːtəm/",
+      "ɔː"
+    ],
+    "avoid": [
+      "/əˈvɔɪd/",
+      "ɔɪ"
+    ],
+    "balance": [
+      "/ˈbæləns/",
+      "æ"
+    ],
+    "ball": [
+      "/bɔːl/",
+      "ɔː"
+    ],
+    "become": [
+      "/bɪˈkʌm/",
+      "ʌ"
+    ],
+    "bed": [
+      "/bed/",
+      "e"
+    ],
+    "behave": [
+      "/bɪˈheɪv/",
+      "eɪ"
+    ],
+    "belonging": [
+      "/bɪˈlɒŋɪŋ/",
+      "ŋ"
+    ],
+    "betray": [
+      "/bɪˈtreɪ/",
+      "eɪ"
+    ],
+    "better": [
+      "/ˈbetə/",
+      "e"
+    ],
+    "bird": [
+      "/bɜːd/",
+      "ɜː"
+    ],
+    "blunder": [
+      "/ˈblʌndə/",
+      "ʌ"
+    ],
+    "borrow": [
+      "/ˈbɒrəʊ/",
+      "ɒ"
+    ],
+    "brave": [
+      "/breɪv/",
+      "eɪ"
+    ],
+    "bread": [
+      "/bred/",
+      "e"
+    ],
+    "breakfast": [
+      "/ˈbrekfəst/",
+      "e"
+    ],
+    "burden": [
+      "/ˈbɜːdn/",
+      "ɜː"
+    ],
+    "buy": [
+      "/baɪ/",
+      "aɪ"
+    ],
+    "carbon": [
+      "/ˈkɑːbən/",
+      "ɑː"
+    ],
+    "career": [
+      "/kəˈrɪə/",
+      "ɪə"
+    ],
+    "careful": [
+      "/ˈkeəfl/",
+      "eə"
+    ],
+    "caregiver": [
+      "/ˈkeəɡɪvə/",
+      "eə"
+    ],
+    "cat": [
+      "/kæt/",
+      "æ"
+    ],
+    "catastrophe": [
+      "/kəˈtæstrəfi/",
+      "æ"
+    ],
+    "category": [
+      "/ˈkætəɡəri/",
+      "æ"
+    ],
+    "certainty": [
+      "/ˈsɜːtnti/",
+      "ɜː"
+    ],
+    "chair": [
+      "/tʃeə/",
+      "tʃ"
+    ],
+    "challenge": [
+      "/ˈtʃælɪndʒ/",
+      "tʃ"
+    ],
+    "chapter": [
+      "/ˈtʃæptə/",
+      "tʃ"
+    ],
+    "character": [
+      "/ˈkærəktə/",
+      "æ"
+    ],
+    "charge": [
+      "/tʃɑːdʒ/",
+      "tʃ"
+    ],
+    "clean": [
+      "/kliːn/",
+      "iː"
+    ],
+    "climate": [
+      "/ˈklaɪmət/",
+      "aɪ"
+    ],
+    "clock": [
+      "/klɒk/",
+      "ɒ"
+    ],
+    "coat": [
+      "/kəʊt/",
+      "əʊ"
+    ],
+    "cold": [
+      "/kəʊld/",
+      "əʊ"
+    ],
+    "colleague": [
+      "/ˈkɒliːɡ/",
+      "ɒ"
+    ],
+    "communicate": [
+      "/kəˈmjuːnɪkeɪt/",
+      "uː"
+    ],
+    "commute": [
+      "/kəˈmjuːt/",
+      "uː"
+    ],
+    "companionship": [
+      "/kəmˈpænjənʃɪp/",
+      "ʃ"
+    ],
+    "compare": [
+      "/kəmˈpeə/",
+      "eə"
+    ],
+    "confidence": [
+      "/ˈkɒnfɪdəns/",
+      "ɒ"
+    ],
+    "congestion": [
+      "/kənˈdʒestʃən/",
+      "dʒ"
+    ],
+    "consensus": [
+      "/kənˈsensəs/",
+      "e"
+    ],
+    "consume": [
+      "/kənˈsjuːm/",
+      "uː"
+    ],
+    "contemplate": [
+      "/ˈkɒntəmpleɪt/",
+      "ɒ"
+    ],
+    "controversy": [
+      "/ˈkɒntrəvɜːsi/",
+      "ɜː"
+    ],
+    "convenient": [
+      "/kənˈviːniənt/",
+      "iː"
+    ],
+    "cook": [
+      "/kʊk/",
+      "ʊ"
+    ],
+    "countryside": [
+      "/ˈkʌntrisaɪd/",
+      "ʌ"
+    ],
+    "creative": [
+      "/kriˈeɪtɪv/",
+      "eɪ"
+    ],
+    "credibility": [
+      "/ˌkredəˈbɪləti/",
+      "ɪ"
+    ],
+    "crowded": [
+      "/ˈkraʊdɪd/",
+      "aʊ"
+    ],
+    "culture": [
+      "/ˈkʌltʃə/",
+      "tʃ"
+    ],
+    "curious": [
+      "/ˈkjʊəriəs/",
+      "ʊə"
+    ],
+    "custom": [
+      "/ˈkʌstəm/",
+      "ʌ"
+    ],
+    "cute": [
+      "/kjuːt/",
+      "uː"
+    ],
+    "cyclical": [
+      "/ˈsɪklɪkl/",
+      "ɪ"
+    ],
+    "decide": [
+      "/dɪˈsaɪd/",
+      "aɪ"
+    ],
+    "decline": [
+      "/dɪˈklaɪn/",
+      "aɪ"
+    ],
+    "deliberate": [
+      "/dɪˈlɪbərət/",
+      "ɪ"
+    ],
+    "delicious": [
+      "/dɪˈlɪʃəs/",
+      "ʃ"
+    ],
+    "demagogue": [
+      "/ˈdeməɡɒɡ/",
+      "ɒ"
+    ],
+    "depend": [
+      "/dɪˈpend/",
+      "e"
+    ],
+    "despite": [
+      "/dɪˈspaɪt/",
+      "aɪ"
+    ],
+    "determine": [
+      "/dɪˈtɜːmɪn/",
+      "ɜː"
+    ],
+    "diet": [
+      "/ˈdaɪət/",
+      "aɪ"
+    ],
+    "dignity": [
+      "/ˈdɪɡnəti/",
+      "ɪ"
+    ],
+    "discuss": [
+      "/dɪˈskʌs/",
+      "ʌ"
+    ],
+    "displace": [
+      "/dɪsˈpleɪs/",
+      "eɪ"
+    ],
+    "distort": [
+      "/dɪˈstɔːt/",
+      "ɔː"
+    ],
+    "distraction": [
+      "/dɪˈstrækʃn/",
+      "ʃ"
+    ],
+    "doctor": [
+      "/ˈdɒktə/",
+      "ɒ"
+    ],
+    "dog": [
+      "/dɒɡ/",
+      "ɒ"
+    ],
+    "dogma": [
+      "/ˈdɒɡmə/",
+      "ɒ"
+    ],
+    "door": [
+      "/dɔː/",
+      "ɔː"
+    ],
+    "draw": [
+      "/drɔː/",
+      "dr"
+    ],
+    "dream": [
+      "/driːm/",
+      "iː"
+    ],
+    "drink": [
+      "/drɪŋk/",
+      "ɪ"
+    ],
+    "drought": [
+      "/draʊt/",
+      "aʊ"
+    ],
+    "early": [
+      "/ˈɜːli/",
+      "ɜː"
+    ],
+    "eat": [
+      "/iːt/",
+      "iː"
+    ],
+    "efficient": [
+      "/ɪˈfɪʃnt/",
+      "ʃ"
+    ],
+    "egg": [
+      "/eɡ/",
+      "e"
+    ],
+    "eloquence": [
+      "/ˈeləkwəns/",
+      "e"
+    ],
+    "encourage": [
+      "/ɪnˈkʌrɪdʒ/",
+      "dʒ"
+    ],
+    "energy": [
+      "/ˈenədʒi/",
+      "dʒ"
+    ],
+    "environment": [
+      "/ɪnˈvaɪrənmənt/",
+      "aɪ"
+    ],
+    "eternal": [
+      "/ɪˈtɜːnl/",
+      "ɜː"
+    ],
+    "eventually": [
+      "/ɪˈventʃuəli/",
+      "tʃ"
+    ],
+    "evidence": [
+      "/ˈevɪdəns/",
+      "e"
+    ],
+    "evoke": [
+      "/ɪˈvəʊk/",
+      "əʊ"
+    ],
+    "excited": [
+      "/ɪkˈsaɪtɪd/",
+      "aɪ"
+    ],
+    "exercise": [
+      "/ˈeksəsaɪz/",
+      "aɪ"
+    ],
+    "experience": [
+      "/ɪkˈspɪəriəns/",
+      "ɪə"
+    ],
+    "fade": [
+      "/feɪd/",
+      "eɪ"
+    ],
+    "failure": [
+      "/ˈfeɪljə/",
+      "eɪ"
+    ],
+    "fake": [
+      "/feɪk/",
+      "eɪ"
+    ],
+    "fallacy": [
+      "/ˈfæləsi/",
+      "æ"
+    ],
+    "fast": [
+      "/fɑːst/",
+      "ɑː"
+    ],
+    "fever": [
+      "/ˈfiːvə/",
+      "iː"
+    ],
+    "finally": [
+      "/ˈfaɪnəli/",
+      "aɪ"
+    ],
+    "fish": [
+      "/fɪʃ/",
+      "ʃ"
+    ],
+    "fleeting": [
+      "/ˈfliːtɪŋ/",
+      "iː"
+    ],
+    "flood": [
+      "/flʌd/",
+      "ʌ"
+    ],
+    "flourish": [
+      "/ˈflʌrɪʃ/",
+      "ʃ"
+    ],
+    "fragment": [
+      "/ˈfræɡmənt/",
+      "æ"
+    ],
+    "frame": [
+      "/freɪm/",
+      "eɪ"
+    ],
+    "framing": [
+      "/ˈfreɪmɪŋ/",
+      "eɪ"
+    ],
+    "freelance": [
+      "/ˈfriːlɑːns/",
+      "ɑː"
+    ],
+    "fresh": [
+      "/freʃ/",
+      "ʃ"
+    ],
+    "friend": [
+      "/frend/",
+      "e"
+    ],
+    "fruit": [
+      "/fruːt/",
+      "uː"
+    ],
+    "future": [
+      "/ˈfjuːtʃə/",
+      "tʃ"
+    ],
+    "generation": [
+      "/ˌdʒenəˈreɪʃn/",
+      "dʒ"
+    ],
+    "global": [
+      "/ˈɡləʊbl/",
+      "əʊ"
+    ],
+    "government": [
+      "/ˈɡʌvənmənt/",
+      "ʌ"
+    ],
+    "grow": [
+      "/ɡrəʊ/",
+      "əʊ"
+    ],
+    "guest": [
+      "/ɡest/",
+      "e"
+    ],
+    "habit": [
+      "/ˈhæbɪt/",
+      "æ"
+    ],
+    "happy": [
+      "/ˈhæpi/",
+      "æ"
+    ],
+    "hard": [
+      "/hɑːd/",
+      "ɑː"
+    ],
+    "headache": [
+      "/ˈhedeɪk/",
+      "e"
+    ],
+    "help": [
+      "/help/",
+      "e"
+    ],
+    "hour": [
+      "/aʊə/",
+      "aʊ"
+    ],
+    "however": [
+      "/haʊˈevə/",
+      "aʊ"
+    ],
+    "hubris": [
+      "/ˈhjuːbrɪs/",
+      "uː"
+    ],
+    "humility": [
+      "/hjuːˈmɪləti/",
+      "ɪ"
+    ],
+    "hungry": [
+      "/ˈhʌŋɡri/",
+      "ʌ"
+    ],
+    "hurry": [
+      "/ˈhʌri/",
+      "ʌ"
+    ],
+    "hypothesis": [
+      "/haɪˈpɒθəsɪs/",
+      "θ"
+    ],
+    "idiom": [
+      "/ˈɪdiəm/",
+      "ɪ"
+    ],
+    "ill": [
+      "/ɪl/",
+      "ɪ"
+    ],
+    "imagine": [
+      "/ɪˈmædʒɪn/",
+      "dʒ"
+    ],
+    "immerse": [
+      "/ɪˈmɜːs/",
+      "ɜː"
+    ],
+    "impose": [
+      "/ɪmˈpəʊz/",
+      "əʊ"
+    ],
+    "improve": [
+      "/ɪmˈpruːv/",
+      "uː"
+    ],
+    "influence": [
+      "/ˈɪnfluəns/",
+      "ɪ"
+    ],
+    "information": [
+      "/ˌɪnfəˈmeɪʃn/",
+      "ʃ"
+    ],
+    "instead": [
+      "/ɪnˈsted/",
+      "e"
+    ],
+    "intelligence": [
+      "/ɪnˈtelɪdʒəns/",
+      "dʒ"
+    ],
+    "introspection": [
+      "/ˌɪntrəˈspekʃn/",
+      "ʃ"
+    ],
+    "jump": [
+      "/dʒʌmp/",
+      "dʒ"
+    ],
+    "kind": [
+      "/kaɪnd/",
+      "aɪ"
+    ],
+    "kitchen": [
+      "/ˈkɪtʃɪn/",
+      "tʃ"
+    ],
+    "knowledge": [
+      "/ˈnɒlɪdʒ/",
+      "dʒ"
+    ],
+    "late": [
+      "/leɪt/",
+      "eɪ"
+    ],
+    "laugh": [
+      "/lɑːf/",
+      "ɑː"
+    ],
+    "leaf": [
+      "/liːf/",
+      "iː"
+    ],
+    "learn": [
+      "/lɜːn/",
+      "ɜː"
+    ],
+    "leave": [
+      "/liːv/",
+      "iː"
+    ],
+    "legacy": [
+      "/ˈleɡəsi/",
+      "e"
+    ],
+    "lifelong": [
+      "/ˈlaɪflɒŋ/",
+      "aɪ"
+    ],
+    "like": [
+      "/laɪk/",
+      "aɪ"
+    ],
+    "linear": [
+      "/ˈlɪniə/",
+      "ɪə"
+    ],
+    "linguistic": [
+      "/lɪŋˈɡwɪstɪk/",
+      "ŋ"
+    ],
+    "loneliness": [
+      "/ˈləʊnlinəs/",
+      "əʊ"
+    ],
+    "lonely": [
+      "/ˈləʊnli/",
+      "əʊ"
+    ],
+    "love": [
+      "/lʌv/",
+      "ʌ"
+    ],
+    "manipulate": [
+      "/məˈnɪpjuleɪt/",
+      "ɪ"
+    ],
+    "meaningful": [
+      "/ˈmiːnɪŋfl/",
+      "iː"
+    ],
+    "medicine": [
+      "/ˈmedsn/",
+      "e"
+    ],
+    "member": [
+      "/ˈmembə/",
+      "e"
+    ],
+    "memory": [
+      "/ˈmeməri/",
+      "e"
+    ],
+    "mental": [
+      "/ˈmentl/",
+      "e"
+    ],
+    "metaphor": [
+      "/ˈmetəfə/",
+      "e"
+    ],
+    "metric": [
+      "/ˈmetrɪk/",
+      "e"
+    ],
+    "migrate": [
+      "/maɪˈɡreɪt/",
+      "aɪ"
+    ],
+    "milk": [
+      "/mɪlk/",
+      "ɪ"
+    ],
+    "minute": [
+      "/ˈmɪnɪt/",
+      "ɪ"
+    ],
+    "misunderstanding": [
+      "/ˌmɪsʌndəˈstændɪŋ/",
+      "æ"
+    ],
+    "momentous": [
+      "/məˈmentəs/",
+      "e"
+    ],
+    "morning": [
+      "/ˈmɔːnɪŋ/",
+      "ɔː"
+    ],
+    "museum": [
+      "/mjuˈziːəm/",
+      "iː"
+    ],
+    "need": [
+      "/niːd/",
+      "iː"
+    ],
+    "negligence": [
+      "/ˈneɡlɪdʒəns/",
+      "dʒ"
+    ],
+    "negotiate": [
+      "/nɪˈɡəʊʃieɪt/",
+      "ʃ"
+    ],
+    "neighbour": [
+      "/ˈneɪbə/",
+      "eɪ"
+    ],
+    "nostalgia": [
+      "/nɒˈstældʒə/",
+      "dʒ"
+    ],
+    "novel": [
+      "/ˈnɒvl/",
+      "ɒ"
+    ],
+    "nuance": [
+      "/ˈnjuːɑːns/",
+      "ɑː"
+    ],
+    "opinion": [
+      "/əˈpɪnjən/",
+      "ɪ"
+    ],
+    "opportunity": [
+      "/ˌɒpəˈtjuːnəti/",
+      "uː"
+    ],
+    "outside": [
+      "/ˌaʊtˈsaɪd/",
+      "aʊ"
+    ],
+    "paradigm": [
+      "/ˈpærədaɪm/",
+      "æ"
+    ],
+    "park": [
+      "/pɑːk/",
+      "ɑː"
+    ],
+    "peaceful": [
+      "/ˈpiːsfl/",
+      "iː"
+    ],
+    "peer": [
+      "/pɪə/",
+      "ɪə"
+    ],
+    "pension": [
+      "/ˈpenʃn/",
+      "ʃ"
+    ],
+    "perceive": [
+      "/pəˈsiːv/",
+      "iː"
+    ],
+    "persuade": [
+      "/pəˈsweɪd/",
+      "eɪ"
+    ],
+    "photo": [
+      "/ˈfəʊtəʊ/",
+      "əʊ"
+    ],
+    "plan": [
+      "/plæn/",
+      "æ"
+    ],
+    "plastic": [
+      "/ˈplæstɪk/",
+      "æ"
+    ],
+    "plausible": [
+      "/ˈplɔːzəbl/",
+      "ɔː"
+    ],
+    "play": [
+      "/pleɪ/",
+      "eɪ"
+    ],
+    "policy": [
+      "/ˈpɒləsi/",
+      "ɒ"
+    ],
+    "polite": [
+      "/pəˈlaɪt/",
+      "aɪ"
+    ],
+    "potato": [
+      "/pəˈteɪtəʊ/",
+      "eɪ"
+    ],
+    "practice": [
+      "/ˈpræktɪs/",
+      "æ"
+    ],
+    "precarious": [
+      "/prɪˈkeəriəs/",
+      "eə"
+    ],
+    "precision": [
+      "/prɪˈsɪʒn/",
+      "ʒ"
+    ],
+    "pressure": [
+      "/ˈpreʃə/",
+      "ʃ"
+    ],
+    "privacy": [
+      "/ˈprɪvəsi/",
+      "ɪ"
+    ],
+    "problem": [
+      "/ˈprɒbləm/",
+      "ɒ"
+    ],
+    "progress": [
+      "/ˈprəʊɡres/",
+      "əʊ"
+    ],
+    "prosperity": [
+      "/prɒˈsperəti/",
+      "ɒ"
+    ],
+    "protect": [
+      "/prəˈtekt/",
+      "e"
+    ],
+    "proud": [
+      "/praʊd/",
+      "aʊ"
+    ],
+    "public": [
+      "/ˈpʌblɪk/",
+      "ʌ"
+    ],
+    "quit": [
+      "/kwɪt/",
+      "ɪ"
+    ],
+    "rain": [
+      "/reɪn/",
+      "eɪ"
+    ],
+    "ratio": [
+      "/ˈreɪʃiəʊ/",
+      "ʃ"
+    ],
+    "read": [
+      "/riːd/",
+      "iː"
+    ],
+    "realise": [
+      "/ˈrɪəlaɪz/",
+      "ɪə"
+    ],
+    "recall": [
+      "/rɪˈkɔːl/",
+      "ɔː"
+    ],
+    "recommend": [
+      "/ˌrekəˈmend/",
+      "e"
+    ],
+    "reconstruct": [
+      "/ˌriːkənˈstrʌkt/",
+      "ʌ"
+    ],
+    "recycle": [
+      "/ˌriːˈsaɪkl/",
+      "aɪ"
+    ],
+    "reduce": [
+      "/rɪˈdjuːs/",
+      "uː"
+    ],
+    "register": [
+      "/ˈredʒɪstə/",
+      "dʒ"
+    ],
+    "regret": [
+      "/rɪˈɡret/",
+      "e"
+    ],
+    "regular": [
+      "/ˈreɡjələ/",
+      "e"
+    ],
+    "relax": [
+      "/rɪˈlæks/",
+      "æ"
+    ],
+    "replace": [
+      "/rɪˈpleɪs/",
+      "eɪ"
+    ],
+    "replenish": [
+      "/rɪˈplenɪʃ/",
+      "ʃ"
+    ],
+    "replicate": [
+      "/ˈreplɪkeɪt/",
+      "eɪ"
+    ],
+    "resilient": [
+      "/rɪˈzɪliənt/",
+      "ɪ"
+    ],
+    "reskill": [
+      "/ˌriːˈskɪl/",
+      "ɪ"
+    ],
+    "resonate": [
+      "/ˈrezəneɪt/",
+      "eɪ"
+    ],
+    "respect": [
+      "/rɪˈspekt/",
+      "e"
+    ],
+    "responsibility": [
+      "/rɪˌspɒnsəˈbɪləti/",
+      "ɒ"
+    ],
+    "rest": [
+      "/rest/",
+      "e"
+    ],
+    "retire": [
+      "/rɪˈtaɪə/",
+      "aɪ"
+    ],
+    "rhetoric": [
+      "/ˈretərɪk/",
+      "e"
+    ],
+    "rice": [
+      "/raɪs/",
+      "aɪ"
+    ],
+    "rigorous": [
+      "/ˈrɪɡərəs/",
+      "ɪ"
+    ],
+    "risk": [
+      "/rɪsk/",
+      "ɪ"
+    ],
+    "room": [
+      "/ruːm/",
+      "uː"
+    ],
+    "run": [
+      "/rʌn/",
+      "ʌ"
+    ],
+    "sacrifice": [
+      "/ˈsækrɪfaɪs/",
+      "æ"
+    ],
+    "salary": [
+      "/ˈsæləri/",
+      "æ"
+    ],
+    "scapegoat": [
+      "/ˈskeɪpɡəʊt/",
+      "eɪ"
+    ],
+    "scarce": [
+      "/skeəs/",
+      "eə"
+    ],
+    "scepticism": [
+      "/ˈskeptɪsɪzəm/",
+      "e"
+    ],
+    "school": [
+      "/skuːl/",
+      "uː"
+    ],
+    "screen": [
+      "/skriːn/",
+      "iː"
+    ],
+    "scrutinise": [
+      "/ˈskruːtɪnaɪz/",
+      "uː"
+    ],
+    "season": [
+      "/ˈsiːzn/",
+      "iː"
+    ],
+    "share": [
+      "/ʃeə/",
+      "ʃ"
+    ],
+    "shock": [
+      "/ʃɒk/",
+      "ʃ"
+    ],
+    "sing": [
+      "/sɪŋ/",
+      "ŋ"
+    ],
+    "skill": [
+      "/skɪl/",
+      "ɪ"
+    ],
+    "sleep": [
+      "/sliːp/",
+      "iː"
+    ],
+    "small": [
+      "/smɔːl/",
+      "ɔː"
+    ],
+    "snow": [
+      "/snəʊ/",
+      "əʊ"
+    ],
+    "social": [
+      "/ˈsəʊʃl/",
+      "ʃ"
+    ],
+    "solitude": [
+      "/ˈsɒlɪtjuːd/",
+      "uː"
+    ],
+    "solution": [
+      "/səˈluːʃn/",
+      "ʃ"
+    ],
+    "soup": [
+      "/suːp/",
+      "uː"
+    ],
+    "spring": [
+      "/sprɪŋ/",
+      "ŋ"
+    ],
+    "stagnation": [
+      "/stæɡˈneɪʃn/",
+      "ʃ"
+    ],
+    "station": [
+      "/ˈsteɪʃn/",
+      "ʃ"
+    ],
+    "subtle": [
+      "/ˈsʌtl/",
+      "ʌ"
+    ],
+    "succeed": [
+      "/səkˈsiːd/",
+      "iː"
+    ],
+    "suddenly": [
+      "/ˈsʌdnli/",
+      "ʌ"
+    ],
+    "summer": [
+      "/ˈsʌmə/",
+      "ʌ"
+    ],
+    "sunny": [
+      "/ˈsʌni/",
+      "ʌ"
+    ],
+    "superficial": [
+      "/ˌsuːpəˈfɪʃl/",
+      "ʃ"
+    ],
+    "support": [
+      "/səˈpɔːt/",
+      "ɔː"
+    ],
+    "table": [
+      "/ˈteɪbl/",
+      "eɪ"
+    ],
+    "taste": [
+      "/teɪst/",
+      "eɪ"
+    ],
+    "teamwork": [
+      "/ˈtiːmwɜːk/",
+      "ɜː"
+    ],
+    "technology": [
+      "/tekˈnɒlədʒi/",
+      "dʒ"
+    ],
+    "ticket": [
+      "/ˈtɪkɪt/",
+      "ɪ"
+    ],
+    "tired": [
+      "/ˈtaɪəd/",
+      "aɪ"
+    ],
+    "together": [
+      "/təˈɡeðə/",
+      "ð"
+    ],
+    "traffic": [
+      "/ˈtræfɪk/",
+      "æ"
+    ],
+    "train": [
+      "/treɪn/",
+      "eɪ"
+    ],
+    "trip": [
+      "/trɪp/",
+      "ɪ"
+    ],
+    "true": [
+      "/truː/",
+      "uː"
+    ],
+    "umbrella": [
+      "/ʌmˈbrelə/",
+      "ʌ"
+    ],
+    "unemployment": [
+      "/ˌʌnɪmˈplɔɪmənt/",
+      "ɔɪ"
+    ],
+    "universal": [
+      "/ˌjuːnɪˈvɜːsl/",
+      "ɜː"
+    ],
+    "untranslatable": [
+      "/ˌʌntrænzˈleɪtəbl/",
+      "æ"
+    ],
+    "uproot": [
+      "/ˌʌpˈruːt/",
+      "uː"
+    ],
+    "urban": [
+      "/ˈɜːbən/",
+      "ɜː"
+    ],
+    "vegetable": [
+      "/ˈvedʒtəbl/",
+      "dʒ"
+    ],
+    "vehicle": [
+      "/ˈviːəkl/",
+      "iː"
+    ],
+    "vibrant": [
+      "/ˈvaɪbrənt/",
+      "aɪ"
+    ],
+    "view": [
+      "/vjuː/",
+      "uː"
+    ],
+    "visit": [
+      "/ˈvɪzɪt/",
+      "ɪ"
+    ],
+    "vivid": [
+      "/ˈvɪvɪd/",
+      "ɪ"
+    ],
+    "wait": [
+      "/weɪt/",
+      "eɪ"
+    ],
+    "wake": [
+      "/weɪk/",
+      "eɪ"
+    ],
+    "walk": [
+      "/wɔːk/",
+      "ɔː"
+    ],
+    "want": [
+      "/wɒnt/",
+      "ɒ"
+    ],
+    "warm": [
+      "/wɔːm/",
+      "ɔː"
+    ],
+    "waste": [
+      "/weɪst/",
+      "eɪ"
+    ],
+    "weekend": [
+      "/ˌwiːkˈend/",
+      "iː"
+    ],
+    "wind": [
+      "/wɪnd/",
+      "ɪ"
+    ],
+    "window": [
+      "/ˈwɪndəʊ/",
+      "ɪ"
+    ],
+    "winter": [
+      "/ˈwɪntə/",
+      "ɪ"
+    ],
+    "wisdom": [
+      "/ˈwɪzdəm/",
+      "ɪ"
+    ],
+    "withdraw": [
+      "/wɪðˈdrɔː/",
+      "ð"
+    ],
+    "witness": [
+      "/ˈwɪtnəs/",
+      "ɪ"
+    ],
+    "worry": [
+      "/ˈwʌri/",
+      "ʌ"
+    ],
+    "yesterday": [
+      "/ˈjestədeɪ/",
+      "e"
+    ],
+    "yummy": [
+      "/ˈjʌmi/",
+      "ʌ"
+    ],
+    "advantage": [
+      "/ədˈvɑːntɪdʒ/",
+      "ɑː"
+    ],
+    "bring": [
+      "/brɪŋ/",
+      "ŋ"
+    ],
+    "connect": [
+      "/kəˈnekt/",
+      "e"
+    ],
+    "distant": [
+      "/ˈdɪstənt/",
+      "ɪ"
+    ],
+    "genuine": [
+      "/ˈdʒenjuɪn/",
+      "dʒ"
+    ],
+    "haste": [
+      "/heɪst/",
+      "eɪ"
+    ],
+    "hope": [
+      "/həʊp/",
+      "əʊ"
+    ],
+    "invite": [
+      "/ɪnˈvaɪt/",
+      "aɪ"
+    ],
+    "patient": [
+      "/ˈpeɪʃnt/",
+      "ʃ"
+    ],
+    "prefer": [
+      "/prɪˈfɜː/",
+      "ɜː"
+    ],
+    "profound": [
+      "/prəˈfaʊnd/",
+      "aʊ"
+    ],
+    "reflect": [
+      "/rɪˈflekt/",
+      "e"
+    ],
+    "remember": [
+      "/rɪˈmembə/",
+      "e"
+    ],
+    "whenever": [
+      "/wenˈevə/",
+      "e"
+    ],
+    "bridge": [
+      "/brɪdʒ/",
+      "dʒ"
+    ],
+    "journey": [
+      "/ˈdʒɜːni/",
+      "dʒ"
+    ],
+    "promise": [
+      "/ˈprɒmɪs/",
+      "ɒ"
+    ],
+    "silence": [
+      "/ˈsaɪləns/",
+      "aɪ"
+    ],
+    "shy": [
+      "/ʃaɪ/",
+      "aɪ"
+    ],
+    "notice": [
+      "/ˈnəʊtɪs/",
+      "əʊ"
+    ],
+    "lend": [
+      "/lend/",
+      "e"
+    ],
+    "budget": [
+      "/ˈbʌdʒɪt/",
+      "dʒ"
+    ],
+    "invest": [
+      "/ɪnˈvest/",
+      "e"
+    ],
+    "interest": [
+      "/ˈɪntrəst/",
+      "ɪ"
+    ],
+    "fund": [
+      "/fʌnd/",
+      "ʌ"
+    ],
+    "afford": [
+      "/əˈfɔːd/",
+      "ɔː"
+    ],
+    "expense": [
+      "/ɪkˈspens/",
+      "e"
+    ],
+    "income": [
+      "/ˈɪnkʌm/",
+      "ʌ"
+    ],
+    "debt": [
+      "/det/",
+      "e"
+    ],
+    "fee": [
+      "/fiː/",
+      "iː"
+    ],
+    "compound": [
+      "/ˈkɒmpaʊnd/",
+      "aʊ"
+    ],
+    "wealth": [
+      "/welθ/",
+      "θ"
+    ],
+    "generous": [
+      "/ˈdʒenərəs/",
+      "dʒ"
+    ],
+    "purse": [
+      "/pɜːs/",
+      "ɜː"
+    ],
+    "save": [
+      "/seɪv/",
+      "eɪ"
+    ],
+    "quiet": [
+      "/ˈkwaɪət/",
+      "aɪ"
+    ],
+    "seat": [
+      "/siːt/",
+      "iː"
+    ],
+    "smile": [
+      "/smaɪl/",
+      "aɪ"
+    ],
+    "nervous": [
+      "/ˈnɜːvəs/",
+      "ɜː"
+    ],
+    "whisper": [
+      "/ˈwɪspə/",
+      "ɪ"
+    ],
+    "prince": [
+      "/prɪns/",
+      "ɪ"
+    ],
+    "ghost": [
+      "/ɡəʊst/",
+      "əʊ"
+    ],
+    "ancient": [
+      "/ˈeɪnʃənt/",
+      "ʃ"
+    ],
+    "gold": [
+      "/ɡəʊld/",
+      "əʊ"
+    ],
+    "approve": [
+      "/əˈpruːv/",
+      "uː"
+    ],
+    "confirm": [
+      "/kənˈfɜːm/",
+      "ɜː"
+    ],
+    "discount": [
+      "/ˈdɪskaʊnt/",
+      "aʊ"
+    ],
+    "summary": [
+      "/ˈsʌməri/",
+      "ʌ"
+    ],
+    "delay": [
+      "/dɪˈleɪ/",
+      "eɪ"
+    ],
+    "earn": [
+      "/ɜːn/",
+      "ɜː"
+    ],
+    "hospital": [
+      "/ˈhɒspɪtl/",
+      "ɒ"
+    ],
+    "asleep": [
+      "/əˈsliːp/",
+      "iː"
+    ],
+    "breathe": [
+      "/briːð/",
+      "iː"
+    ],
+    "temptation": [
+      "/tempˈteɪʃn/",
+      "eɪ"
+    ],
+    "gesture": [
+      "/ˈdʒestʃə/",
+      "e"
+    ],
+    "realize": [
+      "/ˈrɪəlaɪz/",
+      "aɪ"
+    ],
+    "ineffable": [
+      "/ɪnˈefəbl/",
+      "e"
+    ],
+    "werewolf": [
+      "/ˈwɪəwʊlf/",
+      "ʊ"
+    ],
+    "scar": [
+      "/skɑː/",
+      "ɑː"
+    ],
+    "howl": [
+      "/haʊl/",
+      "aʊ"
+    ],
+    "troublemaker": [
+      "/ˈtrʌblmeɪkə/",
+      "ʌ"
+    ],
+    "episode": [
+      "/ˈepɪsəʊd/",
+      "e"
+    ],
+    "co-star": [
+      "/ˈkəʊ stɑː/",
+      "əʊ"
+    ],
+    "giant": [
+      "/ˈdʒaɪənt/",
+      "dʒ"
+    ],
+    "bamboo": [
+      "/bæmˈbuː/",
+      "æ"
+    ],
+    "climb": [
+      "/klaɪm/",
+      "aɪ"
+    ],
+    "pool": [
+      "/puːl/",
+      "uː"
+    ],
+    "plane": [
+      "/pleɪn/",
+      "eɪ"
+    ],
+    "stay": [
+      "/steɪ/",
+      "eɪ"
+    ],
+    "garden": [
+      "/ˈɡɑːdn/",
+      "ɑː"
+    ],
+    "tower": [
+      "/ˈtaʊə/",
+      "aʊ"
+    ],
+    "wooden": [
+      "/ˈwʊdn/",
+      "ʊ"
+    ],
+    "calm": [
+      "/kɑːm/",
+      "ɑː"
+    ],
+    "cake": [
+      "/keɪk/",
+      "eɪ"
+    ],
+    "launch": [
+      "/lɔːntʃ/",
+      "tʃ"
+    ],
+    "astronaut": [
+      "/ˈæstrənɔːt/",
+      "æ"
+    ],
+    "disturb": [
+      "/dɪˈstɜːb/",
+      "ɜː"
+    ],
+    "signal": [
+      "/ˈsɪɡnəl/",
+      "ɪ"
+    ],
+    "layer": [
+      "/ˈleɪə/",
+      "eɪ"
+    ],
+    "satellite": [
+      "/ˈsætəlaɪt/",
+      "æ"
+    ],
+    "fit": [
+      "/fɪt/",
+      "ɪ"
+    ],
+    "oxygen": [
+      "/ˈɒksɪdʒən/",
+      "ɒ"
+    ],
+    "measure": [
+      "/ˈmeʒə/",
+      "ʒ"
+    ],
+    "link": [
+      "/lɪŋk/",
+      "ŋ"
+    ],
+    "warn": [
+      "/wɔːn/",
+      "ɔː"
+    ],
+    "stress": [
+      "/stres/",
+      "e"
+    ],
+    "report": [
+      "/rɪˈpɔːt/",
+      "ɔː"
+    ],
+    "pattern": [
+      "/ˈpætn/",
+      "æ"
+    ],
+    "cause": [
+      "/kɔːz/",
+      "ɔː"
+    ],
+    "spoil": [
+      "/spɔɪl/",
+      "ɔɪ"
+    ],
+    "raise": [
+      "/reɪz/",
+      "eɪ"
+    ],
+    "session": [
+      "/ˈseʃn/",
+      "ʃ"
+    ],
+    "moderate": [
+      "/ˈmɒdərət/",
+      "ɒ"
+    ],
+    "assign": [
+      "/əˈsaɪn/",
+      "aɪ"
+    ],
+    "restrict": [
+      "/rɪˈstrɪkt/",
+      "ɪ"
+    ],
+    "pleasure": [
+      "/ˈpleʒə/",
+      "ʒ"
+    ],
+    "steadily": [
+      "/ˈstedəli/",
+      "e"
+    ],
+    "survey": [
+      "/ˈsɜːveɪ/",
+      "ɜː"
+    ],
+    "figure": [
+      "/ˈfɪɡə/",
+      "ɪ"
+    ],
+    "rural": [
+      "/ˈrʊərəl/",
+      "ʊə"
+    ],
+    "trend": [
+      "/trend/",
+      "e"
+    ],
+    "panda": [
+      "/ˈpændə/",
+      "æ"
+    ],
+    "rocket": [
+      "/ˈrɒkɪt/",
+      "ɒ"
+    ],
+    "ionosphere": [
+      "/aɪˈɒnəsfɪə/",
+      "ɒ"
+    ],
+    "participant": [
+      "/pɑːˈtɪsɪpənt/",
+      "ɪ"
+    ],
+    "consolidation": [
+      "/kənˌsɒlɪˈdeɪʃn/",
+      "ɒ"
+    ],
+    "sample": [
+      "/ˈsɑːmpl/",
+      "ɑː"
+    ],
+    "analyse": [
+      "/ˈænəlaɪz/",
+      "æ"
+    ],
+    "data": [
+      "/ˈdeɪtə/",
+      "eɪ"
+    ],
+    "significant": [
+      "/sɪɡˈnɪfɪkənt/",
+      "ɪ"
+    ],
+    "factor": [
+      "/ˈfæktə/",
+      "æ"
+    ],
+    "indicate": [
+      "/ˈɪndɪkeɪt/",
+      "ɪ"
+    ],
+    "cultural": [
+      "/ˈkʌltʃərəl/",
+      "ʌ"
+    ],
+    "percent": [
+      "/pəˈsent/",
+      "e"
+    ],
+    "dreary": [
+      "/ˈdrɪəri/",
+      "ɪə"
+    ],
+    "obligated": [
+      "/ˈɒblɪɡeɪtɪd/",
+      "eɪ"
+    ],
+    "intent": [
+      "/ɪnˈtent/",
+      "e"
+    ],
+    "stockpile": [
+      "/ˈstɒkpaɪl/",
+      "aɪ"
+    ],
+    "ultimately": [
+      "/ˈʌltɪmətli/",
+      "ʌ"
+    ],
+    "clever": [
+      "/ˈklevə/",
+      "e"
+    ],
+    "gaze": [
+      "/ɡeɪz/",
+      "eɪ"
+    ],
+    "contagious": [
+      "/kənˈteɪdʒəs/",
+      "eɪ"
+    ],
+    "bloody": [
+      "/ˈblʌdi/",
+      "ʌ"
+    ],
+    "smash": [
+      "/smæʃ/",
+      "æ"
+    ],
+    "escape": [
+      "/ɪˈskeɪp/",
+      "eɪ"
+    ],
+    "intense": [
+      "/ɪnˈtens/",
+      "e"
+    ],
+    "rage": [
+      "/reɪdʒ/",
+      "eɪ"
+    ]
+  }
+}

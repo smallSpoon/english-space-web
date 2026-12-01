@@ -1,0 +1,3529 @@
+[
+  {
+    "id": "rp-d1",
+    "day": 1,
+    "date": "2026-12-01",
+    "ramp": 1,
+    "kind": "真实材料 · 新闻简化（坡道 1：分级阅读起步）",
+    "title": "Two Pandas Say Hello to Atlanta",
+    "titleZh": "两只大熊猫向亚特兰大问好",
+    "levelLabel": "RAZ 约 D–E 级 · 牛津约 4–5 级 · CEFR A1（对照估计）",
+    "sourceName": "Phys.org 转美联社报道；新华社报道（人民网英文版）",
+    "sourceDate": "2026-11-07 / 2026-11-08",
+    "sourceUrl": "https://phys.org/news/2026-11-atlanta-giant-pandas-debut-year.html",
+    "sourceNote": "本空间按 A1 级别改写的原创文本：人名、地名、年龄、日期与原报道逐项核对一致，句子按级别重新写过，不是原文摘录。另一来源：新华社 http://en.people.cn/n3/2026/1108/c90000-20516794.html",
+    "intro": "坡道 1 的第一篇就用真实新闻：2026 年 11 月 6 日，两只大熊猫在美国亚特兰大动物园第一次和公众见面。句子都很短，先用分色看清「谁 + 做什么」，再点每个词听读音、看词性。",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "Ping Ping and Fu Shuang",
+            "role": "subj"
+          },
+          {
+            "t": " are ",
+            "role": "plain"
+          },
+          {
+            "t": "giant pandas",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "平平和福双是大熊猫。"
+      },
+      {
+        "parts": [
+          {
+            "t": "They",
+            "role": "subj"
+          },
+          {
+            "t": " come ",
+            "role": "pred"
+          },
+          {
+            "t": "from Chengdu, in China",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "它们来自中国成都。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The two pandas",
+            "role": "subj"
+          },
+          {
+            "t": " are ",
+            "role": "pred"
+          },
+          {
+            "t": "six years old",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "这两只熊猫六岁了。"
+      },
+      {
+        "parts": [
+          {
+            "t": "They",
+            "role": "subj"
+          },
+          {
+            "t": " came ",
+            "role": "pred"
+          },
+          {
+            "t": "to Atlanta by plane",
+            "role": "mod"
+          },
+          {
+            "t": " in September",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "它们在九月坐飞机来到亚特兰大。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Now",
+            "role": "mod"
+          },
+          {
+            "t": " they",
+            "role": "subj"
+          },
+          {
+            "t": " live ",
+            "role": "pred"
+          },
+          {
+            "t": "in a new home at the zoo",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "现在它们住在动物园的一个新家里。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The home",
+            "role": "subj"
+          },
+          {
+            "t": " has ",
+            "role": "pred"
+          },
+          {
+            "t": "green trees, a pool, and tall things to climb",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "这个家有绿树、一个水池，还有可以爬的高高的东西。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Ping Ping",
+            "role": "subj"
+          },
+          {
+            "t": " loves ",
+            "role": "pred"
+          },
+          {
+            "t": "bamboo",
+            "role": "obj"
+          },
+          {
+            "t": ", and ",
+            "role": "plain"
+          },
+          {
+            "t": "Fu Shuang",
+            "role": "subj"
+          },
+          {
+            "t": " loves ",
+            "role": "pred"
+          },
+          {
+            "t": "it too",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "平平爱吃竹子，福双也爱吃。"
+      },
+      {
+        "parts": [
+          {
+            "t": "On November 6",
+            "role": "mod"
+          },
+          {
+            "t": ", many people",
+            "role": "subj"
+          },
+          {
+            "t": " came ",
+            "role": "pred"
+          },
+          {
+            "t": "to see them",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "11 月 6 日，很多人来看它们。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The pandas",
+            "role": "subj"
+          },
+          {
+            "t": " will stay ",
+            "role": "pred"
+          },
+          {
+            "t": "in Atlanta for ten years",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "这两只熊猫将在亚特兰大住十年。"
+      }
+    ],
+    "fullZh": "平平和福双是大熊猫。它们来自中国成都，这两只熊猫六岁了。它们在九月坐飞机来到亚特兰大。现在它们住在动物园的一个新家里。这个家有绿树、一个水池，还有可以爬的高高的东西。平平爱吃竹子，福双也爱吃。11 月 6 日，很多人来看它们。这两只熊猫将在亚特兰大住十年。",
+    "words": [
+      {
+        "w": "giant",
+        "pos": "adj.",
+        "zh": "巨大的",
+        "f": "发音 /ˈdʒaɪənt/，g 在这里读 /dʒ/ 不读 /g/；giant panda 是固定叫法（大熊猫），不能换成 big panda。",
+        "colloc": [
+          "a giant panda 大熊猫",
+          "a giant building 巨大的建筑",
+          "a giant step 一大步"
+        ]
+      },
+      {
+        "w": "bamboo",
+        "pos": "n.",
+        "zh": "竹子",
+        "f": "发音 /bæmˈbuː/，重音在后；-oo 读长音 /uː/（和 food 的 oo 同组）；不可数名词，一般不加 s。",
+        "colloc": [
+          "eat bamboo 吃竹子",
+          "bamboo shoots 竹笋",
+          "a bamboo forest 竹林"
+        ]
+      },
+      {
+        "w": "climb",
+        "pos": "v.",
+        "zh": "爬；攀登",
+        "f": "发音 /klaɪm/，词尾的 b 不发音（哑音 b）；词形变化 climbed / climbing；易混点：climb up 可以，climb down 也常用。",
+        "colloc": [
+          "climb a tree 爬树",
+          "climb up 爬上去",
+          "things to climb 可以爬的东西"
+        ]
+      },
+      {
+        "w": "pool",
+        "pos": "n.",
+        "zh": "水池；游泳池",
+        "f": "发音 /puːl/，oo 读长音 /uː/；和 cool 同韵；注意和 pull（拉，/pʊl/ 短音）只差元音长短。",
+        "colloc": [
+          "a swimming pool 游泳池",
+          "in the pool 在池子里",
+          "a pool of water 一洼水"
+        ]
+      },
+      {
+        "w": "plane",
+        "pos": "n.",
+        "zh": "飞机",
+        "f": "发音 /pleɪn/，魔术 e 让 a 读字母音 /eɪ/；是 airplane 的日常短说法；易混词 plain（朴素的）同音不同义。",
+        "colloc": [
+          "by plane 坐飞机",
+          "on the plane 在飞机上",
+          "a plane ticket 飞机票"
+        ]
+      },
+      {
+        "w": "stay",
+        "pos": "v.",
+        "zh": "停留；待；住",
+        "f": "发音 /steɪ/，ay 读 /eɪ/；stay 后面常跟地点或时间：stay in Atlanta for ten years；过去式 stayed 规则变化。",
+        "colloc": [
+          "stay in Atlanta 待在亚特兰大",
+          "stay for ten years 待十年",
+          "stay at home 待在家里"
+        ]
+      }
+    ],
+    "gloss": {
+      "ping": {
+        "pos": "n.",
+        "zh": "平（熊猫名字「平平」的一半）"
+      },
+      "fu": {
+        "pos": "n.",
+        "zh": "福（熊猫名字「福双」的一半）"
+      },
+      "shuang": {
+        "pos": "n.",
+        "zh": "双（熊猫名字「福双」的一半）"
+      },
+      "pandas": {
+        "pos": "n.",
+        "zh": "熊猫（panda 的复数）"
+      },
+      "panda": {
+        "pos": "n.",
+        "zh": "熊猫"
+      },
+      "come": {
+        "pos": "v.",
+        "zh": "来；来到"
+      },
+      "chengdu": {
+        "pos": "n.",
+        "zh": "成都（中国四川省省会）"
+      },
+      "china": {
+        "pos": "n.",
+        "zh": "中国"
+      },
+      "years": {
+        "pos": "n.",
+        "zh": "年（year 的复数）"
+      },
+      "old": {
+        "pos": "adj.",
+        "zh": "……岁的；老的"
+      },
+      "came": {
+        "pos": "v.",
+        "zh": "来（come 的过去式，不规则变化）"
+      },
+      "atlanta": {
+        "pos": "n.",
+        "zh": "亚特兰大（美国佐治亚州城市）"
+      },
+      "september": {
+        "pos": "n.",
+        "zh": "九月"
+      },
+      "november": {
+        "pos": "n.",
+        "zh": "十一月"
+      },
+      "live": {
+        "pos": "v.",
+        "zh": "住；生活"
+      },
+      "new": {
+        "pos": "adj.",
+        "zh": "新的"
+      },
+      "home": {
+        "pos": "n.",
+        "zh": "家；住处"
+      },
+      "zoo": {
+        "pos": "n.",
+        "zh": "动物园"
+      },
+      "green": {
+        "pos": "adj.",
+        "zh": "绿色的"
+      },
+      "trees": {
+        "pos": "n.",
+        "zh": "树（tree 的复数）"
+      },
+      "tall": {
+        "pos": "adj.",
+        "zh": "高的"
+      },
+      "things": {
+        "pos": "n.",
+        "zh": "东西（thing 的复数）"
+      },
+      "loves": {
+        "pos": "v.",
+        "zh": "爱；喜爱（love 的第三人称单数）"
+      },
+      "people": {
+        "pos": "n.",
+        "zh": "人们；人（person 的复数）"
+      },
+      "see": {
+        "pos": "v.",
+        "zh": "看；看见"
+      }
+    },
+    "grammar": [
+      "一般现在时讲事实：are / come / live / loves——谓语随主语变（三单 loves 加 -s），连回语法篇第 0–1 层。",
+      "一般过去时讲发生过的事：came（come 的不规则过去式）。一句话的时间，全挂在谓语这一个点上。",
+      "will + 动词原形讲将来：will stay。先认出三个时间各长什么样，新闻的时间线就不会乱。",
+      "句首的 On November 6、Now 是修饰语（状语），不是主语——分色图里它们是绿色，先跳过它们找主谓，主干立刻清楚。"
+    ],
+    "quiz": [
+      {
+        "q": "Where do Ping Ping and Fu Shuang come from?",
+        "options": [
+          "Atlanta",
+          "Chengdu, China",
+          "A zoo in September"
+        ],
+        "answer": 1,
+        "explain": "第二句：They come from Chengdu, in China."
+      },
+      {
+        "q": "How long will the pandas stay in Atlanta?",
+        "options": [
+          "Six years",
+          "One month",
+          "Ten years"
+        ],
+        "answer": 2,
+        "explain": "最后一句：will stay in Atlanta for ten years。six years old 是年龄，不是停留时间——细节题最爱这样设陷阱。"
+      }
+    ]
+  },
+  {
+    "id": "rp-d4",
+    "day": 4,
+    "date": "2026-12-04",
+    "ramp": 1,
+    "kind": "真实材料 · 新闻简化（坡道 1：分级阅读巩固）",
+    "title": "A New Home with Trees, Water and Cake",
+    "titleZh": "有树、有水、还有蛋糕的新家",
+    "levelLabel": "RAZ 约 E–F 级 · 牛津约 5–6 级 · CEFR A1–A2（对照估计）",
+    "sourceName": "新华社报道（人民网英文版）；Phys.org 转美联社报道",
+    "sourceDate": "2026-11-08 / 2026-11-07",
+    "sourceUrl": "http://en.people.cn/n3/2026/1108/c90000-20516794.html",
+    "sourceNote": "本空间按 A1–A2 级别改写的原创文本：新馆有两个房间、两个户外活动场、每个房间有水池、攀爬架，福双在亮相日吃了一个苹果蛋糕，亮相前它们在安静区域适应了约一个月——均与原报道核对一致。另一来源：https://phys.org/news/2026-11-atlanta-giant-pandas-debut-year.html",
+    "intro": "还是熊猫，但这次看它们的「家」：600 万美元改造的新馆长什么样。注意 there is / there are 这个新句型——它在讲「有什么」，是分级读物里最高频的句型之一。",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "The pandas' new home",
+            "role": "subj"
+          },
+          {
+            "t": " is ",
+            "role": "pred"
+          },
+          {
+            "t": "big and green",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "熊猫们的新家又大又绿。"
+      },
+      {
+        "parts": [
+          {
+            "t": "It",
+            "role": "subj"
+          },
+          {
+            "t": " has ",
+            "role": "pred"
+          },
+          {
+            "t": "two rooms and two gardens outside",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "它有两个房间，室外还有两个活动场。"
+      },
+      {
+        "parts": [
+          {
+            "t": "There is",
+            "role": "pred"
+          },
+          {
+            "t": " a pool ",
+            "role": "subj"
+          },
+          {
+            "t": "in each room",
+            "role": "mod"
+          },
+          {
+            "t": ", and ",
+            "role": "plain"
+          },
+          {
+            "t": "the water",
+            "role": "subj"
+          },
+          {
+            "t": " is ",
+            "role": "pred"
+          },
+          {
+            "t": "clean and cool",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "每个房间里都有一个水池，水干净又凉爽。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Tall wooden towers",
+            "role": "subj"
+          },
+          {
+            "t": " stand ",
+            "role": "pred"
+          },
+          {
+            "t": "in the gardens",
+            "role": "mod"
+          },
+          {
+            "t": ", and ",
+            "role": "plain"
+          },
+          {
+            "t": "the pandas",
+            "role": "subj"
+          },
+          {
+            "t": " climb ",
+            "role": "pred"
+          },
+          {
+            "t": "them every day",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "高高的木塔立在活动场里，熊猫们每天都爬。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Before the big day",
+            "role": "mod"
+          },
+          {
+            "t": ", the pandas",
+            "role": "subj"
+          },
+          {
+            "t": " rested ",
+            "role": "pred"
+          },
+          {
+            "t": "in a quiet place for one month",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "在正式亮相之前，熊猫们在一个安静的地方休息了一个月。"
+      },
+      {
+        "parts": [
+          {
+            "t": "On the first day",
+            "role": "mod"
+          },
+          {
+            "t": ", Fu Shuang",
+            "role": "subj"
+          },
+          {
+            "t": " ate ",
+            "role": "pred"
+          },
+          {
+            "t": "a small apple cake",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "第一天，福双吃了一个小小的苹果蛋糕。"
+      },
+      {
+        "parts": [
+          {
+            "t": "People at the zoo",
+            "role": "subj"
+          },
+          {
+            "t": " say ",
+            "role": "pred"
+          },
+          {
+            "t": "the pandas are calm and happy in their new home",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "动物园的人说，熊猫们在新家里安安静静、很开心。"
+      }
+    ],
+    "fullZh": "熊猫们的新家又大又绿。它有两个房间，室外还有两个活动场。每个房间里都有一个水池，水干净又凉爽。高高的木塔立在活动场里，熊猫们每天都爬。在正式亮相之前，熊猫们在一个安静的地方休息了一个月。第一天，福双吃了一个小小的苹果蛋糕。动物园的人说，熊猫们在新家里安安静静、很开心。",
+    "words": [
+      {
+        "w": "garden",
+        "pos": "n.",
+        "zh": "花园；园子（这里指户外活动场）",
+        "f": "发音 /ˈɡɑːdn/，第二个音节几乎吞掉；美式 /ˈɡɑːrdn/。文中 gardens 指熊猫的户外活动场，不是种花的花园——一个词在不同场景里的具体所指要看上下文。",
+        "colloc": [
+          "in the garden 在园子里",
+          "a vegetable garden 菜园",
+          "garden flowers 园子里的花"
+        ]
+      },
+      {
+        "w": "tower",
+        "pos": "n.",
+        "zh": "塔；高塔",
+        "f": "发音 /ˈtaʊə/，双元音 /aʊ/ 从张大滑到圆唇；易混词 town（城镇）只差一个字母。",
+        "colloc": [
+          "a tall tower 高塔",
+          "a wooden tower 木塔",
+          "the tower of a castle 城堡的塔"
+        ]
+      },
+      {
+        "w": "wooden",
+        "pos": "adj.",
+        "zh": "木制的；木头的",
+        "f": "wood（木头）+ -en（……制的）构成，类似 golden（金制的）；发音 /ˈwʊdn/，oo 是短音 /ʊ/，和 pool 的长音正好对照。",
+        "colloc": [
+          "a wooden tower 木塔",
+          "a wooden box 木盒子",
+          "wooden toys 木玩具"
+        ]
+      },
+      {
+        "w": "quiet",
+        "pos": "adj.",
+        "zh": "安静的",
+        "f": "发音 /ˈkwaɪət/ 两音节；易混词 quite（相当）字母顺序不同，意思完全不同——这是认人档案里记过的老朋友。",
+        "colloc": [
+          "a quiet place 安静的地方",
+          "be quiet 安静点",
+          "quiet and calm 安静平和"
+        ]
+      },
+      {
+        "w": "calm",
+        "pos": "adj.",
+        "zh": "平静的；镇定的",
+        "f": "发音 /kɑːm/，l 不发音（哑音 l）；calm and happy 连用是新闻里形容动物状态的常见搭配。",
+        "colloc": [
+          "calm and happy 平静又开心",
+          "stay calm 保持镇定",
+          "a calm sea 平静的海面"
+        ]
+      },
+      {
+        "w": "cake",
+        "pos": "n.",
+        "zh": "蛋糕",
+        "f": "发音 /keɪk/，魔术 e 让 a 读 /eɪ/；文中 apple cake 是动物园给熊猫特制的苹果蛋糕。",
+        "colloc": [
+          "an apple cake 苹果蛋糕",
+          "a birthday cake 生日蛋糕",
+          "eat cake 吃蛋糕"
+        ]
+      }
+    ],
+    "gloss": {
+      "pandas": {
+        "pos": "n.",
+        "zh": "熊猫（panda 的复数）；pandas' = 熊猫们的"
+      },
+      "new": {
+        "pos": "adj.",
+        "zh": "新的"
+      },
+      "home": {
+        "pos": "n.",
+        "zh": "家；住处"
+      },
+      "big": {
+        "pos": "adj.",
+        "zh": "大的"
+      },
+      "green": {
+        "pos": "adj.",
+        "zh": "绿色的"
+      },
+      "rooms": {
+        "pos": "n.",
+        "zh": "房间（room 的复数）"
+      },
+      "gardens": {
+        "pos": "n.",
+        "zh": "园子；活动场（garden 的复数）"
+      },
+      "outside": {
+        "pos": "adv.",
+        "zh": "在外面；室外"
+      },
+      "pool": {
+        "pos": "n.",
+        "zh": "水池"
+      },
+      "room": {
+        "pos": "n.",
+        "zh": "房间"
+      },
+      "water": {
+        "pos": "n.",
+        "zh": "水"
+      },
+      "clean": {
+        "pos": "adj.",
+        "zh": "干净的"
+      },
+      "cool": {
+        "pos": "adj.",
+        "zh": "凉爽的"
+      },
+      "tall": {
+        "pos": "adj.",
+        "zh": "高的"
+      },
+      "towers": {
+        "pos": "n.",
+        "zh": "塔（tower 的复数）"
+      },
+      "stand": {
+        "pos": "v.",
+        "zh": "立着；站立"
+      },
+      "climb": {
+        "pos": "v.",
+        "zh": "爬；攀登"
+      },
+      "day": {
+        "pos": "n.",
+        "zh": "天；日子"
+      },
+      "rested": {
+        "pos": "v.",
+        "zh": "休息（rest 的过去式）"
+      },
+      "place": {
+        "pos": "n.",
+        "zh": "地方"
+      },
+      "month": {
+        "pos": "n.",
+        "zh": "月；月份"
+      },
+      "fu": {
+        "pos": "n.",
+        "zh": "福（熊猫名字「福双」的一半）"
+      },
+      "shuang": {
+        "pos": "n.",
+        "zh": "双（熊猫名字「福双」的一半）"
+      },
+      "ate": {
+        "pos": "v.",
+        "zh": "吃（eat 的过去式，不规则变化）"
+      },
+      "small": {
+        "pos": "adj.",
+        "zh": "小的"
+      },
+      "apple": {
+        "pos": "n.",
+        "zh": "苹果"
+      },
+      "people": {
+        "pos": "n.",
+        "zh": "人们；人"
+      },
+      "zoo": {
+        "pos": "n.",
+        "zh": "动物园"
+      },
+      "happy": {
+        "pos": "adj.",
+        "zh": "开心的；高兴的"
+      }
+    },
+    "grammar": [
+      "There is a pool in each room：there is/are 是「某处有某物」的专用句型，真正的主语（a pool）在谓语后面——分色图里标在 is 后面，先记住这个长相。",
+      "every day 是频率状语，配一般现在时讲习惯：climb them every day（每天都爬）。",
+      "say 后面紫色的一整块是宾语从句：say (that) the pandas are calm…——that 可以省略，从句内部自己有一套主谓（pandas are），连回语法篇名词性从句。",
+      "Before the big day / On the first day 都是句首时间状语（绿色），先跳过找主干，是读长句的第一刀。"
+    ],
+    "quiz": [
+      {
+        "q": "What is in each room of the pandas' new home?",
+        "options": [
+          "A tall tower",
+          "A pool",
+          "An apple cake"
+        ],
+        "answer": 1,
+        "explain": "第三句：There is a pool in each room。木塔在室外活动场，蛋糕是第一天的食物。"
+      },
+      {
+        "q": "What did the pandas do before the big day?",
+        "options": [
+          "They ate a cake",
+          "They climbed towers",
+          "They rested in a quiet place for one month"
+        ],
+        "answer": 2,
+        "explain": "第五句：rested in a quiet place for one month。"
+      }
+    ]
+  },
+  {
+    "id": "rp-d2",
+    "day": 2,
+    "date": "2026-12-02",
+    "ramp": 2,
+    "kind": "真实材料 · 科普新闻（坡道 2：走向广泛阅读）",
+    "title": "A Rocket Put a “Hole” in the Sky",
+    "titleZh": "一枚火箭在天上「戳了个洞」",
+    "levelLabel": "RAZ 约 M–O 级 · 牛津约 10–11 级 · CEFR A2–B1（对照估计）",
+    "sourceName": "USA TODAY 报道（台湾成功大学研究团队的预印本研究）",
+    "sourceDate": "2026-11-06",
+    "sourceUrl": "https://www.usatoday.com/story/tech/space/2026/11/06/nasa-artemis-ii-sls-launch-tore-hole-earth-atmosphere/92640336007/",
+    "sourceNote": "本空间按 A2–B1 级别改写的原创文本：发射日期（2026 年 4 月 1 日）、四名宇航员、十天航程、研究团队用 GPS 数据发现三处电离层扰动等事实与原报道核对一致。注意：原报道明确说这项研究是预印本、尚未经过同行评审——最后一句就是在教你怎么读这种新闻。",
+    "intro": "坡道 2 开始读真正的科普新闻：句子变长，出现了过去完成时和 so…that… 句型。分色图会帮你把长句拆开；读到最后一句时想一想，为什么报道要专门交代「还没经过同行评审」。",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "On April 1",
+            "role": "mod"
+          },
+          {
+            "t": ", a huge rocket",
+            "role": "subj"
+          },
+          {
+            "t": " carried ",
+            "role": "pred"
+          },
+          {
+            "t": "four astronauts on a trip around the Moon",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "4 月 1 日，一枚巨大的火箭载着四名宇航员进行了一次绕月之旅。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The flight",
+            "role": "subj"
+          },
+          {
+            "t": " lasted ",
+            "role": "pred"
+          },
+          {
+            "t": "ten days",
+            "role": "obj"
+          },
+          {
+            "t": ", and ",
+            "role": "plain"
+          },
+          {
+            "t": "the astronauts",
+            "role": "subj"
+          },
+          {
+            "t": " travelled ",
+            "role": "pred"
+          },
+          {
+            "t": "farther from Earth than anyone before them",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "这次飞行持续了十天，宇航员们飞到了比以往任何人都离地球更远的地方。"
+      },
+      {
+        "parts": [
+          {
+            "t": "But",
+            "role": "plain"
+          },
+          {
+            "t": " the launch",
+            "role": "subj"
+          },
+          {
+            "t": " did ",
+            "role": "pred"
+          },
+          {
+            "t": "more than carry people into space",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "但这次发射做的不只是把人送进太空。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Scientists in Taiwan",
+            "role": "subj"
+          },
+          {
+            "t": " studied ",
+            "role": "pred"
+          },
+          {
+            "t": "signals from GPS satellites after the launch",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "台湾的科学家研究了发射之后 GPS 卫星的信号。"
+      },
+      {
+        "parts": [
+          {
+            "t": "They",
+            "role": "subj"
+          },
+          {
+            "t": " found ",
+            "role": "pred"
+          },
+          {
+            "t": "that the rocket had opened three big “holes” in a high layer of air called the ionosphere",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "他们发现，火箭在高空一个叫电离层的空气层里「打开」了三个大「洞」。"
+      },
+      {
+        "parts": [
+          {
+            "t": "These holes",
+            "role": "subj"
+          },
+          {
+            "t": " were ",
+            "role": "pred"
+          },
+          {
+            "t": "so large that they could disturb GPS signals on Earth",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "这些洞大到可能扰乱地球上的 GPS 信号。"
+      },
+      {
+        "parts": [
+          {
+            "t": "GPS",
+            "role": "subj"
+          },
+          {
+            "t": " helps ",
+            "role": "pred"
+          },
+          {
+            "t": "phones and planes know where they are",
+            "role": "obj"
+          },
+          {
+            "t": ", so ",
+            "role": "plain"
+          },
+          {
+            "t": "scientists",
+            "role": "subj"
+          },
+          {
+            "t": " watch ",
+            "role": "pred"
+          },
+          {
+            "t": "such changes with care",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "GPS 帮手机和飞机知道自己在哪里，所以科学家会认真盯着这类变化。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The study",
+            "role": "subj"
+          },
+          {
+            "t": " is ",
+            "role": "pred"
+          },
+          {
+            "t": "new",
+            "role": "obj"
+          },
+          {
+            "t": ", and ",
+            "role": "plain"
+          },
+          {
+            "t": "other scientists",
+            "role": "subj"
+          },
+          {
+            "t": " have not checked ",
+            "role": "pred"
+          },
+          {
+            "t": "it yet",
+            "role": "obj"
+          },
+          {
+            "t": ", so ",
+            "role": "plain"
+          },
+          {
+            "t": "its results",
+            "role": "subj"
+          },
+          {
+            "t": " may still change",
+            "role": "pred"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "这项研究还很新，其他科学家还没有检验过它，所以它的结论仍可能改变。"
+      }
+    ],
+    "fullZh": "4 月 1 日，一枚巨大的火箭载着四名宇航员进行了一次绕月之旅。这次飞行持续了十天，宇航员们飞到了比以往任何人都离地球更远的地方。但这次发射做的不只是把人送进太空。台湾的科学家研究了发射之后 GPS 卫星的信号。他们发现，火箭在高空一个叫电离层的空气层里「打开」了三个大「洞」。这些洞大到可能扰乱地球上的 GPS 信号。GPS 帮手机和飞机知道自己在哪里，所以科学家会认真盯着这类变化。这项研究还很新，其他科学家还没有检验过它，所以它的结论仍可能改变。",
+    "words": [
+      {
+        "w": "launch",
+        "pos": "n. / v.",
+        "zh": "发射；（火箭）升空",
+        "f": "发音 /lɔːntʃ/，词尾 ch 是 /tʃ/；作名词是「一次发射」，作动词是「发射」；美式也读 /lɑːntʃ/。易混词 lunch（午饭）只差一个字母，航天新闻里读错很尴尬。",
+        "colloc": [
+          "a rocket launch 火箭发射",
+          "launch a satellite 发射卫星",
+          "after the launch 发射之后"
+        ]
+      },
+      {
+        "w": "astronaut",
+        "pos": "n.",
+        "zh": "宇航员",
+        "f": "发音 /ˈæstrənɔːt/，重音在第一个音节；词根 astro- 是「星」，-naut 是「航行者」（和 nautical 航海同源）——字面就是「星际航行者」。",
+        "colloc": [
+          "four astronauts 四名宇航员",
+          "an astronaut on the Moon 在月球上的宇航员",
+          "become an astronaut 成为宇航员"
+        ]
+      },
+      {
+        "w": "disturb",
+        "pos": "v.",
+        "zh": "扰乱；打扰",
+        "f": "发音 /dɪˈstɜːb/，重音在后；前缀 dis- 表「弄乱」，词根 turb- 是「搅动」（turbulence 颠簸同源）。文中是「扰乱信号」，不是「打扰某人睡觉」。",
+        "colloc": [
+          "disturb the signal 扰乱信号",
+          "do not disturb 请勿打扰",
+          "disturb the peace 扰乱安宁"
+        ]
+      },
+      {
+        "w": "signal",
+        "pos": "n.",
+        "zh": "信号",
+        "f": "发音 /ˈsɪɡnəl/，g 在这里要发音；常见搭配 GPS signal / a phone signal；动词同形（signal to sb. 向某人示意）。",
+        "colloc": [
+          "GPS signals GPS 信号",
+          "a strong signal 强信号",
+          "lose the signal 失去信号"
+        ]
+      },
+      {
+        "w": "layer",
+        "pos": "n.",
+        "zh": "层",
+        "f": "发音 /ˈleɪə/，lay（放）+ -er：一层就是「被放上去的一片」；文中 a layer of air 是空气层。",
+        "colloc": [
+          "a layer of air 一层空气",
+          "the ozone layer 臭氧层",
+          "in layers 一层一层地"
+        ]
+      },
+      {
+        "w": "satellite",
+        "pos": "n.",
+        "zh": "卫星",
+        "f": "发音 /ˈsætəlaɪt/，重音在第一个音节，四个音节别吞；GPS satellite 是导航卫星。",
+        "colloc": [
+          "a GPS satellite GPS 卫星",
+          "launch a satellite 发射卫星",
+          "by satellite 通过卫星"
+        ]
+      }
+    ],
+    "gloss": {
+      "april": {
+        "pos": "n.",
+        "zh": "四月"
+      },
+      "huge": {
+        "pos": "adj.",
+        "zh": "巨大的"
+      },
+      "rocket": {
+        "pos": "n.",
+        "zh": "火箭"
+      },
+      "carried": {
+        "pos": "v.",
+        "zh": "载着；运送（carry 的过去式）"
+      },
+      "astronauts": {
+        "pos": "n.",
+        "zh": "宇航员（astronaut 的复数）"
+      },
+      "trip": {
+        "pos": "n.",
+        "zh": "旅行；航程"
+      },
+      "around": {
+        "pos": "prep.",
+        "zh": "围绕；绕着"
+      },
+      "moon": {
+        "pos": "n.",
+        "zh": "月球；月亮"
+      },
+      "flight": {
+        "pos": "n.",
+        "zh": "飞行；航程"
+      },
+      "lasted": {
+        "pos": "v.",
+        "zh": "持续（last 的过去式）"
+      },
+      "days": {
+        "pos": "n.",
+        "zh": "天（day 的复数）"
+      },
+      "travelled": {
+        "pos": "v.",
+        "zh": "旅行；行进（travel 的过去式，英式拼写双写 l）"
+      },
+      "farther": {
+        "pos": "adv.",
+        "zh": "更远（far 的比较级）"
+      },
+      "earth": {
+        "pos": "n.",
+        "zh": "地球"
+      },
+      "anyone": {
+        "pos": "pron.",
+        "zh": "任何人"
+      },
+      "carry": {
+        "pos": "v.",
+        "zh": "携带；运送"
+      },
+      "people": {
+        "pos": "n.",
+        "zh": "人们；人"
+      },
+      "space": {
+        "pos": "n.",
+        "zh": "太空"
+      },
+      "scientists": {
+        "pos": "n.",
+        "zh": "科学家（scientist 的复数）"
+      },
+      "taiwan": {
+        "pos": "n.",
+        "zh": "台湾"
+      },
+      "studied": {
+        "pos": "v.",
+        "zh": "研究（study 的过去式）"
+      },
+      "signals": {
+        "pos": "n.",
+        "zh": "信号（signal 的复数）"
+      },
+      "gps": {
+        "pos": "n.",
+        "zh": "GPS（全球定位系统）"
+      },
+      "satellites": {
+        "pos": "n.",
+        "zh": "卫星（satellite 的复数）"
+      },
+      "found": {
+        "pos": "v.",
+        "zh": "发现（find 的过去式，不规则变化）"
+      },
+      "opened": {
+        "pos": "v.",
+        "zh": "打开（open 的过去式）"
+      },
+      "holes": {
+        "pos": "n.",
+        "zh": "洞（hole 的复数）"
+      },
+      "high": {
+        "pos": "adj.",
+        "zh": "高的"
+      },
+      "air": {
+        "pos": "n.",
+        "zh": "空气"
+      },
+      "called": {
+        "pos": "v.",
+        "zh": "被叫做（call 的过去分词，修饰 layer）"
+      },
+      "ionosphere": {
+        "pos": "n.",
+        "zh": "电离层（高层大气中带电的一层）"
+      },
+      "large": {
+        "pos": "adj.",
+        "zh": "大的"
+      },
+      "helps": {
+        "pos": "v.",
+        "zh": "帮助（help 的第三人称单数）"
+      },
+      "phones": {
+        "pos": "n.",
+        "zh": "手机；电话（phone 的复数）"
+      },
+      "planes": {
+        "pos": "n.",
+        "zh": "飞机（plane 的复数）"
+      },
+      "know": {
+        "pos": "v.",
+        "zh": "知道"
+      },
+      "watch": {
+        "pos": "v.",
+        "zh": "盯着看；观察"
+      },
+      "such": {
+        "pos": "det.",
+        "zh": "这样的；这类"
+      },
+      "changes": {
+        "pos": "n.",
+        "zh": "变化（change 的复数）"
+      },
+      "care": {
+        "pos": "n.",
+        "zh": "小心；认真（with care = 认真地）"
+      },
+      "study": {
+        "pos": "n.",
+        "zh": "研究"
+      },
+      "checked": {
+        "pos": "v.",
+        "zh": "检验；核查（check 的过去分词）"
+      },
+      "results": {
+        "pos": "n.",
+        "zh": "结果；结论（result 的复数）"
+      },
+      "change": {
+        "pos": "v.",
+        "zh": "改变"
+      }
+    },
+    "grammar": [
+      "过去完成时 had opened：站在「科学家发现」这个过去的点上，火箭打开洞是更早发生的事——had + 过去分词专管「过去的过去」，连回语法篇时态层。",
+      "so large that… 是「如此……以至于……」的结果句型（浪叶轩合集第 27 期）：so + 形容词 + that + 结果。",
+      "found that… 后面紫色一整块是宾语从句；helps phones know… 是 help + 宾语 + 动词原形（know 不带 to）。",
+      "最后一句三个小句并列：is new / have not checked / may still change——每个小句仍然只有一个谓语，一词一谓在长句里照样数得清。"
+    ],
+    "quiz": [
+      {
+        "q": "How did the scientists in Taiwan study the launch?",
+        "options": [
+          "They flew with the astronauts",
+          "They studied GPS satellite signals",
+          "They built a new rocket"
+        ],
+        "answer": 1,
+        "explain": "第四句：studied signals from GPS satellites after the launch。"
+      },
+      {
+        "q": "Why does the article end with a warning about the study?",
+        "options": [
+          "The study is old and wrong",
+          "Other scientists have not checked it yet",
+          "GPS stopped working"
+        ],
+        "answer": 1,
+        "explain": "最后一句：other scientists have not checked it yet, so its results may still change。这就是读预印本新闻时该有的谨慎。"
+      }
+    ]
+  },
+  {
+    "id": "rp-d5",
+    "day": 5,
+    "date": "2026-12-05",
+    "ramp": 2,
+    "kind": "真实材料 · 研究新闻（坡道 2：广泛阅读）",
+    "title": "Sleep Was the Biggest Clue to Fitness",
+    "titleZh": "睡眠是体能的最大线索",
+    "levelLabel": "RAZ 约 O–P 级 · 牛津约 11–12 级 · CEFR B1（对照估计）",
+    "sourceName": "TechTimes 报道（原研究发表于 BMC Public Health）",
+    "sourceDate": "2026-11-26",
+    "sourceUrl": "https://www.techtimes.com/articles/331608/20261126/healthcare-workers-fitness-wuhan-study-finds-poor-sleep-has-biggest-link-among-four-work-habits.htm",
+    "sourceNote": "本空间按 B1 级别改写的原创文本：54 名武汉医院医护人员、2025 年 3–6 月在运动实验室测试、四个相关因素（睡眠差关联最强、工作时长、久坐、屏幕时间）与原报道核对一致。原报道同时提醒：这是横断面研究，只能显示关联、不能证明因果——文中第七句保留了这个限定。",
+    "intro": "医生护士自己体能怎么样？武汉一项研究测了 54 名医护人员，发现四个习惯都和体能偏低有关，其中关联最强的是睡眠。读的时候特别注意 link（关联）这个词的用法——它和 cause（导致）差着一整个科学态度。",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "Doctors and nurses",
+            "role": "subj"
+          },
+          {
+            "t": " work ",
+            "role": "pred"
+          },
+          {
+            "t": "long hours",
+            "role": "obj"
+          },
+          {
+            "t": ", but ",
+            "role": "plain"
+          },
+          {
+            "t": "are they fit",
+            "role": "pred"
+          },
+          {
+            "t": "?",
+            "role": "plain"
+          }
+        ],
+        "zh": "医生和护士工作时间很长，但他们自己的体能好吗？"
+      },
+      {
+        "parts": [
+          {
+            "t": "Researchers at a hospital in Wuhan",
+            "role": "subj"
+          },
+          {
+            "t": " tested ",
+            "role": "pred"
+          },
+          {
+            "t": "fifty-four members of the medical staff",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "武汉一家医院的研究人员测试了 54 名医护人员。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Each person",
+            "role": "subj"
+          },
+          {
+            "t": " exercised ",
+            "role": "pred"
+          },
+          {
+            "t": "on a special bike",
+            "role": "mod"
+          },
+          {
+            "t": " while machines measured how much oxygen their body could use",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "每个人在一辆特殊的单车上运动，机器同时测量他们的身体能用多少氧气。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The team",
+            "role": "subj"
+          },
+          {
+            "t": " found ",
+            "role": "pred"
+          },
+          {
+            "t": "that most of the staff were less fit than expected",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "研究团队发现，大多数医护人员的体能都比预期要差。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Four habits",
+            "role": "subj"
+          },
+          {
+            "t": " were linked to ",
+            "role": "pred"
+          },
+          {
+            "t": "lower fitness",
+            "role": "obj"
+          },
+          {
+            "t": ": poor sleep, long working hours, long hours at a desk, and too much screen time",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "有四个习惯与体能偏低相关：睡眠差、工作时间长、久坐办公桌前、屏幕时间过长。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Of the four",
+            "role": "mod"
+          },
+          {
+            "t": ", poor sleep",
+            "role": "subj"
+          },
+          {
+            "t": " showed ",
+            "role": "pred"
+          },
+          {
+            "t": "the strongest link",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "在这四者之中，睡眠差显示出最强的关联。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The researchers",
+            "role": "subj"
+          },
+          {
+            "t": " warn ",
+            "role": "pred"
+          },
+          {
+            "t": "that the study only took one picture in time, so it cannot prove that bad sleep causes low fitness",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "研究人员提醒说，这项研究只是在一个时间点拍了一张「照片」，所以它不能证明睡眠差导致了体能低。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Still",
+            "role": "mod"
+          },
+          {
+            "t": ", the message",
+            "role": "subj"
+          },
+          {
+            "t": " is ",
+            "role": "pred"
+          },
+          {
+            "t": "simple",
+            "role": "obj"
+          },
+          {
+            "t": ": ",
+            "role": "plain"
+          },
+          {
+            "t": "if you want a stronger body, protect your sleep first",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "不过，结论很简单：如果你想要更强壮的身体，先保护好你的睡眠。"
+      }
+    ],
+    "fullZh": "医生和护士工作时间很长，但他们自己的体能好吗？武汉一家医院的研究人员测试了 54 名医护人员。每个人在一辆特殊的单车上运动，机器同时测量他们的身体能用多少氧气。研究团队发现，大多数医护人员的体能都比预期要差。有四个习惯与体能偏低相关：睡眠差、工作时间长、久坐办公桌前、屏幕时间过长。在这四者之中，睡眠差显示出最强的关联。研究人员提醒说，这项研究只是在一个时间点拍了一张「照片」，所以它不能证明睡眠差导致了体能低。不过，结论很简单：如果你想要更强壮的身体，先保护好你的睡眠。",
+    "words": [
+      {
+        "w": "fit",
+        "pos": "adj.",
+        "zh": "体能好的；健康的",
+        "f": "发音 /fɪt/ 短音；名词 fitness 是「体能、健康状况」；less fit than… 是比较级；易混点：fit 还可以作动词「合身」（The shoes fit.）。",
+        "colloc": [
+          "be fit 体能好",
+          "less fit than expected 比预期差",
+          "keep fit 保持体能"
+        ]
+      },
+      {
+        "w": "oxygen",
+        "pos": "n.",
+        "zh": "氧气",
+        "f": "发音 /ˈɒksɪdʒən/，重音在第一个音节，x 读 /ks/、g 读 /dʒ/；化学符号 O₂。",
+        "colloc": [
+          "use oxygen 用氧",
+          "oxygen in the body 身体里的氧",
+          "need oxygen 需要氧气"
+        ]
+      },
+      {
+        "w": "measure",
+        "pos": "v.",
+        "zh": "测量",
+        "f": "发音 /ˈmeʒə/，中间是 /ʒ/（和 pleasure 的尾音同类）；过去式 measured；名词同形（a measure 一个措施）要看语境分。",
+        "colloc": [
+          "measure how much… 测量有多少……",
+          "measure the oxygen 测氧量",
+          "be measured 被测量"
+        ]
+      },
+      {
+        "w": "link",
+        "pos": "n. / v.",
+        "zh": "关联；联系（不是「导致」）",
+        "f": "发音 /lɪŋk/，尾音是鼻音 /ŋ/；be linked to 是研究报道的高频说法：A 与 B 相关。科学写作里用 link 而不用 cause，是严谨，不是含糊。",
+        "colloc": [
+          "be linked to 与……相关",
+          "the strongest link 最强的关联",
+          "a link between A and B A 与 B 之间的联系"
+        ]
+      },
+      {
+        "w": "screen",
+        "pos": "n.",
+        "zh": "屏幕",
+        "f": "发音 /skriːn/，长元音 /iː/，别读成短音；screen time 是固定说法「屏幕时间」（看手机/电脑/电视的总时长）。",
+        "colloc": [
+          "screen time 屏幕时间",
+          "too much screen time 屏幕时间过长",
+          "on the screen 在屏幕上"
+        ]
+      },
+      {
+        "w": "warn",
+        "pos": "v.",
+        "zh": "提醒；警告",
+        "f": "发音 /wɔːn/；warn that… 是研究报道里引出「研究局限」的常用动词；名词 warning。",
+        "colloc": [
+          "warn that… 提醒说……",
+          "warn about… 对……提出警告",
+          "a warning 一个提醒"
+        ]
+      }
+    ],
+    "gloss": {
+      "doctors": {
+        "pos": "n.",
+        "zh": "医生（doctor 的复数）"
+      },
+      "nurses": {
+        "pos": "n.",
+        "zh": "护士（nurse 的复数）"
+      },
+      "work": {
+        "pos": "v.",
+        "zh": "工作"
+      },
+      "long": {
+        "pos": "adj.",
+        "zh": "长的；长时间的"
+      },
+      "hours": {
+        "pos": "n.",
+        "zh": "小时（hour 的复数）"
+      },
+      "researchers": {
+        "pos": "n.",
+        "zh": "研究人员（researcher 的复数）"
+      },
+      "hospital": {
+        "pos": "n.",
+        "zh": "医院"
+      },
+      "wuhan": {
+        "pos": "n.",
+        "zh": "武汉"
+      },
+      "tested": {
+        "pos": "v.",
+        "zh": "测试（test 的过去式）"
+      },
+      "fifty": {
+        "pos": "num.",
+        "zh": "五十"
+      },
+      "fifty-four": {
+        "pos": "num.",
+        "zh": "五十四"
+      },
+      "members": {
+        "pos": "n.",
+        "zh": "成员（member 的复数）"
+      },
+      "medical": {
+        "pos": "adj.",
+        "zh": "医疗的；医护的"
+      },
+      "staff": {
+        "pos": "n.",
+        "zh": "（全体）工作人员"
+      },
+      "person": {
+        "pos": "n.",
+        "zh": "人；个人"
+      },
+      "exercised": {
+        "pos": "v.",
+        "zh": "运动；锻炼（exercise 的过去式）"
+      },
+      "special": {
+        "pos": "adj.",
+        "zh": "特殊的"
+      },
+      "bike": {
+        "pos": "n.",
+        "zh": "自行车；单车"
+      },
+      "machines": {
+        "pos": "n.",
+        "zh": "机器（machine 的复数）"
+      },
+      "measured": {
+        "pos": "v.",
+        "zh": "测量（measure 的过去式）"
+      },
+      "body": {
+        "pos": "n.",
+        "zh": "身体"
+      },
+      "use": {
+        "pos": "v.",
+        "zh": "使用；用"
+      },
+      "team": {
+        "pos": "n.",
+        "zh": "团队"
+      },
+      "found": {
+        "pos": "v.",
+        "zh": "发现（find 的过去式）"
+      },
+      "less": {
+        "pos": "adv.",
+        "zh": "更少；较差（little 的比较级）"
+      },
+      "expected": {
+        "pos": "v.",
+        "zh": "预期（expect 的过去分词）"
+      },
+      "four": {
+        "pos": "num.",
+        "zh": "四"
+      },
+      "habits": {
+        "pos": "n.",
+        "zh": "习惯（habit 的复数）"
+      },
+      "linked": {
+        "pos": "v.",
+        "zh": "相关联（link 的过去分词，被动）"
+      },
+      "lower": {
+        "pos": "adj.",
+        "zh": "更低的（low 的比较级）"
+      },
+      "fitness": {
+        "pos": "n.",
+        "zh": "体能；健康状况"
+      },
+      "poor": {
+        "pos": "adj.",
+        "zh": "差的；不好的（poor sleep = 睡眠差）"
+      },
+      "sleep": {
+        "pos": "n./v.",
+        "zh": "睡眠；睡觉"
+      },
+      "working": {
+        "pos": "adj.",
+        "zh": "工作的（working hours = 工作时长）"
+      },
+      "desk": {
+        "pos": "n.",
+        "zh": "办公桌；书桌"
+      },
+      "time": {
+        "pos": "n.",
+        "zh": "时间"
+      },
+      "showed": {
+        "pos": "v.",
+        "zh": "显示（show 的过去式）"
+      },
+      "strongest": {
+        "pos": "adj.",
+        "zh": "最强的（strong 的最高级）"
+      },
+      "only": {
+        "pos": "adv.",
+        "zh": "只；仅仅（在通用词表里也有）"
+      },
+      "took": {
+        "pos": "v.",
+        "zh": "拍；取（take 的过去式）"
+      },
+      "picture": {
+        "pos": "n.",
+        "zh": "照片；画面"
+      },
+      "prove": {
+        "pos": "v.",
+        "zh": "证明"
+      },
+      "bad": {
+        "pos": "adj.",
+        "zh": "差的；坏的"
+      },
+      "causes": {
+        "pos": "v.",
+        "zh": "导致；引起（cause 的第三人称单数）"
+      },
+      "low": {
+        "pos": "adj.",
+        "zh": "低的"
+      },
+      "message": {
+        "pos": "n.",
+        "zh": "信息；要点"
+      },
+      "simple": {
+        "pos": "adj.",
+        "zh": "简单的"
+      },
+      "want": {
+        "pos": "v.",
+        "zh": "想要"
+      },
+      "stronger": {
+        "pos": "adj.",
+        "zh": "更强壮的（strong 的比较级）"
+      },
+      "protect": {
+        "pos": "v.",
+        "zh": "保护"
+      }
+    },
+    "grammar": [
+      "were linked to 是被动语态：habits were linked to lower fitness——四个习惯是被研究「关联上」的，被动让句子把重点放在结果上。连回语法篇：被动 = be + 过去分词，谓语还是一个。",
+      "less fit than expected、the strongest link：比较级与最高级是研究报道的标配（谁比谁强、最强的是谁）。",
+      "warn that… / found that… 后面都是宾语从句（紫色）；while machines measured… 是时间状语从句（当……时）。",
+      "cannot prove that bad sleep causes low fitness：注意 causes 在从句里是第三人称单数——从句内部自成一词一谓。"
+    ],
+    "quiz": [
+      {
+        "q": "Which habit showed the strongest link to lower fitness?",
+        "options": [
+          "Long working hours",
+          "Poor sleep",
+          "Screen time"
+        ],
+        "answer": 1,
+        "explain": "第六句：poor sleep showed the strongest link。"
+      },
+      {
+        "q": "What can this study NOT prove?",
+        "options": [
+          "That the staff were less fit than expected",
+          "That four habits were linked to fitness",
+          "That bad sleep causes low fitness"
+        ],
+        "answer": 2,
+        "explain": "第七句说得很清楚：只拍了一个时间点的「照片」，能显示关联，不能证明因果。"
+      }
+    ]
+  },
+  {
+    "id": "rp-d7",
+    "day": 7,
+    "date": "2026-12-07",
+    "ramp": 2,
+    "kind": "真实材料 · 研究报道（坡道 2：广泛阅读）",
+    "title": "Move More, Sleep Better, Feel Less Stress?",
+    "titleZh": "多运动，睡得好，压力小？",
+    "levelLabel": "RAZ 约 P–Q 级 · 牛津约 12–13 级 · CEFR B1–B2（对照估计）",
+    "sourceName": "PLoS One 期刊论文（中国两所高校 1,600 名大学生调查）",
+    "sourceDate": "2026-11-12",
+    "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0362609",
+    "sourceNote": "本空间按 B1–B2 级别改写的原创文本：样本量（1,600 人）、调查时间（2026 年 3–5 月）、主要发现（运动频率与压力较低相关、运动时长与主观睡眠较好相关、男女无显著差异）与论文摘要核对一致。论文自己强调这是横断面数据、不能推出因果——标题里的问号和最后一句就是这个意思。",
+    "intro": "一周的最后一篇，把运动、睡眠、压力三个词串起来。这篇的标题带问号——研究报道里标题的问号往往在提醒你：这是相关，不是结论。读完想想，最后一句的 probably both（可能两个方向都有）为什么重要。",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "Exercise, sleep and stress",
+            "role": "subj"
+          },
+          {
+            "t": " travel together ",
+            "role": "pred"
+          },
+          {
+            "t": "in student life",
+            "role": "mod"
+          },
+          {
+            "t": ", a new study of 1,600 university students suggests",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "一项对 1,600 名大学生的新研究显示，运动、睡眠和压力在学生生活里是连在一起的。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The students",
+            "role": "subj"
+          },
+          {
+            "t": ", from two universities in central China, ",
+            "role": "mod"
+          },
+          {
+            "t": "answered",
+            "role": "pred"
+          },
+          {
+            "t": " questions about how often they exercised, how well they slept, and how stressed they felt",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "这些学生来自中国中部的两所大学，他们回答了关于自己多久运动一次、睡得好不好、压力大不大的问题。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Students who exercised more often",
+            "role": "subj"
+          },
+          {
+            "t": " reported ",
+            "role": "pred"
+          },
+          {
+            "t": "less stress",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "运动更频繁的学生报告说自己的压力更小。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Students who exercised for longer",
+            "role": "subj"
+          },
+          {
+            "t": " also said ",
+            "role": "pred"
+          },
+          {
+            "t": "they slept better",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "运动时间更长的学生也说自己睡得更好。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Stress",
+            "role": "subj"
+          },
+          {
+            "t": " sat ",
+            "role": "pred"
+          },
+          {
+            "t": "in the middle of the map",
+            "role": "mod"
+          },
+          {
+            "t": ": it was connected to both poor sleep and difficult days",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "压力处在这张关系图的中间：它同时和睡眠差、白天状态差连在一起。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The team",
+            "role": "subj"
+          },
+          {
+            "t": " found ",
+            "role": "pred"
+          },
+          {
+            "t": "no clear differences between men and women in these patterns",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "研究团队发现，这些模式在男生和女生之间没有明显差异。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Because the study asked everyone only once",
+            "role": "clause"
+          },
+          {
+            "t": ", it",
+            "role": "subj"
+          },
+          {
+            "t": " shows ",
+            "role": "pred"
+          },
+          {
+            "t": "links, not causes",
+            "role": "obj"
+          },
+          {
+            "t": ": stress may spoil sleep, or poor sleep may raise stress — probably both",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "因为这项研究只问了每个人一次，它显示的是关联，不是因果：压力可能毁掉睡眠，睡眠差也可能抬高压力——很可能两个方向同时成立。"
+      }
+    ],
+    "fullZh": "一项对 1,600 名大学生的新研究显示，运动、睡眠和压力在学生生活里是连在一起的。这些学生来自中国中部的两所大学，他们回答了关于自己多久运动一次、睡得好不好、压力大不大的问题。运动更频繁的学生报告说自己的压力更小。运动时间更长的学生也说自己睡得更好。压力处在这张关系图的中间：它同时和睡眠差、白天状态差连在一起。研究团队发现，这些模式在男生和女生之间没有明显差异。因为这项研究只问了每个人一次，它显示的是关联，不是因果：压力可能毁掉睡眠，睡眠差也可能抬高压力——很可能两个方向同时成立。",
+    "words": [
+      {
+        "w": "stress",
+        "pos": "n.",
+        "zh": "压力",
+        "f": "发音 /stres/，开头三个辅音 str- 连读别加元音；动词同形（Don't stress. 别紧张）；形容词 stressed（感到有压力的，文中 how stressed they felt）。",
+        "colloc": [
+          "less stress 压力更小",
+          "under stress 在压力之下",
+          "feel stressed 感到有压力"
+        ]
+      },
+      {
+        "w": "report",
+        "pos": "v.",
+        "zh": "报告；自述（研究里指受访者自己说的）",
+        "f": "发音 /rɪˈpɔːt/，重音在后；研究报道里 reported 是高频词，意思是「受访者报告说」，提醒你数据来自自述、不是仪器测的；名词同形（a report 一份报告）。",
+        "colloc": [
+          "students reported… 学生们报告说……",
+          "a research report 研究报告",
+          "report a problem 报告一个问题"
+        ]
+      },
+      {
+        "w": "pattern",
+        "pos": "n.",
+        "zh": "模式；规律性的样子",
+        "f": "发音 /ˈpætn/，第二个音节几乎吞掉；in these patterns 指「在这些关联模式里」；日常义还有「图案、花纹」。",
+        "colloc": [
+          "in these patterns 在这些模式里",
+          "a clear pattern 明显的规律",
+          "sleep patterns 睡眠模式"
+        ]
+      },
+      {
+        "w": "cause",
+        "pos": "n. / v.",
+        "zh": "原因；导致",
+        "f": "发音 /kɔːz/；links, not causes 是本周最重要的一组对照：研究显示 links（关联），不等于找到 causes（病因）。",
+        "colloc": [
+          "not causes 不是病因",
+          "cause stress 导致压力",
+          "the cause of… ……的原因"
+        ]
+      },
+      {
+        "w": "spoil",
+        "pos": "v.",
+        "zh": "毁掉；破坏",
+        "f": "发音 /spɔɪl/，双元音 /ɔɪ/；stress may spoil sleep 是把抽象关系说得形象：压力「毁掉」睡眠。",
+        "colloc": [
+          "spoil sleep 毁掉睡眠",
+          "spoil the plan 毁掉计划",
+          "spoil a child 宠坏孩子"
+        ]
+      },
+      {
+        "w": "raise",
+        "pos": "v.",
+        "zh": "抬高；提高；举起",
+        "f": "发音 /reɪz/；raise stress = 让压力变高；易混词 rise（自己升高，不及物）——raise 后面要带东西，rise 后面不带。",
+        "colloc": [
+          "raise stress 抬高压力",
+          "raise your hand 举手",
+          "raise prices 涨价"
+        ]
+      }
+    ],
+    "gloss": {
+      "exercise": {
+        "pos": "n./v.",
+        "zh": "运动；锻炼"
+      },
+      "sleep": {
+        "pos": "n./v.",
+        "zh": "睡眠；睡觉"
+      },
+      "travel": {
+        "pos": "v.",
+        "zh": "行进；（这里是比喻）结伴出现"
+      },
+      "together": {
+        "pos": "adv.",
+        "zh": "一起；共同"
+      },
+      "student": {
+        "pos": "adj./n.",
+        "zh": "学生的；学生（student life = 学生生活）"
+      },
+      "life": {
+        "pos": "n.",
+        "zh": "生活"
+      },
+      "study": {
+        "pos": "n.",
+        "zh": "研究"
+      },
+      "university": {
+        "pos": "n.",
+        "zh": "大学"
+      },
+      "students": {
+        "pos": "n.",
+        "zh": "学生（student 的复数）"
+      },
+      "suggests": {
+        "pos": "v.",
+        "zh": "显示；表明（suggest，留有余地的说法）"
+      },
+      "universities": {
+        "pos": "n.",
+        "zh": "大学（university 的复数）"
+      },
+      "central": {
+        "pos": "adj.",
+        "zh": "中部的；中央的"
+      },
+      "china": {
+        "pos": "n.",
+        "zh": "中国"
+      },
+      "answered": {
+        "pos": "v.",
+        "zh": "回答（answer 的过去式）"
+      },
+      "questions": {
+        "pos": "n.",
+        "zh": "问题（question 的复数）"
+      },
+      "often": {
+        "pos": "adv.",
+        "zh": "经常；多久（how often = 多久一次）"
+      },
+      "exercised": {
+        "pos": "v.",
+        "zh": "运动（exercise 的过去式）"
+      },
+      "well": {
+        "pos": "adv.",
+        "zh": "好（how well = 有多好）"
+      },
+      "slept": {
+        "pos": "v.",
+        "zh": "睡（sleep 的过去式，不规则变化）"
+      },
+      "stressed": {
+        "pos": "adj.",
+        "zh": "感到有压力的"
+      },
+      "felt": {
+        "pos": "v.",
+        "zh": "感觉（feel 的过去式，不规则变化）"
+      },
+      "reported": {
+        "pos": "v.",
+        "zh": "报告说（report 的过去式）"
+      },
+      "less": {
+        "pos": "adv.",
+        "zh": "更少（little 的比较级）"
+      },
+      "longer": {
+        "pos": "adj./adv.",
+        "zh": "更长（时间）（long 的比较级）"
+      },
+      "better": {
+        "pos": "adv.",
+        "zh": "更好（good/well 的比较级）"
+      },
+      "sat": {
+        "pos": "v.",
+        "zh": "位于；处在（sit 的过去式，这里是比喻）"
+      },
+      "middle": {
+        "pos": "n.",
+        "zh": "中间"
+      },
+      "map": {
+        "pos": "n.",
+        "zh": "地图；（这里指）关系图"
+      },
+      "connected": {
+        "pos": "v.",
+        "zh": "相连（connect 的过去分词）"
+      },
+      "poor": {
+        "pos": "adj.",
+        "zh": "差的"
+      },
+      "difficult": {
+        "pos": "adj.",
+        "zh": "难熬的；困难的"
+      },
+      "days": {
+        "pos": "n.",
+        "zh": "日子（day 的复数）"
+      },
+      "team": {
+        "pos": "n.",
+        "zh": "团队"
+      },
+      "found": {
+        "pos": "v.",
+        "zh": "发现（find 的过去式）"
+      },
+      "clear": {
+        "pos": "adj.",
+        "zh": "明显的；清楚的"
+      },
+      "differences": {
+        "pos": "n.",
+        "zh": "差异（difference 的复数）"
+      },
+      "men": {
+        "pos": "n.",
+        "zh": "男性（man 的复数）"
+      },
+      "women": {
+        "pos": "n.",
+        "zh": "女性（woman 的复数）"
+      },
+      "patterns": {
+        "pos": "n.",
+        "zh": "模式（pattern 的复数）"
+      },
+      "asked": {
+        "pos": "v.",
+        "zh": "问（ask 的过去式）"
+      },
+      "everyone": {
+        "pos": "pron.",
+        "zh": "每个人"
+      },
+      "shows": {
+        "pos": "v.",
+        "zh": "显示（show 的第三人称单数）"
+      },
+      "links": {
+        "pos": "n.",
+        "zh": "关联（link 的复数）"
+      },
+      "causes": {
+        "pos": "n.",
+        "zh": "原因（cause 的复数）"
+      },
+      "probably": {
+        "pos": "adv.",
+        "zh": "很可能；大概"
+      }
+    },
+    "grammar": [
+      "who exercised more often 是定语从句（修饰 Students）：主语因此变长——先找到谓语 reported，主干立刻清楚。连回语法篇定语从句。",
+      "said they slept better：said 后面的宾语从句省了 that；从句里 slept 是过去式，因为主句是过去时（时态呼应）。",
+      "句首 Because… 是原因状语从句（紫色），逗号后面才是主句——读长句先把紫色整块拎出去，主干只剩 it shows links, not causes。",
+      "may spoil / may raise：may 是学术和新闻里的「留余地」词，表示可能如此、不下死结论。坡道 3 会专门练这种 hedging（留余地）。"
+    ],
+    "quiz": [
+      {
+        "q": "What did students who exercised more often report?",
+        "options": [
+          "Better sleep",
+          "Less stress",
+          "Longer days"
+        ],
+        "answer": 1,
+        "explain": "第三句：reported less stress。睡得更好的是运动时间更长的那组（第四句）——两句很像，正好练区分细节。"
+      },
+      {
+        "q": "Why does the study show “links, not causes”?",
+        "options": [
+          "It asked everyone only once",
+          "It had too few students",
+          "It was done in China"
+        ],
+        "answer": 0,
+        "explain": "最后一句：Because the study asked everyone only once。只问一次 = 只拍了一张照片，看不出谁先谁后、谁导致谁。"
+      }
+    ]
+  },
+  {
+    "id": "rp-d3",
+    "day": 3,
+    "date": "2026-12-03",
+    "ramp": 3,
+    "kind": "学术英语 · 研究报道（坡道 3：走向学术英语）",
+    "title": "A Short Evening Ride Can Protect a Bad Night's Memory",
+    "titleZh": "傍晚骑半小时，能护住一夜没睡好后的记忆",
+    "levelLabel": "RAZ 约 U–W 级 · 牛津约 15–16 级 · CEFR B2（对照估计）",
+    "sourceName": "期刊 SLEEP 论文（牛津大学出版社），DOI 10.1093/sleep/zsag235",
+    "sourceDate": "2026-08-26 在线发表（2026 年第 49 卷）",
+    "sourceUrl": "https://academic.oup.com/sleep/advance-article-pdf/doi/10.1093/sleep/zsag235/70810924/zsag235.pdf",
+    "sourceNote": "本空间按 B2 级别改写的原创文本：88 名健康年轻人、随机分四组、傍晚 30 分钟中等强度骑行、睡前学 80 对人脸–姓名、深慢波睡眠在统计上中介了保护效应等，均与论文摘要核对一致。论文原题：Slow-wave sleep mediates the compensatory effects of acute moderate-intensity exercise on declarative memory deficits in sleep restriction——标题本身就是坡道 3 要拆的学术句式。",
+    "intro": "坡道 3 的第一篇就是真论文：今晚只能睡四个半小时，傍晚先去骑半小时车，能不能把记忆护住？读法要变：先看结构（谁被研究、怎么分组、测了什么、发现什么），再回到句子。这篇下方的学术专项会把论文里的高频词和句式拆给你看。",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "A single session of moderate exercise in the evening",
+            "role": "subj"
+          },
+          {
+            "t": " may protect ",
+            "role": "pred"
+          },
+          {
+            "t": "memory after a short night of sleep",
+            "role": "obj"
+          },
+          {
+            "t": ", a new study suggests",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "一项新研究显示，傍晚进行一次中等强度的运动，可能护住一夜短睡之后的记忆。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Researchers",
+            "role": "subj"
+          },
+          {
+            "t": " tested ",
+            "role": "pred"
+          },
+          {
+            "t": "88 healthy young adults",
+            "role": "obj"
+          },
+          {
+            "t": " and randomly assigned them to four groups",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "研究人员测试了 88 名健康的年轻人，并把他们随机分到四个组。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Some participants",
+            "role": "subj"
+          },
+          {
+            "t": " slept ",
+            "role": "pred"
+          },
+          {
+            "t": "for eight and a half hours",
+            "role": "mod"
+          },
+          {
+            "t": ", while others were restricted to four and a half hours",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "一部分参与者睡了八个半小时，另一部分则被限制为只能睡四个半小时。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Before the short night",
+            "role": "mod"
+          },
+          {
+            "t": ", one group",
+            "role": "subj"
+          },
+          {
+            "t": " cycled ",
+            "role": "pred"
+          },
+          {
+            "t": "at a moderate pace for thirty minutes",
+            "role": "mod"
+          },
+          {
+            "t": "; the other groups simply rested",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "在那个短睡之夜前，一组人以中等速度骑行了三十分钟；其他组只是休息。"
+      },
+      {
+        "parts": [
+          {
+            "t": "In the evening",
+            "role": "mod"
+          },
+          {
+            "t": ", all participants",
+            "role": "subj"
+          },
+          {
+            "t": " learned ",
+            "role": "pred"
+          },
+          {
+            "t": "eighty pairs of faces and names",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "当晚，所有参与者都学习了八十对人脸和姓名。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The next day",
+            "role": "mod"
+          },
+          {
+            "t": ", the group that had exercised before the short night",
+            "role": "subj"
+          },
+          {
+            "t": " remembered ",
+            "role": "pred"
+          },
+          {
+            "t": "the pairs as well as the groups that had slept normally",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "第二天，那个在短睡前运动过的组，记住这些配对的程度和正常睡眠的组一样好。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Brain recordings",
+            "role": "subj"
+          },
+          {
+            "t": " showed ",
+            "role": "pred"
+          },
+          {
+            "t": "that slow-wave sleep explained much of this protection: more deep sleep meant better recall",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "脑电记录显示，慢波睡眠解释了这种保护作用的很大一部分：深睡眠越多，回忆越好。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The authors",
+            "role": "subj"
+          },
+          {
+            "t": " conclude ",
+            "role": "pred"
+          },
+          {
+            "t": "that evening exercise is associated with stronger memory consolidation, although the study tested only one night and a small sample",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "作者们得出结论：傍晚运动与更强的记忆巩固相关——尽管这项研究只测试了一个晚上、样本也很小。"
+      }
+    ],
+    "fullZh": "一项新研究显示，傍晚进行一次中等强度的运动，可能护住一夜短睡之后的记忆。研究人员测试了 88 名健康的年轻人，并把他们随机分到四个组。一部分参与者睡了八个半小时，另一部分则被限制为只能睡四个半小时。在那个短睡之夜前，一组人以中等速度骑行了三十分钟；其他组只是休息。当晚，所有参与者都学习了八十对人脸和姓名。第二天，那个在短睡前运动过的组，记住这些配对的程度和正常睡眠的组一样好。脑电记录显示，慢波睡眠解释了这种保护作用的很大一部分：深睡眠越多，回忆越好。作者们得出结论：傍晚运动与更强的记忆巩固相关——尽管这项研究只测试了一个晚上、样本也很小。",
+    "words": [
+      {
+        "w": "session",
+        "pos": "n.",
+        "zh": "一次（活动）；一场",
+        "f": "发音 /ˈseʃn/；a single session of exercise = 一次运动（一个完整的场次）；学术文本爱用 session 把「一次活动」说得正式。",
+        "colloc": [
+          "a single session 一次（活动）",
+          "a training session 一次训练",
+          "in this session 在这一场里"
+        ]
+      },
+      {
+        "w": "moderate",
+        "pos": "adj.",
+        "zh": "中等的；适度的",
+        "f": "发音 /ˈmɒdərət/，重音在第一个音节；moderate exercise / moderate pace 是运动科学的固定说法，指「中等强度」——不轻松也不拼命。",
+        "colloc": [
+          "moderate exercise 中等强度运动",
+          "at a moderate pace 以中等速度",
+          "moderate amounts 适度的量"
+        ]
+      },
+      {
+        "w": "assign",
+        "pos": "v.",
+        "zh": "分配；指派",
+        "f": "发音 /əˈsaɪn/，g 不发音；randomly assigned to 是实验设计的标志短语：随机分组——分组靠抽签、不靠挑选，这样各组才可比。",
+        "colloc": [
+          "randomly assigned to 被随机分到",
+          "assign sb. to a group 把某人分到一组",
+          "be assigned a task 被分到一个任务"
+        ]
+      },
+      {
+        "w": "restrict",
+        "pos": "v.",
+        "zh": "限制",
+        "f": "发音 /rɪˈstrɪkt/，重音在后；were restricted to 是被动：被限制为只能……；名词 restriction（文中 sleep restriction = 睡眠限制，是这个研究领域的术语）。",
+        "colloc": [
+          "be restricted to 被限制为",
+          "sleep restriction 睡眠限制",
+          "restrict the time 限制时间"
+        ]
+      },
+      {
+        "w": "recall",
+        "pos": "n. / v.",
+        "zh": "回忆（量）；回想起",
+        "f": "发音 /rɪˈkɔːl/；心理学实验里 recall 专指「把学过的东西再现出来」，delayed recall 是延迟回忆（隔一段时间再测）——比 remember 更技术化。",
+        "colloc": [
+          "better recall 更好的回忆成绩",
+          "delayed recall 延迟回忆",
+          "recall the names 回想起名字"
+        ]
+      },
+      {
+        "w": "protect",
+        "pos": "v.",
+        "zh": "保护；护住",
+        "f": "发音 /prəˈtekt/，重音在后；名词 protection（文中 this protection）；protect A from B 是常用结构。",
+        "colloc": [
+          "protect memory 护住记忆",
+          "protect sb. from… 保护某人免受……",
+          "this protection 这种保护作用"
+        ]
+      }
+    ],
+    "gloss": {
+      "single": {
+        "pos": "adj.",
+        "zh": "单个的；一次的"
+      },
+      "evening": {
+        "pos": "n.",
+        "zh": "傍晚；晚上"
+      },
+      "memory": {
+        "pos": "n.",
+        "zh": "记忆"
+      },
+      "short": {
+        "pos": "adj.",
+        "zh": "短的"
+      },
+      "night": {
+        "pos": "n.",
+        "zh": "夜晚"
+      },
+      "study": {
+        "pos": "n.",
+        "zh": "研究"
+      },
+      "suggests": {
+        "pos": "v.",
+        "zh": "显示；表明（suggest，留有余地的说法）"
+      },
+      "researchers": {
+        "pos": "n.",
+        "zh": "研究人员（researcher 的复数）"
+      },
+      "tested": {
+        "pos": "v.",
+        "zh": "测试（test 的过去式）"
+      },
+      "healthy": {
+        "pos": "adj.",
+        "zh": "健康的"
+      },
+      "young": {
+        "pos": "adj.",
+        "zh": "年轻的"
+      },
+      "adults": {
+        "pos": "n.",
+        "zh": "成年人（adult 的复数）"
+      },
+      "randomly": {
+        "pos": "adv.",
+        "zh": "随机地"
+      },
+      "assigned": {
+        "pos": "v.",
+        "zh": "分配（assign 的过去式）"
+      },
+      "groups": {
+        "pos": "n.",
+        "zh": "组（group 的复数）"
+      },
+      "some": {
+        "pos": "det.",
+        "zh": "一些；一部分"
+      },
+      "participants": {
+        "pos": "n.",
+        "zh": "参与者；受试者（participant 的复数）"
+      },
+      "slept": {
+        "pos": "v.",
+        "zh": "睡（sleep 的过去式，不规则变化）"
+      },
+      "others": {
+        "pos": "pron.",
+        "zh": "其他人"
+      },
+      "restricted": {
+        "pos": "v.",
+        "zh": "被限制（restrict 的过去分词，被动）"
+      },
+      "group": {
+        "pos": "n.",
+        "zh": "组"
+      },
+      "cycled": {
+        "pos": "v.",
+        "zh": "骑行（cycle 的过去式）"
+      },
+      "pace": {
+        "pos": "n.",
+        "zh": "速度；步调"
+      },
+      "minutes": {
+        "pos": "n.",
+        "zh": "分钟（minute 的复数）"
+      },
+      "simply": {
+        "pos": "adv.",
+        "zh": "只是；仅仅"
+      },
+      "rested": {
+        "pos": "v.",
+        "zh": "休息（rest 的过去式）"
+      },
+      "learned": {
+        "pos": "v.",
+        "zh": "学习（learn 的过去式）"
+      },
+      "pairs": {
+        "pos": "n.",
+        "zh": "对；配对（pair 的复数）"
+      },
+      "faces": {
+        "pos": "n.",
+        "zh": "人脸（face 的复数）"
+      },
+      "names": {
+        "pos": "n.",
+        "zh": "姓名（name 的复数）"
+      },
+      "next": {
+        "pos": "adj.",
+        "zh": "下一个的；接下来的"
+      },
+      "remembered": {
+        "pos": "v.",
+        "zh": "记得；记住（remember 的过去式）"
+      },
+      "normally": {
+        "pos": "adv.",
+        "zh": "正常地"
+      },
+      "brain": {
+        "pos": "n.",
+        "zh": "大脑"
+      },
+      "recordings": {
+        "pos": "n.",
+        "zh": "记录（recording 的复数，这里指脑电记录）"
+      },
+      "showed": {
+        "pos": "v.",
+        "zh": "显示（show 的过去式）"
+      },
+      "slow": {
+        "pos": "adj.",
+        "zh": "慢的（slow-wave sleep = 慢波睡眠）"
+      },
+      "slow-wave": {
+        "pos": "adj.",
+        "zh": "慢波的（slow-wave sleep = 慢波睡眠，即深睡眠）"
+      },
+      "exercised": {
+        "pos": "v.",
+        "zh": "运动过（exercise 的过去式，had exercised = 之前运动过）"
+      },
+      "wave": {
+        "pos": "n.",
+        "zh": "波"
+      },
+      "explained": {
+        "pos": "v.",
+        "zh": "解释（explain 的过去式）"
+      },
+      "protection": {
+        "pos": "n.",
+        "zh": "保护（作用）"
+      },
+      "deep": {
+        "pos": "adj.",
+        "zh": "深的"
+      },
+      "meant": {
+        "pos": "v.",
+        "zh": "意味着（mean 的过去式）"
+      },
+      "better": {
+        "pos": "adj./adv.",
+        "zh": "更好的"
+      },
+      "authors": {
+        "pos": "n.",
+        "zh": "作者（author 的复数）"
+      },
+      "conclude": {
+        "pos": "v.",
+        "zh": "得出结论"
+      },
+      "associated": {
+        "pos": "adj.",
+        "zh": "相关的（be associated with = 与……相关）"
+      },
+      "stronger": {
+        "pos": "adj.",
+        "zh": "更强的（strong 的比较级）"
+      },
+      "consolidation": {
+        "pos": "n.",
+        "zh": "巩固（记忆巩固：把新记忆存稳的过程）"
+      },
+      "although": {
+        "pos": "conj.",
+        "zh": "尽管；虽然（通用词表里也有）"
+      },
+      "small": {
+        "pos": "adj.",
+        "zh": "小的"
+      },
+      "sample": {
+        "pos": "n.",
+        "zh": "样本（研究里指受试者总体）"
+      }
+    },
+    "grammar": [
+      "随机分组的被动：were restricted to…——实验怎么设计，学术文本就怎么用被动交代「参与者被怎样安排」，主语永远是参与者，不是研究者的小动作。",
+      "that had exercised / that had slept：定语从句里用过去完成时，因为「运动、睡觉」发生在「第二天回忆」之前——时态在从句里也要排先后。",
+      "as well as = 和……一样好：remembered the pairs as well as the groups…，比较结构藏在副词短语里。",
+      "although 引导让步从句：结论先行、限定随后（although the study tested only one night…）——这是学术论证的标准收尾姿势，下方专项细讲。"
+    ],
+    "academic": {
+      "vocab": [
+        {
+          "w": "participant",
+          "zh": "参与者、受试者",
+          "note": "论文不用 people，用 participant——凡是「被研究的人」都叫这个。"
+        },
+        {
+          "w": "randomly assigned",
+          "zh": "随机分配",
+          "note": "实验可信度的招牌词：分组靠随机，各组差异才能归因于干预本身。"
+        },
+        {
+          "w": "mediate",
+          "zh": "中介（起桥梁作用）",
+          "note": "论文原题用 mediates：运动 → 深睡眠变多 → 记忆变好，深睡眠就是中间那座桥。"
+        },
+        {
+          "w": "consolidation",
+          "zh": "（记忆）巩固",
+          "note": "memory consolidation 是睡眠科学的术语：睡觉时新记忆被存稳的过程。"
+        },
+        {
+          "w": "sample",
+          "zh": "样本",
+          "note": "a small sample = 样本小；论文谈局限时先查样本量和代表性。"
+        },
+        {
+          "w": "associated with",
+          "zh": "与……相关",
+          "note": "学术文本最常用的克制说法：只说相关，不说导致。本周三篇研究报道都在用它。"
+        }
+      ],
+      "patterns": [
+        {
+          "p": "A single session of X may protect Y",
+          "ex": "A single session of moderate exercise in the evening may protect memory.",
+          "zh": "「一次 X 就可能护住 Y」：may 是 hedging（留余地），学术结论不用 will 一定。"
+        },
+        {
+          "p": "Participants were randomly assigned to … groups",
+          "ex": "88 young adults were randomly assigned to four groups.（改写自本文）",
+          "zh": "实验分组的标准句：被动 + 随机 + 分组，三件套缺一不可。"
+        },
+        {
+          "p": "X is associated with Y",
+          "ex": "Evening exercise is associated with stronger memory consolidation.",
+          "zh": "只陈述相关。把它换成 X causes Y，审稿人第一个不同意。"
+        },
+        {
+          "p": "The authors conclude that …, although …",
+          "ex": "The authors conclude that evening exercise helps memory, although the study tested only one night.",
+          "zh": "结论 + 让步限定：先给主张，再亲手标出自己研究的边界——这叫学术诚实。"
+        }
+      ],
+      "argument": "这篇的论证链是坡道 3 的模板：主张（傍晚运动护记忆）→ 设计证据（随机分组 + 对照）→ 机制证据（慢波睡眠中介）→ 限定（只测一晚、样本 88 人）。读任何研究报道都按这四格检查：少了「限定」格的报道，多半把话说满了。"
+    },
+    "quiz": [
+      {
+        "q": "Why were the participants put into groups randomly?",
+        "options": [
+          "To make the groups fair and comparable",
+          "To save time",
+          "Because there were too many people"
+        ],
+        "answer": 0,
+        "explain": "随机分组让各组起点可比，组间差异才能算到「运动」头上——这是实验设计的第一原则。"
+      },
+      {
+        "q": "What explained much of the protection?",
+        "options": [
+          "The evening meal",
+          "Slow-wave (deep) sleep",
+          "The bicycles"
+        ],
+        "answer": 1,
+        "explain": "第七句：slow-wave sleep explained much of this protection。论文原题里的 mediates 就是这个意思。"
+      }
+    ]
+  },
+  {
+    "id": "rp-d6",
+    "day": 6,
+    "date": "2026-12-06",
+    "ramp": 3,
+    "kind": "学术英语 · 数据与论证（坡道 3：学术英语）",
+    "title": "Reading for Fun Is Quietly Disappearing",
+    "titleZh": "为快乐而读，正在悄悄消失",
+    "levelLabel": "RAZ 约 W–X 级 · 牛津约 17–18 级 · CEFR B2–C1（对照估计）",
+    "sourceName": "iScience 期刊论文（Bone 等，2025）；佛罗里达大学新闻稿",
+    "sourceDate": "论文 2025-09-19 发表；新闻稿 2025-08",
+    "sourceUrl": "https://news.ufl.edu/2025/08/reading-for-pleasure-study/",
+    "sourceNote": "本空间按 B2–C1 级别改写的原创文本：数据来自美国时间使用调查（American Time Use Survey）236,270 人、2003–2023 年；每天为乐趣阅读的人占比从 2004 年约 28% 降到 2023 年 16%（约每年降 3%）；仍在读的人平均读得更久（2023 年约 1 小时 37 分）；给孩子读书的比例没有下降——均与论文与新闻稿核对一致。论文：Bone et al., iScience 28, 113288 (2025)，DOI 10.1016/j.isci.2025.113288。",
+    "intro": "这篇研究说的正是你正在做的事：为乐趣而读。二十年里，美国每天读书取乐的人少了四成。坡道 3 读它不只读内容——注意它怎么报数字（先给总量、再给变化率）、怎么引用来源（according to）、怎么在最后亲手限定自己的结论。",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "Reading for pleasure in the United States",
+            "role": "subj"
+          },
+          {
+            "t": " has declined ",
+            "role": "pred"
+          },
+          {
+            "t": "steadily for twenty years",
+            "role": "mod"
+          },
+          {
+            "t": ", according to a large new study",
+            "role": "mod"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "一项大型新研究显示，美国为乐趣而读的风气二十年来一直在稳步下滑。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The researchers",
+            "role": "subj"
+          },
+          {
+            "t": " analysed ",
+            "role": "pred"
+          },
+          {
+            "t": "data from a national survey of more than 236,000 Americans, collected between 2003 and 2023",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "研究人员分析了一项全国性调查的数据：超过 236,000 名美国人，数据收集于 2003 到 2023 年之间。"
+      },
+      {
+        "parts": [
+          {
+            "t": "In 2004",
+            "role": "mod"
+          },
+          {
+            "t": ", about twenty-eight percent of Americans",
+            "role": "subj"
+          },
+          {
+            "t": " read ",
+            "role": "pred"
+          },
+          {
+            "t": "for pleasure on a given day",
+            "role": "mod"
+          },
+          {
+            "t": "; by 2023, the figure had fallen to sixteen percent",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "2004 年，约 28% 的美国人会在任意一天为乐趣而读；到 2023 年，这个数字已经降到了 16%。"
+      },
+      {
+        "parts": [
+          {
+            "t": "That",
+            "role": "subj"
+          },
+          {
+            "t": " is ",
+            "role": "pred"
+          },
+          {
+            "t": "a drop of roughly three percent every year — slow, but remarkably consistent",
+            "role": "obj"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "这相当于每年大约下降 3%——速度不快，但持续得惊人地稳定。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The decline",
+            "role": "subj"
+          },
+          {
+            "t": " was not shared ",
+            "role": "pred"
+          },
+          {
+            "t": "equally",
+            "role": "mod"
+          },
+          {
+            "t": ": it was steepest among Black Americans, people with lower incomes, and those living in rural areas",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "这种下滑并不是均匀分布的：在非裔美国人、收入较低的人群和农村居民中下降得最陡。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Yet",
+            "role": "plain"
+          },
+          {
+            "t": " the study",
+            "role": "subj"
+          },
+          {
+            "t": " also found ",
+            "role": "pred"
+          },
+          {
+            "t": "a hopeful pattern: Americans who still read are reading for longer than before, and reading with children has not declined at all",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "不过，这项研究也发现了一个有希望的模式：仍在读书的美国人读得比以前更久了，而给孩子读书这件事一点都没有减少。"
+      },
+      {
+        "parts": [
+          {
+            "t": "The authors",
+            "role": "subj"
+          },
+          {
+            "t": " argue ",
+            "role": "pred"
+          },
+          {
+            "t": "that the trend is a cultural shift, not a passing fashion, and that libraries and schools should respond",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "作者们认为，这一趋势是一种文化变迁，不是转瞬即逝的风尚，图书馆和学校应当作出回应。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Their evidence",
+            "role": "subj"
+          },
+          {
+            "t": ", however, ",
+            "role": "mod"
+          },
+          {
+            "t": "describes",
+            "role": "pred"
+          },
+          {
+            "t": " what changed",
+            "role": "obj"
+          },
+          {
+            "t": "; it cannot by itself prove why",
+            "role": "clause"
+          },
+          {
+            "t": ".",
+            "role": "plain"
+          }
+        ],
+        "zh": "不过，他们的证据描述的是「发生了什么变化」；它本身并不能证明「为什么」。"
+      }
+    ],
+    "fullZh": "一项大型新研究显示，美国为乐趣而读的风气二十年来一直在稳步下滑。研究人员分析了一项全国性调查的数据：超过 236,000 名美国人，数据收集于 2003 到 2023 年之间。2004 年，约 28% 的美国人会在任意一天为乐趣而读；到 2023 年，这个数字已经降到了 16%。这相当于每年大约下降 3%——速度不快，但持续得惊人地稳定。这种下滑并不是均匀分布的：在非裔美国人、收入较低的人群和农村居民中下降得最陡。不过，这项研究也发现了一个有希望的模式：仍在读书的美国人读得比以前更久了，而给孩子读书这件事一点都没有减少。作者们认为，这一趋势是一种文化变迁，不是转瞬即逝的风尚，图书馆和学校应当作出回应。不过，他们的证据描述的是「发生了什么变化」；它本身并不能证明「为什么」。",
+    "words": [
+      {
+        "w": "pleasure",
+        "pos": "n.",
+        "zh": "乐趣；愉悦",
+        "f": "发音 /ˈpleʒə/，中间是 /ʒ/；reading for pleasure 是这项研究的术语，指「为乐趣而读」，和 for work / for school 相对；形容词 pleasant（令人愉快的）。",
+        "colloc": [
+          "reading for pleasure 为乐趣而读",
+          "for pleasure 为了乐趣",
+          "a pleasure 一件乐事"
+        ]
+      },
+      {
+        "w": "decline",
+        "pos": "v. / n.",
+        "zh": "下降；下滑",
+        "f": "发音 /dɪˈklaɪn/；has declined 是现在完成时（从过去降到现在）；名词同形：a decline in…；反义词 rise / increase。",
+        "colloc": [
+          "decline steadily 稳步下降",
+          "a decline in reading 阅读的下滑",
+          "decline by 3% 下降 3%"
+        ]
+      },
+      {
+        "w": "steadily",
+        "pos": "adv.",
+        "zh": "稳步地；持续地",
+        "f": "steady（稳定的）+ -ly；发音 /ˈstedəli/；和 slowly 的区别：steadily 强调「不间断、不回头」，slowly 只强调慢。",
+        "colloc": [
+          "decline steadily 稳步下滑",
+          "grow steadily 稳步增长",
+          "work steadily 稳定地工作"
+        ]
+      },
+      {
+        "w": "survey",
+        "pos": "n.",
+        "zh": "调查（问卷式）",
+        "f": "发音 /ˈsɜːveɪ/（名词重音在前；作动词「勘测」时重音在后）；a national survey 是学术报道的标配词，指全国性抽样调查。",
+        "colloc": [
+          "a national survey 全国性调查",
+          "survey data 调查数据",
+          "take a survey 参加调查"
+        ]
+      },
+      {
+        "w": "figure",
+        "pos": "n.",
+        "zh": "数字；数据（这里不是「人物/图形」）",
+        "f": "发音 /ˈfɪɡə/；学术与新闻里 figure 常指「数字」：the figure had fallen = 这个数字下降了。读到 figure 先想：这里说的是人、图，还是数？",
+        "colloc": [
+          "the figure had fallen 数字下降了",
+          "a high figure 高数字",
+          "figures show… 数据显示……"
+        ]
+      },
+      {
+        "w": "rural",
+        "pos": "adj.",
+        "zh": "农村的；乡村的",
+        "f": "发音 /ˈrʊərəl/；对照词 urban（城市的）：rural areas / urban areas 是社会科学的固定对照。",
+        "colloc": [
+          "rural areas 农村地区",
+          "in rural China 在中国农村",
+          "rural schools 乡村学校"
+        ]
+      },
+      {
+        "w": "trend",
+        "pos": "n.",
+        "zh": "趋势",
+        "f": "发音 /trend/；a trend is… 是数据报道的核心句：趋势 + 时间跨度 + 变化率，三件套要一起看。",
+        "colloc": [
+          "a clear trend 明显的趋势",
+          "the trend continues 趋势在继续",
+          "a cultural trend 文化趋势"
+        ]
+      },
+      {
+        "w": "evidence",
+        "pos": "n.",
+        "zh": "证据",
+        "f": "发音 /ˈevɪdəns/；不可数名词，不说 an evidence；学术写作的骨架词：evidence shows / suggests / describes——证据能「表明」，但很少「证明一切」。",
+        "colloc": [
+          "the evidence shows… 证据显示……",
+          "strong evidence 强有力的证据",
+          "evidence for… 支持……的证据"
+        ]
+      }
+    ],
+    "gloss": {
+      "reading": {
+        "pos": "n.",
+        "zh": "阅读（read 的动名词）"
+      },
+      "united": {
+        "pos": "adj.",
+        "zh": "联合的（United States = 美国）"
+      },
+      "states": {
+        "pos": "n.",
+        "zh": "州；国家（States，这里指美国）"
+      },
+      "declined": {
+        "pos": "v.",
+        "zh": "下降（decline 的过去分词，完成时）"
+      },
+      "according": {
+        "pos": "prep.",
+        "zh": "根据；按照（according to = 据……所说）"
+      },
+      "large": {
+        "pos": "adj.",
+        "zh": "大的；大型的"
+      },
+      "study": {
+        "pos": "n.",
+        "zh": "研究"
+      },
+      "researchers": {
+        "pos": "n.",
+        "zh": "研究人员（researcher 的复数）"
+      },
+      "analysed": {
+        "pos": "v.",
+        "zh": "分析（analyse 的过去式，英式拼写）"
+      },
+      "data": {
+        "pos": "n.",
+        "zh": "数据（复数概念，学术英语里常作不可数用）"
+      },
+      "national": {
+        "pos": "adj.",
+        "zh": "全国性的；国家的"
+      },
+      "americans": {
+        "pos": "n.",
+        "zh": "美国人（American 的复数）"
+      },
+      "collected": {
+        "pos": "v.",
+        "zh": "收集（collect 的过去分词，修饰 data）"
+      },
+      "percent": {
+        "pos": "n.",
+        "zh": "百分之……；百分比"
+      },
+      "twenty-eight": {
+        "pos": "num.",
+        "zh": "二十八"
+      },
+      "read": {
+        "pos": "v.",
+        "zh": "读（read 的过去式，拼写不变、读音变 /red/）"
+      },
+      "given": {
+        "pos": "adj.",
+        "zh": "任意的；给定的（on a given day = 在任意一天）"
+      },
+      "fallen": {
+        "pos": "v.",
+        "zh": "下降（fall 的过去分词，had fallen = 已经降到）"
+      },
+      "sixteen": {
+        "pos": "num.",
+        "zh": "十六"
+      },
+      "twenty": {
+        "pos": "num.",
+        "zh": "二十（通用词表里也有）"
+      },
+      "drop": {
+        "pos": "n.",
+        "zh": "下降；跌幅"
+      },
+      "roughly": {
+        "pos": "adv.",
+        "zh": "大约；粗略地"
+      },
+      "slow": {
+        "pos": "adj.",
+        "zh": "慢的"
+      },
+      "remarkably": {
+        "pos": "adv.",
+        "zh": "惊人地；显著地"
+      },
+      "consistent": {
+        "pos": "adj.",
+        "zh": "持续一致的；稳定的"
+      },
+      "shared": {
+        "pos": "v.",
+        "zh": "被分担（share 的过去分词，被动）"
+      },
+      "equally": {
+        "pos": "adv.",
+        "zh": "均匀地；平等地"
+      },
+      "steepest": {
+        "pos": "adj.",
+        "zh": "最陡的（steep 的最高级，形容下降最猛）"
+      },
+      "black": {
+        "pos": "adj.",
+        "zh": "非裔的（Black Americans = 非裔美国人）"
+      },
+      "lower": {
+        "pos": "adj.",
+        "zh": "较低的（low 的比较级）"
+      },
+      "incomes": {
+        "pos": "n.",
+        "zh": "收入（income 的复数）"
+      },
+      "living": {
+        "pos": "v.",
+        "zh": "居住（live 的现在分词）"
+      },
+      "areas": {
+        "pos": "n.",
+        "zh": "地区（area 的复数）"
+      },
+      "hopeful": {
+        "pos": "adj.",
+        "zh": "有希望的"
+      },
+      "pattern": {
+        "pos": "n.",
+        "zh": "模式"
+      },
+      "longer": {
+        "pos": "adj./adv.",
+        "zh": "更久（long 的比较级）"
+      },
+      "children": {
+        "pos": "n.",
+        "zh": "孩子们（child 的复数）"
+      },
+      "authors": {
+        "pos": "n.",
+        "zh": "作者（author 的复数）"
+      },
+      "argue": {
+        "pos": "v.",
+        "zh": "认为；主张（学术引用动词，不是「吵架」）"
+      },
+      "cultural": {
+        "pos": "adj.",
+        "zh": "文化的"
+      },
+      "shift": {
+        "pos": "n.",
+        "zh": "变迁；转变"
+      },
+      "passing": {
+        "pos": "adj.",
+        "zh": "转瞬即逝的"
+      },
+      "fashion": {
+        "pos": "n.",
+        "zh": "风尚；一时的流行"
+      },
+      "libraries": {
+        "pos": "n.",
+        "zh": "图书馆（library 的复数）"
+      },
+      "schools": {
+        "pos": "n.",
+        "zh": "学校（school 的复数）"
+      },
+      "respond": {
+        "pos": "v.",
+        "zh": "作出回应"
+      },
+      "describes": {
+        "pos": "v.",
+        "zh": "描述（describe 的第三人称单数）"
+      },
+      "changed": {
+        "pos": "v.",
+        "zh": "发生变化（change 的过去式）"
+      },
+      "prove": {
+        "pos": "v.",
+        "zh": "证明"
+      }
+    },
+    "grammar": [
+      "has declined + for twenty years：现在完成时配一段时间，专讲「从过去一路持续到现在」的变化——数据报道的第一句式。had fallen 则是站在 2023 年回头看的过去完成时。",
+      "according to a large new study：引用来源的固定姿势，放在句尾用逗号隔开——学术文本里每个关键数字前面或后面都该有它。",
+      "was not shared equally 是被动 + 否定：下滑「被分担」得不均匀。被动让「下滑」当主语，统计口径不变。",
+      "argue that… / found a pattern: …：引用动词分级——find（发现事实）< suggest（提示）< argue（提出主张）。坡道 3 写作时按证据强弱选动词。"
+    ],
+    "academic": {
+      "vocab": [
+        {
+          "w": "analyse / analysis",
+          "zh": "分析",
+          "note": "AWL 第一子表词。动词 analyse、名词 analysis、形容词 analytical，一家子要一起认。"
+        },
+        {
+          "w": "data",
+          "zh": "数据",
+          "note": "AWL 第一子表词。拉丁复数出身，学术英语里常接复数或不可数处理，写作时保持全文一致。"
+        },
+        {
+          "w": "evidence",
+          "zh": "证据",
+          "note": "AWL 第一子表词。不可数；evidence suggests 比 evidence proves 更符合学术分寸。"
+        },
+        {
+          "w": "significant",
+          "zh": "显著的；重要的",
+          "note": "AWL 第一子表词。统计语境里 significant 特指「统计上显著」，不是「很大」。"
+        },
+        {
+          "w": "indicate",
+          "zh": "表明；指示",
+          "note": "AWL 第一子表词。The figures indicate that… 是结果段的常用开头。"
+        },
+        {
+          "w": "factor",
+          "zh": "因素",
+          "note": "AWL 第一子表词。谈多因一果时用：several factors, not one cause。"
+        }
+      ],
+      "patterns": [
+        {
+          "p": "X has declined steadily for twenty years",
+          "ex": "Reading for pleasure has declined steadily for twenty years.",
+          "zh": "现在完成时 + steadily + 时间段：报告长期趋势的标准开场。"
+        },
+        {
+          "p": "In 2004, …; by 2023, the figure had fallen to …",
+          "ex": "In 2004, 28% read daily; by 2023, the figure had fallen to 16%.",
+          "zh": "报数字的姿势：先给起点，再用 by + 年份 + 过去完成时给终点，变化幅度自己浮现。"
+        },
+        {
+          "p": "The authors argue that …",
+          "ex": "The authors argue that the trend is a cultural shift.",
+          "zh": "引用他人主张用 argue；引用事实用 found；引用推测用 suggest——动词即态度。"
+        },
+        {
+          "p": "The evidence describes what changed; it cannot prove why",
+          "ex": "Their evidence describes what changed; it cannot by itself prove why.",
+          "zh": "描述性证据的边界：纵向调查能说「变了多少」，不能单独说「为什么变」。"
+        }
+      ],
+      "argument": "引用练习：转述这篇研究要写成 (Bone et al., 2025) 或 Bone and colleagues (2025) found that…——作者姓 + et al.（等人）+ 年份，是英文学术引用的最小单位。本页每篇坡道 3 文章的来源行都在示范这件事：期刊名、年份、DOI 齐全，才叫可核查的引用。"
+    },
+    "quiz": [
+      {
+        "q": "By how much did daily reading for pleasure fall between 2004 and 2023?",
+        "options": [
+          "From 28% to 16% of Americans",
+          "From 16% to 28%",
+          "By 3% in total"
+        ],
+        "answer": 0,
+        "explain": "第三句：28%（2004）→ 16%（2023）。每年约 3% 是速率，不是总量——两个数字别混。"
+      },
+      {
+        "q": "Which hopeful pattern did the study find?",
+        "options": [
+          "More people are reading than before",
+          "People who still read are reading for longer, and reading with children has not declined",
+          "Rural reading rose quickly"
+        ],
+        "answer": 1,
+        "explain": "第六句：仍在读的人读得更久，给孩子读书没有减少。论证里这叫「反向证据也要报」——只报坏消息的摘要是不完整的。"
+      }
+    ]
+  }
+]

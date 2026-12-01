@@ -1,0 +1,6134 @@
+{
+  "A1-1": [
+    {
+      "title": "My Morning",
+      "text": "In the morning, I wake up at seven. I eat breakfast at home. I like bread and milk. Then I go to school. At school, I see my friend Tom. Tom is happy. I am happy too. The morning is good.",
+      "gist": "我的早晨：七点起床、在家吃早餐、去学校见朋友。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "morning": [
+          "morning",
+          "时间状语",
+          "in the morning 交代每天的时间背景"
+        ],
+        "wake": [
+          "wake up",
+          "一般现在时 · 谓语",
+          "讲每天的习惯，动词用原形"
+        ],
+        "breakfast": [
+          "breakfast",
+          "宾语",
+          "eat 的对象，名词作宾语"
+        ],
+        "bread": [
+          "bread",
+          "宾语（不可数）",
+          "like 后接名词，不可数不加 s"
+        ],
+        "milk": [
+          "milk",
+          "宾语（不可数）",
+          "和 bread 并列作宾语"
+        ],
+        "school": [
+          "school",
+          "地点状语",
+          "go to school 是固定搭配，不加 the"
+        ],
+        "friend": [
+          "friend",
+          "宾语",
+          "see 的对象"
+        ],
+        "happy": [
+          "happy",
+          "表语",
+          "be 后面作表语，说明状态"
+        ]
+      }
+    },
+    {
+      "title": "A Busy Morning",
+      "text": "Yesterday morning, I woke up late. I ate breakfast fast, but the bread was cold. My mother gave me warm milk, and I ran to school. My friend Tom waited for me, and we were happy. It was a busy morning.",
+      "gist": "昨天早晨起晚了：面包是凉的，妈妈给了热牛奶，我跑着去学校。",
+      "ladder": "第 2 级 · 一般过去时 + 并列句",
+      "forms": {
+        "morning": [
+          "morning",
+          "时间状语（过去）",
+          "yesterday morning 把时间推到昨天"
+        ],
+        "wake": [
+          "woke up",
+          "一般过去时",
+          "昨天的事已结束，wake 的过去式是不规则的 woke"
+        ],
+        "breakfast": [
+          "ate breakfast",
+          "过去时句中作宾语",
+          "eat 变 ate，讲已经发生的事"
+        ],
+        "bread": [
+          "bread",
+          "主语",
+          "这次 bread 当主语：面包是凉的"
+        ],
+        "milk": [
+          "milk",
+          "宾语（双宾）",
+          "gave me warm milk，给了我热牛奶"
+        ],
+        "school": [
+          "school",
+          "地点状语",
+          "ran to school，跑的方向"
+        ],
+        "friend": [
+          "friend",
+          "主语",
+          "Tom 作主语，推动故事往前走"
+        ],
+        "happy": [
+          "were happy",
+          "过去时表语",
+          "be 用过去式 were，配合昨天的时间"
+        ]
+      }
+    },
+    {
+      "title": "This Morning Is Special",
+      "text": "It is morning now. I am waking up, and my friend Tom is eating breakfast with me. He is drinking milk and eating bread. We are happy because we go to school together today. When the school bus comes, we run to it. This morning is special.",
+      "gist": "今天早晨很特别：朋友和我一起吃早餐、一起上学。",
+      "ladder": "第 3 级 · 现在进行时 + when/because 简单从句",
+      "forms": {
+        "morning": [
+          "morning",
+          "时间背景",
+          "now 把场景拉回此时此刻"
+        ],
+        "wake": [
+          "am waking up",
+          "现在进行时",
+          "正在醒来，be + doing 呈现正在进行的画面"
+        ],
+        "breakfast": [
+          "eating breakfast",
+          "进行时句中作宾语",
+          "Tom 正在吃，动作进行中"
+        ],
+        "bread": [
+          "eating bread",
+          "并列宾语",
+          "和 drinking milk 并列，同属进行时"
+        ],
+        "milk": [
+          "drinking milk",
+          "进行时句中作宾语",
+          "正在喝，用进行时呈现画面"
+        ],
+        "school": [
+          "school",
+          "地点状语",
+          "go to school 是日常，together 是今天的特别之处"
+        ],
+        "friend": [
+          "friend",
+          "主语",
+          "Tom 作主语，陪我吃早餐"
+        ],
+        "happy": [
+          "are happy",
+          "表语 + because 从句",
+          "because 引出开心的原因：一起上学"
+        ]
+      }
+    }
+  ],
+  "A1-2": [
+    {
+      "title": "My Room",
+      "text": "This is my room. My room is small. In my room, I have a table and a chair. My bed is near the door. I like my room. I clean my room every Sunday. A small room can be clean and nice.",
+      "gist": "我的房间不大，但有桌椅和床，我每周打扫。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "room": [
+          "room",
+          "主语 / 宾语",
+          "全篇的话题中心，反复出现"
+        ],
+        "door": [
+          "door",
+          "宾语（方位参照）",
+          "near the door 说明床的位置"
+        ],
+        "table": [
+          "table",
+          "宾语",
+          "have 的对象，和 chair 并列"
+        ],
+        "chair": [
+          "chair",
+          "宾语",
+          "和 table 并列"
+        ],
+        "bed": [
+          "bed",
+          "主语",
+          "bed 作主语，说明它在哪"
+        ],
+        "small": [
+          "small",
+          "定语 / 表语",
+          "既修饰 room，也在 be 后作表语"
+        ],
+        "clean": [
+          "clean",
+          "谓语（原形）",
+          "every Sunday 是习惯，一般现在时用原形"
+        ],
+        "like": [
+          "like",
+          "谓语",
+          "like + 宾语，说自己的喜好"
+        ]
+      }
+    },
+    {
+      "title": "Cleaning Day Yesterday",
+      "text": "Yesterday, I cleaned my small room. I moved the table and the chair. My father opened the door and smiled. He liked my clean bed. The room was small, but I liked it very much.",
+      "gist": "昨天我打扫了房间，爸爸开门进来笑了。",
+      "ladder": "第 2 级 · 一般过去时 + 并列句",
+      "forms": {
+        "room": [
+          "room",
+          "宾语",
+          "cleaned 的对象"
+        ],
+        "door": [
+          "opened the door",
+          "过去时句中作宾语",
+          "爸爸开门，动作已经完成"
+        ],
+        "table": [
+          "table",
+          "宾语",
+          "moved 的对象，和 chair 并列"
+        ],
+        "chair": [
+          "chair",
+          "宾语",
+          "和 table 一起被搬动"
+        ],
+        "bed": [
+          "clean bed",
+          "宾语（被定语修饰）",
+          "clean 在这里是形容词，修饰 bed"
+        ],
+        "small": [
+          "small",
+          "定语",
+          "small room，站在名词前面修饰"
+        ],
+        "clean": [
+          "cleaned",
+          "一般过去时",
+          "昨天打扫，clean 加 -ed 变过去式"
+        ],
+        "like": [
+          "liked",
+          "一般过去时",
+          "昨天的感受，like 变 liked"
+        ]
+      }
+    },
+    {
+      "title": "We Are Cleaning Now",
+      "text": "Look! I am cleaning my room now. My sister is moving the small table, and I am opening the door. The chair is near the bed because the room is small. I like days like this: we are cleaning together, and the room looks clean and bright.",
+      "gist": "此刻我们正在打扫房间，椅子靠床放，因为房间小。",
+      "ladder": "第 3 级 · 现在进行时 + because 从句",
+      "forms": {
+        "room": [
+          "room",
+          "宾语",
+          "cleaning 的对象，此刻正在打扫"
+        ],
+        "door": [
+          "opening the door",
+          "现在进行时",
+          "正在开门，动作在进行中"
+        ],
+        "table": [
+          "moving the small table",
+          "进行时句中作宾语",
+          "妹妹正在搬桌子"
+        ],
+        "chair": [
+          "chair",
+          "主语",
+          "chair 作主语，说明它的位置"
+        ],
+        "bed": [
+          "bed",
+          "宾语（方位参照）",
+          "near the bed 作参照物"
+        ],
+        "small": [
+          "is small",
+          "表语 + because 从句",
+          "because 解释房间小，所以椅子只能靠床"
+        ],
+        "clean": [
+          "cleaning / clean",
+          "进行时 + 形容词表语",
+          "前者是正在打扫的动作，后者是打扫后的状态"
+        ],
+        "like": [
+          "like",
+          "现在时谓语",
+          "like 说当下的喜好，状态动词不用进行时"
+        ]
+      }
+    }
+  ],
+  "A1-3": [
+    {
+      "title": "Lunch at Home",
+      "text": "I eat rice and eggs for lunch. I drink water with my food. My sister eats fish and fruit. Fish is yummy. After lunch, I am not hungry. We eat together every day, and we drink tea after the meal.",
+      "gist": "午饭吃米饭鸡蛋，姐姐吃鱼和水果，鱼很美味。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "eat": [
+          "eat / eats",
+          "一般现在时",
+          "I 用 eat，sister 是三单用 eats——三单加 s"
+        ],
+        "drink": [
+          "drink",
+          "现在时谓语",
+          "讲日常习惯"
+        ],
+        "rice": [
+          "rice",
+          "宾语（不可数）",
+          "不可数名词，不加 s"
+        ],
+        "egg": [
+          "eggs",
+          "宾语复数",
+          "不止一个鸡蛋，用复数"
+        ],
+        "fish": [
+          "fish",
+          "主语",
+          "fish 作主语：鱼是美味的"
+        ],
+        "fruit": [
+          "fruit",
+          "宾语（不可数）",
+          "和 fish 并列作宾语"
+        ],
+        "hungry": [
+          "hungry",
+          "表语",
+          "be 后说明状态：不饿了"
+        ],
+        "yummy": [
+          "yummy",
+          "表语",
+          "Fish is yummy，评价味道"
+        ]
+      }
+    },
+    {
+      "title": "Yesterday's Dinner",
+      "text": "Yesterday, I ate rice and a big egg for dinner. I drank juice, but my brother ate fish. The fish was yummy, and the fruit was sweet. We were very hungry, so we ate fast and drank a lot.",
+      "gist": "昨天的晚饭：我吃米饭鸡蛋，哥哥吃鱼，我们都很饿。",
+      "ladder": "第 2 级 · 一般过去时 + 并列句",
+      "forms": {
+        "eat": [
+          "ate",
+          "一般过去时",
+          "昨天的晚饭，eat 的过去式是 ate"
+        ],
+        "drink": [
+          "drank",
+          "一般过去时",
+          "drink 的过去式是 drank，不规则"
+        ],
+        "rice": [
+          "rice",
+          "宾语",
+          "晚饭的内容"
+        ],
+        "egg": [
+          "a big egg",
+          "宾语单数",
+          "这次只吃一个鸡蛋，用单数"
+        ],
+        "fish": [
+          "fish",
+          "主语",
+          "鱼作主语，被评价味道"
+        ],
+        "fruit": [
+          "fruit",
+          "主语",
+          "水果作主语：是甜的"
+        ],
+        "hungry": [
+          "were hungry",
+          "过去时表语 + so 并列",
+          "饿了所以吃得快，so 连接结果"
+        ],
+        "yummy": [
+          "was yummy",
+          "过去时表语",
+          "昨天的鱼很美味"
+        ]
+      }
+    },
+    {
+      "title": "We Are Eating Now",
+      "text": "It is noon. I am eating rice, and my friend is drinking juice. She is eating fish and an egg. The fruit is on the table. We are hungry because we play all morning. This lunch is yummy, and we are eating slowly and happily.",
+      "gist": "中午了，我们正在吃饭，因为玩了一上午所以很饿。",
+      "ladder": "第 3 级 · 现在进行时 + because 从句",
+      "forms": {
+        "eat": [
+          "am eating",
+          "现在进行时",
+          "此刻正在吃，be + doing"
+        ],
+        "drink": [
+          "is drinking",
+          "现在进行时",
+          "朋友正在喝果汁"
+        ],
+        "rice": [
+          "rice",
+          "宾语",
+          "eating 的对象"
+        ],
+        "egg": [
+          "an egg",
+          "宾语",
+          "和 fish 并列，被吃的内容"
+        ],
+        "fish": [
+          "fish",
+          "宾语",
+          "正在吃的内容"
+        ],
+        "fruit": [
+          "fruit",
+          "主语",
+          "水果作主语：在桌子上"
+        ],
+        "hungry": [
+          "are hungry",
+          "表语 + because 从句",
+          "because 说明饿的原因：玩了一上午"
+        ],
+        "yummy": [
+          "is yummy",
+          "现在时表语",
+          "评价今天这顿午餐"
+        ]
+      }
+    }
+  ],
+  "A1-4": [
+    {
+      "title": "A Sunny Day",
+      "text": "Today is sunny. The wind is warm, and the water in my bottle is not cold. I play outside. I do not need a coat or an umbrella. It does not rain today. I like sunny days.",
+      "gist": "今天晴天，风是暖的，不用带外套和伞。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "sunny": [
+          "sunny",
+          "表语",
+          "is sunny 描述今天的天气状态"
+        ],
+        "rain": [
+          "rain",
+          "动词谓语",
+          "it does not rain，rain 在这里是动词「下雨」"
+        ],
+        "wind": [
+          "wind",
+          "主语",
+          "风作主语"
+        ],
+        "cold": [
+          "cold",
+          "表语（否定句中）",
+          "is not cold，否定句里的表语"
+        ],
+        "warm": [
+          "warm",
+          "表语",
+          "和 sunny 并列描述天气"
+        ],
+        "coat": [
+          "coat",
+          "宾语",
+          "不需要外套"
+        ],
+        "umbrella": [
+          "umbrella",
+          "宾语",
+          "和 coat 并列"
+        ],
+        "outside": [
+          "outside",
+          "地点状语",
+          "play outside，在外面玩"
+        ]
+      }
+    },
+    {
+      "title": "It Rained Yesterday",
+      "text": "Yesterday it rained. The wind was cold, and I wore my coat. I took an umbrella and walked outside. The sun did not come out. It was not sunny, and it was not warm. I stayed home in the afternoon.",
+      "gist": "昨天下雨了，风很冷，我穿上外套打着伞出门。",
+      "ladder": "第 2 级 · 一般过去时 + 并列句",
+      "forms": {
+        "sunny": [
+          "was not sunny",
+          "过去时否定表语",
+          "昨天不是晴天"
+        ],
+        "rain": [
+          "rained",
+          "一般过去时",
+          "昨天下了雨，rain 作动词加 -ed"
+        ],
+        "wind": [
+          "wind",
+          "主语",
+          "风作主语：是冷的"
+        ],
+        "cold": [
+          "was cold",
+          "过去时表语",
+          "描述昨天的风"
+        ],
+        "warm": [
+          "was not warm",
+          "过去时否定表语",
+          "和 sunny 并列否定"
+        ],
+        "coat": [
+          "wore my coat",
+          "过去时句中作宾语",
+          "穿了外套，wear 的过去式是 wore"
+        ],
+        "umbrella": [
+          "took an umbrella",
+          "过去时句中作宾语",
+          "带了一把伞"
+        ],
+        "outside": [
+          "outside",
+          "地点状语",
+          "walked outside，走到外面"
+        ]
+      }
+    },
+    {
+      "title": "It Is Raining Now",
+      "text": "Look outside! It is raining now. The wind is blowing, and it is getting cold. I am putting on my coat because the rain is cold. When the rain stops, I want a sunny and warm day. I am waiting with my umbrella.",
+      "gist": "现在正在下雨，我穿上外套，等雨停。",
+      "ladder": "第 3 级 · 现在进行时 + when/because 从句",
+      "forms": {
+        "sunny": [
+          "sunny",
+          "定语",
+          "a sunny day，期盼一个晴天"
+        ],
+        "rain": [
+          "is raining / the rain",
+          "进行时 + 名词主语",
+          "前者是正在下雨，后者 rain 作名词当主语"
+        ],
+        "wind": [
+          "is blowing",
+          "现在进行时",
+          "风正在吹"
+        ],
+        "cold": [
+          "getting cold / is cold",
+          "进行时 + 表语",
+          "天正在变冷；because 从句里说雨是凉的"
+        ],
+        "warm": [
+          "warm",
+          "定语",
+          "a warm day，修饰 day"
+        ],
+        "coat": [
+          "putting on my coat",
+          "现在进行时",
+          "正在穿外套"
+        ],
+        "umbrella": [
+          "umbrella",
+          "宾语（伴随）",
+          "with my umbrella，拿着伞等"
+        ],
+        "outside": [
+          "outside",
+          "地点状语",
+          "look outside，往外看"
+        ]
+      }
+    }
+  ],
+  "A1-5": [
+    {
+      "title": "My Dog and My Cat",
+      "text": "I have a dog and a cat. My dog can run fast. My cat can jump high. A bird sings in the tree. I love my dog and my cat. They are cute. We run and play together every day.",
+      "gist": "我有一只狗和一只猫，狗跑得快，猫跳得高。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "dog": [
+          "dog",
+          "宾语 / 主语",
+          "先是 have 的对象，后作主语"
+        ],
+        "cat": [
+          "cat",
+          "宾语 / 主语",
+          "和 dog 并列"
+        ],
+        "bird": [
+          "bird",
+          "主语",
+          "鸟在树上唱歌"
+        ],
+        "run": [
+          "can run",
+          "情态动词后用原形",
+          "can 后面动词用原形"
+        ],
+        "jump": [
+          "can jump",
+          "情态动词后用原形",
+          "和 can run 对照"
+        ],
+        "fast": [
+          "fast",
+          "状语",
+          "修饰 run：跑得快"
+        ],
+        "cute": [
+          "cute",
+          "表语",
+          "they are cute"
+        ],
+        "love": [
+          "love",
+          "谓语",
+          "love + 宾语，表达喜爱"
+        ]
+      }
+    },
+    {
+      "title": "A Day in the Park",
+      "text": "Yesterday, my dog ran in the park. My cat jumped on the wall. A bird flew over us. My dog ran fast, and my cat jumped again and again. I loved that day. My pets were cute and happy.",
+      "gist": "昨天狗在公园跑，猫跳上墙，鸟从头顶飞过。",
+      "ladder": "第 2 级 · 一般过去时 + 并列句",
+      "forms": {
+        "dog": [
+          "dog",
+          "主语",
+          "狗作主语，讲昨天的事"
+        ],
+        "cat": [
+          "cat",
+          "主语",
+          "猫作主语"
+        ],
+        "bird": [
+          "bird",
+          "主语",
+          "鸟飞过我们头顶"
+        ],
+        "run": [
+          "ran",
+          "一般过去时",
+          "run 的过去式是 ran，不规则"
+        ],
+        "jump": [
+          "jumped",
+          "一般过去时",
+          "规则变化加 -ed，和 ran 对照"
+        ],
+        "fast": [
+          "fast",
+          "状语",
+          "修饰 ran：跑得快"
+        ],
+        "cute": [
+          "were cute",
+          "过去时表语",
+          "昨天的它们很可爱"
+        ],
+        "love": [
+          "loved",
+          "一般过去时",
+          "我很喜欢那一天"
+        ]
+      }
+    },
+    {
+      "title": "They Are Running Now",
+      "text": "Look! My dog is running in the garden. My cat is jumping after a bird. The bird is flying fast because it is afraid. I love watching them. They are running and jumping now, and they look cute.",
+      "gist": "现在狗在花园里跑，猫在追鸟，鸟飞得很快。",
+      "ladder": "第 3 级 · 现在进行时 + because 从句",
+      "forms": {
+        "dog": [
+          "dog",
+          "主语",
+          "狗正在跑"
+        ],
+        "cat": [
+          "cat",
+          "主语",
+          "猫正在跳"
+        ],
+        "bird": [
+          "bird",
+          "宾语 / 主语",
+          "先被猫追，后作主语飞走"
+        ],
+        "run": [
+          "is running",
+          "现在进行时",
+          "正在跑：run 双写 n 再加 -ing"
+        ],
+        "jump": [
+          "is jumping",
+          "现在进行时",
+          "正在跳着追鸟"
+        ],
+        "fast": [
+          "fast",
+          "状语",
+          "在 because 从句里：鸟飞得快"
+        ],
+        "cute": [
+          "look cute",
+          "系动词后作表语",
+          "look 后面接形容词"
+        ],
+        "love": [
+          "love watching",
+          "谓语 + 动名词宾语",
+          "love doing 表示喜欢做某事"
+        ]
+      }
+    }
+  ],
+  "A1-6": [
+    {
+      "title": "I Am Never Late",
+      "text": "I look at the clock every morning. School starts in one hour. I am never late. I always get up early. I do not wait for the bus for many minutes. I never hurry, because I am early.",
+      "gist": "我从不迟到：总是起得早，不用赶。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "clock": [
+          "clock",
+          "宾语",
+          "look at the clock，看时间"
+        ],
+        "hour": [
+          "hour",
+          "时间单位（宾语）",
+          "in one hour，一小时后"
+        ],
+        "minute": [
+          "minutes",
+          "宾语复数",
+          "many minutes，好多分钟用复数"
+        ],
+        "early": [
+          "early",
+          "状语 / 表语",
+          "get up early，起得早"
+        ],
+        "late": [
+          "late",
+          "表语（否定）",
+          "never late，从不迟到"
+        ],
+        "wait": [
+          "wait",
+          "谓语",
+          "wait for 等待"
+        ],
+        "hurry": [
+          "hurry",
+          "谓语（否定）",
+          "不着急，因为早"
+        ],
+        "always": [
+          "always",
+          "频率副词",
+          "放在实义动词前：总是"
+        ]
+      }
+    },
+    {
+      "title": "Late Yesterday",
+      "text": "Yesterday I got up late. The clock said seven thirty. I waited for the bus for five minutes, but the bus came one hour late. I hurried to school. I was not early. I am always early, but yesterday was different.",
+      "gist": "昨天我起晚了，公交晚了一小时，我赶去学校。",
+      "ladder": "第 2 级 · 一般过去时 + 并列句",
+      "forms": {
+        "clock": [
+          "clock",
+          "主语",
+          "钟作主语：报时间"
+        ],
+        "hour": [
+          "one hour late",
+          "时间状语",
+          "晚了整整一个小时"
+        ],
+        "minute": [
+          "minutes",
+          "宾语复数",
+          "等了五分钟"
+        ],
+        "early": [
+          "was not early",
+          "过去时否定表语",
+          "昨天没能早到"
+        ],
+        "late": [
+          "late",
+          "表语",
+          "got up late，起晚了"
+        ],
+        "wait": [
+          "waited",
+          "一般过去时",
+          "等了，wait 加 -ed"
+        ],
+        "hurry": [
+          "hurried",
+          "一般过去时",
+          "赶去学校，y 变 i 再加 ed"
+        ],
+        "always": [
+          "always",
+          "频率副词",
+          "平时总是早——和昨天形成对比"
+        ]
+      }
+    },
+    {
+      "title": "We Are Hurrying Now",
+      "text": "Hurry! The clock is ticking. We are waiting for the bus now. It comes in five minutes, and the ride takes one hour. We got up early today, but my friend is running because he is late. I always take this bus. This morning, we are hurrying together.",
+      "gist": "钟在走，我们正在等车，朋友在跑因为他要迟到了。",
+      "ladder": "第 3 级 · 现在进行时 + because 从句",
+      "forms": {
+        "clock": [
+          "is ticking",
+          "现在进行时",
+          "钟正在走，时间紧迫"
+        ],
+        "hour": [
+          "one hour",
+          "宾语（时长）",
+          "takes one hour，花一小时"
+        ],
+        "minute": [
+          "minutes",
+          "时间状语",
+          "五分钟后到"
+        ],
+        "early": [
+          "early",
+          "状语",
+          "今天起得早（过去的事实）"
+        ],
+        "late": [
+          "is late",
+          "现在时表语",
+          "朋友此刻要迟到了"
+        ],
+        "wait": [
+          "are waiting",
+          "现在进行时",
+          "正在等车"
+        ],
+        "hurry": [
+          "are hurrying",
+          "现在进行时",
+          "正在赶时间"
+        ],
+        "always": [
+          "always",
+          "频率副词",
+          "always take 是习惯，和今天的进行时对照"
+        ]
+      }
+    }
+  ],
+  "A1-7": [
+    {
+      "title": "Weekend in the Park",
+      "text": "On the weekend, I go to the park. I play ball with my friends. My sister reads a book under a tree. My brother draws a dog. We sing songs together. The park is big, and we play all day.",
+      "gist": "周末去公园：我玩球，姐姐读书，哥哥画画，一起唱歌。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "park": [
+          "park",
+          "地点状语",
+          "go to the park"
+        ],
+        "play": [
+          "play",
+          "谓语",
+          "play ball，玩球"
+        ],
+        "ball": [
+          "ball",
+          "宾语",
+          "play 的对象"
+        ],
+        "read": [
+          "reads",
+          "一般现在时三单",
+          "sister 是第三人称单数，read 加 s"
+        ],
+        "draw": [
+          "draws",
+          "一般现在时三单",
+          "brother 作主语，draw 加 s"
+        ],
+        "sing": [
+          "sing",
+          "谓语",
+          "sing songs，唱歌"
+        ],
+        "weekend": [
+          "weekend",
+          "时间状语",
+          "on the weekend，在周末"
+        ],
+        "together": [
+          "together",
+          "状语",
+          "一起，修饰 sing 和 play"
+        ]
+      }
+    },
+    {
+      "title": "Last Weekend",
+      "text": "Last weekend, we went to the park. I played ball with Tom. Anna read a story to us. Ben drew a big cat. We sang songs together. We played in the park all afternoon, and we were happy.",
+      "gist": "上周末我们去公园玩球、读书、画画、唱歌。",
+      "ladder": "第 2 级 · 一般过去时 + 并列句",
+      "forms": {
+        "park": [
+          "park",
+          "地点状语",
+          "去了公园"
+        ],
+        "play": [
+          "played",
+          "一般过去时",
+          "玩了，加 -ed"
+        ],
+        "ball": [
+          "ball",
+          "宾语",
+          "played 的对象"
+        ],
+        "read": [
+          "read",
+          "一般过去时",
+          "read 的过去式拼写不变，读音变 /red/"
+        ],
+        "draw": [
+          "drew",
+          "一般过去时",
+          "draw 的过去式是 drew，不规则"
+        ],
+        "sing": [
+          "sang",
+          "一般过去时",
+          "sing 的过去式是 sang"
+        ],
+        "weekend": [
+          "weekend",
+          "时间状语",
+          "last weekend，上周末"
+        ],
+        "together": [
+          "together",
+          "状语",
+          "一起唱歌"
+        ]
+      }
+    },
+    {
+      "title": "We Are Playing Now",
+      "text": "It is the weekend. We are playing in the park now. Tom is kicking the ball, and Anna is reading under a tree. Ben is drawing a bird, and we are singing together. When we play together, the weekend feels short.",
+      "gist": "现在是周末，我们正在公园里玩。",
+      "ladder": "第 3 级 · 现在进行时 + when 从句",
+      "forms": {
+        "park": [
+          "park",
+          "地点状语",
+          "in the park，此刻在公园里"
+        ],
+        "play": [
+          "are playing",
+          "现在进行时",
+          "正在玩"
+        ],
+        "ball": [
+          "ball",
+          "宾语",
+          "kicking the ball，正在踢球"
+        ],
+        "read": [
+          "is reading",
+          "现在进行时",
+          "正在读书"
+        ],
+        "draw": [
+          "is drawing",
+          "现在进行时",
+          "正在画鸟"
+        ],
+        "sing": [
+          "are singing",
+          "现在进行时",
+          "正在一起唱歌"
+        ],
+        "weekend": [
+          "weekend",
+          "主语",
+          "周末作主语：在 when 从句里感觉很短"
+        ],
+        "together": [
+          "together",
+          "状语",
+          "一起玩，when 从句点题"
+        ]
+      }
+    }
+  ],
+  "A2-1": [
+    {
+      "title": "The Museum Today",
+      "text": "Today I visit the city museum. I buy a ticket at the door. I take a photo of an old clock. I walk from room to room. I am not tired. Yesterday is gone; today is new and bright.",
+      "gist": "今天参观城市博物馆，买票、拍照、慢慢走。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "yesterday": [
+          "yesterday",
+          "主语",
+          "昨天作主语：它已经过去了"
+        ],
+        "visit": [
+          "visit",
+          "现在时谓语",
+          "讲今天正在做的安排"
+        ],
+        "museum": [
+          "museum",
+          "宾语",
+          "参观的对象"
+        ],
+        "buy": [
+          "buy",
+          "现在时谓语",
+          "当场买票"
+        ],
+        "ticket": [
+          "ticket",
+          "宾语",
+          "买的对象"
+        ],
+        "photo": [
+          "photo",
+          "宾语",
+          "take a photo，拍照"
+        ],
+        "walk": [
+          "walk",
+          "现在时谓语",
+          "走着参观"
+        ],
+        "tired": [
+          "tired",
+          "表语（否定）",
+          "不累"
+        ]
+      }
+    },
+    {
+      "title": "Yesterday at the Museum",
+      "text": "Yesterday, I visited a museum with my friend. We bought two tickets and walked in. I took many photos. We walked for three hours. When we came out, the sun was going down. We were tired, but happy.",
+      "gist": "昨天和朋友逛博物馆三小时，累但开心。",
+      "ladder": "第 2 级 · 一般过去时 + when 从句",
+      "forms": {
+        "yesterday": [
+          "Yesterday",
+          "时间状语",
+          "全篇的时间锚点"
+        ],
+        "visit": [
+          "visited",
+          "一般过去时",
+          "参观了，加 -ed"
+        ],
+        "museum": [
+          "museum",
+          "宾语",
+          "参观的对象"
+        ],
+        "buy": [
+          "bought",
+          "一般过去时",
+          "buy 的过去式是 bought，不规则"
+        ],
+        "ticket": [
+          "tickets",
+          "宾语复数",
+          "买了两张票，用复数"
+        ],
+        "photo": [
+          "photos",
+          "宾语复数",
+          "拍了很多照片"
+        ],
+        "walk": [
+          "walked",
+          "一般过去时",
+          "走了三小时"
+        ],
+        "tired": [
+          "were tired",
+          "过去时表语 + when 从句",
+          "when 引出我们出来时的场景"
+        ]
+      }
+    },
+    {
+      "title": "A Museum That Grows With You",
+      "text": "I have visited this museum three times. Yesterday my brother asked me to take him there. I have bought a ticket for him, because he loves old trains. We have taken photos that tell stories. Today we have walked a long way, but nobody feels tired. A good museum is a friend that grows with you.",
+      "gist": "这家博物馆我去过三次，今天带弟弟再去。",
+      "ladder": "第 3 级 · 现在完成时 + 定语从句",
+      "forms": {
+        "yesterday": [
+          "Yesterday",
+          "时间状语",
+          "昨天弟弟提出请求，引出今天的安排"
+        ],
+        "visit": [
+          "have visited",
+          "现在完成时",
+          "去过三次，强调到现在的经历"
+        ],
+        "museum": [
+          "museum",
+          "宾语 / 主语",
+          "先是参观的对象，后作主语被评价"
+        ],
+        "buy": [
+          "have bought",
+          "现在完成时",
+          "票已经买好了，结果就在现在"
+        ],
+        "ticket": [
+          "ticket",
+          "宾语",
+          "为弟弟买的票"
+        ],
+        "photo": [
+          "photos that tell stories",
+          "宾语 + 定语从句",
+          "that 从句修饰 photos：会讲故事的照片"
+        ],
+        "walk": [
+          "have walked",
+          "现在完成时",
+          "已经走了很远，累积到此刻"
+        ],
+        "tired": [
+          "tired",
+          "表语（否定）",
+          "没人觉得累"
+        ]
+      }
+    }
+  ],
+  "A2-2": [
+    {
+      "title": "Sunday Soup",
+      "text": "My mother cooks in the kitchen. She cooks vegetable soup with potatoes. The soup tastes delicious. I help her and I am careful with the hot soup. We cook together every Sunday, and the kitchen smells good.",
+      "gist": "妈妈在厨房煮蔬菜土豆汤，汤很美味。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "cook": [
+          "cooks",
+          "现在时三单",
+          "mother 是三单，cook 加 s"
+        ],
+        "kitchen": [
+          "kitchen",
+          "地点状语",
+          "in the kitchen"
+        ],
+        "vegetable": [
+          "vegetable",
+          "定语",
+          "vegetable soup，站在 soup 前修饰"
+        ],
+        "potato": [
+          "potatoes",
+          "宾语复数",
+          "不止一个土豆，-o 结尾加 es"
+        ],
+        "soup": [
+          "soup",
+          "宾语 / 主语",
+          "先被煮，后作主语被评价味道"
+        ],
+        "taste": [
+          "tastes",
+          "系动词（现在时）",
+          "taste 在这里是系动词：尝起来"
+        ],
+        "careful": [
+          "careful",
+          "表语",
+          "be careful，对热汤小心"
+        ],
+        "delicious": [
+          "delicious",
+          "表语",
+          "tastes delicious，味道好"
+        ]
+      }
+    },
+    {
+      "title": "I Cooked Last Sunday",
+      "text": "Last Sunday, I cooked lunch in the kitchen. I made potato soup with vegetables. When the soup was ready, my family tasted it. 'Be careful, it is hot!' my mother said. The soup tasted delicious, and everyone smiled.",
+      "gist": "上周日我下厨做土豆汤，家人尝了都说好。",
+      "ladder": "第 2 级 · 一般过去时 + when 从句",
+      "forms": {
+        "cook": [
+          "cooked",
+          "一般过去时",
+          "上周日我下厨做饭"
+        ],
+        "kitchen": [
+          "kitchen",
+          "地点状语",
+          "在厨房里做"
+        ],
+        "vegetable": [
+          "vegetables",
+          "宾语复数",
+          "用了多种蔬菜，用复数"
+        ],
+        "potato": [
+          "potato",
+          "定语",
+          "potato soup，土豆汤"
+        ],
+        "soup": [
+          "soup",
+          "主语 / 宾语",
+          "先作主语（汤好了），后被家人品尝"
+        ],
+        "taste": [
+          "tasted",
+          "一般过去时",
+          "家人尝了这汤"
+        ],
+        "careful": [
+          "Be careful",
+          "祈使句",
+          "妈妈的提醒：小心烫"
+        ],
+        "delicious": [
+          "tasted delicious",
+          "过去时系动词",
+          "尝起来很美味"
+        ]
+      }
+    },
+    {
+      "title": "The Soup I Have Cooked Many Times",
+      "text": "I have cooked this soup many times. It is a recipe that my grandmother taught me. I have bought fresh vegetables and potatoes from the market near our kitchen. My friends have tasted it, and they all say it tastes delicious. A cook who is careful never burns the soup.",
+      "gist": "这汤我做过很多次，是奶奶教的方子。",
+      "ladder": "第 3 级 · 现在完成时 + 定语从句",
+      "forms": {
+        "cook": [
+          "have cooked",
+          "现在完成时",
+          "做过很多次，经验累积到现在"
+        ],
+        "kitchen": [
+          "kitchen",
+          "宾语（方位参照）",
+          "厨房附近的市场"
+        ],
+        "vegetable": [
+          "vegetables",
+          "宾语复数",
+          "买了新鲜蔬菜"
+        ],
+        "potato": [
+          "potatoes",
+          "宾语复数",
+          "和蔬菜并列被买"
+        ],
+        "soup": [
+          "soup",
+          "宾语 / 主语",
+          "先被我做，后作主语：从不糊锅"
+        ],
+        "taste": [
+          "have tasted / tastes",
+          "完成时 + 现在时",
+          "朋友尝过（经历）；汤尝起来好（事实）"
+        ],
+        "careful": [
+          "careful",
+          "表语（定语从句中）",
+          "who is careful，细心的厨师"
+        ],
+        "delicious": [
+          "delicious",
+          "表语",
+          "tastes delicious"
+        ]
+      }
+    }
+  ],
+  "A2-3": [
+    {
+      "title": "Tom Is Ill",
+      "text": "Tom is ill today. He has a headache and a fever. His mother says, 'Do not worry. Rest at home and drink water.' The doctor is not here today. Tom does not take medicine. He rests in bed, and he feels better in the evening.",
+      "gist": "Tom 今天病了，头疼发烧，在家休息。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "ill": [
+          "ill",
+          "表语",
+          "is ill，生病了"
+        ],
+        "doctor": [
+          "doctor",
+          "主语",
+          "医生今天不在"
+        ],
+        "medicine": [
+          "medicine",
+          "宾语（不可数）",
+          "不吃药，medicine 不可数"
+        ],
+        "rest": [
+          "Rest / rests",
+          "祈使句 + 现在时",
+          "妈妈用祈使句嘱咐；后文 rests 讲事实"
+        ],
+        "headache": [
+          "headache",
+          "宾语",
+          "have a headache，头疼"
+        ],
+        "fever": [
+          "fever",
+          "宾语",
+          "have a fever，发烧"
+        ],
+        "better": [
+          "better",
+          "表语",
+          "feels better，感觉好些"
+        ],
+        "worry": [
+          "worry",
+          "谓语（否定祈使）",
+          "do not worry，别担心"
+        ]
+      }
+    },
+    {
+      "title": "Ill Last Week",
+      "text": "Last week, I was ill. I had a bad headache and a high fever. My father took me to the doctor. The doctor gave me some medicine and said, 'Rest for two days.' I rested at home. My mother worried about me, but I got better soon.",
+      "gist": "上周我病了，看了医生，吃药休息，很快好了。",
+      "ladder": "第 2 级 · 一般过去时 + 并列句",
+      "forms": {
+        "ill": [
+          "was ill",
+          "过去时表语",
+          "上周生病了"
+        ],
+        "doctor": [
+          "doctor",
+          "宾语 / 主语",
+          "先去看医生，后医生作主语给药"
+        ],
+        "medicine": [
+          "medicine",
+          "宾语",
+          "医生给的药"
+        ],
+        "rest": [
+          "Rest / rested",
+          "祈使句 + 过去时",
+          "医嘱用祈使句；我照做了，用 rested"
+        ],
+        "headache": [
+          "headache",
+          "宾语",
+          "a bad headache，头疼得厉害"
+        ],
+        "fever": [
+          "fever",
+          "宾语",
+          "a high fever，高烧"
+        ],
+        "better": [
+          "got better",
+          "过去时表语",
+          "get better 是好转，很快就好了"
+        ],
+        "worry": [
+          "worried",
+          "一般过去时",
+          "妈妈担心我，worry 变 worried"
+        ]
+      }
+    },
+    {
+      "title": "Ill Twice This Year",
+      "text": "I have been ill twice this year. The doctor who works near my school knows me well. He has given me medicine that works fast. I have rested for three days, and my headache has gone. My fever has gone too. I feel better now, and my mother has stopped worrying.",
+      "gist": "今年我病过两次，这次休息三天已经好了。",
+      "ladder": "第 3 级 · 现在完成时 + 定语从句",
+      "forms": {
+        "ill": [
+          "have been ill",
+          "现在完成时",
+          "今年病过两次，讲经历"
+        ],
+        "doctor": [
+          "doctor who works near my school",
+          "主语 + 定语从句",
+          "who 从句介绍这位医生"
+        ],
+        "medicine": [
+          "medicine that works fast",
+          "宾语 + 定语从句",
+          "that 从句修饰药：见效快的药"
+        ],
+        "rest": [
+          "have rested",
+          "现在完成时",
+          "已经休息了三天，持续到现在"
+        ],
+        "headache": [
+          "has gone",
+          "现在完成时",
+          "头疼已经好了，结果在现在"
+        ],
+        "fever": [
+          "has gone",
+          "现在完成时",
+          "烧也退了"
+        ],
+        "better": [
+          "better",
+          "表语",
+          "feel better，现在感觉好多了"
+        ],
+        "worry": [
+          "has stopped worrying",
+          "现在完成时 + 动名词",
+          "妈妈不担心了，stop 后接 doing"
+        ]
+      }
+    }
+  ],
+  "A2-4": [
+    {
+      "title": "I Love Train Trips",
+      "text": "I love train trips. The train leaves the station at nine. I sit by the window. The view is beautiful. We arrive at the sea in the afternoon. I feel excited on every trip.",
+      "gist": "我爱坐火车旅行，靠窗看风景，下午到达海边。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "trip": [
+          "trips / trip",
+          "宾语复数 / 状语",
+          "先泛指火车旅行，后说每一次旅行"
+        ],
+        "train": [
+          "train",
+          "主语 / 定语",
+          "火车作主语；train trips 是复合名词"
+        ],
+        "station": [
+          "station",
+          "宾语",
+          "leaves the station，离站"
+        ],
+        "arrive": [
+          "arrive",
+          "现在时谓语",
+          "下午到达"
+        ],
+        "leave": [
+          "leaves",
+          "现在时三单",
+          "火车是三单，leave 加 s"
+        ],
+        "window": [
+          "window",
+          "宾语（方位）",
+          "by the window，靠窗"
+        ],
+        "view": [
+          "view",
+          "主语",
+          "景色作主语"
+        ],
+        "excited": [
+          "excited",
+          "表语",
+          "feel excited，感到兴奋"
+        ]
+      }
+    },
+    {
+      "title": "A Trip to the Mountains",
+      "text": "Last month, we took a trip to the mountains. Our train left the station early. I sat by the window and watched the view. When we arrived, the sun was shining. We left our bags at a small hotel. Everyone felt excited.",
+      "gist": "上个月去山里旅行，一早出发，到了时阳光正好。",
+      "ladder": "第 2 级 · 一般过去时 + when 从句",
+      "forms": {
+        "trip": [
+          "trip",
+          "宾语",
+          "take a trip，去旅行"
+        ],
+        "train": [
+          "train",
+          "主语",
+          "我们的火车"
+        ],
+        "station": [
+          "station",
+          "宾语",
+          "一早离站"
+        ],
+        "arrive": [
+          "arrived",
+          "一般过去时 + when 从句",
+          "到达的时候，阳光正照着"
+        ],
+        "leave": [
+          "left",
+          "一般过去时",
+          "火车离开；又把包放在酒店——同一个 left 两个场景"
+        ],
+        "window": [
+          "window",
+          "宾语（方位）",
+          "坐在窗边"
+        ],
+        "view": [
+          "view",
+          "宾语",
+          "看窗外的风景"
+        ],
+        "excited": [
+          "felt excited",
+          "过去时表语",
+          "大家都很兴奋"
+        ]
+      }
+    },
+    {
+      "title": "Trips I Have Taken",
+      "text": "I have taken many train trips. The station that stands near my home is small but busy. I have left early and arrived late, but I have never missed the view from the window. Every trip that begins with a train ride makes me excited.",
+      "gist": "我坐过很多次火车，从没错过窗外的风景。",
+      "ladder": "第 3 级 · 现在完成时 + 定语从句",
+      "forms": {
+        "trip": [
+          "have taken many trips",
+          "现在完成时",
+          "坐过很多次，讲经验"
+        ],
+        "train": [
+          "train",
+          "定语",
+          "train trips / train ride，火车作定语修饰"
+        ],
+        "station": [
+          "station that stands near my home",
+          "主语 + 定语从句",
+          "that 从句介绍这座车站"
+        ],
+        "arrive": [
+          "have arrived",
+          "现在完成时",
+          "晚到过——也是一种经历"
+        ],
+        "leave": [
+          "have left",
+          "现在完成时",
+          "早出发过，和 arrived 并列"
+        ],
+        "window": [
+          "window",
+          "宾语",
+          "from the window，风景的来源"
+        ],
+        "view": [
+          "view",
+          "宾语",
+          "从不错过的风景"
+        ],
+        "excited": [
+          "excited",
+          "表语",
+          "makes me excited，使我兴奋"
+        ]
+      }
+    }
+  ],
+  "A2-5": [
+    {
+      "title": "Good Friends",
+      "text": "Good friends help each other. When I have a problem, my friend listens. We share ideas and work together. She is kind and true. We laugh a lot. Friends do not need a reason to help.",
+      "gist": "好朋友互相帮忙、一起分享、一起笑。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "help": [
+          "help",
+          "现在时谓语",
+          "朋友互相帮助，是一般真理"
+        ],
+        "share": [
+          "share",
+          "现在时谓语",
+          "分享想法"
+        ],
+        "problem": [
+          "problem",
+          "宾语",
+          "have a problem，遇到问题"
+        ],
+        "together": [
+          "together",
+          "状语",
+          "一起做事"
+        ],
+        "laugh": [
+          "laugh",
+          "现在时谓语",
+          "经常一起笑"
+        ],
+        "kind": [
+          "kind",
+          "表语",
+          "be kind，善良"
+        ],
+        "true": [
+          "true",
+          "表语",
+          "be true，真诚，和 kind 并列"
+        ],
+        "need": [
+          "need",
+          "现在时谓语（否定）",
+          "不需要理由来帮忙"
+        ]
+      }
+    },
+    {
+      "title": "She Helped Me Yesterday",
+      "text": "Yesterday, I had a big problem with my homework. My friend came to help me. We worked together all afternoon. She shared her notes with me. When I made a funny mistake, we laughed. She was kind and true. I really needed her help.",
+      "gist": "昨天朋友来帮我做作业，她真诚又善良。",
+      "ladder": "第 2 级 · 一般过去时 + when 从句",
+      "forms": {
+        "help": [
+          "to help / her help",
+          "不定式 / 名词宾语",
+          "来帮忙用 to help；她的帮助，help 变名词"
+        ],
+        "share": [
+          "shared",
+          "一般过去时",
+          "她分享了笔记"
+        ],
+        "problem": [
+          "problem",
+          "宾语",
+          "作业上的大问题"
+        ],
+        "together": [
+          "together",
+          "状语",
+          "一起做了一下午"
+        ],
+        "laugh": [
+          "laughed",
+          "一般过去时",
+          "我们笑了"
+        ],
+        "kind": [
+          "was kind",
+          "过去时表语",
+          "她当时很善良"
+        ],
+        "true": [
+          "was true",
+          "过去时表语",
+          "和 kind 并列"
+        ],
+        "need": [
+          "needed",
+          "一般过去时",
+          "我当时真的需要她"
+        ]
+      }
+    },
+    {
+      "title": "True Friends",
+      "text": "I have learned that true friends are easy to know. A friend who helps you with a problem asks for nothing. We have shared many hard days and laughed together many times. Kindness that is real does not need words. I have needed help, and help has always come.",
+      "gist": "真正的朋友，是帮你却不求回报的人。",
+      "ladder": "第 3 级 · 现在完成时 + 定语从句",
+      "forms": {
+        "help": [
+          "helps / have needed help / help",
+          "定语从句谓语 + 完成时 + 名词主语",
+          "从句里 helps 讲习惯；完成时讲经历；结尾 help 作主语"
+        ],
+        "share": [
+          "have shared",
+          "现在完成时",
+          "分享过很多艰难的日子"
+        ],
+        "problem": [
+          "problem",
+          "宾语（介词短语中）",
+          "with a problem，在难题上帮你"
+        ],
+        "together": [
+          "together",
+          "状语",
+          "一起笑过很多次"
+        ],
+        "laugh": [
+          "laughed（have laughed）",
+          "现在完成时",
+          "笑过很多次，经历累积"
+        ],
+        "kind": [
+          "Kindness",
+          "名词主语",
+          "kind 变成名词 kindness 作主语：真正的善意"
+        ],
+        "true": [
+          "true",
+          "定语",
+          "true friends，真朋友"
+        ],
+        "need": [
+          "have needed",
+          "现在完成时",
+          "我需要过帮助"
+        ]
+      }
+    }
+  ],
+  "A2-6": [
+    {
+      "title": "Four Seasons",
+      "text": "Every season is different. In spring, leaves grow on the trees. Summer is hot and bright. In autumn, leaves turn yellow. Winter is cold, and snow covers the ground. I love every season, but spring is my favourite.",
+      "gist": "四季各不同：春长叶，秋叶黄，冬有雪。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "season": [
+          "season",
+          "主语 / 宾语",
+          "每季不同；我爱每一季"
+        ],
+        "spring": [
+          "spring",
+          "时间状语",
+          "in spring，春天"
+        ],
+        "summer": [
+          "Summer",
+          "主语",
+          "夏天作主语"
+        ],
+        "autumn": [
+          "autumn",
+          "时间状语",
+          "in autumn，秋天"
+        ],
+        "winter": [
+          "Winter",
+          "主语",
+          "冬天作主语"
+        ],
+        "leaf": [
+          "leaves",
+          "主语复数",
+          "leaf 的复数是 leaves：f 变 v 再加 es"
+        ],
+        "snow": [
+          "snow",
+          "主语（不可数）",
+          "雪覆盖地面"
+        ],
+        "grow": [
+          "grow",
+          "现在时谓语",
+          "春天叶子生长，是规律"
+        ]
+      }
+    },
+    {
+      "title": "The Seasons Last Year",
+      "text": "Last year, the seasons felt long. Spring came late. The leaves grew slowly. Summer was very hot. In autumn, the leaves fell early. Winter brought much snow. Everything grew again when spring returned.",
+      "gist": "去年的四季感觉很长，春天来得晚。",
+      "ladder": "第 2 级 · 一般过去时 + when 从句",
+      "forms": {
+        "season": [
+          "seasons",
+          "主语复数",
+          "去年的四季感觉很长"
+        ],
+        "spring": [
+          "Spring",
+          "主语",
+          "春天来得晚"
+        ],
+        "summer": [
+          "Summer",
+          "主语",
+          "夏天很热"
+        ],
+        "autumn": [
+          "autumn",
+          "时间状语",
+          "秋天叶子早落"
+        ],
+        "winter": [
+          "Winter",
+          "主语",
+          "冬天带来很多雪"
+        ],
+        "leaf": [
+          "leaves",
+          "主语复数",
+          "叶子慢慢长、又早早落下"
+        ],
+        "snow": [
+          "snow",
+          "宾语",
+          "brought much snow"
+        ],
+        "grow": [
+          "grew",
+          "一般过去时",
+          "grow 的过去式是 grew，不规则"
+        ]
+      }
+    },
+    {
+      "title": "Watching the Seasons",
+      "text": "I have watched the seasons change for ten years. Spring is the season that makes everything grow. I have seen leaves that turn gold in autumn and snow that covers the fields in winter. Summer has grown hotter than before. Every season that passes teaches me something.",
+      "gist": "我看四季变化十年了，每个季节都教我一些东西。",
+      "ladder": "第 3 级 · 现在完成时 + 定语从句",
+      "forms": {
+        "season": [
+          "seasons / season that passes",
+          "完成时宾语 + 定语从句",
+          "看了十年四季；流逝的每个季节"
+        ],
+        "spring": [
+          "Spring",
+          "主语",
+          "春天是让万物生长的季节"
+        ],
+        "summer": [
+          "Summer has grown",
+          "现在完成时主语",
+          "夏天已经变得更热，变化延续到现在"
+        ],
+        "autumn": [
+          "autumn",
+          "时间状语（定语从句中）",
+          "在从句里作背景：秋天变金的叶子"
+        ],
+        "winter": [
+          "winter",
+          "时间状语（定语从句中）",
+          "冬天覆盖田野的雪"
+        ],
+        "leaf": [
+          "leaves that turn gold",
+          "宾语 + 定语从句",
+          "that 从句修饰 leaves"
+        ],
+        "snow": [
+          "snow that covers the fields",
+          "宾语 + 定语从句",
+          "that 从句修饰 snow"
+        ],
+        "grow": [
+          "grow / has grown",
+          "现在时 + 现在完成时",
+          "春天让万物生长是规律；夏天已变热是变化"
+        ]
+      }
+    }
+  ],
+  "A2-7": [
+    {
+      "title": "My Plan",
+      "text": "I have a plan for the future. I want to become a teacher. I learn English every day. I practice speaking with my friend. My dream is big, and I work hard. A plan makes the future clear.",
+      "gist": "我对将来有计划：想当老师，每天学英语。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "plan": [
+          "plan",
+          "宾语 / 主语",
+          "我有一个计划；计划让未来清晰"
+        ],
+        "future": [
+          "future",
+          "宾语（介词短语中）",
+          "for the future，为了将来"
+        ],
+        "want": [
+          "want",
+          "现在时谓语",
+          "want to do，想做某事"
+        ],
+        "become": [
+          "become",
+          "不定式",
+          "to become，想成为"
+        ],
+        "learn": [
+          "learn",
+          "现在时谓语",
+          "每天学，是习惯"
+        ],
+        "practice": [
+          "practice",
+          "现在时谓语",
+          "练习口语"
+        ],
+        "dream": [
+          "dream",
+          "主语",
+          "梦想作主语"
+        ],
+        "hard": [
+          "hard",
+          "状语",
+          "work hard，努力工作"
+        ]
+      }
+    },
+    {
+      "title": "My Old Plan",
+      "text": "Last year, my plan was different. I wanted to become a singer. I learned many songs and practiced every day. I worked hard, but my voice was weak. So my dream changed, and I made a new plan for the future.",
+      "gist": "去年我想当歌手，努力过，后来梦想变了。",
+      "ladder": "第 2 级 · 一般过去时 + 并列句",
+      "forms": {
+        "plan": [
+          "plan was / made a new plan",
+          "过去时主语 / 宾语",
+          "去年的计划不同；后来又做了新计划"
+        ],
+        "future": [
+          "future",
+          "宾语（介词短语中）",
+          "为将来做的新计划"
+        ],
+        "want": [
+          "wanted",
+          "一般过去时",
+          "当时想当歌手"
+        ],
+        "become": [
+          "become",
+          "不定式",
+          "wanted to become，become 保持原形"
+        ],
+        "learn": [
+          "learned",
+          "一般过去时",
+          "学了很多歌"
+        ],
+        "practice": [
+          "practiced",
+          "一般过去时",
+          "每天练习，是过去的习惯"
+        ],
+        "dream": [
+          "dream changed",
+          "过去时主语",
+          "梦想变了"
+        ],
+        "hard": [
+          "worked hard",
+          "过去时 + 状语",
+          "努力过，work 变 worked"
+        ]
+      }
+    },
+    {
+      "title": "Plans That Can Change",
+      "text": "I have made many plans, but I have learned one thing: a plan that cannot change is not a good plan. I have practiced English for two years because I want to become a translator. My dream has grown clearer. The future is hard to see, but I have prepared for it.",
+      "gist": "做过很多计划后我懂了：好计划要能变。",
+      "ladder": "第 3 级 · 现在完成时 + 定语从句",
+      "forms": {
+        "plan": [
+          "have made plans / a plan that cannot change",
+          "现在完成时 + 定语从句",
+          "做过很多计划；that 从句定义什么是好计划"
+        ],
+        "future": [
+          "future",
+          "主语",
+          "未来难以看清"
+        ],
+        "want": [
+          "want",
+          "现在时谓语",
+          "现在的目标：成为翻译"
+        ],
+        "become": [
+          "become",
+          "不定式",
+          "want to become"
+        ],
+        "learn": [
+          "have learned",
+          "现在完成时",
+          "学到了一个道理"
+        ],
+        "practice": [
+          "have practiced",
+          "现在完成时",
+          "练了两年，持续到现在"
+        ],
+        "dream": [
+          "has grown",
+          "现在完成时",
+          "梦想已经越来越清晰"
+        ],
+        "hard": [
+          "hard",
+          "定语（形容词）",
+          "hard to see，这里的 hard 是形容词：难的"
+        ]
+      }
+    }
+  ],
+  "B1-1": [
+    {
+      "title": "The Night I Got Lost",
+      "text": "Last summer, I had a new experience. I travelled to a small town alone. Suddenly, the rain came. I decided to run to a shop. The shopkeeper smiled at me. I felt brave. Finally, the rain stopped. I keep this memory in my heart, and later I realised something: a small trip can teach a lot. I feel proud of that day.",
+      "gist": "去年夏天独自旅行遇雨，躲进小店，最后为自己自豪。",
+      "ladder": "第 1 级 · 一般过去时 + 简单句",
+      "forms": {
+        "experience": [
+          "experience",
+          "宾语",
+          "一次新的经历，experience 作可数名词"
+        ],
+        "suddenly": [
+          "Suddenly",
+          "句首状语",
+          "故事转折的信号灯"
+        ],
+        "decide": [
+          "decided",
+          "一般过去时",
+          "当时做了决定"
+        ],
+        "brave": [
+          "brave",
+          "表语",
+          "feel brave，感到勇敢"
+        ],
+        "realise": [
+          "realised",
+          "一般过去时",
+          "后来才意识到"
+        ],
+        "proud": [
+          "proud",
+          "表语",
+          "feel proud of，为那天自豪"
+        ],
+        "memory": [
+          "memory",
+          "宾语",
+          "把这段记忆留在心里"
+        ],
+        "finally": [
+          "Finally",
+          "句首状语",
+          "故事收尾的信号词"
+        ]
+      }
+    },
+    {
+      "title": "My First Speech",
+      "text": "I was walking in a new city when suddenly I realised I was lost. The sky was getting dark, and my phone was dying. I was shaking, but I decided to be brave and ask for help. A woman was closing her shop when I called her. She showed me the way while she was locking the door. Finally, I found my hotel, and that experience became a proud memory.",
+      "gist": "在陌生城市迷路时，天在变黑、手机要没电，我鼓起勇气问路。",
+      "ladder": "第 2 级 · 过去进行时 + 并列/复合句",
+      "forms": {
+        "experience": [
+          "experience",
+          "主语",
+          "经历作主语：成为一段自豪的回忆"
+        ],
+        "suddenly": [
+          "suddenly",
+          "状语（when 从句中）",
+          "出现在 when 引出的突发点上"
+        ],
+        "decide": [
+          "decided",
+          "过去时谓语（but 转折后）",
+          "害怕但还是决定求助"
+        ],
+        "brave": [
+          "brave",
+          "表语（不定式中）",
+          "decided to be brave，决定勇敢起来"
+        ],
+        "realise": [
+          "realised",
+          "过去时（when 从句）",
+          "意识到的那一刻，背景动作正在进行"
+        ],
+        "proud": [
+          "proud",
+          "定语",
+          "a proud memory，自豪的回忆"
+        ],
+        "memory": [
+          "memory",
+          "宾语",
+          "became a memory，成为回忆"
+        ],
+        "finally": [
+          "Finally",
+          "句首状语",
+          "终于，收束整个故事"
+        ]
+      }
+    },
+    {
+      "title": "A Lesson I Have Kept",
+      "text": "That night has become my proudest memory. I had never travelled alone before, and everything had been planned by my sister. Walking in the rain, I suddenly realised that no one was coming to save me. I decided to be brave. The experience taught me a lesson that I have kept ever since: help is often given by strangers. Finally, I understood why my sister had let me go alone.",
+      "gist": "那晚成了我最自豪的回忆：没人来救我，只能靠自己。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语 + 从句",
+      "forms": {
+        "experience": [
+          "experience",
+          "主语",
+          "经历作主语：它教会我一课"
+        ],
+        "suddenly": [
+          "suddenly",
+          "状语",
+          "插在领悟发生的那一瞬间"
+        ],
+        "decide": [
+          "decided",
+          "一般过去时",
+          "主线动作仍用过去时推进"
+        ],
+        "brave": [
+          "brave",
+          "表语",
+          "to be brave"
+        ],
+        "realise": [
+          "realised",
+          "过去时 + that 从句",
+          "意识到的内容用 that 从句展开"
+        ],
+        "proud": [
+          "proudest",
+          "最高级表语",
+          "proud 的最高级：最自豪的"
+        ],
+        "memory": [
+          "memory",
+          "宾语",
+          "my proudest memory"
+        ],
+        "finally": [
+          "Finally",
+          "句首状语",
+          "最后领悟，收尾"
+        ]
+      }
+    }
+  ],
+  "B1-2": [
+    {
+      "title": "Small Habits",
+      "text": "I protect the environment in small ways. I recycle plastic bottles at school. I save energy at home. I carry my own bag instead of a plastic one. I do not waste water. These are small habits, but they matter.",
+      "gist": "保护环境从小习惯开始：回收、省电、自带袋子。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "environment": [
+          "environment",
+          "宾语",
+          "保护的对象"
+        ],
+        "protect": [
+          "protect",
+          "现在时谓语",
+          "讲日常做法"
+        ],
+        "waste": [
+          "waste",
+          "谓语（否定）",
+          "do not waste，不浪费"
+        ],
+        "recycle": [
+          "recycle",
+          "现在时谓语",
+          "回收瓶子"
+        ],
+        "energy": [
+          "energy",
+          "宾语",
+          "save energy，省电"
+        ],
+        "plastic": [
+          "plastic",
+          "定语",
+          "plastic bottles / a plastic one"
+        ],
+        "instead": [
+          "instead of",
+          "介词短语",
+          "代替：自带包代替塑料袋"
+        ],
+        "habit": [
+          "habits",
+          "主语复数",
+          "小习惯作主语收尾"
+        ]
+      }
+    },
+    {
+      "title": "Cleaning the Park",
+      "text": "Last week, our class cleaned the park to protect the environment. We picked up plastic bottles while other students were sweeping the paths. We recycled what we could, and we saved energy by walking to the park instead of taking a bus. Nobody wasted time. A new habit was growing in our class.",
+      "gist": "上周全班去公园捡塑料瓶，新习惯正在形成。",
+      "ladder": "第 2 级 · 过去进行时 + 并列/复合句",
+      "forms": {
+        "environment": [
+          "environment",
+          "宾语（不定式目的）",
+          "to protect the environment，做这些的目的"
+        ],
+        "protect": [
+          "protect",
+          "不定式",
+          "to protect，不定式表目的"
+        ],
+        "waste": [
+          "wasted",
+          "过去时（否定）",
+          "nobody wasted time，没人浪费时间"
+        ],
+        "recycle": [
+          "recycled",
+          "一般过去时",
+          "回收了能回收的东西"
+        ],
+        "energy": [
+          "energy",
+          "宾语",
+          "步行去公园，省下能源"
+        ],
+        "plastic": [
+          "plastic",
+          "定语",
+          "plastic bottles"
+        ],
+        "instead": [
+          "instead of taking",
+          "介词短语 + 动名词",
+          "instead of 后接 doing：不坐车而步行"
+        ],
+        "habit": [
+          "habit was growing",
+          "主语 + 过去进行时",
+          "新习惯当时正在形成"
+        ]
+      }
+    },
+    {
+      "title": "The River Near My Home",
+      "text": "The river near my home has been protected for five years. Years ago, waste was thrown into it, and plastic bags were seen everywhere. Since then, people have recycled more and wasted less. Energy is saved by new lights along the bank. Instead of driving, families walk there. Protecting the environment has become a habit, not a slogan.",
+      "gist": "家乡的河被保护五年了，护河成了习惯不是口号。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语",
+      "forms": {
+        "environment": [
+          "environment",
+          "宾语（动名词短语中）",
+          "Protecting the environment，动名词短语作主语的一部分"
+        ],
+        "protect": [
+          "has been protected",
+          "现在完成时被动",
+          "河已被保护五年：被动加完成时"
+        ],
+        "waste": [
+          "waste was thrown",
+          "过去时被动",
+          "垃圾曾被扔进河里，被动强调承受者"
+        ],
+        "recycle": [
+          "have recycled",
+          "现在完成时",
+          "人们已经回收得更多，变化持续到现在"
+        ],
+        "energy": [
+          "Energy is saved",
+          "一般现在时被动",
+          "能源被新灯具节省：被动陈述事实"
+        ],
+        "plastic": [
+          "plastic bags were seen",
+          "过去时被动",
+          "塑料袋曾到处被看见"
+        ],
+        "instead": [
+          "Instead of driving",
+          "介词短语 + 动名词",
+          "不开车而步行，of 后接 doing"
+        ],
+        "habit": [
+          "habit",
+          "表语",
+          "has become a habit，成为习惯"
+        ]
+      }
+    }
+  ],
+  "B1-3": [
+    {
+      "title": "Technology and Me",
+      "text": "Technology makes life convenient. We communicate with friends on the phone. We get information fast. However, we depend on our screens too much. I watch my screen time and keep a balance. Technology is a tool, not a master.",
+      "gist": "科技让生活方便，但我们太依赖屏幕了。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "technology": [
+          "technology",
+          "主语",
+          "科技作主语开篇"
+        ],
+        "convenient": [
+          "convenient",
+          "宾补",
+          "makes life convenient，使生活方便"
+        ],
+        "communicate": [
+          "communicate",
+          "现在时谓语",
+          "和朋友交流"
+        ],
+        "information": [
+          "information",
+          "宾语（不可数）",
+          "信息不可数，不加 s"
+        ],
+        "however": [
+          "However",
+          "句首转折副词",
+          "然而——转折信号，后加逗号"
+        ],
+        "depend": [
+          "depend",
+          "现在时谓语",
+          "depend on，依赖"
+        ],
+        "screen": [
+          "screens / screen time",
+          "宾语复数 / 定语",
+          "屏幕；屏幕使用时间"
+        ],
+        "balance": [
+          "balance",
+          "宾语",
+          "keep a balance，保持平衡"
+        ]
+      }
+    },
+    {
+      "title": "My First Computer",
+      "text": "When I was ten, my family got our first computer. Technology was changing fast, and I was spending hours on the screen. I communicated with friends online while my homework was waiting. My mother gave me information about eye health. Life became convenient, but not healthier. However, I did not listen. I depended on games too much, and my life lost its balance.",
+      "gist": "十岁有了第一台电脑，我沉迷游戏，失去了平衡。",
+      "ladder": "第 2 级 · 过去进行时 + 并列/复合句",
+      "forms": {
+        "technology": [
+          "technology",
+          "主语（过去进行时背景）",
+          "科技当时正在快速变化"
+        ],
+        "convenient": [
+          "became convenient",
+          "过去时表语",
+          "生活变方便了"
+        ],
+        "communicate": [
+          "communicated",
+          "一般过去时",
+          "在线和朋友交流"
+        ],
+        "information": [
+          "information",
+          "宾语",
+          "妈妈给我的护眼信息"
+        ],
+        "however": [
+          "However",
+          "转折副词",
+          "然而我没有听"
+        ],
+        "depend": [
+          "depended",
+          "一般过去时",
+          "太依赖游戏"
+        ],
+        "screen": [
+          "screen",
+          "宾语（介词短语中）",
+          "on the screen，在屏幕上"
+        ],
+        "balance": [
+          "balance",
+          "宾语",
+          "lost its balance，失去平衡"
+        ]
+      }
+    },
+    {
+      "title": "A Life Out of Balance",
+      "text": "Technology has been developed to make life convenient, but balance has been lost by many of us. Information is shared in seconds, and we have communicated more than any generation before. However, our attention has been taken by screens. Depending on phones for everything, we have forgotten how to be alone. The problem is a life that has lost its balance.",
+      "gist": "科技被发展出来让生活方便，可很多人的平衡丢了。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语",
+      "forms": {
+        "technology": [
+          "Technology has been developed",
+          "现在完成时被动",
+          "科技被发展出来：被动加完成时"
+        ],
+        "convenient": [
+          "convenient",
+          "表语（不定式目的中）",
+          "to make life convenient"
+        ],
+        "communicate": [
+          "have communicated",
+          "现在完成时",
+          "我们交流得比任何一代人都多"
+        ],
+        "information": [
+          "Information is shared",
+          "一般现在时被动",
+          "信息被秒速分享：被动陈述现状"
+        ],
+        "however": [
+          "However",
+          "转折副词",
+          "然而注意力被夺走了"
+        ],
+        "depend": [
+          "Depending on phones",
+          "现在分词作状语",
+          "非谓语：由于事事依赖手机"
+        ],
+        "screen": [
+          "screens",
+          "宾语（介词短语中）",
+          "by screens，被屏幕夺走"
+        ],
+        "balance": [
+          "balance has been lost",
+          "主语 + 现在完成时被动",
+          "平衡已经被很多人丢失"
+        ]
+      }
+    }
+  ],
+  "B1-4": [
+    {
+      "title": "My Healthy Day",
+      "text": "I exercise every morning. A regular run keeps me strong. My diet is simple: vegetables, eggs, and rice. Work gives me pressure, but I relax in the evening. I sleep early and avoid my phone at night. Exercise is good for my mental health too.",
+      "gist": "我晨练、饮食简单、早睡，心理也健康。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "exercise": [
+          "exercise",
+          "谓语 / 主语",
+          "先作动词「锻炼」，后作名词主语收尾"
+        ],
+        "regular": [
+          "regular",
+          "定语",
+          "a regular run，规律的跑步"
+        ],
+        "diet": [
+          "diet",
+          "主语",
+          "我的饮食很简单"
+        ],
+        "pressure": [
+          "pressure",
+          "宾语",
+          "工作给我压力"
+        ],
+        "relax": [
+          "relax",
+          "现在时谓语",
+          "晚上放松"
+        ],
+        "sleep": [
+          "sleep",
+          "现在时谓语",
+          "早睡"
+        ],
+        "avoid": [
+          "avoid",
+          "现在时谓语",
+          "avoid + 名词，避开手机"
+        ],
+        "mental": [
+          "mental",
+          "定语",
+          "mental health，心理健康"
+        ]
+      }
+    },
+    {
+      "title": "The Year I Never Exercised",
+      "text": "Last year, I never exercised. My diet was fast food, and my sleep was short. I was working under great pressure while my body was getting weaker. My doctor told me to relax, avoid late nights, and keep a regular day. That advice changed my mental state.",
+      "gist": "去年我从不锻炼，医生让我放松、别熬夜、规律作息。",
+      "ladder": "第 2 级 · 过去进行时 + 并列/复合句",
+      "forms": {
+        "exercise": [
+          "exercised",
+          "过去时（否定）",
+          "去年从不锻炼"
+        ],
+        "regular": [
+          "regular",
+          "定语",
+          "a regular day，规律的一天"
+        ],
+        "diet": [
+          "diet",
+          "主语（过去时）",
+          "当时的饮食是快餐"
+        ],
+        "pressure": [
+          "pressure",
+          "宾语（介词短语中）",
+          "under pressure，在压力下"
+        ],
+        "relax": [
+          "relax",
+          "不定式",
+          "to relax，医生建议之一"
+        ],
+        "sleep": [
+          "sleep",
+          "主语（名词）",
+          "睡眠很短——这里 sleep 是名词"
+        ],
+        "avoid": [
+          "avoid",
+          "不定式",
+          "avoid late nights，避开熬夜"
+        ],
+        "mental": [
+          "mental",
+          "定语",
+          "mental state，精神状态"
+        ]
+      }
+    },
+    {
+      "title": "Exercise Has Changed My Life",
+      "text": "Exercise has changed my life. For years, pressure had been built up by long hours and bad sleep, and my mental health was hurt. Since I started a regular diet and morning exercise, I have slept better and felt calmer. Relaxing is not wasting time; it is how the body repairs itself. To stay healthy, I avoid screens after ten and let my mind rest.",
+      "gist": "锻炼改变了我的生活：压力曾长年累积，现在我睡得更好了。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语",
+      "forms": {
+        "exercise": [
+          "Exercise has changed",
+          "名词主语 + 现在完成时",
+          "锻炼已经改变了我的生活"
+        ],
+        "regular": [
+          "regular",
+          "定语",
+          "a regular diet，规律饮食"
+        ],
+        "diet": [
+          "diet",
+          "宾语",
+          "开始规律饮食"
+        ],
+        "pressure": [
+          "pressure had been built up",
+          "主语 + 过去完成时被动",
+          "压力曾被长年累积：过去完成时回望更早的过去"
+        ],
+        "relax": [
+          "Relaxing",
+          "动名词主语",
+          "放松不是浪费时间"
+        ],
+        "sleep": [
+          "sleep / have slept",
+          "名词 / 完成时谓语",
+          "睡眠不好是名词；睡得更好是完成时"
+        ],
+        "avoid": [
+          "avoid",
+          "现在时谓语",
+          "十点后避开屏幕"
+        ],
+        "mental": [
+          "mental",
+          "定语",
+          "mental health 曾被损害"
+        ]
+      }
+    }
+  ],
+  "B1-5": [
+    {
+      "title": "City and Village",
+      "text": "My uncle lives in the countryside. The air is fresh, and life is peaceful. My neighbour grows vegetables. In the city, streets are crowded and traffic is busy. The city offers more opportunity. I cannot compare them; they are different lives.",
+      "gist": "叔叔住乡下，空气新鲜生活宁静；城市机会多但拥挤。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "countryside": [
+          "countryside",
+          "宾语（介词短语中）",
+          "in the countryside，在乡下"
+        ],
+        "crowded": [
+          "crowded",
+          "表语",
+          "街道拥挤"
+        ],
+        "traffic": [
+          "traffic",
+          "主语（不可数）",
+          "交通繁忙，traffic 不可数"
+        ],
+        "fresh": [
+          "fresh",
+          "表语",
+          "空气新鲜"
+        ],
+        "opportunity": [
+          "opportunity",
+          "宾语",
+          "城市提供更多机会"
+        ],
+        "neighbour": [
+          "neighbour",
+          "主语",
+          "邻居种菜"
+        ],
+        "peaceful": [
+          "peaceful",
+          "表语",
+          "生活宁静"
+        ],
+        "compare": [
+          "compare",
+          "谓语（否定）",
+          "我无法比较它们"
+        ]
+      }
+    },
+    {
+      "title": "A Spring Visit",
+      "text": "Last spring, I visited the countryside. The air was fresh, and the village was peaceful. My uncle's neighbour was picking apples when I arrived. Compared with the city, there was no traffic and no crowded street. I found an opportunity to rest my mind.",
+      "gist": "去年春天去乡下，邻居正在摘苹果，没有拥堵。",
+      "ladder": "第 2 级 · 过去进行时 + 非谓语",
+      "forms": {
+        "countryside": [
+          "countryside",
+          "宾语",
+          "去乡下看望"
+        ],
+        "crowded": [
+          "crowded",
+          "定语",
+          "no crowded street，没有拥挤的街道"
+        ],
+        "traffic": [
+          "traffic",
+          "主语（否定）",
+          "没有交通拥堵"
+        ],
+        "fresh": [
+          "fresh",
+          "表语（过去时）",
+          "空气当时很新鲜"
+        ],
+        "opportunity": [
+          "opportunity",
+          "宾语",
+          "找到让心休息的机会"
+        ],
+        "neighbour": [
+          "neighbour was picking",
+          "主语 + 过去进行时",
+          "我到达时，邻居正在摘苹果"
+        ],
+        "peaceful": [
+          "peaceful",
+          "表语（过去时）",
+          "村子当时很宁静"
+        ],
+        "compare": [
+          "Compared with the city",
+          "过去分词作状语",
+          "非谓语：与城市相比"
+        ]
+      }
+    },
+    {
+      "title": "The Changing Countryside",
+      "text": "The countryside has changed a lot. Roads have been built, and fresh food is sent to the city every day. However, villages have become crowded in summer, and traffic problems have appeared. Compared with city life, country life is still more peaceful. My neighbour has found new opportunities online, selling fruit to people who have never visited the village.",
+      "gist": "乡村变了很多：路修了，邻居在网上卖水果。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语",
+      "forms": {
+        "countryside": [
+          "countryside",
+          "主语",
+          "乡村已经变了很多"
+        ],
+        "crowded": [
+          "have become crowded",
+          "现在完成时表语",
+          "夏天变得拥挤，是已经发生的变化"
+        ],
+        "traffic": [
+          "traffic problems have appeared",
+          "主语 + 现在完成时",
+          "交通问题已经出现"
+        ],
+        "fresh": [
+          "fresh",
+          "定语",
+          "fresh food，新鲜食物被送往城市"
+        ],
+        "opportunity": [
+          "opportunities",
+          "宾语复数",
+          "找到新机会，用复数"
+        ],
+        "neighbour": [
+          "neighbour has found",
+          "主语 + 现在完成时",
+          "邻居已经在网上找到机会"
+        ],
+        "peaceful": [
+          "peaceful",
+          "表语（比较级）",
+          "more peaceful，更宁静"
+        ],
+        "compare": [
+          "Compared with city life",
+          "过去分词作状语",
+          "与城市生活相比，非谓语开头"
+        ]
+      }
+    }
+  ],
+  "B1-6": [
+    {
+      "title": "The Novel I Am Reading",
+      "text": "I am reading a novel this week. The main character is a young sailor. I imagine his adventure at sea. Every chapter ends with a surprise. My friend recommends this book to everyone. I borrow books from the library, and good stories give me wisdom.",
+      "gist": "我在读一本小说，主角是年轻水手，每章结尾有惊喜。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "novel": [
+          "novel",
+          "宾语",
+          "在读一本小说"
+        ],
+        "character": [
+          "character",
+          "主语",
+          "主角是年轻水手"
+        ],
+        "imagine": [
+          "imagine",
+          "现在时谓语",
+          "想象他的冒险"
+        ],
+        "adventure": [
+          "adventure",
+          "宾语",
+          "海上的冒险"
+        ],
+        "wisdom": [
+          "wisdom",
+          "宾语",
+          "好故事给我智慧"
+        ],
+        "borrow": [
+          "borrow",
+          "现在时谓语",
+          "从图书馆借书"
+        ],
+        "chapter": [
+          "chapter",
+          "主语",
+          "每一章都以惊喜结尾"
+        ],
+        "recommend": [
+          "recommends",
+          "现在时三单",
+          "朋友是三单，recommend 加 s"
+        ]
+      }
+    },
+    {
+      "title": "The Book My Teacher Lent Me",
+      "text": "Last month, I borrowed a novel from my teacher. The character was a girl who loved the sea. While I was reading the last chapter, I imagined her whole adventure. My teacher recommended the book, and it gave me wisdom about courage.",
+      "gist": "上个月借了老师的小说，读到最后一章时想象她的冒险。",
+      "ladder": "第 2 级 · 过去进行时 + 定语从句",
+      "forms": {
+        "novel": [
+          "novel",
+          "宾语",
+          "借来的小说"
+        ],
+        "character": [
+          "character",
+          "主语 + 定语从句",
+          "who 从句介绍这个角色"
+        ],
+        "imagine": [
+          "imagined",
+          "一般过去时",
+          "读的时候想象"
+        ],
+        "adventure": [
+          "adventure",
+          "宾语",
+          "她的整场冒险"
+        ],
+        "wisdom": [
+          "wisdom",
+          "宾语",
+          "给了我关于勇气的智慧"
+        ],
+        "borrow": [
+          "borrowed",
+          "一般过去时",
+          "上个月借的"
+        ],
+        "chapter": [
+          "chapter",
+          "宾语（时间背景）",
+          "the last chapter，最后一章"
+        ],
+        "recommend": [
+          "recommended",
+          "一般过去时",
+          "老师推荐的"
+        ]
+      }
+    },
+    {
+      "title": "A Novel That Is Never Finished",
+      "text": "This novel has been read by millions. Written a hundred years ago, its characters still feel alive. I have borrowed it twice, and each chapter has taught me something new. Imagining the adventure, I have found wisdom that my friend had recommended to me years before. A good novel is never finished; it is reread.",
+      "gist": "这本小说被数百万人读过，写于百年前，角色至今鲜活。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语",
+      "forms": {
+        "novel": [
+          "novel has been read",
+          "主语 + 现在完成时被动",
+          "小说已经被数百万人读过"
+        ],
+        "character": [
+          "characters",
+          "主语复数",
+          "角色们至今鲜活"
+        ],
+        "imagine": [
+          "Imagining the adventure",
+          "现在分词作状语",
+          "非谓语：想象着冒险的时候"
+        ],
+        "adventure": [
+          "adventure",
+          "宾语",
+          "想象的对象"
+        ],
+        "wisdom": [
+          "wisdom",
+          "宾语",
+          "找到的智慧"
+        ],
+        "borrow": [
+          "have borrowed",
+          "现在完成时",
+          "借过两次，讲经历"
+        ],
+        "chapter": [
+          "chapter has taught",
+          "主语 + 现在完成时",
+          "每一章都教会我新东西"
+        ],
+        "recommend": [
+          "had recommended",
+          "过去完成时",
+          "朋友多年前就推荐过：比主线时间更早"
+        ]
+      }
+    }
+  ],
+  "B1-7": [
+    {
+      "title": "Our Team",
+      "text": "Teamwork makes our class strong. Every member has a responsibility. We discuss problems together and share every opinion. We do not always agree, but we support each other. With teamwork, we succeed.",
+      "gist": "团队合作让班级强：各有责任，互相支持。",
+      "ladder": "第 1 级 · 一般现在时 + 简单句",
+      "forms": {
+        "teamwork": [
+          "teamwork",
+          "主语（不可数）",
+          "团队合作让班级变强"
+        ],
+        "member": [
+          "member",
+          "主语",
+          "每个成员"
+        ],
+        "responsibility": [
+          "responsibility",
+          "宾语",
+          "有一份责任"
+        ],
+        "discuss": [
+          "discuss",
+          "现在时谓语",
+          "一起讨论问题"
+        ],
+        "opinion": [
+          "opinion",
+          "宾语",
+          "分享每一个意见"
+        ],
+        "agree": [
+          "agree",
+          "现在时谓语（否定）",
+          "不总是一致"
+        ],
+        "support": [
+          "support",
+          "现在时谓语",
+          "互相支持"
+        ],
+        "succeed": [
+          "succeed",
+          "现在时谓语",
+          "我们能成功"
+        ]
+      }
+    },
+    {
+      "title": "The Hard Task",
+      "text": "Teamwork saved us last week. Our team had a hard task. Members discussed the plan while our leader was writing on the board. My opinion was different, but the team listened. We agreed on a plan, and everyone took a responsibility. We supported each other, and in the end we succeeded.",
+      "gist": "上周任务很难，靠团队合作撑了下来。",
+      "ladder": "第 2 级 · 过去进行时 + 并列/复合句",
+      "forms": {
+        "teamwork": [
+          "Teamwork",
+          "主语",
+          "团队合作救了我们"
+        ],
+        "member": [
+          "Members",
+          "主语复数",
+          "成员们讨论计划"
+        ],
+        "responsibility": [
+          "responsibility",
+          "宾语",
+          "各领一份责任"
+        ],
+        "discuss": [
+          "discussed",
+          "一般过去时",
+          "讨论了计划"
+        ],
+        "opinion": [
+          "opinion",
+          "主语",
+          "我的意见不同"
+        ],
+        "agree": [
+          "agreed",
+          "一般过去时",
+          "达成一致"
+        ],
+        "support": [
+          "supported",
+          "一般过去时",
+          "互相支持了"
+        ],
+        "succeed": [
+          "succeeded",
+          "一般过去时",
+          "最后成功了"
+        ]
+      }
+    },
+    {
+      "title": "Standing Together",
+      "text": "Our team has succeeded three times this year. Every member has taken responsibility without being asked. Opinions are discussed openly, and decisions are made together. Supported by the whole team, I have learned that teamwork is not about agreeing on everything; it is about standing together when things get hard. That is how a team succeeds.",
+      "gist": "今年团队成功三次：合作不是事事一致，是难时站在一起。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语",
+      "forms": {
+        "teamwork": [
+          "teamwork",
+          "主语（表语从句中）",
+          "团队合作不在于事事一致"
+        ],
+        "member": [
+          "member has taken",
+          "主语 + 现在完成时",
+          "每个成员都主动担责"
+        ],
+        "responsibility": [
+          "responsibility",
+          "宾语",
+          "without being asked，没人要求就担起来（非谓语）"
+        ],
+        "discuss": [
+          "are discussed",
+          "一般现在时被动",
+          "意见被公开讨论"
+        ],
+        "opinion": [
+          "Opinions",
+          "主语复数（被动句）",
+          "意见作被动句的主语"
+        ],
+        "agree": [
+          "agreeing",
+          "动名词",
+          "about agreeing on everything，在每件事上一致"
+        ],
+        "support": [
+          "Supported by the whole team",
+          "过去分词作状语",
+          "非谓语：被全队支持着"
+        ],
+        "succeed": [
+          "has succeeded / succeeds",
+          "完成时 + 现在时",
+          "今年成功三次是完成时；收尾讲一般规律用现在时"
+        ]
+      }
+    }
+  ],
+  "B2-1": [
+    {
+      "title": "AI and Our Work",
+      "text": "Artificial intelligence is changing our work. It makes many jobs more efficient. Some people argue that it will replace workers and bring unemployment. Others say it creates new jobs. Machines are fast, but they are not creative. Every new tool brings a risk, and we must think carefully.",
+      "gist": "AI 让很多工作更高效，但机器不具创造力。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单/并列句",
+      "forms": {
+        "artificial": [
+          "artificial",
+          "定语",
+          "artificial intelligence 是固定复合名词"
+        ],
+        "intelligence": [
+          "intelligence",
+          "主语（复合名词）",
+          "和 artificial 组成固定词，整体作主语"
+        ],
+        "replace": [
+          "replace",
+          "谓语（that 从句中）",
+          "argue that 从句里：将取代工人"
+        ],
+        "efficient": [
+          "efficient",
+          "表语（比较级）",
+          "more efficient，更高效"
+        ],
+        "unemployment": [
+          "unemployment",
+          "宾语",
+          "带来失业"
+        ],
+        "creative": [
+          "creative",
+          "表语（否定）",
+          "机器不具创造力"
+        ],
+        "risk": [
+          "risk",
+          "宾语",
+          "每个新工具都带来风险"
+        ],
+        "argue": [
+          "argue",
+          "现在时谓语",
+          "argue that，有人认为"
+        ]
+      }
+    },
+    {
+      "title": "The Factory With Fifty Robots",
+      "text": "Last year, a factory in our city bought fifty robots. The machines worked faster, and the work became more efficient. However, thirty workers lost their jobs, and unemployment rose in the town. The manager argued that artificial intelligence would not replace people, only help them. Nobody talked about the risk then. The creative jobs stayed, but the simple ones disappeared.",
+      "gist": "去年一家工厂买了五十个机器人，三十人失业。",
+      "ladder": "第 2 级 · 一般过去时叙事例证 + 并列句",
+      "forms": {
+        "artificial": [
+          "artificial",
+          "定语（从句中）",
+          "在经理的 argue 从句里出现"
+        ],
+        "intelligence": [
+          "intelligence",
+          "主语（从句中）",
+          "人工智能不会取代人"
+        ],
+        "replace": [
+          "would not replace",
+          "过去将来时（从句中）",
+          "经理当时的说法：将不会取代"
+        ],
+        "efficient": [
+          "became more efficient",
+          "过去时表语",
+          "工作变得更高效"
+        ],
+        "unemployment": [
+          "unemployment rose",
+          "主语 + 过去时",
+          "失业上升了"
+        ],
+        "creative": [
+          "creative",
+          "定语",
+          "creative jobs，创造性岗位留了下来"
+        ],
+        "risk": [
+          "risk",
+          "宾语",
+          "当时没人谈风险"
+        ],
+        "argue": [
+          "argued",
+          "一般过去时",
+          "经理当时认为"
+        ]
+      }
+    },
+    {
+      "title": "The Real Risk",
+      "text": "Artificial intelligence has been developed faster than anyone expected. Jobs have been replaced, and unemployment has been caused in some industries, while new jobs have been created in others. It is argued that the real risk is not the machine but our fear. Used wisely, AI can make work more efficient and leave creative work to humans, who argue, dream, and invent.",
+      "gist": "AI 被发展得比预期快；真正的风险是我们的恐惧。",
+      "ladder": "第 3 级 · 现在完成时 + 被动 + 非谓语",
+      "forms": {
+        "artificial": [
+          "Artificial intelligence has been developed",
+          "主语 + 现在完成时被动",
+          "AI 被发展得比任何人预期的都快"
+        ],
+        "intelligence": [
+          "intelligence",
+          "主语（复合名词）",
+          "同上，整体作主语"
+        ],
+        "replace": [
+          "have been replaced",
+          "现在完成时被动",
+          "岗位已经被取代"
+        ],
+        "efficient": [
+          "efficient",
+          "表语",
+          "让工作更高效"
+        ],
+        "unemployment": [
+          "has been caused",
+          "现在完成时被动",
+          "失业已经在一些行业被造成"
+        ],
+        "creative": [
+          "creative",
+          "定语",
+          "creative work，创造性工作留给人类"
+        ],
+        "risk": [
+          "risk",
+          "主语（形式主语句中）",
+          "It is argued that…真正的风险不是机器"
+        ],
+        "argue": [
+          "It is argued / argue",
+          "被动句式 + 现在时谓语",
+          "人们认为；结尾人类会争论、做梦、发明"
+        ]
+      }
+    }
+  ],
+  "B2-2": [
+    {
+      "title": "The Influence of Social Media",
+      "text": "The influence of social media is strong. We compare our lives with others online. Many users feel lonely in front of a big audience. Fake news travels fast, and privacy is easy to lose. Some people are addicted to their phones. I check my screen time every day.",
+      "gist": "社交媒体影响很强：我们比较、孤独、丢隐私。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单/并列句",
+      "forms": {
+        "social": [
+          "social",
+          "定语",
+          "social media，社交媒体"
+        ],
+        "influence": [
+          "influence",
+          "主语（名词）",
+          "影响是很强的"
+        ],
+        "compare": [
+          "compare",
+          "现在时谓语",
+          "我们拿生活和别人比较"
+        ],
+        "lonely": [
+          "lonely",
+          "表语",
+          "感到孤独"
+        ],
+        "audience": [
+          "audience",
+          "宾语（介词短语中）",
+          "在一大群观众面前"
+        ],
+        "fake": [
+          "fake",
+          "定语",
+          "fake news，假新闻"
+        ],
+        "privacy": [
+          "privacy",
+          "主语",
+          "隐私容易丢失"
+        ],
+        "addicted": [
+          "addicted",
+          "表语",
+          "be addicted to，沉迷于"
+        ]
+      }
+    },
+    {
+      "title": "When I Was Fifteen",
+      "text": "When I was fifteen, social media influenced me a lot. I compared myself with popular students and felt lonely. My posts had a big audience, but most of it was fake friendship. I never thought about privacy. I was addicted to likes, and my real life became quiet.",
+      "gist": "十五岁时我沉迷点赞，真实生活变安静了。",
+      "ladder": "第 2 级 · 一般过去时自述 + when 从句",
+      "forms": {
+        "social": [
+          "social",
+          "定语",
+          "social media"
+        ],
+        "influence": [
+          "influenced",
+          "一般过去时",
+          "当时深深影响了我"
+        ],
+        "compare": [
+          "compared",
+          "一般过去时",
+          "拿自己和受欢迎的同学比"
+        ],
+        "lonely": [
+          "felt lonely",
+          "过去时表语",
+          "感到孤独"
+        ],
+        "audience": [
+          "audience",
+          "宾语",
+          "我的帖子有不少观众"
+        ],
+        "fake": [
+          "fake",
+          "定语",
+          "fake friendship，虚假的友谊"
+        ],
+        "privacy": [
+          "privacy",
+          "宾语（介词短语中）",
+          "从没想过隐私"
+        ],
+        "addicted": [
+          "was addicted",
+          "过去时表语",
+          "沉迷于点赞"
+        ]
+      }
+    },
+    {
+      "title": "Changed by the Feed",
+      "text": "Our lives have been changed by social media. Influence is no longer held by newspapers; it is shared by every user. We have compared ourselves so often that loneliness has grown. Fake accounts are created every day, and privacy has been sold without our knowing. Addicted to being watched by an invisible audience, we have forgotten how to be alone.",
+      "gist": "生活已被社交媒体改变，隐私在不知情中被出卖。",
+      "ladder": "第 3 级 · 现在完成时 + 被动 + 非谓语",
+      "forms": {
+        "social": [
+          "social media",
+          "宾语（被动 by 短语）",
+          "被社交媒体改变"
+        ],
+        "influence": [
+          "Influence",
+          "主语（名词）",
+          "影响力不再被报纸垄断"
+        ],
+        "compare": [
+          "have compared",
+          "现在完成时",
+          "比较得太频繁，累积到现在"
+        ],
+        "lonely": [
+          "loneliness",
+          "名词主语",
+          "lonely 变名词 loneliness：孤独感已经增长"
+        ],
+        "audience": [
+          "audience",
+          "宾语（介词短语中）",
+          "被看不见的观众注视着"
+        ],
+        "fake": [
+          "Fake accounts",
+          "主语复数（被动句）",
+          "假账号每天被创建"
+        ],
+        "privacy": [
+          "privacy has been sold",
+          "主语 + 现在完成时被动",
+          "隐私已经被出卖"
+        ],
+        "addicted": [
+          "Addicted to being watched",
+          "形容词短语作状语",
+          "非谓语式开头：沉迷于被注视"
+        ]
+      }
+    }
+  ],
+  "B2-3": [
+    {
+      "title": "The Climate Does Not Wait",
+      "text": "Climate change is a global problem. Every country produces carbon. We must reduce it. Floods and drought hurt farmers. The government has a responsibility to act. But every family can help too. The climate does not wait.",
+      "gist": "气候变化是全球问题，每个国家都在排放碳。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "climate": [
+          "climate",
+          "主语",
+          "气候变化是全球问题；气候不等我们"
+        ],
+        "global": [
+          "global",
+          "表语",
+          "a global problem，全球性问题"
+        ],
+        "carbon": [
+          "carbon",
+          "宾语",
+          "产生碳排放"
+        ],
+        "reduce": [
+          "reduce",
+          "情态动词后谓语",
+          "must reduce，必须减少"
+        ],
+        "flood": [
+          "Floods",
+          "主语复数",
+          "洪水伤害农民"
+        ],
+        "drought": [
+          "drought",
+          "主语",
+          "干旱和洪水并列作主语"
+        ],
+        "government": [
+          "government",
+          "主语",
+          "政府有责任行动"
+        ],
+        "responsibility": [
+          "responsibility",
+          "宾语",
+          "have a responsibility，有责任"
+        ]
+      }
+    },
+    {
+      "title": "The Flood Last Summer",
+      "text": "Last summer, a flood hit our town. The climate felt different from before. Factories had produced carbon for years, and the air was heavy. The government promised to reduce pollution. In the north, a long drought dried the rivers. People began to understand their responsibility for the global climate.",
+      "gist": "去年夏天洪水袭镇，北方大旱，人们开始明白责任。",
+      "ladder": "第 2 级 · 一般过去时 + 过去完成时回望",
+      "forms": {
+        "climate": [
+          "climate",
+          "主语（过去时）",
+          "当时的气候感觉和从前不同"
+        ],
+        "global": [
+          "global",
+          "定语",
+          "global climate，全球气候"
+        ],
+        "carbon": [
+          "had produced carbon",
+          "宾语（过去完成时句中）",
+          "多年来一直在排放：比洪水更早的过去"
+        ],
+        "reduce": [
+          "reduce",
+          "不定式",
+          "promised to reduce，承诺减少"
+        ],
+        "flood": [
+          "flood",
+          "主语",
+          "洪水袭击了小镇"
+        ],
+        "drought": [
+          "drought",
+          "主语",
+          "长旱使河流干涸"
+        ],
+        "government": [
+          "government",
+          "主语",
+          "政府作了承诺"
+        ],
+        "responsibility": [
+          "responsibility",
+          "宾语",
+          "开始明白自己的责任"
+        ]
+      }
+    },
+    {
+      "title": "Two Centuries of Carbon",
+      "text": "The global climate has been changed by human activity. Carbon has been released for two centuries, and floods and droughts have become more common. It is the government's responsibility to reduce emissions, but responsibility cannot be carried by governments alone. If carbon is not reduced, more land will be flooded and more farms will be dried out.",
+      "gist": "气候已被人类活动改变，碳被排放了两个世纪。",
+      "ladder": "第 3 级 · 现在完成时 + 被动 + 条件句",
+      "forms": {
+        "climate": [
+          "climate has been changed",
+          "主语 + 现在完成时被动",
+          "气候已经被人类活动改变"
+        ],
+        "global": [
+          "global",
+          "定语",
+          "global climate"
+        ],
+        "carbon": [
+          "Carbon has been released / is not reduced",
+          "主语 + 完成时被动 / 条件句被动",
+          "碳被排放了两百年；如果不被削减"
+        ],
+        "reduce": [
+          "reduce / be reduced",
+          "不定式 / 被动式",
+          "政府削减排放；碳被削减"
+        ],
+        "flood": [
+          "floods / will be flooded",
+          "主语复数 / 将来被动",
+          "洪水更常见；土地将被淹"
+        ],
+        "drought": [
+          "droughts",
+          "主语复数",
+          "干旱更频繁"
+        ],
+        "government": [
+          "government's",
+          "名词所有格",
+          "政府的责任"
+        ],
+        "responsibility": [
+          "responsibility",
+          "主语 / 宾语",
+          "责任不能只由政府扛"
+        ]
+      }
+    }
+  ],
+  "B2-4": [
+    {
+      "title": "More Than a Salary",
+      "text": "A career is more than a salary. My colleague Anna loves her job. Every job has a challenge. A small achievement makes us proud. Some people quit when work feels empty. I want meaningful work. Eventually, we all ask: what is my work for?",
+      "gist": "职业不只是工资，我想要有意义的工作。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "career": [
+          "career",
+          "主语",
+          "职业不只是工资"
+        ],
+        "salary": [
+          "salary",
+          "宾语（介词短语中）",
+          "more than a salary"
+        ],
+        "colleague": [
+          "colleague",
+          "主语",
+          "我的同事安娜"
+        ],
+        "challenge": [
+          "challenge",
+          "宾语",
+          "每个工作都有挑战"
+        ],
+        "achievement": [
+          "achievement",
+          "主语",
+          "小成就让我们自豪"
+        ],
+        "quit": [
+          "quit",
+          "现在时谓语",
+          "有人在工作空洞时辞职"
+        ],
+        "meaningful": [
+          "meaningful",
+          "定语",
+          "meaningful work，有意义的工作"
+        ],
+        "eventually": [
+          "eventually",
+          "句中状语",
+          "最终，我们都会问"
+        ]
+      }
+    },
+    {
+      "title": "My Father at Forty",
+      "text": "My father changed his career at forty. His salary went down, and his colleagues were surprised. The new job was a challenge. He had small achievements every month. He never quit. His work became meaningful to him. Eventually, he told me that money was not everything.",
+      "gist": "父亲四十岁换职业，工资降了，但工作变得有意义。",
+      "ladder": "第 2 级 · 一般过去时叙事 + that 从句",
+      "forms": {
+        "career": [
+          "career",
+          "宾语",
+          "四十岁换了职业"
+        ],
+        "salary": [
+          "salary",
+          "主语",
+          "工资降了"
+        ],
+        "colleague": [
+          "colleagues",
+          "主语复数",
+          "同事们很惊讶"
+        ],
+        "challenge": [
+          "challenge",
+          "表语",
+          "新工作是个挑战"
+        ],
+        "achievement": [
+          "achievements",
+          "宾语复数",
+          "每月都有小成就"
+        ],
+        "quit": [
+          "never quit",
+          "一般过去时（否定）",
+          "从未辞职：quit 过去式同形"
+        ],
+        "meaningful": [
+          "meaningful",
+          "表语",
+          "工作对他变得有意义"
+        ],
+        "eventually": [
+          "Eventually",
+          "句首状语",
+          "最终，他告诉我"
+        ]
+      }
+    },
+    {
+      "title": "A Story Written by Choices",
+      "text": "A meaningful career is not built in a day. Salaries have been raised and challenges have been taken, but achievement is measured differently by each person. My colleague, who had quit twice, has finally found work that matters to her. Eventually, what we remember is not the salary but the meaning. A career is a story that is written by choices.",
+      "gist": "职业是被选择书写的故事，最终被记住的是意义。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 定语从句",
+      "forms": {
+        "career": [
+          "career is not built / is written",
+          "主语 + 被动",
+          "职业不是一天建成的；它是被选择写成的故事"
+        ],
+        "salary": [
+          "Salaries have been raised / the salary",
+          "主语 + 现在完成时被动 / 定语",
+          "工资被涨过；被记住的不是工资"
+        ],
+        "colleague": [
+          "colleague, who had quit twice",
+          "主语 + 定语从句",
+          "who 从句里用过去完成时：辞职过两次的同事"
+        ],
+        "challenge": [
+          "challenges have been taken",
+          "主语 + 现在完成时被动",
+          "挑战被迎接过"
+        ],
+        "achievement": [
+          "achievement is measured",
+          "主语 + 现在时被动",
+          "成就是被衡量的，每个人标准不同"
+        ],
+        "quit": [
+          "had quit",
+          "过去完成时",
+          "在找到之前已经辞职两次：更早的过去"
+        ],
+        "meaningful": [
+          "meaningful",
+          "定语",
+          "a meaningful career"
+        ],
+        "eventually": [
+          "Eventually",
+          "句首状语",
+          "最终，被记住的是意义"
+        ]
+      }
+    }
+  ],
+  "B2-5": [
+    {
+      "title": "Buses, Not Cars",
+      "text": "Public transport is the solution for big cities. A bus is a public vehicle that carries fifty people. Congestion makes every commute slow. The city should encourage buses and bikes. Drivers pay a charge to enter the centre. Despite the cost, many still drive.",
+      "gist": "公交是大城市的解法：一个车载五十人。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "public": [
+          "public",
+          "定语",
+          "public transport，公共交通"
+        ],
+        "vehicle": [
+          "vehicle",
+          "表语",
+          "a public vehicle，公共车辆"
+        ],
+        "congestion": [
+          "congestion",
+          "主语（不可数）",
+          "拥堵让每次通勤都慢"
+        ],
+        "solution": [
+          "solution",
+          "表语",
+          "公交是解决方案"
+        ],
+        "encourage": [
+          "encourage",
+          "情态动词后谓语",
+          "should encourage，应该鼓励"
+        ],
+        "charge": [
+          "charge",
+          "宾语（名词）",
+          "a charge，一笔收费"
+        ],
+        "commute": [
+          "commute",
+          "宾语（名词）",
+          "every commute，每次通勤"
+        ],
+        "despite": [
+          "Despite the cost",
+          "介词短语",
+          "尽管有费用——despite 后接名词"
+        ]
+      }
+    },
+    {
+      "title": "Ten Years Ago",
+      "text": "Ten years ago, our city's congestion was terrible. Public buses were old, and every vehicle moved slowly. My commute took two hours. The government tried a solution: it charged drivers to enter the centre and encouraged new bus lines. Despite the complaints, the centre became quieter.",
+      "gist": "十年前拥堵严重，政府收费并鼓励新线路。",
+      "ladder": "第 2 级 · 一般过去时叙事 + 并列句",
+      "forms": {
+        "public": [
+          "Public",
+          "定语",
+          "public buses，公交车"
+        ],
+        "vehicle": [
+          "vehicle",
+          "主语",
+          "每辆车都移动缓慢"
+        ],
+        "congestion": [
+          "congestion",
+          "主语（过去时）",
+          "十年前的拥堵很严重"
+        ],
+        "solution": [
+          "solution",
+          "宾语",
+          "政府试了一个方案"
+        ],
+        "encourage": [
+          "encouraged",
+          "一般过去时",
+          "鼓励了新公交线路"
+        ],
+        "charge": [
+          "charged",
+          "一般过去时（动词）",
+          "向司机收费——charge 在这里是动词"
+        ],
+        "commute": [
+          "commute",
+          "主语（名词）",
+          "我的通勤花了两小时"
+        ],
+        "despite": [
+          "Despite the complaints",
+          "介词短语",
+          "尽管有抱怨"
+        ]
+      }
+    },
+    {
+      "title": "Plans Without a Solution",
+      "text": "Congestion has been discussed for years, but a real solution has not been found. Public vehicles are still too few, and commuters are encouraged to drive by cheap parking. If a charge were introduced, the centre would change. Despite many plans, the commute keeps getting longer. The problem is not vehicles; it is how space is shared.",
+      "gist": "拥堵被讨论多年，真正的方案还没找到。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 虚拟条件",
+      "forms": {
+        "public": [
+          "Public vehicles",
+          "主语复数",
+          "公共车辆仍然太少"
+        ],
+        "vehicle": [
+          "vehicles",
+          "主语复数",
+          "问题不在车辆本身"
+        ],
+        "congestion": [
+          "Congestion has been discussed",
+          "主语 + 现在完成时被动",
+          "拥堵已经被讨论了多年"
+        ],
+        "solution": [
+          "solution has not been found",
+          "主语 + 现在完成时被动（否定）",
+          "真正的方案还没有找到"
+        ],
+        "encourage": [
+          "are encouraged",
+          "现在时被动",
+          "通勤者被廉价停车鼓励去开车"
+        ],
+        "charge": [
+          "charge were introduced",
+          "宾语 + 虚拟条件被动",
+          "如果引入收费——虚拟语气，与现实相反的假设"
+        ],
+        "commute": [
+          "commute",
+          "主语（名词）",
+          "通勤越来越长"
+        ],
+        "despite": [
+          "Despite many plans",
+          "介词短语",
+          "尽管计划很多"
+        ]
+      }
+    }
+  ],
+  "B2-6": [
+    {
+      "title": "Learning All Your Life",
+      "text": "Lifelong learning keeps us young. A new skill opens a new opportunity. I am curious about everything. Knowledge grows when we share it. Failure teaches us how to improve. Every generation learns in its own way.",
+      "gist": "终身学习让我们年轻，失败教我们改进。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "lifelong": [
+          "lifelong",
+          "定语",
+          "lifelong learning，终身学习"
+        ],
+        "skill": [
+          "skill",
+          "主语",
+          "新技能打开新机会"
+        ],
+        "curious": [
+          "curious",
+          "表语",
+          "be curious about，对一切好奇"
+        ],
+        "knowledge": [
+          "knowledge",
+          "主语（不可数）",
+          "知识在分享中增长"
+        ],
+        "opportunity": [
+          "opportunity",
+          "宾语",
+          "新机会"
+        ],
+        "failure": [
+          "failure",
+          "主语",
+          "失败教我们如何改进"
+        ],
+        "improve": [
+          "improve",
+          "不定式",
+          "how to improve，如何改进"
+        ],
+        "generation": [
+          "generation",
+          "主语",
+          "每一代人学习方式不同"
+        ]
+      }
+    },
+    {
+      "title": "My Grandfather at Seventy",
+      "text": "My grandfather was a lifelong learner. At seventy, he learned a new skill: using a computer. He was curious about the internet. His knowledge grew every week. He failed many times, but every failure helped him improve. A teacher gave him the opportunity, and our generation watched and learned.",
+      "gist": "爷爷七十岁学电脑，失败很多次，仍在进步。",
+      "ladder": "第 2 级 · 一般过去时叙事 + 并列句",
+      "forms": {
+        "lifelong": [
+          "lifelong",
+          "定语",
+          "a lifelong learner，终身学习者"
+        ],
+        "skill": [
+          "skill",
+          "宾语",
+          "学了一项新技能"
+        ],
+        "curious": [
+          "was curious",
+          "过去时表语",
+          "对互联网好奇"
+        ],
+        "knowledge": [
+          "knowledge grew",
+          "主语 + 过去时",
+          "知识每周增长"
+        ],
+        "opportunity": [
+          "opportunity",
+          "宾语",
+          "老师给了他机会"
+        ],
+        "failure": [
+          "failed / failure",
+          "动词 / 名词主语",
+          "失败多次（动词）；每次失败（名词）帮他改进"
+        ],
+        "improve": [
+          "improve",
+          "不定式",
+          "helped him improve，帮他改进"
+        ],
+        "generation": [
+          "generation",
+          "主语",
+          "我们这一代看着、学着"
+        ]
+      }
+    },
+    {
+      "title": "Information Is Not Knowledge",
+      "text": "Knowledge has never been easier to reach, yet lifelong learning has become harder to keep. Skills are replaced quickly, and opportunities are given to those who keep learning. Curious minds improve themselves after every failure. Our generation has been offered more information than any before, but information is not knowledge until it is used.",
+      "gist": "知识从未如此易得，但终身学习更难坚持。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 从句",
+      "forms": {
+        "lifelong": [
+          "lifelong learning has become",
+          "主语 + 现在完成时",
+          "终身学习已经变得更难坚持"
+        ],
+        "skill": [
+          "Skills are replaced",
+          "主语复数 + 现在时被动",
+          "技能被快速取代"
+        ],
+        "curious": [
+          "Curious minds",
+          "主语（定语）",
+          "好奇的心灵在每次失败后改进自己"
+        ],
+        "knowledge": [
+          "Knowledge / knowledge",
+          "主语 / 表语",
+          "知识从未如此易得；结尾：信息不等于知识"
+        ],
+        "opportunity": [
+          "opportunities are given",
+          "主语复数 + 现在时被动",
+          "机会被给予持续学习的人"
+        ],
+        "failure": [
+          "failure",
+          "宾语（介词短语中）",
+          "after every failure"
+        ],
+        "improve": [
+          "improve",
+          "现在时谓语",
+          "改进自己——一般规律"
+        ],
+        "generation": [
+          "generation has been offered",
+          "主语 + 现在完成时被动",
+          "我们这一代被给予了比以往更多的信息"
+        ]
+      }
+    }
+  ],
+  "B2-7": [
+    {
+      "title": "Being a Guest",
+      "text": "Every culture has its own custom. When I visit another country, I behave carefully. A polite guest watches first and speaks later. Small differences can cause a misunderstanding. Respect is more important than being right. Culture shock is normal for every traveller.",
+      "gist": "每种文化有自己的习俗，礼貌的客人先看后说。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "culture": [
+          "culture",
+          "主语",
+          "每种文化都有自己的习俗"
+        ],
+        "custom": [
+          "custom",
+          "宾语",
+          "自己的习俗"
+        ],
+        "behave": [
+          "behave",
+          "现在时谓语",
+          "我举止小心"
+        ],
+        "polite": [
+          "polite",
+          "定语",
+          "a polite guest，有礼貌的客人"
+        ],
+        "guest": [
+          "guest",
+          "主语",
+          "客人先看后说"
+        ],
+        "misunderstanding": [
+          "misunderstanding",
+          "宾语",
+          "引起误解"
+        ],
+        "respect": [
+          "respect",
+          "主语（名词）",
+          "尊重比对错更重要"
+        ],
+        "shock": [
+          "shock",
+          "主语（复合名词）",
+          "culture shock，文化冲击"
+        ]
+      }
+    },
+    {
+      "title": "Dinner in Japan",
+      "text": "In Japan, I was a guest in a small home. The custom was to take off shoes at the door. I behaved politely, but I made a mistake at dinner. A misunderstanding happened when I poured my own drink. My host smiled and explained. I felt culture shock, but also respect for their way of life.",
+      "gist": "在日本做客，我给自己倒酒引起了误解。",
+      "ladder": "第 2 级 · 一般过去时叙事 + when 从句",
+      "forms": {
+        "culture": [
+          "culture shock",
+          "复合名词作宾语",
+          "感到了文化冲击"
+        ],
+        "custom": [
+          "custom",
+          "主语",
+          "习俗是进门脱鞋"
+        ],
+        "behave": [
+          "behaved",
+          "一般过去时",
+          "我举止礼貌"
+        ],
+        "polite": [
+          "politely",
+          "副词",
+          "behaved politely，礼貌地举止——polite 变副词"
+        ],
+        "guest": [
+          "guest",
+          "表语",
+          "我是一个客人"
+        ],
+        "misunderstanding": [
+          "misunderstanding happened",
+          "主语 + 过去时",
+          "误解发生了"
+        ],
+        "respect": [
+          "respect",
+          "宾语（名词）",
+          "对他们的生活方式产生尊重"
+        ],
+        "shock": [
+          "shock",
+          "宾语（复合名词中）",
+          "culture shock"
+        ]
+      }
+    },
+    {
+      "title": "Politeness Everywhere",
+      "text": "Respect is shown differently in every culture. Customs that seem strange to a guest are often built on kindness. Misunderstandings have been caused by small things, like a gift given with the wrong hand. If we behaved more slowly and watched first, culture shock would be smaller. Politeness is respected everywhere, even when the rules are not understood.",
+      "gist": "尊重在每种文化里表达不同，误解常由小事引起。",
+      "ladder": "第 3 级 · 完成时被动 + 虚拟条件 + 从句",
+      "forms": {
+        "culture": [
+          "culture",
+          "宾语（介词短语中）",
+          "in every culture，在每种文化里"
+        ],
+        "custom": [
+          "Customs that seem strange",
+          "主语复数 + 定语从句",
+          "对客人显得奇怪的习俗"
+        ],
+        "behave": [
+          "behaved（虚拟条件）",
+          "虚拟语气",
+          "如果我们举止更慢些——与现实相反的假设"
+        ],
+        "polite": [
+          "Politeness",
+          "名词主语",
+          "polite 变名词 politeness：礼貌被尊重"
+        ],
+        "guest": [
+          "guest",
+          "宾语（介词短语中）",
+          "to a guest，对客人而言"
+        ],
+        "misunderstanding": [
+          "Misunderstandings have been caused",
+          "主语复数 + 现在完成时被动",
+          "误解曾被小事引起"
+        ],
+        "respect": [
+          "Respect is shown",
+          "主语 + 现在时被动",
+          "尊重被以不同方式表达"
+        ],
+        "shock": [
+          "shock would be smaller",
+          "主语 + 虚拟",
+          "文化冲击会更小"
+        ]
+      }
+    }
+  ],
+  "C1-1": [
+    {
+      "title": "The Scarcest Resource",
+      "text": "Attention is our scarcest resource. Every day, we consume information in fragments. A phone offers a new distraction every minute. Many people read in a superficial way. Few read in a deliberate way. When I immerse myself in a book, the world becomes quiet. Deep attention is a choice.",
+      "gist": "注意力是最稀缺的资源，我们以碎片方式消费信息。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "attention": [
+          "attention",
+          "主语",
+          "注意力是我们最稀缺的资源"
+        ],
+        "distraction": [
+          "distraction",
+          "宾语",
+          "每分钟一个新干扰"
+        ],
+        "fragment": [
+          "fragments",
+          "宾语（介词短语中）",
+          "in fragments，以碎片的形式"
+        ],
+        "consume": [
+          "consume",
+          "现在时谓语",
+          "我们消费信息"
+        ],
+        "deliberate": [
+          "deliberate",
+          "定语",
+          "a deliberate way，刻意的方式"
+        ],
+        "scarce": [
+          "scarcest",
+          "最高级表语",
+          "最稀缺的——scarce 的最高级"
+        ],
+        "immerse": [
+          "immerse",
+          "现在时谓语",
+          "immerse myself in，沉浸于"
+        ],
+        "superficial": [
+          "superficial",
+          "定语",
+          "肤浅的读法"
+        ]
+      }
+    },
+    {
+      "title": "One Broken Evening",
+      "text": "Last night, I tried to read one chapter. My attention broke every five minutes. I consumed short videos while the book was waiting. Each distraction felt small, but together they cut my evening into fragments. My reading was superficial because I never immersed myself in the text. Nothing about it was deliberate. Even my free time felt scarce.",
+      "gist": "昨晚想读一章，注意力每五分钟断一次。",
+      "ladder": "第 2 级 · 一般过去时自述 + while/because 从句",
+      "forms": {
+        "attention": [
+          "attention broke",
+          "主语 + 过去时",
+          "注意力每五分钟断一次"
+        ],
+        "distraction": [
+          "distraction",
+          "主语",
+          "每个干扰都显得很小"
+        ],
+        "fragment": [
+          "fragments",
+          "宾语",
+          "把我的夜晚切成碎片"
+        ],
+        "consume": [
+          "consumed",
+          "一般过去时",
+          "刷了短视频"
+        ],
+        "deliberate": [
+          "deliberate",
+          "表语（否定）",
+          "毫无刻意可言"
+        ],
+        "scarce": [
+          "felt scarce",
+          "过去时表语",
+          "连空闲时间都觉得稀缺"
+        ],
+        "immerse": [
+          "immersed（never）",
+          "过去时（否定）",
+          "从未沉浸进文本里"
+        ],
+        "superficial": [
+          "superficial",
+          "表语（过去时）",
+          "我的阅读是肤浅的"
+        ]
+      }
+    },
+    {
+      "title": "Distracted by Design",
+      "text": "Attention has been studied for decades, but it has never been scarcer. We are distracted by design: distraction is built into every app. Information is consumed in fragments, and deep reading has been replaced by superficial skimming. Deliberate attention must be protected. Only when we immerse ourselves in one thing at a time can the mind do its best work.",
+      "gist": "注意力被研究了几十年，却从未如此稀缺：干扰是被设计出来的。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 倒装",
+      "forms": {
+        "attention": [
+          "Attention has been studied",
+          "主语 + 现在完成时被动",
+          "注意力已经被研究了几十年"
+        ],
+        "distraction": [
+          "distraction is built",
+          "主语 + 现在时被动",
+          "干扰被内置进每个应用"
+        ],
+        "fragment": [
+          "fragments",
+          "宾语（介词短语中）",
+          "以碎片形式被消费"
+        ],
+        "consume": [
+          "is consumed",
+          "现在时被动",
+          "信息被以碎片消费"
+        ],
+        "deliberate": [
+          "Deliberate",
+          "定语",
+          "刻意的注意力必须被保护"
+        ],
+        "scarce": [
+          "scarcer",
+          "比较级表语",
+          "从未如此稀缺——用比较级"
+        ],
+        "immerse": [
+          "immerse（only when 倒装句中）",
+          "现在时谓语",
+          "only when 引出倒装：唯有沉浸时大脑才最好地工作"
+        ],
+        "superficial": [
+          "superficial",
+          "定语",
+          "肤浅的略读"
+        ]
+      }
+    }
+  ],
+  "C1-2": [
+    {
+      "title": "The Urban Crowd",
+      "text": "Urban life is fast and vibrant. Every year, thousands migrate to the cities. A new arrival can feel anonymous in the crowd. Many look for a sense of belonging. Some feel alienation instead. Old homes are uprooted by new roads. Nostalgia grows for the streets we lose.",
+      "gist": "城市生活快而有活力，新来者寻找归属感。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "urban": [
+          "urban",
+          "定语",
+          "urban life，城市生活"
+        ],
+        "migrate": [
+          "migrate",
+          "现在时谓语",
+          "每年迁入城市"
+        ],
+        "anonymous": [
+          "anonymous",
+          "表语",
+          "在人群里感到匿名"
+        ],
+        "belonging": [
+          "belonging",
+          "宾语",
+          "a sense of belonging，归属感"
+        ],
+        "alienation": [
+          "alienation",
+          "宾语",
+          "有些人感到的却是疏离"
+        ],
+        "vibrant": [
+          "vibrant",
+          "表语",
+          "充满活力"
+        ],
+        "uproot": [
+          "are uprooted",
+          "现在时被动",
+          "老房子被新路连根拔起"
+        ],
+        "nostalgia": [
+          "nostalgia",
+          "主语",
+          "对失去的街道的怀旧在增长"
+        ]
+      }
+    },
+    {
+      "title": "My Grandmother's Street",
+      "text": "My grandmother migrated to this city in 1970. The urban streets were quieter then. She felt anonymous for years, and alienation was her daily feeling. Slowly, she built a sense of belonging in one small street. That street was vibrant with shops and voices. When it was uprooted for a highway, her nostalgia began.",
+      "gist": "奶奶 1970 年迁来，在一条小街上慢慢建立归属感。",
+      "ladder": "第 2 级 · 一般过去时叙事 + when 从句",
+      "forms": {
+        "urban": [
+          "urban",
+          "定语",
+          "当时的城市街道更安静"
+        ],
+        "migrate": [
+          "migrated",
+          "一般过去时",
+          "1970 年迁来"
+        ],
+        "anonymous": [
+          "anonymous",
+          "表语（过去时）",
+          "多年感到匿名"
+        ],
+        "belonging": [
+          "belonging",
+          "宾语",
+          "慢慢建立起归属感"
+        ],
+        "alienation": [
+          "alienation",
+          "主语（过去时）",
+          "疏离是她每天的感受"
+        ],
+        "vibrant": [
+          "vibrant",
+          "表语（过去时）",
+          "街道当时充满生气"
+        ],
+        "uproot": [
+          "was uprooted",
+          "过去时被动",
+          "街道被高速路连根拔起"
+        ],
+        "nostalgia": [
+          "nostalgia began",
+          "主语 + 过去时",
+          "她的怀旧从那时开始"
+        ]
+      }
+    },
+    {
+      "title": "Rebuilt Too Often",
+      "text": "Cities have been rebuilt so often that belonging has become fragile. Millions who have migrated in search of work feel anonymous among strangers, and alienation has been described as the urban disease. Vibrant districts are uprooted in the name of progress. What remains is nostalgia: a feeling that has been carried by every generation of newcomers.",
+      "gist": "城市被重建太多次，归属感变得脆弱，剩下的只有怀旧。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 定语从句",
+      "forms": {
+        "urban": [
+          "urban",
+          "定语",
+          "the urban disease，城市病"
+        ],
+        "migrate": [
+          "have migrated",
+          "现在完成时（定语从句中）",
+          "已经迁徙来寻找工作的人们"
+        ],
+        "anonymous": [
+          "anonymous",
+          "表语",
+          "在陌生人中感到匿名"
+        ],
+        "belonging": [
+          "belonging has become",
+          "主语 + 现在完成时",
+          "归属感已经变得脆弱"
+        ],
+        "alienation": [
+          "alienation has been described",
+          "主语 + 现在完成时被动",
+          "疏离被描述为城市病"
+        ],
+        "vibrant": [
+          "Vibrant districts",
+          "主语（被动句）",
+          "充满活力的街区作被动主语"
+        ],
+        "uproot": [
+          "are uprooted",
+          "现在时被动",
+          "以进步之名被连根拔起"
+        ],
+        "nostalgia": [
+          "nostalgia",
+          "主语",
+          "剩下的只有怀旧"
+        ]
+      }
+    }
+  ],
+  "C1-3": [
+    {
+      "title": "No Evidence, No Science",
+      "text": "Science begins with a hypothesis. A hypothesis needs evidence. Other scientists — your peers — test it. Their tests must be rigorous. Others try to replicate the result. If the results hold, a consensus grows. Sometimes a controversy follows. A strong result can change a paradigm. No evidence, no science.",
+      "gist": "科学始于假设，没有证据就没有科学。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "hypothesis": [
+          "hypothesis",
+          "主语 / 宾语",
+          "科学始于假设；假设需要证据"
+        ],
+        "evidence": [
+          "evidence",
+          "宾语 / 主语",
+          "需要证据；没有证据就没有科学（不可数）"
+        ],
+        "controversy": [
+          "controversy",
+          "主语",
+          "有时随之而来的是争议"
+        ],
+        "consensus": [
+          "consensus",
+          "主语",
+          "结果站得住，共识就形成"
+        ],
+        "peer": [
+          "peers",
+          "主语复数",
+          "同行们检验它"
+        ],
+        "replicate": [
+          "replicate",
+          "不定式谓语",
+          "别人试图把结果重复出来"
+        ],
+        "paradigm": [
+          "paradigm",
+          "宾语",
+          "改变一个范式"
+        ],
+        "rigorous": [
+          "rigorous",
+          "表语",
+          "检验必须严谨"
+        ]
+      }
+    },
+    {
+      "title": "A Bold Hypothesis in 1953",
+      "text": "In 1953, two young scientists proposed a bold hypothesis about DNA. The evidence was thin, and a controversy began. Their peers demanded more rigorous tests. Other labs tried to replicate the famous photo's message. Slowly, a consensus formed. A new paradigm had begun, though few saw it then.",
+      "gist": "1953 年一个大胆假设引发争议，共识慢慢形成。",
+      "ladder": "第 2 级 · 一般过去时叙事 + 过去完成时收束",
+      "forms": {
+        "hypothesis": [
+          "hypothesis",
+          "宾语",
+          "提出了一个大胆假设"
+        ],
+        "evidence": [
+          "evidence",
+          "主语（过去时）",
+          "证据当时很薄弱"
+        ],
+        "controversy": [
+          "controversy began",
+          "主语 + 过去时",
+          "争议开始了"
+        ],
+        "consensus": [
+          "consensus formed",
+          "主语 + 过去时",
+          "共识慢慢形成"
+        ],
+        "peer": [
+          "peers demanded",
+          "主语复数 + 过去时",
+          "同行们要求更严谨的检验"
+        ],
+        "replicate": [
+          "replicate",
+          "不定式",
+          "试图重复那张著名照片的信息"
+        ],
+        "paradigm": [
+          "paradigm had begun",
+          "主语 + 过去完成时",
+          "新范式已经开始——站在当时回望更早"
+        ],
+        "rigorous": [
+          "rigorous",
+          "定语",
+          "more rigorous tests，更严谨的检验"
+        ]
+      }
+    },
+    {
+      "title": "Rigorous Doubt",
+      "text": "A hypothesis that cannot be tested is not science. Evidence is gathered, results are replicated by peers, and only then is a consensus announced. Controversy is not a failure of science; it is how a paradigm is replaced. What makes science strong is not certainty but rigorous doubt, practised in public.",
+      "gist": "不能被检验的假设不是科学；科学强在严谨的怀疑。",
+      "ladder": "第 3 级 · 被动 + 定语从句 + 名词化",
+      "forms": {
+        "hypothesis": [
+          "hypothesis that cannot be tested",
+          "主语 + 定语从句",
+          "不能被检验的假设不是科学"
+        ],
+        "evidence": [
+          "Evidence is gathered",
+          "主语 + 现在时被动",
+          "证据被收集"
+        ],
+        "controversy": [
+          "Controversy",
+          "主语",
+          "争议不是科学的失败"
+        ],
+        "consensus": [
+          "consensus is announced",
+          "主语 + 现在时被动",
+          "共识被宣布"
+        ],
+        "peer": [
+          "peers",
+          "宾语（被动 by 短语）",
+          "被同行重复出来"
+        ],
+        "replicate": [
+          "are replicated",
+          "现在时被动",
+          "结果被重复验证"
+        ],
+        "paradigm": [
+          "paradigm is replaced",
+          "主语 + 现在时被动",
+          "范式被替换"
+        ],
+        "rigorous": [
+          "rigorous",
+          "定语",
+          "rigorous doubt，严谨的怀疑"
+        ]
+      }
+    }
+  ],
+  "C1-4": [
+    {
+      "title": "Glasses We Cannot Take Off",
+      "text": "Language is a linguistic system, but also a pair of glasses. We perceive the world through categories. Every category is a frame. A subtle difference in words can change a decision. Metaphor is not decoration; it shapes thought. Words influence what we notice, and in part they determine what we can think.",
+      "gist": "语言是副摘不下的眼镜：我们通过范畴感知世界。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "linguistic": [
+          "linguistic",
+          "定语",
+          "a linguistic system，语言系统"
+        ],
+        "perceive": [
+          "perceive",
+          "现在时谓语",
+          "我们感知世界"
+        ],
+        "category": [
+          "categories / category",
+          "宾语复数 / 主语",
+          "通过范畴感知；每个范畴是一个框架"
+        ],
+        "subtle": [
+          "subtle",
+          "定语",
+          "细微的用词差别"
+        ],
+        "metaphor": [
+          "metaphor",
+          "主语",
+          "隐喻不是装饰"
+        ],
+        "determine": [
+          "determine",
+          "现在时谓语",
+          "部分地决定我们能想什么"
+        ],
+        "influence": [
+          "influence",
+          "现在时谓语",
+          "影响我们注意到什么"
+        ],
+        "frame": [
+          "frame",
+          "表语（名词）",
+          "是一个框架"
+        ]
+      }
+    },
+    {
+      "title": "The Bridge Experiment",
+      "text": "Linguistic research tells a strange story. In an old experiment, speakers of different languages described the same bridge with different words. They perceived its shape through the categories of their language. A subtle change in the question framed the bridge as strong or beautiful. Metaphors in the instructions influenced their memory. The results suggested that language can determine part of what we see.",
+      "gist": "一个老实验：问题里细微的改变，把桥框成坚固或美丽。",
+      "ladder": "第 2 级 · 一般过去时叙事 + that 从句",
+      "forms": {
+        "linguistic": [
+          "Linguistic",
+          "定语",
+          "linguistic research，语言学研究"
+        ],
+        "perceive": [
+          "perceived",
+          "一般过去时",
+          "他们感知桥的形状"
+        ],
+        "category": [
+          "categories",
+          "宾语（介词短语中）",
+          "通过各自语言的范畴"
+        ],
+        "subtle": [
+          "subtle",
+          "定语",
+          "问题里细微的改变"
+        ],
+        "metaphor": [
+          "Metaphors influenced",
+          "主语复数 + 过去时",
+          "指令里的隐喻影响了记忆"
+        ],
+        "determine": [
+          "determine",
+          "谓语（that 从句中）",
+          "语言能决定我们所见的一部分"
+        ],
+        "influence": [
+          "influenced",
+          "一般过去时",
+          "影响了他们的记忆"
+        ],
+        "frame": [
+          "framed",
+          "一般过去时（动词）",
+          "把桥框定为坚固或美丽——frame 在这里是动词"
+        ]
+      }
+    },
+    {
+      "title": "Studying the Frame Itself",
+      "text": "How we perceive colour has been studied across cultures. Categories are not given by nature; they are framed by language. A metaphor, once accepted, can determine which evidence we notice and which we ignore. Subtle linguistic differences have influenced laws, prices, and wars. To study language is to study the frame itself.",
+      "gist": "范畴不是自然给的，是被语言框定的。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语",
+      "forms": {
+        "linguistic": [
+          "linguistic",
+          "定语",
+          "细微的语言差异"
+        ],
+        "perceive": [
+          "perceive（主语从句中）",
+          "名词性从句谓语",
+          "我们如何感知颜色，已被跨文化研究"
+        ],
+        "category": [
+          "Categories are framed",
+          "主语复数 + 现在时被动",
+          "范畴被语言框定"
+        ],
+        "subtle": [
+          "Subtle",
+          "定语（句首）",
+          "细微的语言差异"
+        ],
+        "metaphor": [
+          "metaphor can determine",
+          "主语 + 情态",
+          "隐喻一旦被接受，能决定我们注意哪些证据"
+        ],
+        "determine": [
+          "determine",
+          "谓语（情态动词后）",
+          "决定注意什么、忽略什么"
+        ],
+        "influence": [
+          "have influenced",
+          "现在完成时",
+          "已经影响过法律、价格和战争"
+        ],
+        "frame": [
+          "frame",
+          "宾语（名词）",
+          "研究框架本身"
+        ]
+      }
+    }
+  ],
+  "C1-5": [
+    {
+      "title": "A Promise to Keep",
+      "text": "Our society is ageing. Many workers retire at sixty. A pension supports them after work. The ratio of workers to old people is falling. A caregiver looks after those who cannot walk. Care is a burden no family should carry alone. Every old person has dignity. Policy must protect that dignity.",
+      "gist": "社会在老龄化，照护的负担不该由家庭独自扛。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "ageing": [
+          "ageing",
+          "现在进行时表语",
+          "社会正在老龄化"
+        ],
+        "pension": [
+          "pension",
+          "主语",
+          "养老金在退休后支持他们"
+        ],
+        "retire": [
+          "retire",
+          "现在时谓语",
+          "许多人在六十岁退休"
+        ],
+        "burden": [
+          "burden",
+          "主语（名词）",
+          "照护是一个负担"
+        ],
+        "ratio": [
+          "ratio",
+          "主语",
+          "劳动者与老人的比例在下降"
+        ],
+        "caregiver": [
+          "caregiver",
+          "主语",
+          "照护者照顾走不动的人"
+        ],
+        "dignity": [
+          "dignity",
+          "宾语",
+          "每位老人都有尊严；政策必须保护它"
+        ],
+        "policy": [
+          "policy",
+          "主语",
+          "政策必须行动"
+        ]
+      }
+    },
+    {
+      "title": "My Grandfather's Village",
+      "text": "My grandfather retired in 2005. His pension was small, and the burden of illness fell on our family. A kind caregiver visited every day. The ratio in our village was clear: three old people for every young worker. The village was ageing fast. Policy changed slowly. Through it all, he kept his dignity.",
+      "gist": "爷爷 2005 年退休，养老金少，村里老龄化很快。",
+      "ladder": "第 2 级 · 一般过去时叙事 + 并列句",
+      "forms": {
+        "ageing": [
+          "was ageing",
+          "过去进行时",
+          "村子当时老龄化得很快"
+        ],
+        "pension": [
+          "pension",
+          "主语（过去时）",
+          "他的养老金很少"
+        ],
+        "retire": [
+          "retired",
+          "一般过去时",
+          "2005 年退休"
+        ],
+        "burden": [
+          "burden fell",
+          "主语 + 过去时",
+          "疾病的负担落在我们家"
+        ],
+        "ratio": [
+          "ratio",
+          "主语（过去时）",
+          "比例很清楚：三个老人对一个年轻人"
+        ],
+        "caregiver": [
+          "caregiver visited",
+          "主语 + 过去时",
+          "照护者每天都来"
+        ],
+        "dignity": [
+          "dignity",
+          "宾语",
+          "他始终保有尊严"
+        ],
+        "policy": [
+          "Policy changed",
+          "主语 + 过去时",
+          "政策变化缓慢"
+        ]
+      }
+    },
+    {
+      "title": "Cut, Moved, Forgotten",
+      "text": "An ageing society is not a problem to be solved but a promise to be kept. Those who retire today will live longer than any generation before. Pensions have been cut in many countries, and the burden has been moved back onto families. The ratio keeps worsening, and caregivers are paid less than the dignity of their work deserves. A policy that forgets dignity will be remembered for it.",
+      "gist": "养老金被削减，负担被挪回家庭，遗忘尊严的政策会被记住。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 定语从句",
+      "forms": {
+        "ageing": [
+          "ageing",
+          "定语",
+          "an ageing society，老龄化社会"
+        ],
+        "pension": [
+          "Pensions have been cut",
+          "主语复数 + 现在完成时被动",
+          "养老金在许多国家已被削减"
+        ],
+        "retire": [
+          "retire（who 从句中）",
+          "定语从句谓语",
+          "今天退休的人将比任何一代活得久"
+        ],
+        "burden": [
+          "burden has been moved",
+          "主语 + 现在完成时被动",
+          "负担被挪回了家庭"
+        ],
+        "ratio": [
+          "ratio keeps worsening",
+          "主语 + 现在时",
+          "比例持续恶化"
+        ],
+        "caregiver": [
+          "caregivers are paid",
+          "主语复数 + 现在时被动",
+          "照护者被付得低于其工作尊严应得的"
+        ],
+        "dignity": [
+          "dignity",
+          "宾语",
+          "遗忘尊严的政策"
+        ],
+        "policy": [
+          "policy that forgets dignity",
+          "主语 + 定语从句",
+          "that 从句定义这种政策"
+        ]
+      }
+    }
+  ],
+  "C1-6": [
+    {
+      "title": "Memory Is Not a Camera",
+      "text": "Memory feels solid, but it is not. We recall a face and trust it. A witness tells the story with confidence. The details feel vivid. Yet memory can distort small facts. Over years, the picture can fade. Each time, we reconstruct the scene a little differently. What we recall is never fully accurate.",
+      "gist": "记忆感觉坚固，其实每次回忆都在重构。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "recall": [
+          "recall",
+          "现在时谓语",
+          "我们回想起一张脸"
+        ],
+        "distort": [
+          "distort",
+          "情态动词后谓语",
+          "can distort，能扭曲小事实"
+        ],
+        "witness": [
+          "witness",
+          "主语",
+          "证人讲述故事"
+        ],
+        "vivid": [
+          "vivid",
+          "表语",
+          "细节感觉鲜活"
+        ],
+        "fade": [
+          "fade",
+          "情态动词后谓语",
+          "can fade，会褪色"
+        ],
+        "reconstruct": [
+          "reconstruct",
+          "现在时谓语",
+          "每次重构场景都略有不同"
+        ],
+        "confidence": [
+          "confidence",
+          "宾语（介词短语中）",
+          "with confidence，带着自信"
+        ],
+        "accurate": [
+          "accurate",
+          "表语（否定）",
+          "从不完全准确"
+        ]
+      }
+    },
+    {
+      "title": "The Witness in 1995",
+      "text": "In 1995, a witness recalled a robbery in great detail. His confidence was total, and his memory seemed vivid. Years later, new evidence showed that he had distorted the man's face. The court had trusted a memory that was not accurate. His other memories of that day had faded, but the false one had been reconstructed again and again.",
+      "gist": "1995 年一位证人自信地回忆，却早已扭曲了那张脸。",
+      "ladder": "第 2 级 · 一般过去时 + 过去完成时回望",
+      "forms": {
+        "recall": [
+          "recalled",
+          "一般过去时",
+          "证人回忆了一场抢劫"
+        ],
+        "distort": [
+          "had distorted",
+          "过去完成时",
+          "在作证之前，他已经扭曲了那张脸——更早的过去"
+        ],
+        "witness": [
+          "witness",
+          "主语",
+          "证人"
+        ],
+        "vivid": [
+          "vivid",
+          "表语（过去时）",
+          "记忆显得鲜活"
+        ],
+        "fade": [
+          "had faded",
+          "过去完成时",
+          "其他记忆已经褪色了"
+        ],
+        "reconstruct": [
+          "had been reconstructed",
+          "过去完成时被动",
+          "错误的记忆被一次次重构"
+        ],
+        "confidence": [
+          "confidence",
+          "主语（过去时）",
+          "他的自信是完全的"
+        ],
+        "accurate": [
+          "accurate",
+          "表语（否定）",
+          "不准确的记忆被法庭信任了"
+        ]
+      }
+    },
+    {
+      "title": "The Smoothest Story",
+      "text": "What a witness recalls is not what happened; it is what has been reconstructed since. Confidence is a poor measure of truth: the most vivid memories are sometimes the most distorted. As details fade, the mind fills the gaps, and the story becomes smoother but less accurate. Courts have learned, slowly, to distrust the memory that sounds most certain.",
+      "gist": "证人回忆的不是发生过的事，而是此后被重构的东西。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 名词性从句",
+      "forms": {
+        "recall": [
+          "recalls（主语从句中）",
+          "现在时谓语",
+          "证人所回忆的，不等于发生过的"
+        ],
+        "distort": [
+          "distorted",
+          "过去分词作定语",
+          "最鲜活的记忆有时是最被扭曲的"
+        ],
+        "witness": [
+          "witness",
+          "主语",
+          "证人"
+        ],
+        "vivid": [
+          "vivid",
+          "定语（最高级句中）",
+          "the most vivid memories"
+        ],
+        "fade": [
+          "fade",
+          "现在时谓语",
+          "细节褪色时，大脑补上空白"
+        ],
+        "reconstruct": [
+          "has been reconstructed",
+          "现在完成时被动",
+          "此后被重构出来的东西"
+        ],
+        "confidence": [
+          "Confidence",
+          "主语（名词）",
+          "自信是衡量真理的差标准"
+        ],
+        "accurate": [
+          "accurate",
+          "表语（比较级）",
+          "less accurate，更不准确"
+        ]
+      }
+    }
+  ],
+  "C1-7": [
+    {
+      "title": "The New Office",
+      "text": "Automation is changing every office. It displaces some jobs and creates others. Workers must reskill to stay useful. Freelance work is growing. But freelance life can be precarious. Workers cannot always negotiate fair pay. A universal rule should protect their dignity.",
+      "gist": "自动化在改变每个办公室，自由职业在增长但不稳定。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "automation": [
+          "automation",
+          "主语",
+          "自动化正在改变每个办公室"
+        ],
+        "displace": [
+          "displaces",
+          "现在时三单",
+          "取代一些工作"
+        ],
+        "reskill": [
+          "reskill",
+          "情态动词后谓语",
+          "must reskill，必须重学技能"
+        ],
+        "freelance": [
+          "freelance",
+          "定语 / 主语",
+          "自由职业工作在增长；自由职业生活"
+        ],
+        "precarious": [
+          "precarious",
+          "表语",
+          "可以是不稳定的"
+        ],
+        "negotiate": [
+          "negotiate",
+          "情态动词后谓语（否定）",
+          "不能总能谈出公平报酬"
+        ],
+        "universal": [
+          "universal",
+          "定语",
+          "a universal rule，普适规则"
+        ],
+        "dignity": [
+          "dignity",
+          "宾语",
+          "保护他们的尊严"
+        ]
+      }
+    },
+    {
+      "title": "Two Hundred Workers",
+      "text": "When the factory introduced automation in 2019, it displaced two hundred workers. Some learned to reskill in the company school. Others became freelance drivers. Their income was precarious, and they could not negotiate with the app. No universal rule protected them. Their dignity, however, was never discussed.",
+      "gist": "2019 年工厂引入自动化，两百名工人被取代。",
+      "ladder": "第 2 级 · 一般过去时叙事 + when 从句",
+      "forms": {
+        "automation": [
+          "automation",
+          "宾语",
+          "引入自动化"
+        ],
+        "displace": [
+          "displaced",
+          "一般过去时",
+          "取代了两百名工人"
+        ],
+        "reskill": [
+          "reskill",
+          "不定式",
+          "learned to reskill，学会重学技能"
+        ],
+        "freelance": [
+          "freelance",
+          "定语",
+          "freelance drivers，自由职业司机"
+        ],
+        "precarious": [
+          "precarious",
+          "表语（过去时）",
+          "收入不稳定"
+        ],
+        "negotiate": [
+          "negotiate",
+          "情态动词后谓语（否定）",
+          "无法和应用谈判"
+        ],
+        "universal": [
+          "universal",
+          "定语（否定句中）",
+          "没有普适规则保护他们"
+        ],
+        "dignity": [
+          "dignity was never discussed",
+          "主语 + 过去时被动",
+          "他们的尊严从未被讨论"
+        ]
+      }
+    },
+    {
+      "title": "Judged by Dignity",
+      "text": "Automation has displaced drivers, clerks, and even writers, but it has not displaced the need for dignity. Workers who have been pushed into freelance life live precariously, unable to negotiate alone. Reskilling is offered as the answer, yet a universal floor — income, rest, respect — has not been built. Until it is, automation will be judged by what it does to dignity.",
+      "gist": "自动化取代了司机、职员甚至写作者，但没取代对尊严的需求。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语",
+      "forms": {
+        "automation": [
+          "Automation has displaced / will be judged",
+          "主语 + 现在完成时 / 将来被动",
+          "自动化已取代许多岗位；它将被按尊严评判"
+        ],
+        "displace": [
+          "has displaced / has not displaced",
+          "现在完成时",
+          "已取代岗位；没有取代对尊严的需求"
+        ],
+        "reskill": [
+          "Reskilling is offered",
+          "动名词主语 + 现在时被动",
+          "重学技能被当作答案提供"
+        ],
+        "freelance": [
+          "freelance",
+          "定语",
+          "freelance life，自由职业生活"
+        ],
+        "precarious": [
+          "precariously",
+          "副词",
+          "live precariously，不稳定地生活——变副词"
+        ],
+        "negotiate": [
+          "negotiate",
+          "不定式（unable to）",
+          "无法独自谈判"
+        ],
+        "universal": [
+          "universal",
+          "定语",
+          "a universal floor，普适的底线"
+        ],
+        "dignity": [
+          "dignity",
+          "宾语",
+          "对尊严的需求；按对尊严的影响评判"
+        ]
+      }
+    }
+  ],
+  "C2-1": [
+    {
+      "title": "What Cannot Cross",
+      "text": "Some words are untranslatable. A nuance in one language vanishes in another. An idiom carries a whole culture in four words. Register matters: the same sentence can sound rude or kind. A bad translation can betray the author. Good words evoke feelings. Precision is hard, and something is always sacrificed.",
+      "gist": "有些词不可译，习语用四个词装下整个文化。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "untranslatable": [
+          "untranslatable",
+          "表语",
+          "有些词是不可译的"
+        ],
+        "nuance": [
+          "nuance",
+          "主语",
+          "细微差别在另一种语言里消失"
+        ],
+        "idiom": [
+          "idiom",
+          "主语",
+          "习语承载整个文化"
+        ],
+        "register": [
+          "Register",
+          "主语",
+          "语域很重要"
+        ],
+        "betray": [
+          "betray",
+          "谓语（情态动词后）",
+          "can betray，会背叛作者"
+        ],
+        "evoke": [
+          "evoke",
+          "现在时谓语",
+          "唤起情感"
+        ],
+        "precision": [
+          "Precision",
+          "主语",
+          "精确很难"
+        ],
+        "sacrifice": [
+          "is sacrificed",
+          "现在时被动",
+          "总有东西被牺牲"
+        ]
+      }
+    },
+    {
+      "title": "The Poem I Failed",
+      "text": "Last year, I translated a poem for a friend. One idiom resisted every effort. Its nuance was tied to a childhood game. The poem felt untranslatable. I chose a formal register and lost the warmth. My version betrayed the original, my teacher said. The words no longer evoked the village they came from. I had gained precision and sacrificed music.",
+      "gist": "去年我译一首诗，得到了精确，牺牲了音乐。",
+      "ladder": "第 2 级 · 一般过去时自述 + 过去完成时收束",
+      "forms": {
+        "untranslatable": [
+          "untranslatable",
+          "表语（过去时）",
+          "整首诗感觉不可译"
+        ],
+        "nuance": [
+          "nuance",
+          "主语（过去时）",
+          "细微差别系于一个童年游戏"
+        ],
+        "idiom": [
+          "idiom",
+          "主语",
+          "一个习语抵挡了所有努力"
+        ],
+        "register": [
+          "register",
+          "宾语",
+          "选了正式的语域"
+        ],
+        "betray": [
+          "betrayed",
+          "一般过去时",
+          "背叛了原文"
+        ],
+        "evoke": [
+          "evoked（no longer）",
+          "过去时（否定）",
+          "不再唤起它们来自的村庄"
+        ],
+        "precision": [
+          "precision",
+          "宾语",
+          "得到了精确"
+        ],
+        "sacrifice": [
+          "sacrificed",
+          "一般过去时",
+          "牺牲了音乐性"
+        ]
+      }
+    },
+    {
+      "title": "A Negotiation Between Worlds",
+      "text": "Every translation is a negotiation between two worlds. What cannot be carried across is not always meaning; sometimes it is a nuance that has been built by centuries of use. Idioms are betrayed most easily, because they evoke a world, not an idea. Precision has its price: to save the sense, the translator sacrifices the song. A perfect register, perfectly kept, can still leave the text untranslatable in spirit.",
+      "gist": "翻译是两个世界间的谈判，精确有它的代价。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 名词化",
+      "forms": {
+        "untranslatable": [
+          "untranslatable",
+          "表语",
+          "在精神上仍不可译"
+        ],
+        "nuance": [
+          "nuance that has been built",
+          "主语 + 现在完成时被动",
+          "被几个世纪的使用建起的细微差别"
+        ],
+        "idiom": [
+          "Idioms are betrayed",
+          "主语复数 + 现在时被动",
+          "习语最容易被背叛"
+        ],
+        "register": [
+          "register",
+          "主语",
+          "完美的语域"
+        ],
+        "betray": [
+          "are betrayed",
+          "现在时被动",
+          "被背叛"
+        ],
+        "evoke": [
+          "evoke",
+          "现在时谓语",
+          "唤起的是一个世界，不是一个想法"
+        ],
+        "precision": [
+          "Precision has its price",
+          "主语 + 现在时",
+          "精确有它的代价"
+        ],
+        "sacrifice": [
+          "sacrifices",
+          "现在时三单",
+          "译者牺牲了歌"
+        ]
+      }
+    }
+  ],
+  "C2-2": [
+    {
+      "title": "A Tool, Not a Mood",
+      "text": "Scepticism is a tool, not a mood. Dogma is a belief that refuses questions. Every argument hides an assumption. A fallacy is a broken step in reasoning. A plausible story is not always a true one. Certainty feels good but proves nothing. We must scrutinise our own ideas first. Humility is the beginning of clear thought.",
+      "gist": "怀疑是工具不是情绪，谦逊是清晰思考的起点。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "scepticism": [
+          "scepticism",
+          "主语",
+          "怀疑是一种工具"
+        ],
+        "dogma": [
+          "dogma",
+          "主语",
+          "教条是拒绝提问的信念"
+        ],
+        "assumption": [
+          "assumption",
+          "宾语",
+          "每个论证都藏着一个假设"
+        ],
+        "fallacy": [
+          "fallacy",
+          "主语",
+          "谬误是推理中坏掉的一步"
+        ],
+        "plausible": [
+          "plausible",
+          "定语",
+          "看似可信的故事不总是真的"
+        ],
+        "certainty": [
+          "Certainty",
+          "主语",
+          "确定感证明不了什么"
+        ],
+        "scrutinise": [
+          "scrutinise",
+          "情态动词后谓语",
+          "must scrutinise，必须先审视自己的想法"
+        ],
+        "humility": [
+          "humility",
+          "主语",
+          "谦逊是清晰思考的起点"
+        ]
+      }
+    },
+    {
+      "title": "The Professor's Red Pen",
+      "text": "As a student, I loved certainty. I repeated the dogma of my teachers without scepticism. One day, a professor scrutinised my essay and found a hidden assumption in every paragraph. My favourite argument was a fallacy. The story had sounded plausible because I wanted it to be true. That lesson taught me humility.",
+      "gist": "学生时代我爱确定感，教授在每段里找出隐藏的假设。",
+      "ladder": "第 2 级 · 一般过去时自述 + because 从句",
+      "forms": {
+        "scepticism": [
+          "scepticism",
+          "宾语（介词短语，否定）",
+          "without scepticism，毫无怀疑地"
+        ],
+        "dogma": [
+          "dogma",
+          "宾语",
+          "重复老师的教条"
+        ],
+        "assumption": [
+          "assumption",
+          "宾语",
+          "每段藏着一个假设"
+        ],
+        "fallacy": [
+          "fallacy",
+          "表语",
+          "我最喜欢的论证是个谬误"
+        ],
+        "plausible": [
+          "plausible",
+          "表语（过去时）",
+          "听起来可信"
+        ],
+        "certainty": [
+          "certainty",
+          "宾语",
+          "我曾热爱确定感"
+        ],
+        "scrutinise": [
+          "scrutinised",
+          "一般过去时",
+          "教授审视了我的文章"
+        ],
+        "humility": [
+          "humility",
+          "宾语",
+          "那一课教会我谦逊"
+        ]
+      }
+    },
+    {
+      "title": "Rigorous Doubt, Again",
+      "text": "Certainty has ended more inquiries than ignorance ever did. Assumptions that are never scrutinised harden into dogma, and fallacies, once they sound plausible, are repeated for centuries. Scepticism is often accused of coldness, yet it is a form of humility: the refusal to be pleased with oneself. What has been questioned can be trusted; what has merely been believed cannot.",
+      "gist": "确定感终结的探究比无知还多，怀疑其实是谦逊。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 定语从句",
+      "forms": {
+        "scepticism": [
+          "Scepticism is accused",
+          "主语 + 现在时被动",
+          "怀疑常被指责为冷漠"
+        ],
+        "dogma": [
+          "dogma",
+          "宾语（介词短语中）",
+          "硬化成教条"
+        ],
+        "assumption": [
+          "Assumptions that are never scrutinised",
+          "主语复数 + 定语从句被动",
+          "从未被审视的假设"
+        ],
+        "fallacy": [
+          "fallacies",
+          "主语复数",
+          "谬误被重复几个世纪"
+        ],
+        "plausible": [
+          "plausible",
+          "表语",
+          "一旦听起来可信"
+        ],
+        "certainty": [
+          "Certainty has ended",
+          "主语 + 现在完成时",
+          "确定感已经终结了更多探究"
+        ],
+        "scrutinise": [
+          "are scrutinised",
+          "现在时被动",
+          "被审视（定语从句中）"
+        ],
+        "humility": [
+          "humility",
+          "表语",
+          "怀疑是谦逊的一种形式"
+        ]
+      }
+    }
+  ],
+  "C2-3": [
+    {
+      "title": "A Road or a Wheel",
+      "text": "We imagine time as linear: a road from past to future. Farmers once saw it as cyclical: seasons returning forever. A holiday is fleeting; a mountain seems eternal. Nostalgia pulls us backward. We anticipate tomorrow and regret yesterday. A momentous day can change the direction of a life.",
+      "gist": "时间是路还是轮？我们期待明天、后悔昨天。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "linear": [
+          "linear",
+          "表语",
+          "线性的：从过去到未来的路"
+        ],
+        "cyclical": [
+          "cyclical",
+          "表语",
+          "循环的：四季永远回归"
+        ],
+        "fleeting": [
+          "fleeting",
+          "表语",
+          "假期是短暂的"
+        ],
+        "eternal": [
+          "eternal",
+          "表语",
+          "山显得永恒"
+        ],
+        "nostalgia": [
+          "nostalgia",
+          "主语",
+          "怀旧把我们往后拉"
+        ],
+        "anticipate": [
+          "anticipate",
+          "现在时谓语",
+          "期待明天"
+        ],
+        "regret": [
+          "regret",
+          "现在时谓语",
+          "后悔昨天"
+        ],
+        "momentous": [
+          "momentous",
+          "定语",
+          "a momentous day，重大的一天"
+        ]
+      }
+    },
+    {
+      "title": "My Grandfather's Year",
+      "text": "My grandfather lived by cyclical time. Spring work, summer growth, autumn harvest — the year turned and returned. He never anticipated machines or regretted slow days. His pleasures were fleeting but repeated. Nothing in his world was linear. When he died, the family felt a momentous quiet, as if an eternal rhythm had stopped. My own nostalgia began then.",
+      "gist": "爷爷按循环的时间生活，他去世时我的怀旧开始了。",
+      "ladder": "第 2 级 · 一般过去时叙事 + as if 从句",
+      "forms": {
+        "linear": [
+          "linear",
+          "表语（否定）",
+          "他的世界里没有什么是线性的"
+        ],
+        "cyclical": [
+          "cyclical",
+          "定语",
+          "cyclical time，循环的时间"
+        ],
+        "fleeting": [
+          "fleeting",
+          "表语（过去时）",
+          "快乐短暂但重复"
+        ],
+        "eternal": [
+          "eternal",
+          "定语",
+          "永恒的节奏仿佛停了"
+        ],
+        "nostalgia": [
+          "nostalgia began",
+          "主语 + 过去时",
+          "我的怀旧从那时开始"
+        ],
+        "anticipate": [
+          "anticipated（never）",
+          "过去时（否定）",
+          "从不期待机器"
+        ],
+        "regret": [
+          "regretted（never）",
+          "过去时（否定）",
+          "从不后悔慢日子"
+        ],
+        "momentous": [
+          "momentous",
+          "定语",
+          "重大的寂静"
+        ]
+      }
+    },
+    {
+      "title": "Living on a Line",
+      "text": "Linear time is an invention, and a recent one. For most of history, time was experienced as cyclical, and the eternal was not a line but a wheel. Modern life has been arranged around anticipation: we anticipate messages, markets, results. What is fleeting is devalued; what cannot be repeated is regretted. Nostalgia is the tax we pay for living on a line, and every momentous change is measured against a past that never returns.",
+      "gist": "线性时间是近代发明，怀旧是住在线上的税。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 名词化",
+      "forms": {
+        "linear": [
+          "Linear time",
+          "主语",
+          "线性时间是一项发明"
+        ],
+        "cyclical": [
+          "cyclical",
+          "表语",
+          "时间被体验为循环的"
+        ],
+        "fleeting": [
+          "fleeting",
+          "表语（被动句中）",
+          "短暂的东西被贬值"
+        ],
+        "eternal": [
+          "eternal",
+          "主语（名词化）",
+          "永恒不是线，而是轮"
+        ],
+        "nostalgia": [
+          "Nostalgia",
+          "主语",
+          "怀旧是住在线上要付的税"
+        ],
+        "anticipate": [
+          "anticipation / anticipate",
+          "名词宾语 / 现在时谓语",
+          "生活被围绕期待安排（完成时被动）；我们期待一切"
+        ],
+        "regret": [
+          "is regretted",
+          "现在时被动",
+          "不能重复的被后悔"
+        ],
+        "momentous": [
+          "momentous",
+          "定语",
+          "每次重大变化都被拿来衡量"
+        ]
+      }
+    }
+  ],
+  "C2-4": [
+    {
+      "title": "The Shapes of Failure",
+      "text": "Failure has many shapes. A catastrophe is a failure everyone can see. A blunder is a stupid mistake. Negligence is a duty quietly dropped. Hubris is pride that stops listening. Accountability means someone must answer. A resilient team learns and returns. A scapegoat is punished for the sins of others.",
+      "gist": "失败有很多形状，替罪羊为别人的罪受罚。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "failure": [
+          "failure",
+          "主语",
+          "失败有很多形状"
+        ],
+        "catastrophe": [
+          "catastrophe",
+          "主语",
+          "灾难是人人可见的失败"
+        ],
+        "blunder": [
+          "blunder",
+          "主语",
+          "愚蠢的错误"
+        ],
+        "negligence": [
+          "negligence",
+          "主语",
+          "被悄悄丢下的职责"
+        ],
+        "hubris": [
+          "hubris",
+          "主语",
+          "停止倾听的傲慢"
+        ],
+        "accountability": [
+          "accountability",
+          "主语",
+          "问责意味着有人必须回答"
+        ],
+        "resilient": [
+          "resilient",
+          "定语",
+          "a resilient team，有韧性的团队"
+        ],
+        "scapegoat": [
+          "scapegoat",
+          "主语",
+          "为别人的罪受罚的人"
+        ]
+      }
+    },
+    {
+      "title": "The Bridge That Fell",
+      "text": "The bridge fell in 1968, and the failure became a catastrophe. The inquiry found no single blunder. It found negligence: small warnings ignored for years. It found hubris: engineers who had stopped listening. No one accepted accountability. A young inspector was made the scapegoat. The town, however, proved resilient and rebuilt the bridge in five years.",
+      "gist": "1968 年桥塌了，没人担责，年轻检查员成了替罪羊。",
+      "ladder": "第 2 级 · 一般过去时叙事 + 定语从句",
+      "forms": {
+        "failure": [
+          "failure became",
+          "主语 + 过去时",
+          "失败变成了灾难"
+        ],
+        "catastrophe": [
+          "catastrophe",
+          "表语",
+          "成了灾难"
+        ],
+        "blunder": [
+          "blunder",
+          "宾语（否定）",
+          "没有找到单一的过失"
+        ],
+        "negligence": [
+          "negligence",
+          "表语",
+          "找到的是疏忽：小警告被忽视多年"
+        ],
+        "hubris": [
+          "hubris",
+          "表语",
+          "还有傲慢：停止倾听的工程师"
+        ],
+        "accountability": [
+          "accountability",
+          "宾语（否定）",
+          "没人接受问责"
+        ],
+        "resilient": [
+          "resilient",
+          "表语（过去时）",
+          "小镇证明了韧性"
+        ],
+        "scapegoat": [
+          "was made the scapegoat",
+          "宾语（被动句中）",
+          "年轻检查员被当作替罪羊"
+        ]
+      }
+    },
+    {
+      "title": "Prepared by Negligence",
+      "text": "Catastrophes are rarely caused by blunders; they are prepared by negligence that has been normalised. When failure comes, accountability is demanded, but a scapegoat is usually found instead — one name to carry what hubris built. Resilient systems do the opposite: they ask what the failure has taught, and they write it down before memory softens it.",
+      "gist": "灾难很少由过失造成，是被常态化的疏忽准备的。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 定语从句",
+      "forms": {
+        "failure": [
+          "failure comes / has taught",
+          "主语 / 宾语（完成时）",
+          "失败来临时；失败教会了什么"
+        ],
+        "catastrophe": [
+          "Catastrophes are caused",
+          "主语复数 + 现在时被动",
+          "灾难很少由过失造成"
+        ],
+        "blunder": [
+          "blunders",
+          "宾语（介词短语中）",
+          "by blunders"
+        ],
+        "negligence": [
+          "negligence that has been normalised",
+          "主语 + 定语从句（完成时被动）",
+          "被常态化的疏忽"
+        ],
+        "hubris": [
+          "hubris",
+          "主语（定语从句中）",
+          "傲慢所建起的东西"
+        ],
+        "accountability": [
+          "accountability is demanded",
+          "主语 + 现在时被动",
+          "问责被要求"
+        ],
+        "resilient": [
+          "Resilient",
+          "定语",
+          "有韧性的系统反其道而行"
+        ],
+        "scapegoat": [
+          "scapegoat is found",
+          "主语 + 现在时被动",
+          "替罪羊通常被找出来代替"
+        ]
+      }
+    }
+  ],
+  "C2-5": [
+    {
+      "title": "The Art of Moving Others",
+      "text": "Rhetoric is the art of speaking to move others. Eloquence is rhetoric at its most beautiful. A speaker tries to persuade the crowd. A bad speaker may manipulate feelings instead of minds. Credibility is the speaker's real capital. Words resonate when they name what people already feel. Framing decides which facts we see first. A demagogue uses all of this without honesty.",
+      "gist": "修辞是打动人的艺术，可信度是演讲者真正的资本。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "rhetoric": [
+          "rhetoric",
+          "主语",
+          "修辞是打动人的艺术"
+        ],
+        "eloquence": [
+          "eloquence",
+          "主语",
+          "雄辩是修辞最美的样子"
+        ],
+        "persuade": [
+          "persuade",
+          "不定式谓语",
+          "试图说服人群"
+        ],
+        "manipulate": [
+          "manipulate",
+          "现在时谓语",
+          "操纵情感而非心智"
+        ],
+        "credibility": [
+          "credibility",
+          "主语",
+          "可信度是真正的资本"
+        ],
+        "resonate": [
+          "resonate",
+          "现在时谓语",
+          "话语在命名人们已有感受时共鸣"
+        ],
+        "framing": [
+          "Framing",
+          "动名词主语",
+          "框架决定我们先看到哪些事实"
+        ],
+        "demagogue": [
+          "demagogue",
+          "主语",
+          "煽动家不诚实地使用这一切"
+        ]
+      }
+    },
+    {
+      "title": "The Mayor in 1963",
+      "text": "In 1963, a young mayor spoke to a frightened town. His eloquence was simple: short sentences, honest numbers. He persuaded the town to rebuild after the fire. He did not manipulate their fear. His credibility grew because his framing of the problem was fair. His words resonated for years. He was the opposite of a demagogue, and the town's rhetoric teacher still quotes him.",
+      "gist": "1963 年一位市长用朴素诚实的话说服小镇重建。",
+      "ladder": "第 2 级 · 一般过去时叙事 + because 从句",
+      "forms": {
+        "rhetoric": [
+          "rhetoric",
+          "定语",
+          "rhetoric teacher，修辞老师"
+        ],
+        "eloquence": [
+          "eloquence",
+          "主语（过去时）",
+          "他的雄辩很朴素"
+        ],
+        "persuade": [
+          "persuaded",
+          "一般过去时",
+          "说服小镇重建"
+        ],
+        "manipulate": [
+          "manipulate（did not）",
+          "过去时（否定）",
+          "没有操纵他们的恐惧"
+        ],
+        "credibility": [
+          "credibility grew",
+          "主语 + 过去时",
+          "可信度增长了"
+        ],
+        "resonate": [
+          "resonated",
+          "一般过去时",
+          "他的话共鸣了多年"
+        ],
+        "framing": [
+          "framing",
+          "主语（名词）",
+          "他对问题的框架是公平的"
+        ],
+        "demagogue": [
+          "demagogue",
+          "表语",
+          "他是煽动家的反面"
+        ]
+      }
+    },
+    {
+      "title": "By Whom, and to What End",
+      "text": "Eloquence is admired, but it is rhetoric that does the work. A demagogue does not argue; he frames. Feelings are manipulated until credibility no longer matters, and the crowd is persuaded by rhythm rather than reason. Yet words that resonate honestly can rebuild a people's trust. The question is never whether rhetoric will be used, but by whom, and to what end.",
+      "gist": "雄辩被欣赏，真正干活的是修辞；问题是被谁使用、为了什么。",
+      "ladder": "第 3 级 · 被动 + 强调句 + 名词化",
+      "forms": {
+        "rhetoric": [
+          "rhetoric",
+          "主语（强调句中）",
+          "真正干活的是修辞"
+        ],
+        "eloquence": [
+          "Eloquence is admired",
+          "主语 + 现在时被动",
+          "雄辩被欣赏"
+        ],
+        "persuade": [
+          "is persuaded",
+          "现在时被动",
+          "人群被节奏而非理性说服"
+        ],
+        "manipulate": [
+          "are manipulated",
+          "现在时被动",
+          "情感被操纵"
+        ],
+        "credibility": [
+          "credibility",
+          "主语",
+          "可信度不再重要"
+        ],
+        "resonate": [
+          "resonate",
+          "现在时谓语",
+          "诚实共鸣的话语能重建信任"
+        ],
+        "framing": [
+          "frames",
+          "现在时谓语（动词）",
+          "煽动家不争论，他框定——frame 在这里是动词"
+        ],
+        "demagogue": [
+          "demagogue",
+          "主语",
+          "煽动家"
+        ]
+      }
+    }
+  ],
+  "C2-6": [
+    {
+      "title": "Chosen Silence",
+      "text": "Solitude is chosen silence. Loneliness is silence that is not chosen. In solitude, we contemplate our lives. Introspection is looking inward with honest eyes. Companionship is a gift, not a duty. Sometimes we withdraw from the crowd to replenish our strength. No one should impose company on a mind that needs quiet.",
+      "gist": "独处是被选择的安静，孤独是未被选择的安静。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "solitude": [
+          "solitude",
+          "主语",
+          "独处是被选择的安静"
+        ],
+        "loneliness": [
+          "loneliness",
+          "主语",
+          "孤独是未被选择的安静"
+        ],
+        "contemplate": [
+          "contemplate",
+          "现在时谓语",
+          "沉思我们的生活"
+        ],
+        "introspection": [
+          "introspection",
+          "主语",
+          "内省是诚实地向内看"
+        ],
+        "companionship": [
+          "companionship",
+          "主语",
+          "陪伴是礼物，不是义务"
+        ],
+        "withdraw": [
+          "withdraw",
+          "现在时谓语",
+          "退出人群"
+        ],
+        "replenish": [
+          "replenish",
+          "不定式谓语",
+          "补充我们的力量"
+        ],
+        "impose": [
+          "impose",
+          "情态动词后谓语",
+          "把陪伴强加于人"
+        ]
+      }
+    },
+    {
+      "title": "The Old Painter",
+      "text": "After his wife died, the old painter chose solitude. He was not running from loneliness; he was learning to contemplate grief. His introspection frightened his children, who offered companionship every day. He would withdraw to his studio each morning and return replenished by evening. He imposed nothing on anyone, and asked only for time.",
+      "gist": "老画家在妻子去世后选择独处，每天退回画室，傍晚恢复好回来。",
+      "ladder": "第 2 级 · 一般过去时叙事 + would 表习惯",
+      "forms": {
+        "solitude": [
+          "solitude",
+          "宾语",
+          "选择了独处"
+        ],
+        "loneliness": [
+          "loneliness",
+          "宾语（介词短语中）",
+          "不是在逃离孤独"
+        ],
+        "contemplate": [
+          "contemplate",
+          "不定式",
+          "学习沉思悲伤"
+        ],
+        "introspection": [
+          "introspection",
+          "主语（过去时）",
+          "他的内省吓到了孩子们"
+        ],
+        "companionship": [
+          "companionship",
+          "宾语",
+          "孩子们每天提供陪伴"
+        ],
+        "withdraw": [
+          "would withdraw",
+          "过去时（习惯）",
+          "would 在这里表过去的习惯：每天退回画室"
+        ],
+        "replenish": [
+          "replenished",
+          "过去分词作表语",
+          "return replenished，带着恢复好的状态回来"
+        ],
+        "impose": [
+          "imposed（nothing）",
+          "过去时",
+          "什么都不强加于任何人"
+        ]
+      }
+    },
+    {
+      "title": "Praised and Feared",
+      "text": "Solitude has been praised by poets and feared by cities. Loneliness, by contrast, is now measured like a disease. What contemplation gives, introspection protects: a self that is not performed for others. Companionship cannot be imposed without becoming its opposite. Those who withdraw wisely return replenished; those who never withdraw are slowly spent.",
+      "gist": "独处被诗人赞美、被城市惧怕；陪伴不能被强加。",
+      "ladder": "第 3 级 · 完成时 + 被动 + 非谓语",
+      "forms": {
+        "solitude": [
+          "Solitude has been praised",
+          "主语 + 现在完成时被动",
+          "独处被诗人赞美、被城市惧怕"
+        ],
+        "loneliness": [
+          "Loneliness is measured",
+          "主语 + 现在时被动",
+          "孤独如今被像疾病一样测量"
+        ],
+        "contemplate": [
+          "contemplation",
+          "名词主语",
+          "contemplate 变名词：沉思所给予的"
+        ],
+        "introspection": [
+          "introspection",
+          "主语",
+          "内省守护它"
+        ],
+        "companionship": [
+          "Companionship cannot be imposed",
+          "主语 + 情态被动",
+          "陪伴不能被强加"
+        ],
+        "withdraw": [
+          "withdraw",
+          "现在时谓语",
+          "明智退出的人"
+        ],
+        "replenish": [
+          "replenished",
+          "过去分词作表语",
+          "带着恢复好的状态回来"
+        ],
+        "impose": [
+          "be imposed",
+          "被动不定式",
+          "被强加就会变成它的反面"
+        ]
+      }
+    }
+  ],
+  "C2-7": [
+    {
+      "title": "A Word Everyone Loves",
+      "text": "Progress is a word everyone loves. Prosperity means full tables and safe streets. Decline is its shadow. A metric is a number we trust to measure both. Gardens flourish with care; economies flourish with trust. Stagnation is movement that has stopped. Many people feel ambivalent about progress. Every generation leaves a legacy of answers and questions.",
+      "gist": "进步是人人爱的词，停滞是停下来的运动。",
+      "ladder": "第 1 级 · 一般现在时议论 + 简单句",
+      "forms": {
+        "progress": [
+          "progress",
+          "主语",
+          "进步是人人爱的词"
+        ],
+        "prosperity": [
+          "prosperity",
+          "主语",
+          "繁荣意味着满桌饭菜和安全街道"
+        ],
+        "decline": [
+          "decline",
+          "主语（名词）",
+          "衰退是它的影子"
+        ],
+        "metric": [
+          "metric",
+          "主语",
+          "指标是我们信任用来衡量的数字"
+        ],
+        "flourish": [
+          "flourish",
+          "现在时谓语",
+          "花园靠照料、经济靠信任而繁盛"
+        ],
+        "stagnation": [
+          "stagnation",
+          "主语",
+          "停滞是停下来的运动"
+        ],
+        "ambivalent": [
+          "ambivalent",
+          "表语",
+          "许多人对进步感到矛盾"
+        ],
+        "legacy": [
+          "legacy",
+          "宾语",
+          "每代人留下答案与问题的遗产"
+        ]
+      }
+    },
+    {
+      "title": "One Metric",
+      "text": "The town measured its progress by one metric: income. For twenty years, prosperity rose and shops flourished. Then the factory closed. Decline came quickly, and stagnation followed. The mayor felt ambivalent: the numbers had hidden the town's weakness. The old owners left a legacy of debt.",
+      "gist": "小镇用收入一个指标衡量进步，繁荣了二十年后衰退骤至。",
+      "ladder": "第 2 级 · 一般过去时叙事 + 过去完成时收束",
+      "forms": {
+        "progress": [
+          "progress",
+          "宾语（介词短语中）",
+          "用一个指标衡量进步"
+        ],
+        "prosperity": [
+          "prosperity rose",
+          "主语 + 过去时",
+          "繁荣上升了二十年"
+        ],
+        "decline": [
+          "Decline came",
+          "主语 + 过去时",
+          "衰退很快到来"
+        ],
+        "metric": [
+          "metric",
+          "宾语（介词短语中）",
+          "一个指标：收入"
+        ],
+        "flourish": [
+          "flourished",
+          "一般过去时",
+          "商店繁荣过"
+        ],
+        "stagnation": [
+          "stagnation followed",
+          "主语 + 过去时",
+          "停滞随之而来"
+        ],
+        "ambivalent": [
+          "ambivalent",
+          "表语（过去时）",
+          "市长心情矛盾"
+        ],
+        "legacy": [
+          "legacy",
+          "宾语",
+          "留下了债务的遗产"
+        ]
+      }
+    },
+    {
+      "title": "What Was Not Counted",
+      "text": "Progress is too often measured by a single metric, and prosperity, so measured, conceals its own decline. Societies that flourish in numbers may stagnate in spirit. Our ambivalence is honest: every legacy of progress has contained a loss that was not counted. What has been gained must be weighed against what has been quietly given up.",
+      "gist": "进步太常被单一指标衡量，未被计入的损失藏在每份遗产里。",
+      "ladder": "第 3 级 · 被动 + 完成时 + 名词化",
+      "forms": {
+        "progress": [
+          "progress is measured / of progress",
+          "主语 + 现在时被动 / 宾语",
+          "进步太常被单一指标衡量"
+        ],
+        "prosperity": [
+          "prosperity conceals",
+          "主语 + 现在时",
+          "如此衡量的繁荣掩盖了自身的衰退"
+        ],
+        "decline": [
+          "decline",
+          "宾语",
+          "掩盖了自身的衰退"
+        ],
+        "metric": [
+          "metric",
+          "宾语（介词短语中）",
+          "a single metric，单一指标"
+        ],
+        "flourish": [
+          "flourish",
+          "现在时谓语",
+          "在数字上繁荣的社会"
+        ],
+        "stagnation": [
+          "stagnate",
+          "现在时谓语（动词）",
+          "在精神上停滞——stagnation 的动词形式"
+        ],
+        "ambivalent": [
+          "ambivalence",
+          "名词主语",
+          "ambivalent 变名词：我们的矛盾心理是诚实的"
+        ],
+        "legacy": [
+          "legacy",
+          "主语",
+          "进步的每份遗产都包含未被计入的损失"
+        ]
+      }
+    }
+  ]
+}

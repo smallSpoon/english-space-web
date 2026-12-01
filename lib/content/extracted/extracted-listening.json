@@ -1,0 +1,459 @@
+{
+ "LISTEN_ITEMS": [
+  {
+   "id": "cafe",
+   "level": "A1",
+   "type": "对话",
+   "title": "At the Café",
+   "titleZh": "在咖啡馆点单",
+   "intro": "最日常的场景：点喝的、点吃的、问价钱。先听两遍，第一遍只抓大意，第二遍听数字和食物名。",
+   "lines": [
+    {
+     "speaker": "Waiter",
+     "text": "Good morning! What would you like to drink?"
+    },
+    {
+     "speaker": "Anna",
+     "text": "Good morning. A cup of tea, please."
+    },
+    {
+     "speaker": "Waiter",
+     "text": "Would you like something to eat?"
+    },
+    {
+     "speaker": "Anna",
+     "text": "Yes, please. I would like some bread and an egg."
+    },
+    {
+     "speaker": "Waiter",
+     "text": "Anything else?"
+    },
+    {
+     "speaker": "Anna",
+     "text": "No, thank you. How much is it?"
+    },
+    {
+     "speaker": "Waiter",
+     "text": "It is five dollars."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Anna 点了什么喝的？",
+     "options": [
+      "A cup of tea",
+      "A cup of coffee",
+      "A glass of milk"
+     ],
+     "answer": 0,
+     "explain": "Anna 说：A cup of tea, please."
+    },
+    {
+     "q": "她还点了什么吃的？",
+     "options": [
+      "Bread and an egg",
+      "Bread and a cake",
+      "An egg and some fruit"
+     ],
+     "answer": 0,
+     "explain": "原话：I would like some bread and an egg."
+    },
+    {
+     "q": "一共多少钱？",
+     "options": [
+      "Five dollars",
+      "Three dollars",
+      "Ten dollars"
+     ],
+     "answer": 0,
+     "explain": "服务员最后说：It is five dollars. 数字题要听最后一句。"
+    }
+   ],
+   "points": [
+    "点单句型：What would you like…? / I would like…——would like 是礼貌版的 want。",
+    "数字题策略：问题问价钱时，盯住对话最后一两句，数字往往在那儿。"
+   ]
+  },
+  {
+   "id": "train",
+   "level": "A2",
+   "type": "对话",
+   "title": "At the Train Station",
+   "titleZh": "在火车站问车次",
+   "intro": "问时间、问站台、买票——旅行英语的核心三件套。注意 half past ten 这种英式时间说法。",
+   "lines": [
+    {
+     "speaker": "Tom",
+     "text": "Excuse me, what time is the next train to the city?"
+    },
+    {
+     "speaker": "Clerk",
+     "text": "The next train leaves at half past ten."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Which platform does it leave from?"
+    },
+    {
+     "speaker": "Clerk",
+     "text": "Platform three. But you need to hurry. It leaves in ten minutes."
+    },
+    {
+     "speaker": "Tom",
+     "text": "Thank you. Can I buy a ticket here?"
+    },
+    {
+     "speaker": "Clerk",
+     "text": "Yes, of course. A single ticket is twelve dollars."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "下一班去市里的火车几点开？",
+     "options": [
+      "Half past ten",
+      "Ten o'clock",
+      "Half past nine"
+     ],
+     "answer": 0,
+     "explain": "half past ten = 十点半。half past + 小时数，是英式口语的半点说法。"
+    },
+    {
+     "q": "从几号站台上车？",
+     "options": [
+      "Platform three",
+      "Platform two",
+      "Platform ten"
+     ],
+     "answer": 0,
+     "explain": "Clerk 说：Platform three. 站台号和时间里的数字别混。"
+    },
+    {
+     "q": "单程票多少钱？",
+     "options": [
+      "Twelve dollars",
+      "Ten dollars",
+      "Twenty dollars"
+     ],
+     "answer": 0,
+     "explain": "A single ticket is twelve dollars. single ticket = 单程票。"
+    }
+   ],
+   "points": [
+    "问时间：What time is the next train…? 问站台：Which platform…?——两个疑问句都是一词一谓的提问开关。",
+    "in ten minutes = 十分钟后（从现在算起），和 ten minutes（十分钟时长）别混。"
+   ]
+  },
+  {
+   "id": "library",
+   "level": "B1",
+   "type": "新闻体",
+   "title": "A Library That Never Sleeps",
+   "titleZh": "一座不打烊的图书馆",
+   "intro": "新闻体的练习材料（本空间原创，不是真实播报）：先听 who / what / how many，再听 why。新闻的第一句永远是骨架。",
+   "lines": [
+    {
+     "text": "A city library in the south has started to stay open all night, and students love it."
+    },
+    {
+     "text": "The library director says more than two hundred people come every night to read, study, or finish their homework."
+    },
+    {
+     "text": "Many young people work during the day, she explains."
+    },
+    {
+     "text": "They need a quiet place at night."
+    },
+    {
+     "text": "The library also offers free tea and a small room where tired readers can rest for twenty minutes."
+    },
+    {
+     "text": "Local teachers believe the idea will help students read more."
+    },
+    {
+     "text": "The city plans to open two more night libraries next year."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "每天晚上大约多少人来这家图书馆？",
+     "options": [
+      "More than two hundred",
+      "About one hundred",
+      "More than two thousand"
+     ],
+     "answer": 0,
+     "explain": "原话：more than two hundred people come every night。two hundred 和 two thousand 差一个词，意思差十倍。"
+    },
+    {
+     "q": "为什么年轻人需要夜里开放的图书馆？",
+     "options": [
+      "They work during the day",
+      "They live far away",
+      "They like free tea"
+     ],
+     "answer": 0,
+     "explain": "馆长解释：Many young people work during the day — 白天要上班，晚上才有时间。"
+    },
+    {
+     "q": "这座城市明年有什么计划？",
+     "options": [
+      "Open two more night libraries",
+      "Close the library at night",
+      "Build a bigger school"
+     ],
+     "answer": 0,
+     "explain": "最后一句：The city plans to open two more night libraries next year。新闻的计划通常放在结尾。"
+    }
+   ],
+   "points": [
+    "新闻体结构：第一句给全貌（谁+做了什么），中间给数字与原因，最后一句给未来计划——听的时候按这个格子接信息。",
+    "has started to stay open：现在完成时报告「已经开始并持续」的新变化，这是新闻体的高频时态。"
+   ]
+  },
+  {
+   "id": "walk",
+   "level": "B1",
+   "type": "说明文",
+   "title": "The Power of a Short Walk",
+   "titleZh": "短走的力量",
+   "intro": "科普说明文：一个研究、一个机制、一个建议。听的时候抓三样：研究发现了什么、为什么、我该怎么做。",
+   "lines": [
+    {
+     "text": "Scientists say a short walk after lunch can change your whole afternoon."
+    },
+    {
+     "text": "In one study, office workers who walked for fifteen minutes after eating felt less tired and thought more clearly than workers who sat at their desks."
+    },
+    {
+     "text": "Walking moves blood to the brain, and daylight tells the body clock that it is time to be awake."
+    },
+    {
+     "text": "The researchers also found that people who walk in a park feel better than people who walk beside a busy road."
+    },
+    {
+     "text": "You do not need special shoes or a gym."
+    },
+    {
+     "text": "You only need fifteen minutes and a door."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "研究里，午餐后散步的人走了多久？",
+     "options": [
+      "Fifteen minutes",
+      "Fifty minutes",
+      "Five minutes"
+     ],
+     "answer": 0,
+     "explain": "fifteen（15）和 fifty（50）只差尾音 -n：fifteen 重音在后面，fifty 在前面，听的时候盯住尾音。"
+    },
+    {
+     "q": "为什么日光对午后清醒有帮助？",
+     "options": [
+      "It tells the body clock it is time to be awake",
+      "It makes the blood warmer",
+      "It helps people sleep at noon"
+     ],
+     "answer": 0,
+     "explain": "原话：daylight tells the body clock that it is time to be awake——日光在给生物钟对表。"
+    },
+    {
+     "q": "在哪里散步的人感觉更好？",
+     "options": [
+      "In a park",
+      "Beside a busy road",
+      "In a gym"
+     ],
+     "answer": 0,
+     "explain": "people who walk in a park feel better than people who walk beside a busy road——比较结构 than 前后别听反。"
+    }
+   ],
+   "points": [
+    "比较结构听力陷阱：A feel better than B，谁更好要听 than 前面是谁。",
+    "机制句模板：X moves / tells / helps…——科普文的「为什么」永远跟在发现后面一句。"
+   ]
+  },
+  {
+   "id": "trees",
+   "level": "B2",
+   "type": "新闻体 · 研究报道",
+   "title": "City Trees Work Harder Than We Thought",
+   "titleZh": "城市里的树，比我们想的更能干",
+   "intro": "研究报道体（本空间原创练习材料）：抓研究范围、关键数字、以及作者最后的警告——报道的态度往往藏在最后一句。",
+   "lines": [
+    {
+     "text": "A new study from a university in Europe suggests that city trees do much more than make streets look green."
+    },
+    {
+     "text": "Researchers measured the air around trees in twelve cities and found that streets with more trees were up to three degrees cooler in summer."
+    },
+    {
+     "text": "Trees also caught rainwater, which reduced flooding after heavy storms."
+    },
+    {
+     "text": "However, the study warns that young trees need years of care before they can do this work."
+    },
+    {
+     "text": "Planting a tree is only the first step, the lead author said."
+    },
+    {
+     "text": "A city must look after its trees like it looks after its bridges."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "这项研究测了多少座城市的空气？",
+     "options": [
+      "Twelve cities",
+      "Twenty cities",
+      "Two cities"
+     ],
+     "answer": 0,
+     "explain": "in twelve cities。twelve 和 twenty 也是尾音之别：-ve 对 -ty。"
+    },
+    {
+     "q": "树多的街道夏天最多能凉快多少？",
+     "options": [
+      "Up to three degrees",
+      "Up to thirteen degrees",
+      "Up to thirty degrees"
+     ],
+     "answer": 0,
+     "explain": "up to three degrees cooler。up to = 最多达，three 别听成 thirteen。"
+    },
+    {
+     "q": "研究最后警告了什么？",
+     "options": [
+      "Young trees need years of care",
+      "Cities should cut old trees",
+      "Trees cause flooding"
+     ],
+     "answer": 0,
+     "explain": "However 转折后面是重点：young trees need years of care——种下只是第一步。"
+    }
+   ],
+   "points": [
+    "suggests that…：研究报道的留余地说法（hedging）——数据「提示」而不是「证明」，听态度词判断作者的把握。",
+    "However 是态度转折信号：它后面的内容往往是出题点。"
+   ]
+  },
+  {
+   "id": "attention",
+   "level": "C1",
+   "type": "讲座体",
+   "title": "Attention Is a Garden",
+   "titleZh": "注意力是一座花园（讲座节选）",
+   "intro": "学术讲座的开场白（本空间原创）：先抛一个比喻当全篇骨架，后面所有论证都挂在这个比喻上。听讲座先抓骨架比喻，再抓证据句。",
+   "lines": [
+    {
+     "text": "Let us begin with a simple claim: attention is not a spotlight, it is a garden."
+    },
+    {
+     "text": "A spotlight merely points; a garden must be tended."
+    },
+    {
+     "text": "Every notification you allow into your day is a seed, and not all seeds deserve soil."
+    },
+    {
+     "text": "Research on memory suggests that what we remember is not what we saw the most, but what we attended to most deeply."
+    },
+    {
+     "text": "This is why two students can sit through the same lecture and leave with entirely different minds."
+    },
+    {
+     "text": "The question, therefore, is not how much information you consume, but what you choose to cultivate."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "讲者用哪个比喻定义注意力？",
+     "options": [
+      "A garden",
+      "A spotlight",
+      "A seed"
+     ],
+     "answer": 0,
+     "explain": "attention is not a spotlight, it is a garden——先否定旧比喻，再立新比喻，这是讲座开场的经典动作。"
+    },
+    {
+     "q": "关于记忆，研究提示了什么？",
+     "options": [
+      "We remember what we attended to most deeply",
+      "We remember what we saw the most",
+      "We remember what we heard first"
+     ],
+     "answer": 0,
+     "explain": "not what we saw the most, but what we attended to most deeply——not…but… 结构里，but 后面才是主张。"
+    },
+    {
+     "q": "整段最后把问题落在哪里？",
+     "options": [
+      "What you choose to cultivate",
+      "How much information you consume",
+      "How many lectures you attend"
+     ],
+     "answer": 0,
+     "explain": "结尾句：not how much information you consume, but what you choose to cultivate——又是一个 not…but…，首尾呼应。"
+    }
+   ],
+   "points": [
+    "not A, but B 是学术英语的骨架句式：听力时前半句是陪衬，but 后面才是主张。",
+    "讲座听法：第一句抓比喻（claim），中间抓 suggests that 的证据句，最后一句抓结论——三点定位，全篇不慌。"
+   ]
+  }
+ ],
+ "LISTEN_ZH": {
+  "cafe": [
+   "早上好！您想喝点什么？",
+   "早上好。请给我一杯茶。",
+   "您想吃点什么吗？",
+   "好的。我想要一些面包和一个鸡蛋。",
+   "还要别的吗？",
+   "不用了，谢谢。一共多少钱？",
+   "一共五美元。"
+  ],
+  "train": [
+   "打扰一下，下一班去市里的火车是几点？",
+   "下一班火车十点半发车。",
+   "它从几号站台发车？",
+   "三号站台。不过您得快点，它十分钟后就开。",
+   "谢谢。我能在这里买票吗？",
+   "当然可以。一张单程票十二美元。"
+  ],
+  "library": [
+   "南方一座城市的图书馆开始通宵开放了，学生们非常喜欢。",
+   "图书馆馆长说，每天晚上有两百多人来这里看书、学习，或者写完作业。",
+   "她解释说，许多年轻人白天要工作。",
+   "他们晚上需要一个安静的地方。",
+   "图书馆还提供免费茶水，以及一间小房间，累了的读者可以在里面休息二十分钟。",
+   "当地老师认为，这个做法会帮助学生读更多的书。",
+   "这座城市计划明年再开两家夜间图书馆。"
+  ],
+  "walk": [
+   "科学家说，午餐后短短走一走，能改变你一整个下午的状态。",
+   "在一项研究中，饭后步行十五分钟的上班族，比坐在办公桌前的人感觉没那么疲倦，思路也更清楚。",
+   "步行会把血液送往大脑，而日光会告诉生物钟：现在是该清醒的时间。",
+   "研究人员还发现，在公园里散步的人，比在繁忙马路边散步的人感觉更好。",
+   "你不需要专门的鞋，也不需要健身房。",
+   "你只需要十五分钟，和一扇门。"
+  ],
+  "trees": [
+   "欧洲一所大学的一项新研究表明，城市里的树所做的，远不止让街道看起来更绿。",
+   "研究人员测量了十二座城市里树木周围的空气，发现树木较多的街道在夏天最多能凉爽三摄氏度。",
+   "树木还能截留雨水，从而减少暴雨之后的内涝。",
+   "然而，研究警告说，幼树需要多年的养护，才能发挥这些作用。",
+   "「种下一棵树只是第一步，」该研究的第一作者说。",
+   "一座城市必须像照护它的桥梁一样，照护它的树木。"
+  ],
+  "attention": [
+   "让我们从一个简单的主张开始：注意力不是聚光灯，而是一座花园。",
+   "聚光灯只是指向某个方向；而花园必须有人照料。",
+   "你放进一天生活里的每一条通知都是一颗种子，而并非所有种子都配拥有土壤。",
+   "关于记忆的研究表明，我们记住的不是我们看得最多的东西，而是我们最用心留意的东西。",
+   "这就是为什么两个学生听同一堂讲座，离开时脑子里装的东西会完全不同。",
+   "因此，问题不在于你消费了多少信息，而在于你选择去培育什么。"
+  ]
+ }
+}

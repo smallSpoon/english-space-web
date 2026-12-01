@@ -1,0 +1,1521 @@
+{
+  "meta": {
+    "source": "Muse 原空间 ying-yu-xue-xi-kong-jian（~/workspace/ts-spaces/ying-yu-xue-xi-kong-jian）",
+    "source_files": [
+      "client/src/long-data.ts (LONG_DAYS)",
+      "client/src/sentence-notes.ts (LONG_STYLE)",
+      "app.db review_items (kind=long, 与 listreview 返回一致)"
+    ],
+    "extracted_at": "2026-12-01",
+    "target_count": 21,
+    "actual_count": 21,
+    "complete": true,
+    "note": "每句含 text / translation / grammar(backbone 一词一谓主干) / analysis(parts 逐项拆解) / socratic 追问 / targetWord / day。另附 review_items 中 kind=long 的 28 项：21 句 + 7 个目标词项。"
+  },
+  "days": [
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "桥：从实物到比喻",
+      "word": {
+        "w": "bridge",
+        "phonetic": "/brɪdʒ/",
+        "pos": "n.",
+        "zh": "桥；桥梁（比喻义：连接两方的东西）",
+        "f": "词形特点：br- 开头、词尾 -dge 读 /dʒ/，和 fridge、judge 同尾；核心画面是「跨过障碍、连接两岸」，所以实物是桥，引申到抽象事物就是任何起连接作用的东西；常见搭配 build a bridge（建桥；也比喻搭建联系）、a bridge between A and B。"
+      },
+      "sentences": [
+        {
+          "en": "The old stone bridge that my grandfather helped to build when he was a young man still carries the villagers who cross the river every morning to sell vegetables in the town market.",
+          "socratic": [
+            "这句有 bridge、build、cross、sell 好几个动作，你猜哪个才是全句唯一的谓语？",
+            "that 和 who 各领着一小队词，它们分别贴在哪个名词身上？"
+          ],
+          "backbone": "主干：The bridge still carries the villagers.（主语 the old stone bridge + 谓语 carries + 宾语 the villagers）——全句只有这一个带时态的谓语。",
+          "parts": [
+            "定语从句 1：that my grandfather helped to build 修饰 bridge。其中 to build 是不定式作 helped 的宾补（help sb (to) do），已降级、不是谓语；when he was a young man 是从句内部的时间状语从句，was 只在它自己的小句里当谓语。",
+            "定语从句 2：who cross the river every morning 修饰 villagers——villagers 是复数，所以从句谓语 cross 用原形。",
+            "非谓语：to sell vegetables in the town market 是不定式作目的状语（过河是为了卖菜），动作再多也只能降级进句，这正是一词一谓逼出来的。"
+          ],
+          "translation": "我祖父年轻时参与建造的那座老石桥，至今仍承载着每天清晨过河、去镇上集市卖菜的村民们。"
+        },
+        {
+          "en": "What surprised the engineers most was that the bridge, designed more than a century ago, had survived floods that destroyed far stronger structures built in recent years.",
+          "socratic": [
+            "句首的 What surprised the engineers most 整体在当什么成分？它自己内部有没有谓语？",
+            "designed 和 built 都带 -ed 的样子，它们是谓语吗？凭什么不是？"
+          ],
+          "backbone": "主干：What surprised the engineers most was that…（主语从句 + 系动词 was + 表语从句）。surprised 活在主语从句内部，was 才是主句唯一的谓语。",
+          "parts": [
+            "非谓语 1：designed more than a century ago 是过去分词短语，插在 bridge 后面作修饰（= which was designed…），被动含义：桥是被设计的。",
+            "定语从句：that destroyed far stronger structures 修饰 floods，destroyed 是这个小句自己的谓语。",
+            "非谓语 2：built in recent years 是过去分词修饰 structures（近年建成的建筑），和 designed 同一种降级方式——全句只有 was、had survived 所在的表语从句谓语等各就其位，每个小句各一个。"
+          ],
+          "translation": "最让工程师们吃惊的是，这座一百多年前设计的大桥，竟然挺过了那些洪水——那些洪水冲毁了许多近年建成的、坚固得多的建筑。"
+        },
+        {
+          "en": "Standing on the bridge at sunset, Maria realised that language, like a bridge, could either connect two distant worlds or leave them forever apart.",
+          "socratic": [
+            "Standing 放在句首逗号前，它是谓语还是修饰？判断依据是什么？",
+            "that 后面跟了一整句话，这句话在主句里充当什么？它内部的谓语是谁？"
+          ],
+          "backbone": "主干：Maria realised that…（主语 Maria + 谓语 realised + 宾语从句）。",
+          "parts": [
+            "非谓语：Standing on the bridge at sunset 是现在分词短语作状语，逻辑主语就是主句主语 Maria（她站着）——分词没有自己的时态，时间跟主干走。",
+            "宾语从句：that language could either connect two distant worlds or leave them forever apart，从句谓语是 could connect / leave 构成的 either…or… 并列谓语组，仍算一组谓语。",
+            "比喻：like a bridge 是插入的明喻短语，把目标词 bridge 从实物义切换到比喻义——同一词在三句里先实、再实、后虚，就是今天的复现设计。"
+          ],
+          "translation": "日落时分站在桥上，玛丽亚意识到，语言就像一座桥：它既能连接两个遥远的世界，也可能让它们永远隔绝。"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "记忆：被重建的过去",
+      "word": {
+        "w": "memory",
+        "phonetic": "/ˈmeməri/",
+        "pos": "n.",
+        "zh": "记忆；记忆力；回忆",
+        "f": "词形特点：三个音节，重音在第一个 me-，后面 -mory 弱读成 /məri/ 别读成「么瑞」；词根 mem- 表示「记着」（法语同源），家族成员 remember（动词）、memorial（纪念碑/纪念的）；常见搭配 in memory of（为纪念……）、a vivid memory（鲜活的记忆）、lose one's memory（失忆）。易混词：memery 不是词，别自造。"
+      },
+      "sentences": [
+        {
+          "en": "The photograph that hung in the hallway, faded though it was, brought back a memory so vivid that Anna could almost hear her mother's voice calling her home for dinner.",
+          "socratic": [
+            "brought back 是全句谓语吗？that hung… 和 so vivid that… 两个 that 领的队伍分别贴在谁身上？",
+            "calling 放在 voice 后面，它是第三个谓语还是降级动作？"
+          ],
+          "backbone": "主干：The photograph brought back a memory.（谓语 brought back，宾语 a memory）",
+          "parts": [
+            "定语从句：that hung in the hallway 修饰 photograph；faded though it was 是让步状语从句的倒装变体（= though it was faded），形容词 faded 被提到 though 前面。",
+            "结果状语从句：so vivid that… 中 so…that… 表「如此……以至于」，that 后是结果；Anna could hear 是结果小句的谓语组。",
+            "非谓语：calling her home for dinner 是现在分词作宾语补足语（hear sb doing 结构：听见某人正在做某事），已降级。"
+          ],
+          "translation": "挂在走廊里的那张照片，尽管已经褪了色，却唤起了一段如此鲜活的记忆——安娜几乎能听见母亲喊她回家吃晚饭的声音。"
+        },
+        {
+          "en": "Scientists who study how memory works have found that the stories we tell ourselves about the past are rebuilt every time we remember them, rather than played back like a film.",
+          "socratic": [
+            "这句的主干谓语是 have found 还是 are rebuilt？先定位最外层，再往里拆。",
+            "how memory works 只有三个词，它在 study 后面当什么？"
+          ],
+          "backbone": "主干：Scientists have found that…（主语 Scientists + 谓语 have found + 宾语从句）。",
+          "parts": [
+            "定语从句 1：who study how memory works 修饰 Scientists；其中 how memory works 是宾语从句作 study 的宾语——从句套从句，每层内部各有一词一谓（study / works）。",
+            "宾语从句内部：the stories we tell ourselves about the past are rebuilt…，we tell ourselves about the past 是省略了 that 的定语从句修饰 stories；are rebuilt 是这个小句的谓语（被动）。",
+            "非谓语：rather than played back like a film 中 played back 与 are rebuilt 共用 are，构成被动的并列（被重新建构，而不是被原样播放）—— rather than 连接的是两种命运，不是新谓语。"
+          ],
+          "translation": "研究记忆如何运作的科学家发现：我们向自己讲述的关于过去的那些故事，每一次回忆时都被重新建构，而不是像放电影一样原样回放。"
+        },
+        {
+          "en": "In memory of those who never returned from the sea, the town built a small lighthouse whose light, visible for miles, reminds every sailor that home is waiting.",
+          "socratic": [
+            "句首 In memory of… 一长串，为什么不是主干？主干从哪儿开始？",
+            "whose 在这里是谁的？它领的队伍在修饰谁？"
+          ],
+          "backbone": "主干：the town built a small lighthouse.（全句骨架就这么短）",
+          "parts": [
+            "状语：In memory of those… 是介词短语作状语先交代目的；who never returned from the sea 是定语从句修饰 those（那些人）。",
+            "定语从句：whose light… reminds every sailor that… 修饰 lighthouse，whose = the lighthouse's；visible for miles 是形容词短语插入作 light 的修饰（= which is visible for miles）。",
+            "宾语从句：that home is waiting 作 reminds 的宾语（remind sb that… 提醒某人……）——今天三句里 memory 从「记忆」到「纪念」，靠的都是 in memory of 这个固定搭配切换含义。"
+          ],
+          "translation": "为纪念那些再也没能从海上归来的人，小镇建了一座小灯塔；它的光在数英里外都看得见，提醒每一位水手：家，正在等他回去。"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "承诺：说出口的重量",
+      "word": {
+        "w": "promise",
+        "phonetic": "/ˈprɒmɪs/",
+        "pos": "n. / v.",
+        "zh": "承诺，诺言；答应，保证",
+        "f": "词性特点：一词两职——名词 a promise，动词 promise to do（答应做某事）；发音特点：重音在第一音节 pro-，词尾 -mise 读 /mɪs/ 不读「麦斯」；搭配三件套：make a promise（许诺）、keep a promise（守诺）、break a promise（违诺）；名词还有引申义「有希望、有前途」：a young writer of great promise（前途无量的年轻作家）。"
+      },
+      "sentences": [
+        {
+          "en": "The promise that the mayor made to the flood victims, though welcomed by the press, would mean little unless the money promised in the budget actually reached the villages that needed it most.",
+          "socratic": [
+            "promise 后面 that the mayor made… 这一队在干什么？made 是全句谓语吗？",
+            "unless 领进来的队伍里，谓语是 reached；它和 would mean 是什么关系？"
+          ],
+          "backbone": "主干：The promise would mean little unless…（主语 The promise + 谓语 would mean + 表语 little）。",
+          "parts": [
+            "定语从句：that the mayor made to the flood victims 修饰 promise（make a promise 搭配就藏在这里）。",
+            "让步状语：though welcomed by the press 是省略了主语和 be 的让步从句（= though it was welcomed…），welcomed 是过去分词。",
+            "非谓语：promised in the budget 是过去分词修饰 money（预算中承诺的那笔钱）；unless… 是条件状语从句，其中的 that needed it most 是定语从句修饰 villages——从句里套从句，仍各守一词一谓。"
+          ],
+          "translation": "市长向洪灾受灾者作出的承诺，尽管受到媒体的欢迎，但除非预算中承诺的那笔钱真正到达最需要它的村庄，否则就没什么意义。"
+        },
+        {
+          "en": "She kept the promise she had made to herself on the night her father died: that no matter how hard life became, she would finish her studies and come back to teach in the village school.",
+          "socratic": [
+            "冒号后面那一大段在解释什么？它和 promise 是什么关系？",
+            "she had made to herself 中间少了哪个词？为什么能省？"
+          ],
+          "backbone": "主干：She kept the promise: that…（谓语 kept，宾语 the promise，冒号后是同位语从句解释 promise 的内容）。",
+          "parts": [
+            "定语从句：she had made to herself 修饰 promise，关系词 that 被省略（作宾语时可省）；on the night her father died 中 her father died 是省略 when 的时间状语从句修饰 night。",
+            "同位语从句：that no matter how hard life became, she would finish… and come back…——no matter how… 是让步状语从句（无论生活变得多难）；finish 与 come back 是 would 后的并列谓语组。",
+            "非谓语：to teach in the village school 是不定式作目的状语（回来是为了教书）。"
+          ],
+          "translation": "她守住了父亲去世那晚对自己许下的诺言：无论生活变得多么艰难，她都要读完书，回到村里的学校教书。"
+        },
+        {
+          "en": "What the young doctor could not promise was a cure, but the honesty with which he explained the risks gave the family more comfort than any empty promise could have done.",
+          "socratic": [
+            "but 前后是两个分句：第一个分句的主干是什么？What… 在当什么？",
+            "with which 这种「介词 + which」的组合，which 指代谁？为什么介词要提前？"
+          ],
+          "backbone": "主干（前）：What the young doctor could not promise was a cure.（主语从句 + was + 表语）主干（后）：the honesty gave the family more comfort than…",
+          "parts": [
+            "主语从句：What the young doctor could not promise 整体作主语，内部谓语是 could not promise——promise 在这里是动词用法（无法承诺治愈）。",
+            "定语从句：with which he explained the risks 修饰 honesty（= the honesty with which… = 他解释风险时所带的那份诚实），介词 with 提前是正式文体，口语会说 the honesty that he explained the risks with。",
+            "比较状语从句：than any empty promise could have done（比任何空洞承诺所能给予的还多），could have done 是虚拟意味的完成式——三句里 promise 走了名词、名词、动词+名词三条路线。"
+          ],
+          "translation": "这位年轻医生无法承诺的是一定能治好，但他解释风险时那份诚实，给了这一家人比任何空洞承诺所能给的还要多的安慰。"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "旅程：人不只是到达",
+      "word": {
+        "w": "journey",
+        "phonetic": "/ˈdʒɜːni/",
+        "pos": "n.",
+        "zh": "（尤指长途）旅行，旅程；历程",
+        "f": "词源特征：和 journal（日志/期刊）、journey 同出法语 journée「一天（的行程）」——旅程最初就是按天算的路；发音特点：jour- 读 /dʒɜː/，不要读成「焦尼」；搭配 go on a journey（去旅行）、a long journey；和 travel 的区别：journey 是可数名词指「一次行程」，travel 是不可数总称——这就是它本身的词性特征。引申义：人生/学习的历程（a journey of discovery）。"
+      },
+      "sentences": [
+        {
+          "en": "The journey that had begun as a simple holiday turned, after the train broke down in the mountains, into an adventure that none of the passengers would ever forget.",
+          "socratic": [
+            "turned 在这里是谓语吗？它后面跟 into 短语，算哪种句型？",
+            "两个 that 从句分别修饰谁？had begun 和 would forget 各在哪个小句里当谓语？"
+          ],
+          "backbone": "主干：The journey turned into an adventure.（turn into = 变成，主干短得惊人）",
+          "parts": [
+            "定语从句 1：that had begun as a simple holiday 修饰 journey，had begun 是过去完成时（在 turned 之前就已开始）。",
+            "时间状语从句：after the train broke down in the mountains 交代转折发生的时刻，broke down 是这个小句的谓语短语。",
+            "定语从句 2：that none of the passengers would ever forget 修饰 adventure，would forget 在从句内部当谓语——长句不难，难的是先找到 turned 这根主干。"
+          ],
+          "translation": "这趟起初不过是个普通假期的旅程，在火车在山里抛锚之后，变成了一场所有乘客都永远不会忘记的冒险。"
+        },
+        {
+          "en": "It is not the speed of the journey but the attention we pay along the way that determines whether a traveller returns home merely tired or genuinely changed.",
+          "socratic": [
+            "这句是强调句：It is…that… 把什么夹在中间强调？把 It is 和 that 去掉，剩下的句子还完整吗？",
+            "whether 领的队伍在 determines 后面当什么成分？"
+          ],
+          "backbone": "主干：the attention determines whether…（强调句 It is not A but B that… 把主语 attention 拎出来强调；剥掉强调外壳，主干是 attention determines whether…）。",
+          "parts": [
+            "定语从句：we pay along the way 修饰 attention，省略了关系词 that（作 pay 的宾语）。",
+            "宾语从句：whether a traveller returns home merely tired or genuinely changed 作 determines 的宾语（决定的是「是否」问题，所以用 whether）；merely tired / genuinely changed 是 returns home 后的并列状态补语。",
+            "对照结构：not the speed… but the attention… 是全句的观点骨架——读长句先抓这种对照，比逐词读快得多。"
+          ],
+          "translation": "决定一位旅行者回到家时只是疲惫不堪、还是真正脱胎换骨的，不是旅程的速度，而是我们一路上投入的注意力。"
+        },
+        {
+          "en": "Every great journey, whether it crosses oceans or simply moves from ignorance to understanding, begins with a single decision that the traveller must make alone.",
+          "socratic": [
+            "whether it crosses oceans or… 这一段插在主语和谓语之间，它在让步什么？",
+            "begins with 是主干谓语；that the traveller must make alone 里的 make 又是谁的谓语？"
+          ],
+          "backbone": "主干：Every great journey begins with a single decision.",
+          "parts": [
+            "让步状语从句：whether it crosses oceans or simply moves from ignorance to understanding（无论是跨越海洋，还是仅仅从无知走向理解），whether…or… 在这里表「无论……还是……」。",
+            "定语从句：that the traveller must make alone 修饰 decision；make alone（独自作出）提醒你：关系词 that 在从句里作 make 的宾语。",
+            "修辞：journey 的第三层用法——从实指行程到比喻人生/求知历程，三句走完实→实→虚，和 Day 1 的 bridge 同一种复现节奏。"
+          ],
+          "translation": "每一次伟大的旅程，无论是跨越海洋，还是仅仅从无知走向理解，都始于一个决定——一个必须由旅行者独自作出的决定。"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "沉默：没说出来的话",
+      "word": {
+        "w": "silence",
+        "phonetic": "/ˈsaɪləns/",
+        "pos": "n.",
+        "zh": "沉默；寂静，无声",
+        "f": "词形特点：-ence 是名词后缀（和 difference、evidence 同队）；词族：silent（形容词，安静的/沉默的）、silently（副词）；发音特点：si- 读 /saɪ/ 长双元音，重音在第一音节；搭配 in silence（默默地）、break the silence（打破沉默）、keep silence（保持沉默）。易混：silence 是名词不能直接作谓语，要说 keep silence 或 be silent。"
+      },
+      "sentences": [
+        {
+          "en": "The silence that followed the announcement was so complete that even the rain, tapping gently against the windows, seemed to apologise for disturbing it.",
+          "socratic": [
+            "两个 that：第一个领的队伍修饰谁？第二个 that 前面有 so，它领的队伍是结果还是原因？",
+            "tapping gently… 夹在 rain 和 seemed 之间，它是谓语吗？"
+          ],
+          "backbone": "主干：The silence was so complete that…（主系表 + so…that… 结果状语从句）。",
+          "parts": [
+            "定语从句：that followed the announcement 修饰 silence（公告之后随之而来的沉默）。",
+            "非谓语：tapping gently against the windows 是现在分词短语插入作 rain 的后置修饰（= which was tapping…），把雨拟人化之前先把它降级。",
+            "结果从句内部：seemed to apologise for disturbing it——to apologise 是不定式跟在 seem 后面（seem to do 结构），disturbing 是介词 for 后的动名词：两个动作都降了级。"
+          ],
+          "translation": "宣布之后的那阵沉默是如此彻底，连轻轻敲打着窗户的雨声，都仿佛在为打扰了它而道歉。"
+        },
+        {
+          "en": "What the old fisherman taught his grandson was not how to read the sea, but how to listen to its silence, in which every coming storm first announces itself.",
+          "socratic": [
+            "was not how to… but how to… 两个 how to… 在当什么成分？它们为什么不算谓语？",
+            "in which 里的 which 指的是 sea 还是 silence？往前找最近的先行词。"
+          ],
+          "backbone": "主干：What the old fisherman taught his grandson was not A but B.（主语从句 + was + 两个并列的 how to do 表语）",
+          "parts": [
+            "主语从句：What the old fisherman taught his grandson 整体作主语，taught 是它内部的谓语（双宾语：taught sb sth，这里 sth 就是 what）。",
+            "表语：how to read the sea / how to listen to its silence 是「疑问词 + 不定式」作表语——没有时态，所以不是谓语，是被降级的动作方案。",
+            "定语从句：in which every coming storm first announces itself 修饰 silence（在寂静之中，每场将至的风暴先宣告自己）；coming 是现在分词作 storm 的前置修饰。"
+          ],
+          "translation": "老渔夫教给孙子的，不是怎样读懂大海，而是怎样倾听大海的寂静——每一场即将到来的风暴，最先都是在寂静中宣告自己的。"
+        },
+        {
+          "en": "Ordered to keep silence about what they had seen, the witnesses nevertheless found ways to tell the truth, proving that silence imposed from above rarely survives the courage of ordinary people.",
+          "socratic": [
+            "句首 Ordered… 是谁被命令？这个分词的逻辑主语到主句里找谁？",
+            "proving that… 里藏着一个完整的句子，它的谓语是 survives；这整块在给主句补什么？"
+          ],
+          "backbone": "主干：the witnesses found ways to tell the truth.（nevertheless 是插入副词）",
+          "parts": [
+            "非谓语 1：Ordered to keep silence about… 是过去分词短语作状语（= Although they were ordered…），被动含义：目击者是被命令的一方；what they had seen 是宾语从句作 about 的宾语。",
+            "非谓语 2：proving that… 是现在分词作结果状语（这一做法证明了……），主动含义，和 Ordered 的被动形成对照——同一句里 -ed 与 -ing 的分工，全看逻辑主语是承受者还是发出者。",
+            "宾语从句：that silence imposed from above rarely survives… 中 imposed from above 是过去分词修饰 silence（自上而下强加的沉默）——目标词 silence 在一句里出现两次，一次是被命令保持的，一次是被勇气击穿的。"
+          ],
+          "translation": "尽管被命令对所见之事保持沉默，目击者们还是找到了说出真相的办法——这证明：自上而下强加的沉默，很少能在普通人的勇气面前存活下去。"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "证据：什么算数",
+      "word": {
+        "w": "evidence",
+        "phonetic": "/ˈevɪdəns/",
+        "pos": "n.",
+        "zh": "证据，证明",
+        "f": "词性特征（最重要）：不可数名词！不能说 an evidence、evidences，一份证据说 a piece of evidence；词形特点：-ence 名词后缀，evi- 源自拉丁语 videre「看」——证据就是「能被看见的东西」，同源词 evident（明显的）、video；搭配 clear / strong / solid evidence、provide evidence、evidence suggests that…（证据表明）。"
+      },
+      "sentences": [
+        {
+          "en": "The evidence that the committee had gathered over two years, though largely circumstantial, was strong enough to convince even those members who had doubted the report from the beginning.",
+          "socratic": [
+            "evidence 后面的 that…gathered… 是修饰还是宾语？怎么判断 that 在从句里作不作宾语？",
+            "though largely circumstantial 中间省了什么？省掉的部分到哪儿找？"
+          ],
+          "backbone": "主干：The evidence was strong enough to convince even those members.（主系表 + enough to do 结果/程度结构）",
+          "parts": [
+            "定语从句：that the committee had gathered over two years 修饰 evidence，that 在从句里作 gathered 的宾语（委员会收集的证据）。",
+            "让步状语：though largely circumstantial = though it was largely circumstantial，主语和系动词被省掉，只剩形容词短语——读到这种碎片先补回 it was。",
+            "定语从句 2：who had doubted the report from the beginning 修饰 those members；to convince… 是不定式（强有力到足以说服……），降级动作。"
+          ],
+          "translation": "委员会两年来收集的证据，尽管大多属于间接证据，却有力到足以说服那些从一开始就怀疑这份报告的成员。"
+        },
+        {
+          "en": "What counts as evidence in a courtroom differs sharply from what passes for evidence online, where a screenshot shared a thousand times can feel like proof even when it shows nothing at all.",
+          "socratic": [
+            "这句出现两个 What 从句：第一个作主语，第二个作什么？differs from 是主干谓语，确认一下。",
+            "shared a thousand times 放在 screenshot 后面，它是谓语吗？screenshot 的谓语到底是谁？"
+          ],
+          "backbone": "主干：What counts as evidence in a courtroom differs sharply from what passes for evidence online.",
+          "parts": [
+            "两个名词性从句：What counts as evidence…（主语从句，counts 是其内部谓语）和 what passes for evidence online（作介词 from 的宾语，passes 是其内部谓语）——同一词 evidence 在两个从句里各站一次岗。",
+            "定语从句：where a screenshot… can feel like proof… 修饰 online 这个场合（where = in which），can feel 是这个小句的谓语组。",
+            "非谓语：shared a thousand times 是过去分词修饰 screenshot（被转发上千次的截图，被动）；even when it shows nothing at all 是让步状语从句。"
+          ],
+          "translation": "在法庭上算作证据的东西，与在网上被当作证据的东西截然不同——在网上，一张被转发上千次的截图，即使什么都没显示，也会让人感觉像是铁证。"
+        },
+        {
+          "en": "Gathering evidence patiently, the young historian uncovered letters that proved the official story, repeated in textbooks for decades, had left out the voices of the women who built the town.",
+          "socratic": [
+            "Gathering 放在句首，它和 historian 是什么关系？为什么用 -ing 不用 -ed？",
+            "that proved the official story had left out… 里其实藏着两个从句，边界在哪？"
+          ],
+          "backbone": "主干：the young historian uncovered letters.",
+          "parts": [
+            "非谓语：Gathering evidence patiently 是现在分词作状语，逻辑主语是 historian（她主动收集）——主动用 -ing，被动才用 -ed，这是判断分词形态的第一原则。",
+            "定语从句 + 宾语从句嵌套：that proved the official story (that) had left out the voices… —— proved 的宾语从句省略了 that：官方说法「遗漏了声音」才是被证明的内容。",
+            "非谓语 2：repeated in textbooks for decades 是过去分词插入修饰 the official story（在教科书里重复了几十年的说法，被动）；who built the town 是定语从句修饰 the women——一句拆完，目标词 evidence 只出现一次，但全句的动作都围绕它展开。"
+          ],
+          "translation": "这位年轻的历史学家耐心地收集证据，发现了一些信件，证明那个官方说法——那个在教科书里重复了几十年的说法——遗漏了建造这座小镇的女人们的声音。"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "好奇：问题比答案先行",
+      "word": {
+        "w": "curious",
+        "phonetic": "/ˈkjʊəriəs/",
+        "pos": "adj.",
+        "zh": "好奇的；奇特的，古怪的",
+        "f": "词形特点：-ous 是形容词后缀（famous、dangerous 同队）；词族：curiosity /ˌkjʊəriˈɒsəti/ 是名词（好奇心），重音从第一音节搬到第三音节——词一变长重音搬家，和发音篇词族重音迁移是同一条规律；搭配 be curious about（对……好奇）、be curious to know（很想知道）；两个义项：形容人是「好奇的」，形容事是「奇特的」，靠主语是人是物来分。"
+      },
+      "sentences": [
+        {
+          "en": "Curious about the light that appeared on the hill every midnight, the children decided to climb up one night and discover who was living in the house that everyone said was empty.",
+          "socratic": [
+            "句首 Curious about… 没有动词，它为什么能站在句首？它在交代什么？",
+            "discover 后面跟的 who was living… 是疑问句还是从句？词序和疑问句一样吗？"
+          ],
+          "backbone": "主干：the children decided to climb up one night and discover who…（decided 是谓语，to climb 与 discover 是其后的并列不定式）。",
+          "parts": [
+            "状语：Curious about the light… 是形容词短语作原因状语（= Because they were curious…），主语 children 被省——形容词也能带宾语领队，这是它和分词短语的共同点。",
+            "定语从句 1：that appeared on the hill every midnight 修饰 light；定语从句 2：that everyone said was empty 修饰 house，其中 said 后省略了 that（人人都说「是空的」那栋房子）。",
+            "宾语从句：who was living in the house 作 discover 的宾语——注意从句用陈述词序（who was living），不像直接疑问句那样倒装，这是宾语从句的铁律。"
+          ],
+          "translation": "孩子们对那盏每晚午夜在山丘上亮起的灯感到好奇，便决定在某天夜里爬上去，弄清楚那栋人人都说空着的房子里，到底住着谁。"
+        },
+        {
+          "en": "It is a curious fact of learning that the students who ask the most questions, far from slowing the class down, often carry the whole room forward with them.",
+          "socratic": [
+            "句首的 It 指谁？真正的「主角」是 that 后面那一整句吗？",
+            "far from slowing the class down 插在主语和谓语之间，它在纠正什么误会？"
+          ],
+          "backbone": "主干：It is a curious fact of learning that…（it 是形式主语，真正的主语是 that 引导的从句：提问最多的学生常常带动全班）。",
+          "parts": [
+            "主语从句：that the students… often carry the whole room forward with them——剥开形式主语的外壳，这个从句内部的主干是 students carry the room forward。",
+            "定语从句：who ask the most questions 修饰 students；far from slowing the class down 是插入短语（远非拖慢课堂），far from + doing 表「根本不……」。",
+            "义项切换：这里的 curious 修饰 fact（事情），取「奇特的」义——和第一句修饰人（孩子们）的「好奇的」正好对照，同一个词靠主语分义。"
+          ],
+          "translation": "学习中有这样一件奇特的事实：提问最多的学生，非但不会拖慢课堂，反而常常带动整个教室和他们一起向前。"
+        },
+        {
+          "en": "The more curious she became about the old maps, the more she realised that history is not a list of dates but a conversation between the dead and the living that never truly ends.",
+          "socratic": [
+            "the more… the more… 是什么结构？两个 more 后面各跟了什么？",
+            "that never truly ends 修饰 conversation 还是 dates？怎么排除 dates？"
+          ],
+          "backbone": "主干：The more curious she became…, the more she realised that…（「越……越……」比较结构，前半是状语，后半才是主句，主句谓语是 realised）。",
+          "parts": [
+            "前半结构：The more curious she became about the old maps——became 是系动词（变得好奇），curious 在这里作表语，仍是形容人。",
+            "宾语从句：that history is not a list of dates but a conversation…——not…but… 对照结构（不是 A 而是 B）是这个从句的骨架。",
+            "定语从句：that never truly ends 修饰 a conversation（对话从未真正结束）；排除 dates 的依据：ends 的主语回指最近的单数先行词 conversation，且语义上「清单结束」不通——先行词靠数（单复数）和义（通不通）双重确认。"
+          ],
+          "translation": "她对那些古地图越是好奇，就越意识到：历史不是一串日期的清单，而是死者与生者之间一场从未真正结束的对话。"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "桥：从实物到比喻",
+      "index": 1,
+      "targetWord": {
+        "w": "bridge",
+        "phonetic": "/brɪdʒ/",
+        "pos": "n.",
+        "zh": "桥；桥梁（比喻义：连接两方的东西）",
+        "f": "词形特点：br- 开头、词尾 -dge 读 /dʒ/，和 fridge、judge 同尾；核心画面是「跨过障碍、连接两岸」，所以实物是桥，引申到抽象事物就是任何起连接作用的东西；常见搭配 build a bridge（建桥；也比喻搭建联系）、a bridge between A and B。"
+      },
+      "text": "The old stone bridge that my grandfather helped to build when he was a young man still carries the villagers who cross the river every morning to sell vegetables in the town market.",
+      "translation": "我祖父年轻时参与建造的那座老石桥，至今仍承载着每天清晨过河、去镇上集市卖菜的村民们。",
+      "grammar": {
+        "backbone": "主干：The bridge still carries the villagers.（主语 the old stone bridge + 谓语 carries + 宾语 the villagers）——全句只有这一个带时态的谓语。"
+      },
+      "analysis": {
+        "parts": [
+          "定语从句 1：that my grandfather helped to build 修饰 bridge。其中 to build 是不定式作 helped 的宾补（help sb (to) do），已降级、不是谓语；when he was a young man 是从句内部的时间状语从句，was 只在它自己的小句里当谓语。",
+          "定语从句 2：who cross the river every morning 修饰 villagers——villagers 是复数，所以从句谓语 cross 用原形。",
+          "非谓语：to sell vegetables in the town market 是不定式作目的状语（过河是为了卖菜），动作再多也只能降级进句，这正是一词一谓逼出来的。"
+        ]
+      },
+      "socratic": [
+        "这句有 bridge、build、cross、sell 好几个动作，你猜哪个才是全句唯一的谓语？",
+        "that 和 who 各领着一小队词，它们分别贴在哪个名词身上？"
+      ]
+    },
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "桥：从实物到比喻",
+      "index": 2,
+      "targetWord": {
+        "w": "bridge",
+        "phonetic": "/brɪdʒ/",
+        "pos": "n.",
+        "zh": "桥；桥梁（比喻义：连接两方的东西）",
+        "f": "词形特点：br- 开头、词尾 -dge 读 /dʒ/，和 fridge、judge 同尾；核心画面是「跨过障碍、连接两岸」，所以实物是桥，引申到抽象事物就是任何起连接作用的东西；常见搭配 build a bridge（建桥；也比喻搭建联系）、a bridge between A and B。"
+      },
+      "text": "What surprised the engineers most was that the bridge, designed more than a century ago, had survived floods that destroyed far stronger structures built in recent years.",
+      "translation": "最让工程师们吃惊的是，这座一百多年前设计的大桥，竟然挺过了那些洪水——那些洪水冲毁了许多近年建成的、坚固得多的建筑。",
+      "grammar": {
+        "backbone": "主干：What surprised the engineers most was that…（主语从句 + 系动词 was + 表语从句）。surprised 活在主语从句内部，was 才是主句唯一的谓语。"
+      },
+      "analysis": {
+        "parts": [
+          "非谓语 1：designed more than a century ago 是过去分词短语，插在 bridge 后面作修饰（= which was designed…），被动含义：桥是被设计的。",
+          "定语从句：that destroyed far stronger structures 修饰 floods，destroyed 是这个小句自己的谓语。",
+          "非谓语 2：built in recent years 是过去分词修饰 structures（近年建成的建筑），和 designed 同一种降级方式——全句只有 was、had survived 所在的表语从句谓语等各就其位，每个小句各一个。"
+        ]
+      },
+      "socratic": [
+        "句首的 What surprised the engineers most 整体在当什么成分？它自己内部有没有谓语？",
+        "designed 和 built 都带 -ed 的样子，它们是谓语吗？凭什么不是？"
+      ]
+    },
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "桥：从实物到比喻",
+      "index": 3,
+      "targetWord": {
+        "w": "bridge",
+        "phonetic": "/brɪdʒ/",
+        "pos": "n.",
+        "zh": "桥；桥梁（比喻义：连接两方的东西）",
+        "f": "词形特点：br- 开头、词尾 -dge 读 /dʒ/，和 fridge、judge 同尾；核心画面是「跨过障碍、连接两岸」，所以实物是桥，引申到抽象事物就是任何起连接作用的东西；常见搭配 build a bridge（建桥；也比喻搭建联系）、a bridge between A and B。"
+      },
+      "text": "Standing on the bridge at sunset, Maria realised that language, like a bridge, could either connect two distant worlds or leave them forever apart.",
+      "translation": "日落时分站在桥上，玛丽亚意识到，语言就像一座桥：它既能连接两个遥远的世界，也可能让它们永远隔绝。",
+      "grammar": {
+        "backbone": "主干：Maria realised that…（主语 Maria + 谓语 realised + 宾语从句）。"
+      },
+      "analysis": {
+        "parts": [
+          "非谓语：Standing on the bridge at sunset 是现在分词短语作状语，逻辑主语就是主句主语 Maria（她站着）——分词没有自己的时态，时间跟主干走。",
+          "宾语从句：that language could either connect two distant worlds or leave them forever apart，从句谓语是 could connect / leave 构成的 either…or… 并列谓语组，仍算一组谓语。",
+          "比喻：like a bridge 是插入的明喻短语，把目标词 bridge 从实物义切换到比喻义——同一词在三句里先实、再实、后虚，就是今天的复现设计。"
+        ]
+      },
+      "socratic": [
+        "Standing 放在句首逗号前，它是谓语还是修饰？判断依据是什么？",
+        "that 后面跟了一整句话，这句话在主句里充当什么？它内部的谓语是谁？"
+      ]
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "记忆：被重建的过去",
+      "index": 1,
+      "targetWord": {
+        "w": "memory",
+        "phonetic": "/ˈmeməri/",
+        "pos": "n.",
+        "zh": "记忆；记忆力；回忆",
+        "f": "词形特点：三个音节，重音在第一个 me-，后面 -mory 弱读成 /məri/ 别读成「么瑞」；词根 mem- 表示「记着」（法语同源），家族成员 remember（动词）、memorial（纪念碑/纪念的）；常见搭配 in memory of（为纪念……）、a vivid memory（鲜活的记忆）、lose one's memory（失忆）。易混词：memery 不是词，别自造。"
+      },
+      "text": "The photograph that hung in the hallway, faded though it was, brought back a memory so vivid that Anna could almost hear her mother's voice calling her home for dinner.",
+      "translation": "挂在走廊里的那张照片，尽管已经褪了色，却唤起了一段如此鲜活的记忆——安娜几乎能听见母亲喊她回家吃晚饭的声音。",
+      "grammar": {
+        "backbone": "主干：The photograph brought back a memory.（谓语 brought back，宾语 a memory）"
+      },
+      "analysis": {
+        "parts": [
+          "定语从句：that hung in the hallway 修饰 photograph；faded though it was 是让步状语从句的倒装变体（= though it was faded），形容词 faded 被提到 though 前面。",
+          "结果状语从句：so vivid that… 中 so…that… 表「如此……以至于」，that 后是结果；Anna could hear 是结果小句的谓语组。",
+          "非谓语：calling her home for dinner 是现在分词作宾语补足语（hear sb doing 结构：听见某人正在做某事），已降级。"
+        ]
+      },
+      "socratic": [
+        "brought back 是全句谓语吗？that hung… 和 so vivid that… 两个 that 领的队伍分别贴在谁身上？",
+        "calling 放在 voice 后面，它是第三个谓语还是降级动作？"
+      ]
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "记忆：被重建的过去",
+      "index": 2,
+      "targetWord": {
+        "w": "memory",
+        "phonetic": "/ˈmeməri/",
+        "pos": "n.",
+        "zh": "记忆；记忆力；回忆",
+        "f": "词形特点：三个音节，重音在第一个 me-，后面 -mory 弱读成 /məri/ 别读成「么瑞」；词根 mem- 表示「记着」（法语同源），家族成员 remember（动词）、memorial（纪念碑/纪念的）；常见搭配 in memory of（为纪念……）、a vivid memory（鲜活的记忆）、lose one's memory（失忆）。易混词：memery 不是词，别自造。"
+      },
+      "text": "Scientists who study how memory works have found that the stories we tell ourselves about the past are rebuilt every time we remember them, rather than played back like a film.",
+      "translation": "研究记忆如何运作的科学家发现：我们向自己讲述的关于过去的那些故事，每一次回忆时都被重新建构，而不是像放电影一样原样回放。",
+      "grammar": {
+        "backbone": "主干：Scientists have found that…（主语 Scientists + 谓语 have found + 宾语从句）。"
+      },
+      "analysis": {
+        "parts": [
+          "定语从句 1：who study how memory works 修饰 Scientists；其中 how memory works 是宾语从句作 study 的宾语——从句套从句，每层内部各有一词一谓（study / works）。",
+          "宾语从句内部：the stories we tell ourselves about the past are rebuilt…，we tell ourselves about the past 是省略了 that 的定语从句修饰 stories；are rebuilt 是这个小句的谓语（被动）。",
+          "非谓语：rather than played back like a film 中 played back 与 are rebuilt 共用 are，构成被动的并列（被重新建构，而不是被原样播放）—— rather than 连接的是两种命运，不是新谓语。"
+        ]
+      },
+      "socratic": [
+        "这句的主干谓语是 have found 还是 are rebuilt？先定位最外层，再往里拆。",
+        "how memory works 只有三个词，它在 study 后面当什么？"
+      ]
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "记忆：被重建的过去",
+      "index": 3,
+      "targetWord": {
+        "w": "memory",
+        "phonetic": "/ˈmeməri/",
+        "pos": "n.",
+        "zh": "记忆；记忆力；回忆",
+        "f": "词形特点：三个音节，重音在第一个 me-，后面 -mory 弱读成 /məri/ 别读成「么瑞」；词根 mem- 表示「记着」（法语同源），家族成员 remember（动词）、memorial（纪念碑/纪念的）；常见搭配 in memory of（为纪念……）、a vivid memory（鲜活的记忆）、lose one's memory（失忆）。易混词：memery 不是词，别自造。"
+      },
+      "text": "In memory of those who never returned from the sea, the town built a small lighthouse whose light, visible for miles, reminds every sailor that home is waiting.",
+      "translation": "为纪念那些再也没能从海上归来的人，小镇建了一座小灯塔；它的光在数英里外都看得见，提醒每一位水手：家，正在等他回去。",
+      "grammar": {
+        "backbone": "主干：the town built a small lighthouse.（全句骨架就这么短）"
+      },
+      "analysis": {
+        "parts": [
+          "状语：In memory of those… 是介词短语作状语先交代目的；who never returned from the sea 是定语从句修饰 those（那些人）。",
+          "定语从句：whose light… reminds every sailor that… 修饰 lighthouse，whose = the lighthouse's；visible for miles 是形容词短语插入作 light 的修饰（= which is visible for miles）。",
+          "宾语从句：that home is waiting 作 reminds 的宾语（remind sb that… 提醒某人……）——今天三句里 memory 从「记忆」到「纪念」，靠的都是 in memory of 这个固定搭配切换含义。"
+        ]
+      },
+      "socratic": [
+        "句首 In memory of… 一长串，为什么不是主干？主干从哪儿开始？",
+        "whose 在这里是谁的？它领的队伍在修饰谁？"
+      ]
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "承诺：说出口的重量",
+      "index": 1,
+      "targetWord": {
+        "w": "promise",
+        "phonetic": "/ˈprɒmɪs/",
+        "pos": "n. / v.",
+        "zh": "承诺，诺言；答应，保证",
+        "f": "词性特点：一词两职——名词 a promise，动词 promise to do（答应做某事）；发音特点：重音在第一音节 pro-，词尾 -mise 读 /mɪs/ 不读「麦斯」；搭配三件套：make a promise（许诺）、keep a promise（守诺）、break a promise（违诺）；名词还有引申义「有希望、有前途」：a young writer of great promise（前途无量的年轻作家）。"
+      },
+      "text": "The promise that the mayor made to the flood victims, though welcomed by the press, would mean little unless the money promised in the budget actually reached the villages that needed it most.",
+      "translation": "市长向洪灾受灾者作出的承诺，尽管受到媒体的欢迎，但除非预算中承诺的那笔钱真正到达最需要它的村庄，否则就没什么意义。",
+      "grammar": {
+        "backbone": "主干：The promise would mean little unless…（主语 The promise + 谓语 would mean + 表语 little）。"
+      },
+      "analysis": {
+        "parts": [
+          "定语从句：that the mayor made to the flood victims 修饰 promise（make a promise 搭配就藏在这里）。",
+          "让步状语：though welcomed by the press 是省略了主语和 be 的让步从句（= though it was welcomed…），welcomed 是过去分词。",
+          "非谓语：promised in the budget 是过去分词修饰 money（预算中承诺的那笔钱）；unless… 是条件状语从句，其中的 that needed it most 是定语从句修饰 villages——从句里套从句，仍各守一词一谓。"
+        ]
+      },
+      "socratic": [
+        "promise 后面 that the mayor made… 这一队在干什么？made 是全句谓语吗？",
+        "unless 领进来的队伍里，谓语是 reached；它和 would mean 是什么关系？"
+      ]
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "承诺：说出口的重量",
+      "index": 2,
+      "targetWord": {
+        "w": "promise",
+        "phonetic": "/ˈprɒmɪs/",
+        "pos": "n. / v.",
+        "zh": "承诺，诺言；答应，保证",
+        "f": "词性特点：一词两职——名词 a promise，动词 promise to do（答应做某事）；发音特点：重音在第一音节 pro-，词尾 -mise 读 /mɪs/ 不读「麦斯」；搭配三件套：make a promise（许诺）、keep a promise（守诺）、break a promise（违诺）；名词还有引申义「有希望、有前途」：a young writer of great promise（前途无量的年轻作家）。"
+      },
+      "text": "She kept the promise she had made to herself on the night her father died: that no matter how hard life became, she would finish her studies and come back to teach in the village school.",
+      "translation": "她守住了父亲去世那晚对自己许下的诺言：无论生活变得多么艰难，她都要读完书，回到村里的学校教书。",
+      "grammar": {
+        "backbone": "主干：She kept the promise: that…（谓语 kept，宾语 the promise，冒号后是同位语从句解释 promise 的内容）。"
+      },
+      "analysis": {
+        "parts": [
+          "定语从句：she had made to herself 修饰 promise，关系词 that 被省略（作宾语时可省）；on the night her father died 中 her father died 是省略 when 的时间状语从句修饰 night。",
+          "同位语从句：that no matter how hard life became, she would finish… and come back…——no matter how… 是让步状语从句（无论生活变得多难）；finish 与 come back 是 would 后的并列谓语组。",
+          "非谓语：to teach in the village school 是不定式作目的状语（回来是为了教书）。"
+        ]
+      },
+      "socratic": [
+        "冒号后面那一大段在解释什么？它和 promise 是什么关系？",
+        "she had made to herself 中间少了哪个词？为什么能省？"
+      ]
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "承诺：说出口的重量",
+      "index": 3,
+      "targetWord": {
+        "w": "promise",
+        "phonetic": "/ˈprɒmɪs/",
+        "pos": "n. / v.",
+        "zh": "承诺，诺言；答应，保证",
+        "f": "词性特点：一词两职——名词 a promise，动词 promise to do（答应做某事）；发音特点：重音在第一音节 pro-，词尾 -mise 读 /mɪs/ 不读「麦斯」；搭配三件套：make a promise（许诺）、keep a promise（守诺）、break a promise（违诺）；名词还有引申义「有希望、有前途」：a young writer of great promise（前途无量的年轻作家）。"
+      },
+      "text": "What the young doctor could not promise was a cure, but the honesty with which he explained the risks gave the family more comfort than any empty promise could have done.",
+      "translation": "这位年轻医生无法承诺的是一定能治好，但他解释风险时那份诚实，给了这一家人比任何空洞承诺所能给的还要多的安慰。",
+      "grammar": {
+        "backbone": "主干（前）：What the young doctor could not promise was a cure.（主语从句 + was + 表语）主干（后）：the honesty gave the family more comfort than…"
+      },
+      "analysis": {
+        "parts": [
+          "主语从句：What the young doctor could not promise 整体作主语，内部谓语是 could not promise——promise 在这里是动词用法（无法承诺治愈）。",
+          "定语从句：with which he explained the risks 修饰 honesty（= the honesty with which… = 他解释风险时所带的那份诚实），介词 with 提前是正式文体，口语会说 the honesty that he explained the risks with。",
+          "比较状语从句：than any empty promise could have done（比任何空洞承诺所能给予的还多），could have done 是虚拟意味的完成式——三句里 promise 走了名词、名词、动词+名词三条路线。"
+        ]
+      },
+      "socratic": [
+        "but 前后是两个分句：第一个分句的主干是什么？What… 在当什么？",
+        "with which 这种「介词 + which」的组合，which 指代谁？为什么介词要提前？"
+      ]
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "旅程：人不只是到达",
+      "index": 1,
+      "targetWord": {
+        "w": "journey",
+        "phonetic": "/ˈdʒɜːni/",
+        "pos": "n.",
+        "zh": "（尤指长途）旅行，旅程；历程",
+        "f": "词源特征：和 journal（日志/期刊）、journey 同出法语 journée「一天（的行程）」——旅程最初就是按天算的路；发音特点：jour- 读 /dʒɜː/，不要读成「焦尼」；搭配 go on a journey（去旅行）、a long journey；和 travel 的区别：journey 是可数名词指「一次行程」，travel 是不可数总称——这就是它本身的词性特征。引申义：人生/学习的历程（a journey of discovery）。"
+      },
+      "text": "The journey that had begun as a simple holiday turned, after the train broke down in the mountains, into an adventure that none of the passengers would ever forget.",
+      "translation": "这趟起初不过是个普通假期的旅程，在火车在山里抛锚之后，变成了一场所有乘客都永远不会忘记的冒险。",
+      "grammar": {
+        "backbone": "主干：The journey turned into an adventure.（turn into = 变成，主干短得惊人）"
+      },
+      "analysis": {
+        "parts": [
+          "定语从句 1：that had begun as a simple holiday 修饰 journey，had begun 是过去完成时（在 turned 之前就已开始）。",
+          "时间状语从句：after the train broke down in the mountains 交代转折发生的时刻，broke down 是这个小句的谓语短语。",
+          "定语从句 2：that none of the passengers would ever forget 修饰 adventure，would forget 在从句内部当谓语——长句不难，难的是先找到 turned 这根主干。"
+        ]
+      },
+      "socratic": [
+        "turned 在这里是谓语吗？它后面跟 into 短语，算哪种句型？",
+        "两个 that 从句分别修饰谁？had begun 和 would forget 各在哪个小句里当谓语？"
+      ]
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "旅程：人不只是到达",
+      "index": 2,
+      "targetWord": {
+        "w": "journey",
+        "phonetic": "/ˈdʒɜːni/",
+        "pos": "n.",
+        "zh": "（尤指长途）旅行，旅程；历程",
+        "f": "词源特征：和 journal（日志/期刊）、journey 同出法语 journée「一天（的行程）」——旅程最初就是按天算的路；发音特点：jour- 读 /dʒɜː/，不要读成「焦尼」；搭配 go on a journey（去旅行）、a long journey；和 travel 的区别：journey 是可数名词指「一次行程」，travel 是不可数总称——这就是它本身的词性特征。引申义：人生/学习的历程（a journey of discovery）。"
+      },
+      "text": "It is not the speed of the journey but the attention we pay along the way that determines whether a traveller returns home merely tired or genuinely changed.",
+      "translation": "决定一位旅行者回到家时只是疲惫不堪、还是真正脱胎换骨的，不是旅程的速度，而是我们一路上投入的注意力。",
+      "grammar": {
+        "backbone": "主干：the attention determines whether…（强调句 It is not A but B that… 把主语 attention 拎出来强调；剥掉强调外壳，主干是 attention determines whether…）。"
+      },
+      "analysis": {
+        "parts": [
+          "定语从句：we pay along the way 修饰 attention，省略了关系词 that（作 pay 的宾语）。",
+          "宾语从句：whether a traveller returns home merely tired or genuinely changed 作 determines 的宾语（决定的是「是否」问题，所以用 whether）；merely tired / genuinely changed 是 returns home 后的并列状态补语。",
+          "对照结构：not the speed… but the attention… 是全句的观点骨架——读长句先抓这种对照，比逐词读快得多。"
+        ]
+      },
+      "socratic": [
+        "这句是强调句：It is…that… 把什么夹在中间强调？把 It is 和 that 去掉，剩下的句子还完整吗？",
+        "whether 领的队伍在 determines 后面当什么成分？"
+      ]
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "旅程：人不只是到达",
+      "index": 3,
+      "targetWord": {
+        "w": "journey",
+        "phonetic": "/ˈdʒɜːni/",
+        "pos": "n.",
+        "zh": "（尤指长途）旅行，旅程；历程",
+        "f": "词源特征：和 journal（日志/期刊）、journey 同出法语 journée「一天（的行程）」——旅程最初就是按天算的路；发音特点：jour- 读 /dʒɜː/，不要读成「焦尼」；搭配 go on a journey（去旅行）、a long journey；和 travel 的区别：journey 是可数名词指「一次行程」，travel 是不可数总称——这就是它本身的词性特征。引申义：人生/学习的历程（a journey of discovery）。"
+      },
+      "text": "Every great journey, whether it crosses oceans or simply moves from ignorance to understanding, begins with a single decision that the traveller must make alone.",
+      "translation": "每一次伟大的旅程，无论是跨越海洋，还是仅仅从无知走向理解，都始于一个决定——一个必须由旅行者独自作出的决定。",
+      "grammar": {
+        "backbone": "主干：Every great journey begins with a single decision."
+      },
+      "analysis": {
+        "parts": [
+          "让步状语从句：whether it crosses oceans or simply moves from ignorance to understanding（无论是跨越海洋，还是仅仅从无知走向理解），whether…or… 在这里表「无论……还是……」。",
+          "定语从句：that the traveller must make alone 修饰 decision；make alone（独自作出）提醒你：关系词 that 在从句里作 make 的宾语。",
+          "修辞：journey 的第三层用法——从实指行程到比喻人生/求知历程，三句走完实→实→虚，和 Day 1 的 bridge 同一种复现节奏。"
+        ]
+      },
+      "socratic": [
+        "whether it crosses oceans or… 这一段插在主语和谓语之间，它在让步什么？",
+        "begins with 是主干谓语；that the traveller must make alone 里的 make 又是谁的谓语？"
+      ]
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "沉默：没说出来的话",
+      "index": 1,
+      "targetWord": {
+        "w": "silence",
+        "phonetic": "/ˈsaɪləns/",
+        "pos": "n.",
+        "zh": "沉默；寂静，无声",
+        "f": "词形特点：-ence 是名词后缀（和 difference、evidence 同队）；词族：silent（形容词，安静的/沉默的）、silently（副词）；发音特点：si- 读 /saɪ/ 长双元音，重音在第一音节；搭配 in silence（默默地）、break the silence（打破沉默）、keep silence（保持沉默）。易混：silence 是名词不能直接作谓语，要说 keep silence 或 be silent。"
+      },
+      "text": "The silence that followed the announcement was so complete that even the rain, tapping gently against the windows, seemed to apologise for disturbing it.",
+      "translation": "宣布之后的那阵沉默是如此彻底，连轻轻敲打着窗户的雨声，都仿佛在为打扰了它而道歉。",
+      "grammar": {
+        "backbone": "主干：The silence was so complete that…（主系表 + so…that… 结果状语从句）。"
+      },
+      "analysis": {
+        "parts": [
+          "定语从句：that followed the announcement 修饰 silence（公告之后随之而来的沉默）。",
+          "非谓语：tapping gently against the windows 是现在分词短语插入作 rain 的后置修饰（= which was tapping…），把雨拟人化之前先把它降级。",
+          "结果从句内部：seemed to apologise for disturbing it——to apologise 是不定式跟在 seem 后面（seem to do 结构），disturbing 是介词 for 后的动名词：两个动作都降了级。"
+        ]
+      },
+      "socratic": [
+        "两个 that：第一个领的队伍修饰谁？第二个 that 前面有 so，它领的队伍是结果还是原因？",
+        "tapping gently… 夹在 rain 和 seemed 之间，它是谓语吗？"
+      ]
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "沉默：没说出来的话",
+      "index": 2,
+      "targetWord": {
+        "w": "silence",
+        "phonetic": "/ˈsaɪləns/",
+        "pos": "n.",
+        "zh": "沉默；寂静，无声",
+        "f": "词形特点：-ence 是名词后缀（和 difference、evidence 同队）；词族：silent（形容词，安静的/沉默的）、silently（副词）；发音特点：si- 读 /saɪ/ 长双元音，重音在第一音节；搭配 in silence（默默地）、break the silence（打破沉默）、keep silence（保持沉默）。易混：silence 是名词不能直接作谓语，要说 keep silence 或 be silent。"
+      },
+      "text": "What the old fisherman taught his grandson was not how to read the sea, but how to listen to its silence, in which every coming storm first announces itself.",
+      "translation": "老渔夫教给孙子的，不是怎样读懂大海，而是怎样倾听大海的寂静——每一场即将到来的风暴，最先都是在寂静中宣告自己的。",
+      "grammar": {
+        "backbone": "主干：What the old fisherman taught his grandson was not A but B.（主语从句 + was + 两个并列的 how to do 表语）"
+      },
+      "analysis": {
+        "parts": [
+          "主语从句：What the old fisherman taught his grandson 整体作主语，taught 是它内部的谓语（双宾语：taught sb sth，这里 sth 就是 what）。",
+          "表语：how to read the sea / how to listen to its silence 是「疑问词 + 不定式」作表语——没有时态，所以不是谓语，是被降级的动作方案。",
+          "定语从句：in which every coming storm first announces itself 修饰 silence（在寂静之中，每场将至的风暴先宣告自己）；coming 是现在分词作 storm 的前置修饰。"
+        ]
+      },
+      "socratic": [
+        "was not how to… but how to… 两个 how to… 在当什么成分？它们为什么不算谓语？",
+        "in which 里的 which 指的是 sea 还是 silence？往前找最近的先行词。"
+      ]
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "沉默：没说出来的话",
+      "index": 3,
+      "targetWord": {
+        "w": "silence",
+        "phonetic": "/ˈsaɪləns/",
+        "pos": "n.",
+        "zh": "沉默；寂静，无声",
+        "f": "词形特点：-ence 是名词后缀（和 difference、evidence 同队）；词族：silent（形容词，安静的/沉默的）、silently（副词）；发音特点：si- 读 /saɪ/ 长双元音，重音在第一音节；搭配 in silence（默默地）、break the silence（打破沉默）、keep silence（保持沉默）。易混：silence 是名词不能直接作谓语，要说 keep silence 或 be silent。"
+      },
+      "text": "Ordered to keep silence about what they had seen, the witnesses nevertheless found ways to tell the truth, proving that silence imposed from above rarely survives the courage of ordinary people.",
+      "translation": "尽管被命令对所见之事保持沉默，目击者们还是找到了说出真相的办法——这证明：自上而下强加的沉默，很少能在普通人的勇气面前存活下去。",
+      "grammar": {
+        "backbone": "主干：the witnesses found ways to tell the truth.（nevertheless 是插入副词）"
+      },
+      "analysis": {
+        "parts": [
+          "非谓语 1：Ordered to keep silence about… 是过去分词短语作状语（= Although they were ordered…），被动含义：目击者是被命令的一方；what they had seen 是宾语从句作 about 的宾语。",
+          "非谓语 2：proving that… 是现在分词作结果状语（这一做法证明了……），主动含义，和 Ordered 的被动形成对照——同一句里 -ed 与 -ing 的分工，全看逻辑主语是承受者还是发出者。",
+          "宾语从句：that silence imposed from above rarely survives… 中 imposed from above 是过去分词修饰 silence（自上而下强加的沉默）——目标词 silence 在一句里出现两次，一次是被命令保持的，一次是被勇气击穿的。"
+        ]
+      },
+      "socratic": [
+        "句首 Ordered… 是谁被命令？这个分词的逻辑主语到主句里找谁？",
+        "proving that… 里藏着一个完整的句子，它的谓语是 survives；这整块在给主句补什么？"
+      ]
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "证据：什么算数",
+      "index": 1,
+      "targetWord": {
+        "w": "evidence",
+        "phonetic": "/ˈevɪdəns/",
+        "pos": "n.",
+        "zh": "证据，证明",
+        "f": "词性特征（最重要）：不可数名词！不能说 an evidence、evidences，一份证据说 a piece of evidence；词形特点：-ence 名词后缀，evi- 源自拉丁语 videre「看」——证据就是「能被看见的东西」，同源词 evident（明显的）、video；搭配 clear / strong / solid evidence、provide evidence、evidence suggests that…（证据表明）。"
+      },
+      "text": "The evidence that the committee had gathered over two years, though largely circumstantial, was strong enough to convince even those members who had doubted the report from the beginning.",
+      "translation": "委员会两年来收集的证据，尽管大多属于间接证据，却有力到足以说服那些从一开始就怀疑这份报告的成员。",
+      "grammar": {
+        "backbone": "主干：The evidence was strong enough to convince even those members.（主系表 + enough to do 结果/程度结构）"
+      },
+      "analysis": {
+        "parts": [
+          "定语从句：that the committee had gathered over two years 修饰 evidence，that 在从句里作 gathered 的宾语（委员会收集的证据）。",
+          "让步状语：though largely circumstantial = though it was largely circumstantial，主语和系动词被省掉，只剩形容词短语——读到这种碎片先补回 it was。",
+          "定语从句 2：who had doubted the report from the beginning 修饰 those members；to convince… 是不定式（强有力到足以说服……），降级动作。"
+        ]
+      },
+      "socratic": [
+        "evidence 后面的 that…gathered… 是修饰还是宾语？怎么判断 that 在从句里作不作宾语？",
+        "though largely circumstantial 中间省了什么？省掉的部分到哪儿找？"
+      ]
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "证据：什么算数",
+      "index": 2,
+      "targetWord": {
+        "w": "evidence",
+        "phonetic": "/ˈevɪdəns/",
+        "pos": "n.",
+        "zh": "证据，证明",
+        "f": "词性特征（最重要）：不可数名词！不能说 an evidence、evidences，一份证据说 a piece of evidence；词形特点：-ence 名词后缀，evi- 源自拉丁语 videre「看」——证据就是「能被看见的东西」，同源词 evident（明显的）、video；搭配 clear / strong / solid evidence、provide evidence、evidence suggests that…（证据表明）。"
+      },
+      "text": "What counts as evidence in a courtroom differs sharply from what passes for evidence online, where a screenshot shared a thousand times can feel like proof even when it shows nothing at all.",
+      "translation": "在法庭上算作证据的东西，与在网上被当作证据的东西截然不同——在网上，一张被转发上千次的截图，即使什么都没显示，也会让人感觉像是铁证。",
+      "grammar": {
+        "backbone": "主干：What counts as evidence in a courtroom differs sharply from what passes for evidence online."
+      },
+      "analysis": {
+        "parts": [
+          "两个名词性从句：What counts as evidence…（主语从句，counts 是其内部谓语）和 what passes for evidence online（作介词 from 的宾语，passes 是其内部谓语）——同一词 evidence 在两个从句里各站一次岗。",
+          "定语从句：where a screenshot… can feel like proof… 修饰 online 这个场合（where = in which），can feel 是这个小句的谓语组。",
+          "非谓语：shared a thousand times 是过去分词修饰 screenshot（被转发上千次的截图，被动）；even when it shows nothing at all 是让步状语从句。"
+        ]
+      },
+      "socratic": [
+        "这句出现两个 What 从句：第一个作主语，第二个作什么？differs from 是主干谓语，确认一下。",
+        "shared a thousand times 放在 screenshot 后面，它是谓语吗？screenshot 的谓语到底是谁？"
+      ]
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "证据：什么算数",
+      "index": 3,
+      "targetWord": {
+        "w": "evidence",
+        "phonetic": "/ˈevɪdəns/",
+        "pos": "n.",
+        "zh": "证据，证明",
+        "f": "词性特征（最重要）：不可数名词！不能说 an evidence、evidences，一份证据说 a piece of evidence；词形特点：-ence 名词后缀，evi- 源自拉丁语 videre「看」——证据就是「能被看见的东西」，同源词 evident（明显的）、video；搭配 clear / strong / solid evidence、provide evidence、evidence suggests that…（证据表明）。"
+      },
+      "text": "Gathering evidence patiently, the young historian uncovered letters that proved the official story, repeated in textbooks for decades, had left out the voices of the women who built the town.",
+      "translation": "这位年轻的历史学家耐心地收集证据，发现了一些信件，证明那个官方说法——那个在教科书里重复了几十年的说法——遗漏了建造这座小镇的女人们的声音。",
+      "grammar": {
+        "backbone": "主干：the young historian uncovered letters."
+      },
+      "analysis": {
+        "parts": [
+          "非谓语：Gathering evidence patiently 是现在分词作状语，逻辑主语是 historian（她主动收集）——主动用 -ing，被动才用 -ed，这是判断分词形态的第一原则。",
+          "定语从句 + 宾语从句嵌套：that proved the official story (that) had left out the voices… —— proved 的宾语从句省略了 that：官方说法「遗漏了声音」才是被证明的内容。",
+          "非谓语 2：repeated in textbooks for decades 是过去分词插入修饰 the official story（在教科书里重复了几十年的说法，被动）；who built the town 是定语从句修饰 the women——一句拆完，目标词 evidence 只出现一次，但全句的动作都围绕它展开。"
+        ]
+      },
+      "socratic": [
+        "Gathering 放在句首，它和 historian 是什么关系？为什么用 -ing 不用 -ed？",
+        "that proved the official story had left out… 里其实藏着两个从句，边界在哪？"
+      ]
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "好奇：问题比答案先行",
+      "index": 1,
+      "targetWord": {
+        "w": "curious",
+        "phonetic": "/ˈkjʊəriəs/",
+        "pos": "adj.",
+        "zh": "好奇的；奇特的，古怪的",
+        "f": "词形特点：-ous 是形容词后缀（famous、dangerous 同队）；词族：curiosity /ˌkjʊəriˈɒsəti/ 是名词（好奇心），重音从第一音节搬到第三音节——词一变长重音搬家，和发音篇词族重音迁移是同一条规律；搭配 be curious about（对……好奇）、be curious to know（很想知道）；两个义项：形容人是「好奇的」，形容事是「奇特的」，靠主语是人是物来分。"
+      },
+      "text": "Curious about the light that appeared on the hill every midnight, the children decided to climb up one night and discover who was living in the house that everyone said was empty.",
+      "translation": "孩子们对那盏每晚午夜在山丘上亮起的灯感到好奇，便决定在某天夜里爬上去，弄清楚那栋人人都说空着的房子里，到底住着谁。",
+      "grammar": {
+        "backbone": "主干：the children decided to climb up one night and discover who…（decided 是谓语，to climb 与 discover 是其后的并列不定式）。"
+      },
+      "analysis": {
+        "parts": [
+          "状语：Curious about the light… 是形容词短语作原因状语（= Because they were curious…），主语 children 被省——形容词也能带宾语领队，这是它和分词短语的共同点。",
+          "定语从句 1：that appeared on the hill every midnight 修饰 light；定语从句 2：that everyone said was empty 修饰 house，其中 said 后省略了 that（人人都说「是空的」那栋房子）。",
+          "宾语从句：who was living in the house 作 discover 的宾语——注意从句用陈述词序（who was living），不像直接疑问句那样倒装，这是宾语从句的铁律。"
+        ]
+      },
+      "socratic": [
+        "句首 Curious about… 没有动词，它为什么能站在句首？它在交代什么？",
+        "discover 后面跟的 who was living… 是疑问句还是从句？词序和疑问句一样吗？"
+      ]
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "好奇：问题比答案先行",
+      "index": 2,
+      "targetWord": {
+        "w": "curious",
+        "phonetic": "/ˈkjʊəriəs/",
+        "pos": "adj.",
+        "zh": "好奇的；奇特的，古怪的",
+        "f": "词形特点：-ous 是形容词后缀（famous、dangerous 同队）；词族：curiosity /ˌkjʊəriˈɒsəti/ 是名词（好奇心），重音从第一音节搬到第三音节——词一变长重音搬家，和发音篇词族重音迁移是同一条规律；搭配 be curious about（对……好奇）、be curious to know（很想知道）；两个义项：形容人是「好奇的」，形容事是「奇特的」，靠主语是人是物来分。"
+      },
+      "text": "It is a curious fact of learning that the students who ask the most questions, far from slowing the class down, often carry the whole room forward with them.",
+      "translation": "学习中有这样一件奇特的事实：提问最多的学生，非但不会拖慢课堂，反而常常带动整个教室和他们一起向前。",
+      "grammar": {
+        "backbone": "主干：It is a curious fact of learning that…（it 是形式主语，真正的主语是 that 引导的从句：提问最多的学生常常带动全班）。"
+      },
+      "analysis": {
+        "parts": [
+          "主语从句：that the students… often carry the whole room forward with them——剥开形式主语的外壳，这个从句内部的主干是 students carry the room forward。",
+          "定语从句：who ask the most questions 修饰 students；far from slowing the class down 是插入短语（远非拖慢课堂），far from + doing 表「根本不……」。",
+          "义项切换：这里的 curious 修饰 fact（事情），取「奇特的」义——和第一句修饰人（孩子们）的「好奇的」正好对照，同一个词靠主语分义。"
+        ]
+      },
+      "socratic": [
+        "句首的 It 指谁？真正的「主角」是 that 后面那一整句吗？",
+        "far from slowing the class down 插在主语和谓语之间，它在纠正什么误会？"
+      ]
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "好奇：问题比答案先行",
+      "index": 3,
+      "targetWord": {
+        "w": "curious",
+        "phonetic": "/ˈkjʊəriəs/",
+        "pos": "adj.",
+        "zh": "好奇的；奇特的，古怪的",
+        "f": "词形特点：-ous 是形容词后缀（famous、dangerous 同队）；词族：curiosity /ˌkjʊəriˈɒsəti/ 是名词（好奇心），重音从第一音节搬到第三音节——词一变长重音搬家，和发音篇词族重音迁移是同一条规律；搭配 be curious about（对……好奇）、be curious to know（很想知道）；两个义项：形容人是「好奇的」，形容事是「奇特的」，靠主语是人是物来分。"
+      },
+      "text": "The more curious she became about the old maps, the more she realised that history is not a list of dates but a conversation between the dead and the living that never truly ends.",
+      "translation": "她对那些古地图越是好奇，就越意识到：历史不是一串日期的清单，而是死者与生者之间一场从未真正结束的对话。",
+      "grammar": {
+        "backbone": "主干：The more curious she became…, the more she realised that…（「越……越……」比较结构，前半是状语，后半才是主句，主句谓语是 realised）。"
+      },
+      "analysis": {
+        "parts": [
+          "前半结构：The more curious she became about the old maps——became 是系动词（变得好奇），curious 在这里作表语，仍是形容人。",
+          "宾语从句：that history is not a list of dates but a conversation…——not…but… 对照结构（不是 A 而是 B）是这个从句的骨架。",
+          "定语从句：that never truly ends 修饰 a conversation（对话从未真正结束）；排除 dates 的依据：ends 的主语回指最近的单数先行词 conversation，且语义上「清单结束」不通——先行词靠数（单复数）和义（通不通）双重确认。"
+        ]
+      },
+      "socratic": [
+        "the more… the more… 是什么结构？两个 more 后面各跟了什么？",
+        "that never truly ends 修饰 conversation 还是 dates？怎么排除 dates？"
+      ]
+    }
+  ],
+  "long_style_notes": {
+    "1-1": "重点词 bridge 在今天三句里的第一次出现是实物义：老石桥 + 祖父 + 村民，三个名词把桥写成几代人的连接，后两句的比喻义就是从这里长出来的。易混点：carries 在这里是「承载」，不是手提的「携带」。",
+    "1-2": "designed / built 两个过去分词像括号一样夹住桥的年龄，是这句的文风机关：动作都被降级，只剩「吃惊」站在台前。易混点：survive 在这里是及物用法 had survived floods「挺过了洪水」。",
+    "1-3": "like a bridge 的明喻直接把目标词点成比喻本体，是全天的题眼句。易混点：leave them forever apart 的 apart 是「分离」，不是 leave them alone（让他们单独待着）。",
+    "2-1": "faded though it was 把形容词提到 though 前面，是书面语的让步倒装，语气比 though it was faded 更紧。易混点：vivid 是「鲜活生动」，不是「活着的」（alive）。",
+    "2-2": "rebuilt 与 played back 一对被动对照，把科学结论写成两个动作的不同命运。易混点：rather than 是「而不是」，不是 would rather 的「宁愿」。",
+    "2-3": "in memory of 是纪念场合的固定说法（纪念碑与献词上常见）：memory 在这里已不是「记忆力」，而是「纪念」。易混点：reminds sb that… 的 remind 是「提醒」，不是 remember「记得」。",
+    "3-1": "promise 在一句里出现三次：承诺本身、被媒体欢迎、预算里被承诺的钱，第三次靠词形变化 promised 完成。易混点：would mean little 的 mean 是「意味着」，不是「吝啬」。",
+    "3-2": "冒号后的同位语从句把「诺言的内容」整段摊开，是这句的文风重心——承诺重不重，全看内容写没写出来。易混点：kept the promise 的 keep 是「遵守」，和 keep doing「一直做」分工不同。",
+    "3-3": "could have done 是「本可以做到（却没做到）」，一句话给空洞承诺判了刑。易混点：empty promise 是「空头承诺」的固定说法，empty 在这里不是「空房间」的空。",
+    "4-1": "turned into an adventure 是故事转折的经典句式：turn 在这里完全不用手，是「变成」。易混点：broke down 指机器故障；break down 也能指人情绪崩溃，靠主语是车还是人来分。",
+    "4-2": "not the speed but the attention 是全句的观点骨架：先否定再肯定。易混点：merely 是「仅仅」，带轻视；genuinely 是「真正地」——一贬一褒，正好对照。",
+    "4-3": "from ignorance to understanding 把 journey 的比喻义推到求知历程——和 Day 1 的 bridge 一样，三句走完「实→虚」。易混点：alone 在这里是「独自」，不是 lonely「孤独」。",
+    "5-1": "把雨写成会道歉的（seemed to apologise）是拟人：沉默重到连雨声都觉得自己失礼。易混点：complete 在这里是「彻底的」，不是「完成的」。",
+    "5-2": "not how to read, but how to listen 一对 how to 把「教什么」写成两种本事的对照；silence 与 sea 对位，安静被写成了可以读的文本。易混点：announces itself 的 itself 是反身代词「它自己宣告自己」。",
+    "5-3": "imposed from above 的 above 是名词化的「上层」；rarely survives 把沉默写成会被勇气杀死的活物。易混点：keep silence 是固定搭配，silence 是名词，不能直接当动词用。",
+    "6-1": "circumstantial（靠情况推断的间接证据）是法律英语的关键词，与 direct evidence（直接证据）相对。易混点：evidence 不可数——再强也不能说 an evidence，一份证据是 a piece of evidence。",
+    "6-2": "counts as / passes for 两个短语同义替换（算作 / 被当作），写的正是两个世界对 evidence 的不同标准。易混点：feel like proof 的 feel like 是「感觉像」，不是 feel like doing 的「想做」。",
+    "6-3": "left out the voices 用「遗漏声音」写历史叙事的盲区：voices 在这里是「被听到的资格」，不只是嗓音。易混点：uncovered 是「揭露、发现」，un- 是否定前缀，和 cover「覆盖」正反对照。",
+    "7-1": "形容词短语 Curious about… 开头，先给情绪再给主语，是小说式的悬念放法。易混点：curious about 是「对……好奇」；curious 单独修饰事（a curious fact）时是「奇特的」。",
+    "7-2": "far from slowing the class down 用 far from + doing 先否掉常见误会（远非拖慢课堂）。易混点：carry the whole room forward 是比喻「带动全班」，carry 在这里不是手提东西。",
+    "7-3": "not a list of dates but a conversation 是全天的观点句：历史被写成「对话」，the dead 与 the living 对照收尾。易混点：the living 是「活着的人」（the + 形容词表示一类人），不是动词。"
+  },
+  "review_items_long": [
+    {
+      "id": 1,
+      "item_key": "long-d1-s1",
+      "kind": "long",
+      "title": "长难句 Day 1 第 1 句（目标词 bridge）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe old stone bridge that my grandfather helped to build when he was a young man still carries the villagers who cross the river every morning to sell vegetables in the town market.",
+      "answer": "主干：主干：The bridge still carries the villagers.（主语 the old stone bridge + 谓语 carries + 宾语 the villagers）——全句只有这一个带时态的谓语。\n拆解：定语从句 1：that my grandfather helped to build 修饰 bridge。其中 to build 是不定式作 helped 的宾补（help sb (to) do），已降级、不是谓语；when he was a young man 是从句内部的时间状语从句，was 只在它自己的小句里当谓语。；定语从句 2：who cross the river every morning 修饰 villagers——villagers 是复数，所以从句谓语 cross 用原形。；非谓语：to sell vegetables in the town market 是不定式作目的状语（过河是为了卖菜），动作再多也只能降级进句，这正是一词一谓逼出来的。\n翻译：我祖父年轻时参与建造的那座老石桥，至今仍承载着每天清晨过河、去镇上集市卖菜的村民们。",
+      "source_label": "每日长难句 · Day 1「桥：从实物到比喻」",
+      "source_json": "{\"source\":\"long\",\"day\":1}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 2,
+      "item_key": "long-d1-s2",
+      "kind": "long",
+      "title": "长难句 Day 1 第 2 句（目标词 bridge）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nWhat surprised the engineers most was that the bridge, designed more than a century ago, had survived floods that destroyed far stronger structures built in recent years.",
+      "answer": "主干：主干：What surprised the engineers most was that…（主语从句 + 系动词 was + 表语从句）。surprised 活在主语从句内部，was 才是主句唯一的谓语。\n拆解：非谓语 1：designed more than a century ago 是过去分词短语，插在 bridge 后面作修饰（= which was designed…），被动含义：桥是被设计的。；定语从句：that destroyed far stronger structures 修饰 floods，destroyed 是这个小句自己的谓语。；非谓语 2：built in recent years 是过去分词修饰 structures（近年建成的建筑），和 designed 同一种降级方式——全句只有 was、had survived 所在的表语从句谓语等各就其位，每个小句各一个。\n翻译：最让工程师们吃惊的是，这座一百多年前设计的大桥，竟然挺过了那些洪水——那些洪水冲毁了许多近年建成的、坚固得多的建筑。",
+      "source_label": "每日长难句 · Day 1「桥：从实物到比喻」",
+      "source_json": "{\"source\":\"long\",\"day\":1}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 3,
+      "item_key": "long-d1-s3",
+      "kind": "long",
+      "title": "长难句 Day 1 第 3 句（目标词 bridge）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nStanding on the bridge at sunset, Maria realised that language, like a bridge, could either connect two distant worlds or leave them forever apart.",
+      "answer": "主干：主干：Maria realised that…（主语 Maria + 谓语 realised + 宾语从句）。\n拆解：非谓语：Standing on the bridge at sunset 是现在分词短语作状语，逻辑主语就是主句主语 Maria（她站着）——分词没有自己的时态，时间跟主干走。；宾语从句：that language could either connect two distant worlds or leave them forever apart，从句谓语是 could connect / leave 构成的 either…or… 并列谓语组，仍算一组谓语。；比喻：like a bridge 是插入的明喻短语，把目标词 bridge 从实物义切换到比喻义——同一词在三句里先实、再实、后虚，就是今天的复现设计。\n翻译：日落时分站在桥上，玛丽亚意识到，语言就像一座桥：它既能连接两个遥远的世界，也可能让它们永远隔绝。",
+      "source_label": "每日长难句 · Day 1「桥：从实物到比喻」",
+      "source_json": "{\"source\":\"long\",\"day\":1}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 4,
+      "item_key": "longword-d1",
+      "kind": "long",
+      "title": "长难句目标词：bridge",
+      "prompt": "先别看答案：bridge 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+      "answer": "bridge /brɪdʒ/ · n. 桥；桥梁（比喻义：连接两方的东西）\n单词特征：词形特点：br- 开头、词尾 -dge 读 /dʒ/，和 fridge、judge 同尾；核心画面是「跨过障碍、连接两岸」，所以实物是桥，引申到抽象事物就是任何起连接作用的东西；常见搭配 build a bridge（建桥；也比喻搭建联系）、a bridge between A and B。",
+      "source_label": "每日长难句 · Day 1「桥：从实物到比喻」目标词",
+      "source_json": "{\"source\":\"long\",\"day\":1}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 5,
+      "item_key": "long-d2-s1",
+      "kind": "long",
+      "title": "长难句 Day 2 第 1 句（目标词 memory）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe photograph that hung in the hallway, faded though it was, brought back a memory so vivid that Anna could almost hear her mother's voice calling her home for dinner.",
+      "answer": "主干：主干：The photograph brought back a memory.（谓语 brought back，宾语 a memory）\n拆解：定语从句：that hung in the hallway 修饰 photograph；faded though it was 是让步状语从句的倒装变体（= though it was faded），形容词 faded 被提到 though 前面。；结果状语从句：so vivid that… 中 so…that… 表「如此……以至于」，that 后是结果；Anna could hear 是结果小句的谓语组。；非谓语：calling her home for dinner 是现在分词作宾语补足语（hear sb doing 结构：听见某人正在做某事），已降级。\n翻译：挂在走廊里的那张照片，尽管已经褪了色，却唤起了一段如此鲜活的记忆——安娜几乎能听见母亲喊她回家吃晚饭的声音。",
+      "source_label": "每日长难句 · Day 2「记忆：被重建的过去」",
+      "source_json": "{\"source\":\"long\",\"day\":2}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 6,
+      "item_key": "long-d2-s2",
+      "kind": "long",
+      "title": "长难句 Day 2 第 2 句（目标词 memory）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nScientists who study how memory works have found that the stories we tell ourselves about the past are rebuilt every time we remember them, rather than played back like a film.",
+      "answer": "主干：主干：Scientists have found that…（主语 Scientists + 谓语 have found + 宾语从句）。\n拆解：定语从句 1：who study how memory works 修饰 Scientists；其中 how memory works 是宾语从句作 study 的宾语——从句套从句，每层内部各有一词一谓（study / works）。；宾语从句内部：the stories we tell ourselves about the past are rebuilt…，we tell ourselves about the past 是省略了 that 的定语从句修饰 stories；are rebuilt 是这个小句的谓语（被动）。；非谓语：rather than played back like a film 中 played back 与 are rebuilt 共用 are，构成被动的并列（被重新建构，而不是被原样播放）—— rather than 连接的是两种命运，不是新谓语。\n翻译：研究记忆如何运作的科学家发现：我们向自己讲述的关于过去的那些故事，每一次回忆时都被重新建构，而不是像放电影一样原样回放。",
+      "source_label": "每日长难句 · Day 2「记忆：被重建的过去」",
+      "source_json": "{\"source\":\"long\",\"day\":2}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 7,
+      "item_key": "long-d2-s3",
+      "kind": "long",
+      "title": "长难句 Day 2 第 3 句（目标词 memory）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nIn memory of those who never returned from the sea, the town built a small lighthouse whose light, visible for miles, reminds every sailor that home is waiting.",
+      "answer": "主干：主干：the town built a small lighthouse.（全句骨架就这么短）\n拆解：状语：In memory of those… 是介词短语作状语先交代目的；who never returned from the sea 是定语从句修饰 those（那些人）。；定语从句：whose light… reminds every sailor that… 修饰 lighthouse，whose = the lighthouse's；visible for miles 是形容词短语插入作 light 的修饰（= which is visible for miles）。；宾语从句：that home is waiting 作 reminds 的宾语（remind sb that… 提醒某人……）——今天三句里 memory 从「记忆」到「纪念」，靠的都是 in memory of 这个固定搭配切换含义。\n翻译：为纪念那些再也没能从海上归来的人，小镇建了一座小灯塔；它的光在数英里外都看得见，提醒每一位水手：家，正在等他回去。",
+      "source_label": "每日长难句 · Day 2「记忆：被重建的过去」",
+      "source_json": "{\"source\":\"long\",\"day\":2}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 8,
+      "item_key": "longword-d2",
+      "kind": "long",
+      "title": "长难句目标词：memory",
+      "prompt": "先别看答案：memory 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+      "answer": "memory /ˈmeməri/ · n. 记忆；记忆力；回忆\n单词特征：词形特点：三个音节，重音在第一个 me-，后面 -mory 弱读成 /məri/ 别读成「么瑞」；词根 mem- 表示「记着」（法语同源），家族成员 remember（动词）、memorial（纪念碑/纪念的）；常见搭配 in memory of（为纪念……）、a vivid memory（鲜活的记忆）、lose one's memory（失忆）。易混词：memery 不是词，别自造。",
+      "source_label": "每日长难句 · Day 2「记忆：被重建的过去」目标词",
+      "source_json": "{\"source\":\"long\",\"day\":2}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 9,
+      "item_key": "long-d3-s1",
+      "kind": "long",
+      "title": "长难句 Day 3 第 1 句（目标词 promise）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe promise that the mayor made to the flood victims, though welcomed by the press, would mean little unless the money promised in the budget actually reached the villages that needed it most.",
+      "answer": "主干：主干：The promise would mean little unless…（主语 The promise + 谓语 would mean + 表语 little）。\n拆解：定语从句：that the mayor made to the flood victims 修饰 promise（make a promise 搭配就藏在这里）。；让步状语：though welcomed by the press 是省略了主语和 be 的让步从句（= though it was welcomed…），welcomed 是过去分词。；非谓语：promised in the budget 是过去分词修饰 money（预算中承诺的那笔钱）；unless… 是条件状语从句，其中的 that needed it most 是定语从句修饰 villages——从句里套从句，仍各守一词一谓。\n翻译：市长向洪灾受灾者作出的承诺，尽管受到媒体的欢迎，但除非预算中承诺的那笔钱真正到达最需要它的村庄，否则就没什么意义。",
+      "source_label": "每日长难句 · Day 3「承诺：说出口的重量」",
+      "source_json": "{\"source\":\"long\",\"day\":3}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 10,
+      "item_key": "long-d3-s2",
+      "kind": "long",
+      "title": "长难句 Day 3 第 2 句（目标词 promise）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nShe kept the promise she had made to herself on the night her father died: that no matter how hard life became, she would finish her studies and come back to teach in the village school.",
+      "answer": "主干：主干：She kept the promise: that…（谓语 kept，宾语 the promise，冒号后是同位语从句解释 promise 的内容）。\n拆解：定语从句：she had made to herself 修饰 promise，关系词 that 被省略（作宾语时可省）；on the night her father died 中 her father died 是省略 when 的时间状语从句修饰 night。；同位语从句：that no matter how hard life became, she would finish… and come back…——no matter how… 是让步状语从句（无论生活变得多难）；finish 与 come back 是 would 后的并列谓语组。；非谓语：to teach in the village school 是不定式作目的状语（回来是为了教书）。\n翻译：她守住了父亲去世那晚对自己许下的诺言：无论生活变得多么艰难，她都要读完书，回到村里的学校教书。",
+      "source_label": "每日长难句 · Day 3「承诺：说出口的重量」",
+      "source_json": "{\"source\":\"long\",\"day\":3}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 11,
+      "item_key": "long-d3-s3",
+      "kind": "long",
+      "title": "长难句 Day 3 第 3 句（目标词 promise）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nWhat the young doctor could not promise was a cure, but the honesty with which he explained the risks gave the family more comfort than any empty promise could have done.",
+      "answer": "主干：主干（前）：What the young doctor could not promise was a cure.（主语从句 + was + 表语）主干（后）：the honesty gave the family more comfort than…\n拆解：主语从句：What the young doctor could not promise 整体作主语，内部谓语是 could not promise——promise 在这里是动词用法（无法承诺治愈）。；定语从句：with which he explained the risks 修饰 honesty（= the honesty with which… = 他解释风险时所带的那份诚实），介词 with 提前是正式文体，口语会说 the honesty that he explained the risks with。；比较状语从句：than any empty promise could have done（比任何空洞承诺所能给予的还多），could have done 是虚拟意味的完成式——三句里 promise 走了名词、名词、动词+名词三条路线。\n翻译：这位年轻医生无法承诺的是一定能治好，但他解释风险时那份诚实，给了这一家人比任何空洞承诺所能给的还要多的安慰。",
+      "source_label": "每日长难句 · Day 3「承诺：说出口的重量」",
+      "source_json": "{\"source\":\"long\",\"day\":3}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 12,
+      "item_key": "longword-d3",
+      "kind": "long",
+      "title": "长难句目标词：promise",
+      "prompt": "先别看答案：promise 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+      "answer": "promise /ˈprɒmɪs/ · n. / v. 承诺，诺言；答应，保证\n单词特征：词性特点：一词两职——名词 a promise，动词 promise to do（答应做某事）；发音特点：重音在第一音节 pro-，词尾 -mise 读 /mɪs/ 不读「麦斯」；搭配三件套：make a promise（许诺）、keep a promise（守诺）、break a promise（违诺）；名词还有引申义「有希望、有前途」：a young writer of great promise（前途无量的年轻作家）。",
+      "source_label": "每日长难句 · Day 3「承诺：说出口的重量」目标词",
+      "source_json": "{\"source\":\"long\",\"day\":3}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 13,
+      "item_key": "long-d4-s1",
+      "kind": "long",
+      "title": "长难句 Day 4 第 1 句（目标词 journey）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe journey that had begun as a simple holiday turned, after the train broke down in the mountains, into an adventure that none of the passengers would ever forget.",
+      "answer": "主干：主干：The journey turned into an adventure.（turn into = 变成，主干短得惊人）\n拆解：定语从句 1：that had begun as a simple holiday 修饰 journey，had begun 是过去完成时（在 turned 之前就已开始）。；时间状语从句：after the train broke down in the mountains 交代转折发生的时刻，broke down 是这个小句的谓语短语。；定语从句 2：that none of the passengers would ever forget 修饰 adventure，would forget 在从句内部当谓语——长句不难，难的是先找到 turned 这根主干。\n翻译：这趟起初不过是个普通假期的旅程，在火车在山里抛锚之后，变成了一场所有乘客都永远不会忘记的冒险。",
+      "source_label": "每日长难句 · Day 4「旅程：人不只是到达」",
+      "source_json": "{\"source\":\"long\",\"day\":4}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 14,
+      "item_key": "long-d4-s2",
+      "kind": "long",
+      "title": "长难句 Day 4 第 2 句（目标词 journey）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nIt is not the speed of the journey but the attention we pay along the way that determines whether a traveller returns home merely tired or genuinely changed.",
+      "answer": "主干：主干：the attention determines whether…（强调句 It is not A but B that… 把主语 attention 拎出来强调；剥掉强调外壳，主干是 attention determines whether…）。\n拆解：定语从句：we pay along the way 修饰 attention，省略了关系词 that（作 pay 的宾语）。；宾语从句：whether a traveller returns home merely tired or genuinely changed 作 determines 的宾语（决定的是「是否」问题，所以用 whether）；merely tired / genuinely changed 是 returns home 后的并列状态补语。；对照结构：not the speed… but the attention… 是全句的观点骨架——读长句先抓这种对照，比逐词读快得多。\n翻译：决定一位旅行者回到家时只是疲惫不堪、还是真正脱胎换骨的，不是旅程的速度，而是我们一路上投入的注意力。",
+      "source_label": "每日长难句 · Day 4「旅程：人不只是到达」",
+      "source_json": "{\"source\":\"long\",\"day\":4}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 15,
+      "item_key": "long-d4-s3",
+      "kind": "long",
+      "title": "长难句 Day 4 第 3 句（目标词 journey）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nEvery great journey, whether it crosses oceans or simply moves from ignorance to understanding, begins with a single decision that the traveller must make alone.",
+      "answer": "主干：主干：Every great journey begins with a single decision.\n拆解：让步状语从句：whether it crosses oceans or simply moves from ignorance to understanding（无论是跨越海洋，还是仅仅从无知走向理解），whether…or… 在这里表「无论……还是……」。；定语从句：that the traveller must make alone 修饰 decision；make alone（独自作出）提醒你：关系词 that 在从句里作 make 的宾语。；修辞：journey 的第三层用法——从实指行程到比喻人生/求知历程，三句走完实→实→虚，和 Day 1 的 bridge 同一种复现节奏。\n翻译：每一次伟大的旅程，无论是跨越海洋，还是仅仅从无知走向理解，都始于一个决定——一个必须由旅行者独自作出的决定。",
+      "source_label": "每日长难句 · Day 4「旅程：人不只是到达」",
+      "source_json": "{\"source\":\"long\",\"day\":4}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 16,
+      "item_key": "longword-d4",
+      "kind": "long",
+      "title": "长难句目标词：journey",
+      "prompt": "先别看答案：journey 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+      "answer": "journey /ˈdʒɜːni/ · n. （尤指长途）旅行，旅程；历程\n单词特征：词源特征：和 journal（日志/期刊）、journey 同出法语 journée「一天（的行程）」——旅程最初就是按天算的路；发音特点：jour- 读 /dʒɜː/，不要读成「焦尼」；搭配 go on a journey（去旅行）、a long journey；和 travel 的区别：journey 是可数名词指「一次行程」，travel 是不可数总称——这就是它本身的词性特征。引申义：人生/学习的历程（a journey of discovery）。",
+      "source_label": "每日长难句 · Day 4「旅程：人不只是到达」目标词",
+      "source_json": "{\"source\":\"long\",\"day\":4}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 17,
+      "item_key": "long-d5-s1",
+      "kind": "long",
+      "title": "长难句 Day 5 第 1 句（目标词 silence）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe silence that followed the announcement was so complete that even the rain, tapping gently against the windows, seemed to apologise for disturbing it.",
+      "answer": "主干：主干：The silence was so complete that…（主系表 + so…that… 结果状语从句）。\n拆解：定语从句：that followed the announcement 修饰 silence（公告之后随之而来的沉默）。；非谓语：tapping gently against the windows 是现在分词短语插入作 rain 的后置修饰（= which was tapping…），把雨拟人化之前先把它降级。；结果从句内部：seemed to apologise for disturbing it——to apologise 是不定式跟在 seem 后面（seem to do 结构），disturbing 是介词 for 后的动名词：两个动作都降了级。\n翻译：宣布之后的那阵沉默是如此彻底，连轻轻敲打着窗户的雨声，都仿佛在为打扰了它而道歉。",
+      "source_label": "每日长难句 · Day 5「沉默：没说出来的话」",
+      "source_json": "{\"source\":\"long\",\"day\":5}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 18,
+      "item_key": "long-d5-s2",
+      "kind": "long",
+      "title": "长难句 Day 5 第 2 句（目标词 silence）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nWhat the old fisherman taught his grandson was not how to read the sea, but how to listen to its silence, in which every coming storm first announces itself.",
+      "answer": "主干：主干：What the old fisherman taught his grandson was not A but B.（主语从句 + was + 两个并列的 how to do 表语）\n拆解：主语从句：What the old fisherman taught his grandson 整体作主语，taught 是它内部的谓语（双宾语：taught sb sth，这里 sth 就是 what）。；表语：how to read the sea / how to listen to its silence 是「疑问词 + 不定式」作表语——没有时态，所以不是谓语，是被降级的动作方案。；定语从句：in which every coming storm first announces itself 修饰 silence（在寂静之中，每场将至的风暴先宣告自己）；coming 是现在分词作 storm 的前置修饰。\n翻译：老渔夫教给孙子的，不是怎样读懂大海，而是怎样倾听大海的寂静——每一场即将到来的风暴，最先都是在寂静中宣告自己的。",
+      "source_label": "每日长难句 · Day 5「沉默：没说出来的话」",
+      "source_json": "{\"source\":\"long\",\"day\":5}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 19,
+      "item_key": "long-d5-s3",
+      "kind": "long",
+      "title": "长难句 Day 5 第 3 句（目标词 silence）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nOrdered to keep silence about what they had seen, the witnesses nevertheless found ways to tell the truth, proving that silence imposed from above rarely survives the courage of ordinary people.",
+      "answer": "主干：主干：the witnesses found ways to tell the truth.（nevertheless 是插入副词）\n拆解：非谓语 1：Ordered to keep silence about… 是过去分词短语作状语（= Although they were ordered…），被动含义：目击者是被命令的一方；what they had seen 是宾语从句作 about 的宾语。；非谓语 2：proving that… 是现在分词作结果状语（这一做法证明了……），主动含义，和 Ordered 的被动形成对照——同一句里 -ed 与 -ing 的分工，全看逻辑主语是承受者还是发出者。；宾语从句：that silence imposed from above rarely survives… 中 imposed from above 是过去分词修饰 silence（自上而下强加的沉默）——目标词 silence 在一句里出现两次，一次是被命令保持的，一次是被勇气击穿的。\n翻译：尽管被命令对所见之事保持沉默，目击者们还是找到了说出真相的办法——这证明：自上而下强加的沉默，很少能在普通人的勇气面前存活下去。",
+      "source_label": "每日长难句 · Day 5「沉默：没说出来的话」",
+      "source_json": "{\"source\":\"long\",\"day\":5}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 20,
+      "item_key": "longword-d5",
+      "kind": "long",
+      "title": "长难句目标词：silence",
+      "prompt": "先别看答案：silence 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+      "answer": "silence /ˈsaɪləns/ · n. 沉默；寂静，无声\n单词特征：词形特点：-ence 是名词后缀（和 difference、evidence 同队）；词族：silent（形容词，安静的/沉默的）、silently（副词）；发音特点：si- 读 /saɪ/ 长双元音，重音在第一音节；搭配 in silence（默默地）、break the silence（打破沉默）、keep silence（保持沉默）。易混：silence 是名词不能直接作谓语，要说 keep silence 或 be silent。",
+      "source_label": "每日长难句 · Day 5「沉默：没说出来的话」目标词",
+      "source_json": "{\"source\":\"long\",\"day\":5}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 21,
+      "item_key": "long-d6-s1",
+      "kind": "long",
+      "title": "长难句 Day 6 第 1 句（目标词 evidence）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe evidence that the committee had gathered over two years, though largely circumstantial, was strong enough to convince even those members who had doubted the report from the beginning.",
+      "answer": "主干：主干：The evidence was strong enough to convince even those members.（主系表 + enough to do 结果/程度结构）\n拆解：定语从句：that the committee had gathered over two years 修饰 evidence，that 在从句里作 gathered 的宾语（委员会收集的证据）。；让步状语：though largely circumstantial = though it was largely circumstantial，主语和系动词被省掉，只剩形容词短语——读到这种碎片先补回 it was。；定语从句 2：who had doubted the report from the beginning 修饰 those members；to convince… 是不定式（强有力到足以说服……），降级动作。\n翻译：委员会两年来收集的证据，尽管大多属于间接证据，却有力到足以说服那些从一开始就怀疑这份报告的成员。",
+      "source_label": "每日长难句 · Day 6「证据：什么算数」",
+      "source_json": "{\"source\":\"long\",\"day\":6}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 22,
+      "item_key": "long-d6-s2",
+      "kind": "long",
+      "title": "长难句 Day 6 第 2 句（目标词 evidence）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nWhat counts as evidence in a courtroom differs sharply from what passes for evidence online, where a screenshot shared a thousand times can feel like proof even when it shows nothing at all.",
+      "answer": "主干：主干：What counts as evidence in a courtroom differs sharply from what passes for evidence online.\n拆解：两个名词性从句：What counts as evidence…（主语从句，counts 是其内部谓语）和 what passes for evidence online（作介词 from 的宾语，passes 是其内部谓语）——同一词 evidence 在两个从句里各站一次岗。；定语从句：where a screenshot… can feel like proof… 修饰 online 这个场合（where = in which），can feel 是这个小句的谓语组。；非谓语：shared a thousand times 是过去分词修饰 screenshot（被转发上千次的截图，被动）；even when it shows nothing at all 是让步状语从句。\n翻译：在法庭上算作证据的东西，与在网上被当作证据的东西截然不同——在网上，一张被转发上千次的截图，即使什么都没显示，也会让人感觉像是铁证。",
+      "source_label": "每日长难句 · Day 6「证据：什么算数」",
+      "source_json": "{\"source\":\"long\",\"day\":6}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 23,
+      "item_key": "long-d6-s3",
+      "kind": "long",
+      "title": "长难句 Day 6 第 3 句（目标词 evidence）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nGathering evidence patiently, the young historian uncovered letters that proved the official story, repeated in textbooks for decades, had left out the voices of the women who built the town.",
+      "answer": "主干：主干：the young historian uncovered letters.\n拆解：非谓语：Gathering evidence patiently 是现在分词作状语，逻辑主语是 historian（她主动收集）——主动用 -ing，被动才用 -ed，这是判断分词形态的第一原则。；定语从句 + 宾语从句嵌套：that proved the official story (that) had left out the voices… —— proved 的宾语从句省略了 that：官方说法「遗漏了声音」才是被证明的内容。；非谓语 2：repeated in textbooks for decades 是过去分词插入修饰 the official story（在教科书里重复了几十年的说法，被动）；who built the town 是定语从句修饰 the women——一句拆完，目标词 evidence 只出现一次，但全句的动作都围绕它展开。\n翻译：这位年轻的历史学家耐心地收集证据，发现了一些信件，证明那个官方说法——那个在教科书里重复了几十年的说法——遗漏了建造这座小镇的女人们的声音。",
+      "source_label": "每日长难句 · Day 6「证据：什么算数」",
+      "source_json": "{\"source\":\"long\",\"day\":6}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 24,
+      "item_key": "longword-d6",
+      "kind": "long",
+      "title": "长难句目标词：evidence",
+      "prompt": "先别看答案：evidence 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+      "answer": "evidence /ˈevɪdəns/ · n. 证据，证明\n单词特征：词性特征（最重要）：不可数名词！不能说 an evidence、evidences，一份证据说 a piece of evidence；词形特点：-ence 名词后缀，evi- 源自拉丁语 videre「看」——证据就是「能被看见的东西」，同源词 evident（明显的）、video；搭配 clear / strong / solid evidence、provide evidence、evidence suggests that…（证据表明）。",
+      "source_label": "每日长难句 · Day 6「证据：什么算数」目标词",
+      "source_json": "{\"source\":\"long\",\"day\":6}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 25,
+      "item_key": "long-d7-s1",
+      "kind": "long",
+      "title": "长难句 Day 7 第 1 句（目标词 curious）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nCurious about the light that appeared on the hill every midnight, the children decided to climb up one night and discover who was living in the house that everyone said was empty.",
+      "answer": "主干：主干：the children decided to climb up one night and discover who…（decided 是谓语，to climb 与 discover 是其后的并列不定式）。\n拆解：状语：Curious about the light… 是形容词短语作原因状语（= Because they were curious…），主语 children 被省——形容词也能带宾语领队，这是它和分词短语的共同点。；定语从句 1：that appeared on the hill every midnight 修饰 light；定语从句 2：that everyone said was empty 修饰 house，其中 said 后省略了 that（人人都说「是空的」那栋房子）。；宾语从句：who was living in the house 作 discover 的宾语——注意从句用陈述词序（who was living），不像直接疑问句那样倒装，这是宾语从句的铁律。\n翻译：孩子们对那盏每晚午夜在山丘上亮起的灯感到好奇，便决定在某天夜里爬上去，弄清楚那栋人人都说空着的房子里，到底住着谁。",
+      "source_label": "每日长难句 · Day 7「好奇：问题比答案先行」",
+      "source_json": "{\"source\":\"long\",\"day\":7}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 26,
+      "item_key": "long-d7-s2",
+      "kind": "long",
+      "title": "长难句 Day 7 第 2 句（目标词 curious）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nIt is a curious fact of learning that the students who ask the most questions, far from slowing the class down, often carry the whole room forward with them.",
+      "answer": "主干：主干：It is a curious fact of learning that…（it 是形式主语，真正的主语是 that 引导的从句：提问最多的学生常常带动全班）。\n拆解：主语从句：that the students… often carry the whole room forward with them——剥开形式主语的外壳，这个从句内部的主干是 students carry the room forward。；定语从句：who ask the most questions 修饰 students；far from slowing the class down 是插入短语（远非拖慢课堂），far from + doing 表「根本不……」。；义项切换：这里的 curious 修饰 fact（事情），取「奇特的」义——和第一句修饰人（孩子们）的「好奇的」正好对照，同一个词靠主语分义。\n翻译：学习中有这样一件奇特的事实：提问最多的学生，非但不会拖慢课堂，反而常常带动整个教室和他们一起向前。",
+      "source_label": "每日长难句 · Day 7「好奇：问题比答案先行」",
+      "source_json": "{\"source\":\"long\",\"day\":7}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 27,
+      "item_key": "long-d7-s3",
+      "kind": "long",
+      "title": "长难句 Day 7 第 3 句（目标词 curious）",
+      "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe more curious she became about the old maps, the more she realised that history is not a list of dates but a conversation between the dead and the living that never truly ends.",
+      "answer": "主干：主干：The more curious she became…, the more she realised that…（「越……越……」比较结构，前半是状语，后半才是主句，主句谓语是 realised）。\n拆解：前半结构：The more curious she became about the old maps——became 是系动词（变得好奇），curious 在这里作表语，仍是形容人。；宾语从句：that history is not a list of dates but a conversation…——not…but… 对照结构（不是 A 而是 B）是这个从句的骨架。；定语从句：that never truly ends 修饰 a conversation（对话从未真正结束）；排除 dates 的依据：ends 的主语回指最近的单数先行词 conversation，且语义上「清单结束」不通——先行词靠数（单复数）和义（通不通）双重确认。\n翻译：她对那些古地图越是好奇，就越意识到：历史不是一串日期的清单，而是死者与生者之间一场从未真正结束的对话。",
+      "source_label": "每日长难句 · Day 7「好奇：问题比答案先行」",
+      "source_json": "{\"source\":\"long\",\"day\":7}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 28,
+      "item_key": "longword-d7",
+      "kind": "long",
+      "title": "长难句目标词：curious",
+      "prompt": "先别看答案：curious 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+      "answer": "curious /ˈkjʊəriəs/ · adj. 好奇的；奇特的，古怪的\n单词特征：词形特点：-ous 是形容词后缀（famous、dangerous 同队）；词族：curiosity /ˌkjʊəriˈɒsəti/ 是名词（好奇心），重音从第一音节搬到第三音节——词一变长重音搬家，和发音篇词族重音迁移是同一条规律；搭配 be curious about（对……好奇）、be curious to know（很想知道）；两个义项：形容人是「好奇的」，形容事是「奇特的」，靠主语是人是物来分。",
+      "source_label": "每日长难句 · Day 7「好奇：问题比答案先行」目标词",
+      "source_json": "{\"source\":\"long\",\"day\":7}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    }
+  ]
+}

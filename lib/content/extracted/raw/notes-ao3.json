@@ -1,0 +1,84 @@
+{
+  "ao3-ial": [
+    {
+      "g": "这是形式主语句：It had been some time since Akaashi set foot into that hospital。真正的内容在 since 从句里；had been 是过去完成时（到那时为止已经有一阵子了），since 从句里的 set 是时间起点。",
+      "s": "set foot into 是固定搭配「踏进」。some time 不是「有时」，是「一段时间」——小说开篇先垫出时间距离，悬念就出来了。"
+    },
+    {
+      "g": "主干 It was a dreary place。后面 a place he was not fond of 是省了 that 的定语块，but a place he was obligated to visit 与它并列——同一个 place 被说了三遍，每遍换一个说法。",
+      "s": "fond of 是「喜欢」的书面说法；obligated 比 have to 更重，是「被义务绑住」。赤苇对医院的态度，全在这两个词的落差里。"
+    },
+    {
+      "g": "主干 parents were intent on having him intern in a hospital nearby。having him intern 是 have sb do 使役结构（让赤苇去实习）；so that he could stockpile… 是目的从句，里面再套 things that would look good… 定语从句。",
+      "s": "stockpile 本是「囤积物资」，用在简历上带一点讽刺：父母把经历当物资囤。intent on 是「一心要」，父母的执拗全在这个词里。"
+    },
+    {
+      "g": "would 在这里表过去的习惯（那段日子里他总是反对），不是「将要」。句尾 unhappy with the suggestions they'd given him 是形容词短语作伴随修饰；they'd = they had，过去完成时（父母先给过建议）。",
+      "s": "原文作 Often times（规范写法常作 Oftentimes）。however 插在句中作转折，小说叙述爱把转折词放进句中，语气更内敛。"
+    },
+    {
+      "g": "主干 they would urge him to carry out the task。urge sb to do 是骨架；that had been pushed on him 是定语从句修饰 task（被硬塞给他的——过去完成时的被动）；and one way or another, he'd do it 是并列小句收尾。",
+      "s": "carry out 是「执行、完成」，比 do 正式。pushed on him 的 push 把「强加」写出了画面感；ultimately 放句首，预告「绕了一圈还是妥协了」。"
+    }
+  ],
+  "ao3-slowshow": [
+    {
+      "g": "这是对话里的问句：What happened to your coat? happened 是谓语，to your coat 是「对你的大衣（发生了什么）」。问句也是一词一谓。",
+      "s": "happened to 是「……怎么了」的口语骨架。小说用一句笨拙的台词开场，人物性格先于情节登场。"
+    },
+    {
+      "g": "hadn't meant 是过去完成时否定（本来没打算）：把「原计划」垫在开口之前——他想说的话和他说出口的话之间的落差，就是这一段的全部张力。",
+      "s": "mean 在这里是「本意、打算」，不是「意思是」。start out 是「起头、开场」，like that 指「用这种方式」。"
+    },
+    {
+      "g": "这是省略主语的片段句：补全是 He had meant to say something really bloody clever。内心独白省掉主语 He，是口语叙事的减法——读的时候自己把 He 补回去，句子就完整了。",
+      "s": "bloody 是英式口语加强词「非常」，不是字面「血腥」（原文语气词，正式场合勿用）。cool even 的 even 把愿望又抬高一档：甚至酷一点——人物的自嘲全在语气词里。"
+    },
+    {
+      "g": "主干 those were the first words out of his mouth。dropping like pennies in a well 是现在分词短语作伴随修饰；and fucked if he can take them back now 是粗口口语句式（大意：现在想收回也晚了），can take 是它的小句谓语。",
+      "s": "pennies in a well 是明喻：话说出口就像硬币投进井里，听得见回响、捞不回来。take back 是「收回（说过的话）」。"
+    },
+    {
+      "g": "叙述用一般现在时（故事现在时）：画面像镜头正在播放。looks over at 是「朝……看过去」，over 画出视线越过人群的方向。",
+      "s": "人物第一次登场给全名 Avery Fell 是叙事惯例：先给全名，之后才用姓或名。"
+    },
+    {
+      "g": "'s got = has got，是英式口语的「有」。and his blue eyes quickly return to his champagne 是并列小句：目光刚对上就逃开——两个小句各有一谓。",
+      "s": "darting-rabbit 是作者现拼的复合形容词「像受惊的兔子般闪烁不定的」。sort of 是「有点儿、那种」——口语的含糊，正是人物躲闪的心态。"
+    },
+    {
+      "g": "have been avoiding 是现在完成进行时：从刚才到现在一直在躲。certain he's contagious 是省了 that 的小句，补在主句尾巴上交代众人心里的判断。",
+      "s": "like the Black Death 把社交排斥写成躲瘟疫。contagious 一词双关：既是传染病，也指「沾上他的坏名声」——俚语里藏双关，是这篇的文风标志。"
+    }
+  ],
+  "ao3-atyd": [
+    {
+      "g": "woke up 是短语动词作谓语（wake 的过去式 woke）。全句只有四个内容词，是全书的第一个镜头。",
+      "s": "开篇极短句是这篇的文风：先给一个黑屋子里的孩子，什么都不解释。in the dark 既是实写黑暗，也是他处境的隐喻。"
+    },
+    {
+      "g": "主干 It was too hot in the little room。they'd put him in 是省了 that 的定语从句修饰 room（他们把他关进去的那间）；being early August 是现在分词短语补充时间背景（当时正是八月初）。",
+      "s": "too hot 的 too 是「过于」，带负面。put him in 的 put 把孩子写成被安置的物件——压着情绪写的冷感叙述，是这篇的特点。"
+    },
+    {
+      "g": "Though 引导让步从句（虽然……不过……）：he supposed that could be the fever。主句被口语断句省得很短，先认出 supposed 是这一块的谓语。",
+      "s": "suppose 比 think 更不确定，是孩子给自己找解释的语气。the fever 带定冠词，指他每次固定的那场发烧。"
+    },
+    {
+      "g": "the morning after 是时间修饰，专指「（满月）事后的那个早晨」——after 在这里是副词「之后」，不是介词。",
+      "s": "always 把症状写成规律：不是这一次，是每一次。a high temperature 是「高烧」的正式说法，比 fever 更临床。"
+    },
+    {
+      "g": "两个小句：They used to put him in a room with a window（used to do = 过去常常）+ but a few months ago he'd been able to smash one of them。and if it hadn't had bars anyway then he'd have escaped 是与过去事实相反的虚拟条件：要不是窗上有栏杆，他早就逃了。",
+      "s": "smash 比 break 猛烈得多，带声音和力气。one of them 的 them 指窗户；这句的信息全在「他试过逃」这个动作里。"
+    },
+    {
+      "g": "so intense it transformed into rage 是省了 that 的 so…that 结果结构（强烈到变成了愤怒）：transformed 是结果小句的谓语，不是修饰。",
+      "s": "hunger 与 rage 两个抽象名词直接相撞，中间没有形容词过渡。transform into 是「变成」的书面版，比 become 更强调形态的改变。"
+    },
+    {
+      "g": "remember 后面接 -ing 是「记得做过某事」。三个 -ing 并列（howling、keening、circling）都是被记住的画面，不是谓语——谓语只有 remembered 一个。",
+      "s": "howling 与 keening 是近义词叠用，keening 特指哀恸的哭声。over and over again 把「一圈又一圈」的绝望拉长——重复词组是这篇写折磨的固定手法。"
+    }
+  ]
+}

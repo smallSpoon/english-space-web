@@ -1,0 +1,2790 @@
+{
+  "meta": {
+    "source": "Muse 原空间 ya-si-dan-ci-kong-jian（~/workspace/ts-spaces/ya-si-dan-ci-kong-jian）——独立空间，英语空间内无雅思词内容",
+    "source_files": [
+      "app.db words 表（58 行，全字段）"
+    ],
+    "extracted_at": "2026-12-01",
+    "target_count": 58,
+    "actual_count": 58,
+    "complete": true,
+    "warning": "雅思 58 词不在 ying-yu-xue-xi-kong-jian 空间内（该空间全文 grep 'ielts/雅思' 无结果）；本文件内容来自独立的雅思单词空间 ya-si-dan-ci-kong-jian，请勿误标来源为英语空间。",
+    "themes": {
+      "研究与方法": 16,
+      "经济与社会": 17,
+      "结构与过程": 25
+    },
+    "bands": {
+      "AWL 子表1 · 最高频": 58
+    }
+  },
+  "words": [
+    {
+      "id": 1,
+      "word": "analyse",
+      "phonetic_uk": "/ˈænəlaɪz/",
+      "phonetic_us": "/ˈænəlaɪz/",
+      "pos": "v.",
+      "meaning_zh": "分析；解析（美式拼写 analyze）",
+      "meaning_en": "to examine something carefully and in detail in order to understand it better",
+      "prefix": "ana-（向上、贯穿始终）",
+      "root": "lys-（松开、分解，来自希腊语 lyein）",
+      "suffix": null,
+      "etymology": "来自希腊语 analysis（分解），由 ana-（贯穿）+ lysis（松开）构成，经法语、拉丁语进入英语。本义是把整体“松开、拆散”来看，与 synthesis（合成）正好相反。",
+      "mnemonic": "分析就是把一团乱麻 ana（贯穿始终地）lys（松开）——拆开来看，才看得清。",
+      "family": "lys",
+      "collocations": [
+        "analyse data",
+        "analyse the results",
+        "carefully analyse",
+        "analyse a sample"
+      ],
+      "synonyms": [
+        "examine",
+        "study",
+        "evaluate"
+      ],
+      "antonyms": [
+        "ignore",
+        "neglect"
+      ],
+      "examples": [
+        {
+          "en": "Researchers analysed data from more than 2,000 households to identify patterns in energy use.",
+          "zh": "研究人员分析了 2000 多个家庭的数据，以找出能源使用方面的规律。",
+          "context": "学术研究语境：analyse data 是雅思写作和阅读中最高频的搭配，指对数据做系统分析。",
+          "form": "analysed"
+        },
+        {
+          "en": "Before writing the essay, analyse the question carefully and decide what it is really asking.",
+          "zh": "动笔写作文之前，先仔细分析题目，弄清它真正问的是什么。",
+          "context": "学习语境：analyse the question 指拆解题目的要求与限定，是雅思写作审题的常用说法。",
+          "form": "analyse"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084479
+    },
+    {
+      "id": 2,
+      "word": "approach",
+      "phonetic_uk": "/əˈprəʊtʃ/",
+      "phonetic_us": "/əˈproʊtʃ/",
+      "pos": "n. / v.",
+      "meaning_zh": "方法；途径；（v.）接近，着手处理",
+      "meaning_en": "a way of dealing with a problem or situation; (v.) to move closer to something, or to start dealing with something",
+      "prefix": "ap-（= ad-，向、朝着）",
+      "root": "prop-（近，来自拉丁语 prope）",
+      "suffix": null,
+      "etymology": "来自拉丁语 appropiare，由 ad-（向）+ prope（近）构成，本义是“向某物靠近”。作名词时引申为处理问题的“切入路径”——从哪个方向靠近问题，就用什么方法。",
+      "mnemonic": "approach = 朝着问题走近（ap-prop）的那条路，所以既是“接近”，也是“方法”。",
+      "family": "prop",
+      "collocations": [
+        "a practical approach",
+        "approach to learning",
+        "a new approach to",
+        "adopt an approach"
+      ],
+      "synonyms": [
+        "method",
+        "strategy",
+        "way"
+      ],
+      "antonyms": [
+        "avoidance",
+        "retreat"
+      ],
+      "examples": [
+        {
+          "en": "The two schools take very different approaches to teaching reading.",
+          "zh": "这两所学校在阅读教学上采用的方法截然不同。",
+          "context": "教育语境：approach to + 名词，指处理某事的整体方法，雅思教育类话题核心搭配。",
+          "form": "approaches"
+        },
+        {
+          "en": "As the deadline approached, the team worked longer hours to finish the report.",
+          "zh": "随着截止日期临近，团队加班加点赶完了报告。",
+          "context": "时间语境：approach 作动词指时间“临近”，主语常是 deadline、winter、age 等。",
+          "form": "approached"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084480
+    },
+    {
+      "id": 3,
+      "word": "assess",
+      "phonetic_uk": "/əˈses/",
+      "phonetic_us": "/əˈses/",
+      "pos": "v.",
+      "meaning_zh": "评估；评定；判断……的价值或程度",
+      "meaning_en": "to judge or decide the amount, value, quality or importance of something",
+      "prefix": "as-（= ad-，向、旁）",
+      "root": "sess-（坐，来自拉丁语 sedere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 assidere（ad- + sedere“坐”）。中世纪时 assessor 是坐在法官旁边协助定税额的官员，“坐在旁边定额”逐渐变成今天的“评估”。与 session（会议）、sedentary（久坐的）同源。",
+      "mnemonic": "assess 是“坐到旁边仔细看”再下判断——评估之前先 sess（坐）下来观察。",
+      "family": "sed",
+      "collocations": [
+        "assess the impact",
+        "assess students' progress",
+        "assess the risk",
+        "be assessed on"
+      ],
+      "synonyms": [
+        "evaluate",
+        "judge",
+        "appraise"
+      ],
+      "antonyms": [
+        "ignore",
+        "overlook"
+      ],
+      "examples": [
+        {
+          "en": "It is difficult to assess the long-term impact of the new policy on rural communities.",
+          "zh": "很难评估这项新政策对农村社区的长期影响。",
+          "context": "政策语境：assess the impact (of...) 是雅思写作讨论政策效果时的标准搭配。",
+          "form": "assess"
+        },
+        {
+          "en": "Students are assessed through a combination of coursework and final examinations.",
+          "zh": "学生的成绩通过课程作业和期末考试相结合的方式来评定。",
+          "context": "教育语境：被动语态 be assessed through...，指考核方式，教育类文章常见。",
+          "form": "assessed"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084480
+    },
+    {
+      "id": 4,
+      "word": "assume",
+      "phonetic_uk": "/əˈsjuːm/",
+      "phonetic_us": "/əˈsuːm/",
+      "pos": "v.",
+      "meaning_zh": "假设；认为（未经证实）；承担（责任）",
+      "meaning_en": "to accept something as true without proof; also, to take on a responsibility or role",
+      "prefix": "as-（= ad-，向）",
+      "root": "sum-（拿取，来自拉丁语 sumere）",
+      "suffix": "-e（动词词尾）",
+      "etymology": "来自拉丁语 assumere（ad- + sumere“拿取”），本义是“把某物拿过来据为己有”。把某个看法“先拿过来用”就是假设；把责任“拿过来”就是承担。与 consume（消耗）、presume（推测）同根。",
+      "mnemonic": "assume 是把结论 sum（拿）到自己手里先用着——还没证实，所以是“假设”；把责任拿过来，就是“承担”。",
+      "family": "sum",
+      "collocations": [
+        "assume that...",
+        "assume responsibility for",
+        "commonly assumed",
+        "assume the role of"
+      ],
+      "synonyms": [
+        "suppose",
+        "presume",
+        "take on"
+      ],
+      "antonyms": [
+        "prove",
+        "know",
+        "doubt"
+      ],
+      "examples": [
+        {
+          "en": "Many people assume that economic growth automatically leads to a better quality of life.",
+          "zh": "许多人想当然地认为，经济增长会自动带来更高的生活质量。",
+          "context": "论证语境：assume that... 引出未经证实的前提，雅思写作中常用来指出论证漏洞。",
+          "form": "assume"
+        },
+        {
+          "en": "After the manager resigned, her deputy assumed responsibility for the whole project.",
+          "zh": "经理辞职后，她的副手接手承担了整个项目的责任。",
+          "context": "工作语境：assume responsibility for 是固定搭配，指正式接手职责，与第一个义项完全不同，注意区分。",
+          "form": "assumed"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084481
+    },
+    {
+      "id": 5,
+      "word": "concept",
+      "phonetic_uk": "/ˈkɒnsept/",
+      "phonetic_us": "/ˈkɑːnsept/",
+      "pos": "n.",
+      "meaning_zh": "概念；观念；想法",
+      "meaning_en": "an idea or principle that is connected with something abstract",
+      "prefix": "con-（共同、完全）",
+      "root": "cept-（拿取、抓住，来自拉丁语 capere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 conceptum，是 concipere（con- + capere“抓住”）的名词形式，本义是“被（心智）抓住的东西”。大脑把一类事物共同特征“抓”在一起，就形成概念。与 receive、perceive、capture 同根（cap- 家族）。",
+      "mnemonic": "concept 是大脑 cept（抓）住的一类事物的共同点——抓住本质，就是概念。",
+      "family": "cap",
+      "collocations": [
+        "the concept of",
+        "a key concept",
+        "an abstract concept",
+        "understand the concept"
+      ],
+      "synonyms": [
+        "idea",
+        "notion",
+        "principle"
+      ],
+      "antonyms": [
+        "fact",
+        "reality"
+      ],
+      "examples": [
+        {
+          "en": "The concept of sustainable development is now central to environmental policy.",
+          "zh": "可持续发展的概念如今已成为环境政策的核心。",
+          "context": "学术语境：the concept of + 抽象名词，雅思阅读和写作引出核心概念的标准句式。",
+          "form": "concept"
+        },
+        {
+          "en": "Young children may find abstract concepts such as fairness difficult to grasp.",
+          "zh": "年幼的孩子可能觉得“公平”这类抽象概念难以理解。",
+          "context": "教育语境：abstract concepts 指看不见摸不着的概念，与 concrete（具体的）相对。",
+          "form": "concepts"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084481
+    },
+    {
+      "id": 6,
+      "word": "define",
+      "phonetic_uk": "/dɪˈfaɪn/",
+      "phonetic_us": "/dɪˈfaɪn/",
+      "pos": "v.",
+      "meaning_zh": "定义；界定；明确说明",
+      "meaning_en": "to explain exactly what something means, or to state the limits of something clearly",
+      "prefix": "de-（完全、向下）",
+      "root": "fin-（边界、终点，来自拉丁语 finis）",
+      "suffix": null,
+      "etymology": "来自拉丁语 definire（de- + finis“边界”），本义是“划定边界”。给概念划清边界、说清它包括什么不包括什么，就是定义。与 final、finish、infinite 同根。",
+      "mnemonic": "define 就是给概念划 fin（边界）——边界之内是什么，之外不是什么。",
+      "family": "fin",
+      "collocations": [
+        "define... as...",
+        "be defined by",
+        "clearly defined",
+        "define the scope of"
+      ],
+      "synonyms": [
+        "describe",
+        "specify",
+        "delimit"
+      ],
+      "antonyms": [
+        "confuse",
+        "distort"
+      ],
+      "examples": [
+        {
+          "en": "The report defines poverty as living on less than two dollars a day.",
+          "zh": "该报告将贫困定义为每天生活费不足两美元。",
+          "context": "学术写作语境：define... as... 是下定义的标准句型，雅思小作文和阅读中频繁出现。",
+          "form": "defines"
+        },
+        {
+          "en": "A person's success should not be defined solely by how much money they earn.",
+          "zh": "一个人的成功不应仅仅由收入多少来界定。",
+          "context": "议论语境：be defined by 指“由……决定/界定”，用于讨论价值判断的标准。",
+          "form": "defined"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084481
+    },
+    {
+      "id": 7,
+      "word": "derive",
+      "phonetic_uk": "/dɪˈraɪv/",
+      "phonetic_us": "/dɪˈraɪv/",
+      "pos": "v.",
+      "meaning_zh": "源自；源于；从……中获得",
+      "meaning_en": "to come from something, or to get something from a source",
+      "prefix": "de-（从……下来）",
+      "root": "riv-（小河、溪流，来自拉丁语 rivus）",
+      "suffix": null,
+      "etymology": "来自拉丁语 derivare（de- + rivus“溪流”），本义是“把水流引开、引流”。词语、收入、结论像水流一样从源头“引”出来，就有了“源自、获得”的意思。river 一词也与 rivus 有关。",
+      "mnemonic": "derive 是从源头 riv（溪流）把水引出来——词源、收益都是从源头“流”出来的。",
+      "family": "riv",
+      "collocations": [
+        "derive from",
+        "be derived from",
+        "derive benefit from",
+        "derive pleasure from"
+      ],
+      "synonyms": [
+        "originate",
+        "come from",
+        "obtain"
+      ],
+      "antonyms": [
+        "produce",
+        "give rise to"
+      ],
+      "examples": [
+        {
+          "en": "Many English words are derived from Latin and Greek roots.",
+          "zh": "许多英语单词源自拉丁语和希腊语词根。",
+          "context": "语言学语境：be derived from 是讲词源、起源时的核心搭配，这也是你正在学的词根知识本身。",
+          "form": "derived"
+        },
+        {
+          "en": "Local communities derive little benefit from tourism if most profits go to foreign companies.",
+          "zh": "如果大部分利润流向外国公司，当地社区就很难从旅游业中获益。",
+          "context": "经济语境：derive benefit from 指“从……中获益”，主语是受益方，雅思旅游/经济类话题常用。",
+          "form": "derive"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084482
+    },
+    {
+      "id": 8,
+      "word": "estimate",
+      "phonetic_uk": "/ˈestɪmeɪt/",
+      "phonetic_us": "/ˈestɪmeɪt/",
+      "pos": "v. / n.",
+      "meaning_zh": "估计；估算；估价",
+      "meaning_en": "to calculate approximately the amount, value or cost of something",
+      "prefix": null,
+      "root": "aestim-（估价、评价，拉丁语 aestimare）",
+      "suffix": "-ate（动词后缀，来自拉丁语 -atus）",
+      "etymology": "来自拉丁语 aestimare（估价、评价），词根 aestim- 本身不可再拆（有学者认为与 aes“铜钱”有关，但无定论，此处不强行拆解）。esteem（尊重）与之同源——估价高，就是看重。",
+      "mnemonic": "estimate 和 esteem 同根：给东西 aestim（估价），估得高就是 esteem（看重）。",
+      "family": "aestim",
+      "collocations": [
+        "estimate that...",
+        "be estimated at",
+        "a rough estimate",
+        "estimate the cost of"
+      ],
+      "synonyms": [
+        "calculate roughly",
+        "approximate",
+        "gauge"
+      ],
+      "antonyms": [
+        "measure exactly",
+        "know"
+      ],
+      "examples": [
+        {
+          "en": "Scientists estimate that the species could disappear within twenty years if current trends continue.",
+          "zh": "科学家估计，如果目前的趋势持续下去，该物种可能在二十年内消失。",
+          "context": "科普语境：estimate that... 引出基于数据的推测数字，雅思阅读中常与具体数字连用。",
+          "form": "estimate"
+        },
+        {
+          "en": "The total cost of the project was estimated at 4.5 million dollars.",
+          "zh": "该项目的总成本估计为 450 万美元。",
+          "context": "数据语境：be estimated at + 数字，指估算值，雅思图表作文描述数据时非常常用。",
+          "form": "estimated"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084482
+    },
+    {
+      "id": 9,
+      "word": "evaluate",
+      "phonetic_uk": "/ɪˈvæljueɪt/",
+      "phonetic_us": "/ɪˈvæljueɪt/",
+      "pos": "v.",
+      "meaning_zh": "评价；评估（价值、效果）",
+      "meaning_en": "to judge the quality, importance or value of something after careful consideration",
+      "prefix": "e-（= ex-，向外）",
+      "root": "val-（强壮、有价值，来自拉丁语 valere）",
+      "suffix": "-ate（动词后缀）",
+      "etymology": "由 e-（向外）+ value 构成，value 来自拉丁语 valere（强壮、有价值）。把内在价值“向外”衡量出来，就是评价。与 valid（有效的）、available（可用的）同属 val- 家族。",
+      "mnemonic": "evaluate 是把 val（价值）e-（向外）量出来——评估就是让价值显形。",
+      "family": "val",
+      "collocations": [
+        "evaluate the effectiveness of",
+        "evaluate evidence",
+        "critically evaluate",
+        "be evaluated by"
+      ],
+      "synonyms": [
+        "assess",
+        "appraise",
+        "judge"
+      ],
+      "antonyms": [
+        "ignore",
+        "neglect"
+      ],
+      "examples": [
+        {
+          "en": "More research is needed to evaluate the effectiveness of this treatment.",
+          "zh": "还需要更多研究来评估这种疗法的有效性。",
+          "context": "医学/学术语境：evaluate the effectiveness of 是雅思写作评价措施效果的核心搭配。",
+          "form": "evaluate"
+        },
+        {
+          "en": "Students are encouraged to evaluate different viewpoints before forming their own opinion.",
+          "zh": "学校鼓励学生在形成自己的观点之前，先评判不同的观点。",
+          "context": "学习语境：evaluate 指带着判断标准去权衡，比 understand 层次更高，是批判性思维的关键词。",
+          "form": "evaluate"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084482
+    },
+    {
+      "id": 10,
+      "word": "evidence",
+      "phonetic_uk": "/ˈevɪdəns/",
+      "phonetic_us": "/ˈevɪdəns/",
+      "pos": "n.",
+      "meaning_zh": "证据；依据；迹象",
+      "meaning_en": "facts or information that show whether something is true or valid",
+      "prefix": "e-（= ex-，向外）",
+      "root": "vid-（看见，来自拉丁语 videre）",
+      "suffix": null,
+      "etymology": "来自拉丁语 evidentia，由 e-（向外）+ videre（看）构成，本义是“摆在外面、看得见的东西”。证据就是让事实“被看见”的东西。与 video、visible、view 同根。",
+      "mnemonic": "evidence 是能让人 vid（看见）真相的东西——眼见为实，就是证据。",
+      "family": "vid",
+      "collocations": [
+        "evidence suggests that...",
+        "strong evidence",
+        "evidence for",
+        "scientific evidence"
+      ],
+      "synonyms": [
+        "proof",
+        "indication",
+        "data"
+      ],
+      "antonyms": [
+        "speculation",
+        "guesswork"
+      ],
+      "examples": [
+        {
+          "en": "There is strong evidence that regular exercise reduces the risk of heart disease.",
+          "zh": "有充分证据表明，经常锻炼能降低患心脏病的风险。",
+          "context": "学术论证语境：evidence that... 是雅思写作支撑论点的头号句型，注意 evidence 不可数。",
+          "form": "evidence"
+        },
+        {
+          "en": "Archaeologists found evidence of a settlement dating back 3,000 years.",
+          "zh": "考古学家发现了可追溯到 3000 年前的人类聚居遗迹证据。",
+          "context": "历史语境：evidence of 指“……的痕迹/证据”，用于实物发现与迹象。",
+          "form": "evidence"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084482
+    },
+    {
+      "id": 11,
+      "word": "identify",
+      "phonetic_uk": "/aɪˈdentɪfaɪ/",
+      "phonetic_us": "/aɪˈdentɪfaɪ/",
+      "pos": "v.",
+      "meaning_zh": "识别；确认；找出",
+      "meaning_en": "to recognize someone or something and say who or what they are; to find or point out",
+      "prefix": null,
+      "root": "ident-（同一，来自拉丁语 idem“相同”）",
+      "suffix": "-ify（使……，动词后缀，来自拉丁语 -ficare）",
+      "etymology": "来自中世纪拉丁语 identificare，由 idem（相同的）+ facere（做）构成，本义是“使之与某个已知身份合一”，即认出“这就是那个”。identity（身份）是其名词亲属。",
+      "mnemonic": "identify 是把眼前的东西和记忆中的 idem（同一个）对上号——认出来了。",
+      "family": "idem",
+      "collocations": [
+        "identify the problem",
+        "identify as",
+        "be identified by",
+        "clearly identify"
+      ],
+      "synonyms": [
+        "recognize",
+        "spot",
+        "pinpoint"
+      ],
+      "antonyms": [
+        "overlook",
+        "confuse"
+      ],
+      "examples": [
+        {
+          "en": "The first step in solving a problem is to identify its real cause.",
+          "zh": "解决问题的第一步是找出其真正的成因。",
+          "context": "论证语境：identify the cause/problem，指在分析中定位关键点，雅思写作高频。",
+          "form": "identify"
+        },
+        {
+          "en": "Witnesses were able to identify the suspect from photographs shown by the police.",
+          "zh": "目击者从警方出示的照片中认出了嫌疑人。",
+          "context": "辨认语境：identify 指凭特征认出具体的人或物，是这个词最原始的用法。",
+          "form": "identify"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084483
+    },
+    {
+      "id": 12,
+      "word": "indicate",
+      "phonetic_uk": "/ˈɪndɪkeɪt/",
+      "phonetic_us": "/ˈɪndɪkeɪt/",
+      "pos": "v.",
+      "meaning_zh": "表明；显示；指出",
+      "meaning_en": "to show that something is true or exists; to point to something",
+      "prefix": "in-（向内、朝向）",
+      "root": "dic-（说、宣告，来自拉丁语 dicere）",
+      "suffix": "-ate（动词后缀）",
+      "etymology": "来自拉丁语 indicare（in- + dicare“宣告”，与 dicere“说”同源），本义是“用手指出来并说出来”。与 dictionary（词典）、predict（预言，pre- + dic-）同根。",
+      "mnemonic": "indicate 是用手指着 dic（说）：“看，这说明……”——指出并表明。",
+      "family": "dic",
+      "collocations": [
+        "indicate that...",
+        "results indicate",
+        "clearly indicate",
+        "indicate a need for"
+      ],
+      "synonyms": [
+        "show",
+        "suggest",
+        "point to"
+      ],
+      "antonyms": [
+        "hide",
+        "conceal"
+      ],
+      "examples": [
+        {
+          "en": "Recent figures indicate that unemployment is falling for the first time in five years.",
+          "zh": "近期数据表明，失业率五年来首次下降。",
+          "context": "数据语境：figures/results indicate that... 是雅思图表作文和阅读中解读数据的标准表达。",
+          "form": "indicate"
+        },
+        {
+          "en": "A red warning light indicates that the machine needs immediate attention.",
+          "zh": "红色警示灯亮起表明机器需要立即检修。",
+          "context": "指示语境：indicate 指信号、标志显示某种状态，主语常是灯光、符号、指针。",
+          "form": "indicates"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084483
+    },
+    {
+      "id": 13,
+      "word": "interpret",
+      "phonetic_uk": "/ɪnˈtɜːprɪt/",
+      "phonetic_us": "/ɪnˈtɜːrprɪt/",
+      "pos": "v.",
+      "meaning_zh": "解释；理解；口译",
+      "meaning_en": "to explain the meaning of something, or to decide what something means; to translate spoken language",
+      "prefix": "inter-（在……之间）",
+      "root": "-pret-（词源待核对：多认为与拉丁语 pretium“价格”有关，指居中议价的中间人）",
+      "suffix": null,
+      "etymology": "来自拉丁语 interpretari，名词 interpres 指“双方之间的中间人、经纪人”。inter-（之间）含义明确；后半部分学界尚有争议，一说与 pretium（价格）同源（居中议价者），此处如实标注待核对，不强行定论。",
+      "mnemonic": "interpres 是站在 inter（两方之间）传话的人——口译、解释，都是在两种理解之间架桥。",
+      "family": "inter",
+      "collocations": [
+        "interpret data",
+        "interpret as",
+        "be interpreted as",
+        "interpret for"
+      ],
+      "synonyms": [
+        "explain",
+        "construe",
+        "translate"
+      ],
+      "antonyms": [
+        "misunderstand",
+        "misread"
+      ],
+      "examples": [
+        {
+          "en": "Different researchers may interpret the same data in very different ways.",
+          "zh": "不同的研究者可能会以截然不同的方式解读同一组数据。",
+          "context": "学术语境：interpret data 指对数据做出解释，比 read 更强调主观理解的成分。",
+          "form": "interpret"
+        },
+        {
+          "en": "His silence was interpreted as a sign of disagreement.",
+          "zh": "他的沉默被理解为不同意的表示。",
+          "context": "社交语境：be interpreted as 指言行被他人如何解读，写作中讨论沟通误解时常用。",
+          "form": "interpreted"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084483
+    },
+    {
+      "id": 14,
+      "word": "method",
+      "phonetic_uk": "/ˈmeθəd/",
+      "phonetic_us": "/ˈmeθəd/",
+      "pos": "n.",
+      "meaning_zh": "方法；办法；条理",
+      "meaning_en": "a particular way of doing something, often one that is planned and systematic",
+      "prefix": "met(a)-（沿着、之后，希腊语）",
+      "root": "hod-（道路，希腊语 hodos）",
+      "suffix": null,
+      "etymology": "来自希腊语 methodos，由 meta-（沿着）+ hodos（道路）构成，本义是“沿着一条路走下去（追寻）”。有路可循、有章可依，就是方法。与 period（peri- + hodos，绕行一周）同含 hod-。",
+      "mnemonic": "method 就是沿着 hod（道路）走——做事有既定的路线，就是有方法。",
+      "family": "hod",
+      "collocations": [
+        "a research method",
+        "teaching methods",
+        "a reliable method",
+        "method of payment"
+      ],
+      "synonyms": [
+        "technique",
+        "approach",
+        "procedure"
+      ],
+      "antonyms": [
+        "disorder",
+        "chaos"
+      ],
+      "examples": [
+        {
+          "en": "The study used a combination of interviews and surveys as its main research methods.",
+          "zh": "该研究采用访谈与问卷调查相结合的方式作为主要研究方法。",
+          "context": "学术语境：research methods 是论文方法部分的固定说法，雅思阅读常考。",
+          "form": "methods"
+        },
+        {
+          "en": "There is no single best method for learning a foreign language; it depends on the learner.",
+          "zh": "学习外语没有唯一最好的方法，要因人而异。",
+          "context": "教育语境：method for doing something，指做某事的具体办法。",
+          "form": "method"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084483
+    },
+    {
+      "id": 15,
+      "word": "research",
+      "phonetic_uk": "/rɪˈsɜːtʃ/",
+      "phonetic_us": "/rɪˈsɜːrtʃ/",
+      "pos": "n. / v.",
+      "meaning_zh": "研究；调查",
+      "meaning_en": "a detailed study of a subject in order to discover new information about it",
+      "prefix": "re-（再次、反复）",
+      "root": "circ-（圆圈、环绕，来自拉丁语 circus）",
+      "suffix": null,
+      "etymology": "来自古法语 recerchier：re-（反复）+ cerchier（搜寻），cerchier 又来自拉丁语 circare（绕圈走遍，源自 circus“圆圈”）。研究的本义是“绕着圈反复搜寻”，与 search 同源、与 circle 同根。",
+      "mnemonic": "research 是 re（反复）绕着 circ（圈子）搜寻——把问题围起来查个彻底。",
+      "family": "circ",
+      "collocations": [
+        "conduct research",
+        "research into/on",
+        "scientific research",
+        "research shows that..."
+      ],
+      "synonyms": [
+        "study",
+        "investigation",
+        "inquiry"
+      ],
+      "antonyms": [
+        "guesswork",
+        "assumption"
+      ],
+      "examples": [
+        {
+          "en": "Research shows that children who read regularly tend to perform better at school.",
+          "zh": "研究表明，经常阅读的孩子在学校的表现往往更好。",
+          "context": "学术语境：Research shows that... 是雅思写作引用研究结论的经典开头，注意 research 不可数。",
+          "form": "Research"
+        },
+        {
+          "en": "The university plans to conduct more research into renewable energy storage.",
+          "zh": "该大学计划对可再生能源储存开展更多研究。",
+          "context": "机构语境：conduct research into + 领域，指正式立项开展研究。",
+          "form": "research"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084484
+    },
+    {
+      "id": 16,
+      "word": "theory",
+      "phonetic_uk": "/ˈθɪəri/",
+      "phonetic_us": "/ˈθiːəri/",
+      "pos": "n.",
+      "meaning_zh": "理论；学说；原理",
+      "meaning_en": "a set of ideas that explains why something happens or exists",
+      "prefix": null,
+      "root": "thea-（观看，希腊语 thea）",
+      "suffix": null,
+      "etymology": "来自希腊语 theoria（观看、沉思），源自动词 theorein（观看），theoros 原指被派去观看节庆或神谕的“观察使节”。先“看清”现象，再形成解释，就是理论。与 theatre（剧场，同为“观看”之地）同源。",
+      "mnemonic": "theory 始于 thea（观看）：先把现象看透，才谈得上理论。",
+      "family": "thea",
+      "collocations": [
+        "in theory",
+        "the theory of evolution",
+        "support a theory",
+        "put forward a theory"
+      ],
+      "synonyms": [
+        "hypothesis",
+        "explanation",
+        "doctrine"
+      ],
+      "antonyms": [
+        "practice",
+        "fact"
+      ],
+      "examples": [
+        {
+          "en": "In theory, the plan should reduce traffic, but in practice it has created new problems.",
+          "zh": "理论上这个计划应该能缓解交通，但实际上它带来了新问题。",
+          "context": "论证语境：in theory ... in practice... 是雅思写作对比理想与现实的经典句式。",
+          "form": "theory"
+        },
+        {
+          "en": "Darwin's theory of evolution completely changed the way people understood life on Earth.",
+          "zh": "达尔文的进化论彻底改变了人们对地球生命的理解。",
+          "context": "科学史语境：the theory of... 指成体系的学说，注意 theory 是经反复验证的解释体系，不等于“猜测”。",
+          "form": "theory"
+        }
+      ],
+      "theme": "研究与方法",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084484
+    },
+    {
+      "id": 17,
+      "word": "benefit",
+      "phonetic_uk": "/ˈbenɪfɪt/",
+      "phonetic_us": "/ˈbenɪfɪt/",
+      "pos": "n. / v.",
+      "meaning_zh": "益处；好处；（v.）使受益，获益",
+      "meaning_en": "an advantage or good effect that something gives; (v.) to gain or give an advantage",
+      "prefix": "bene-（好、善，拉丁语）",
+      "root": "fac-/fact-（做、造，来自拉丁语 facere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 benefactum（bene“好”+ factum“做成的事”），本义是“做成的好事、善行”。做得好、于人有益，就是 benefit。与 factory、factor、manufacture 同属 fac- 家族。",
+      "mnemonic": "bene（好）+ fact（做的事）= 做成的善事——benefit 就是“好处”。",
+      "family": "fac",
+      "collocations": [
+        "the benefits of",
+        "benefit from",
+        "health benefits",
+        "mutual benefit"
+      ],
+      "synonyms": [
+        "advantage",
+        "gain",
+        "profit"
+      ],
+      "antonyms": [
+        "harm",
+        "disadvantage",
+        "drawback"
+      ],
+      "examples": [
+        {
+          "en": "The benefits of regular exercise go far beyond physical health.",
+          "zh": "经常锻炼的好处远不止于身体健康。",
+          "context": "议论语境：the benefits of + 名词/动名词，雅思健康类作文列举好处时的首选搭配。",
+          "form": "benefits"
+        },
+        {
+          "en": "Small farmers would benefit greatly from better access to markets.",
+          "zh": "如果能更好地进入市场，小农户将大大受益。",
+          "context": "经济语境：benefit from 指“从……中获益”，主语是受益者。",
+          "form": "benefit"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084484
+    },
+    {
+      "id": 18,
+      "word": "distribute",
+      "phonetic_uk": "/dɪˈstrɪbjuːt/",
+      "phonetic_us": "/dɪˈstrɪbjuːt/",
+      "pos": "v.",
+      "meaning_zh": "分配；分发；分布",
+      "meaning_en": "to give or share something among a number of people or places",
+      "prefix": "dis-（分开、向各方）",
+      "root": "trib-（给予、分配，来自拉丁语 tribuere）",
+      "suffix": "-e（动词词尾）",
+      "etymology": "来自拉丁语 distribuere：dis-（向各方）+ tribuere（分配、给予）。tribuere 与 tribus（部落）相关——罗马按部落分派赋税与物资，后引申为一般的分配。与 contribute（con- + trib-，共同给予）同根。",
+      "mnemonic": "distribute 是 dis（向各方）trib（给出去）——把东西分到各处。",
+      "family": "trib",
+      "collocations": [
+        "distribute wealth",
+        "be distributed evenly",
+        "distribute leaflets",
+        "widely distributed"
+      ],
+      "synonyms": [
+        "share out",
+        "allocate",
+        "hand out"
+      ],
+      "antonyms": [
+        "collect",
+        "gather",
+        "concentrate"
+      ],
+      "examples": [
+        {
+          "en": "One criticism of the system is that wealth is not distributed fairly across society.",
+          "zh": "人们对这一制度的批评之一是，财富在社会中的分配并不公平。",
+          "context": "社会公平语境：be distributed (fairly/evenly) 指资源分配状态，雅思社会类作文高频。",
+          "form": "distributed"
+        },
+        {
+          "en": "Volunteers distributed food and blankets to families affected by the flood.",
+          "zh": "志愿者向受洪水影响的家庭分发了食物和毯子。",
+          "context": "救灾语境：distribute A to B，指把物资逐一发到人手里。",
+          "form": "distributed"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084484
+    },
+    {
+      "id": 19,
+      "word": "economy",
+      "phonetic_uk": "/ɪˈkɒnəmi/",
+      "phonetic_us": "/ɪˈkɑːnəmi/",
+      "pos": "n.",
+      "meaning_zh": "经济；经济体；节约",
+      "meaning_en": "the system by which a country produces and uses goods and money; also, the careful use of resources",
+      "prefix": null,
+      "root": "oik-（房屋、家，希腊语 oikos）",
+      "suffix": "-nomy（管理、法则，来自希腊语 nemein“管理”）",
+      "etymology": "来自希腊语 oikonomia：oikos（家）+ nemein（管理），本义是“持家、家政管理”。家庭放大为国家，“管理一国如持家”就成了经济。与 ecology（生态学，oikos + logos）共享 oik-。",
+      "mnemonic": "economy 的原点是 oik（家）：先管好一个家，再管好一国的账。",
+      "family": "oik",
+      "collocations": [
+        "the global economy",
+        "a strong economy",
+        "economic growth",
+        "boost the economy"
+      ],
+      "synonyms": [
+        "financial system",
+        "market system"
+      ],
+      "antonyms": [
+        "waste",
+        "extravagance"
+      ],
+      "examples": [
+        {
+          "en": "The economy grew by 3% last year, despite rising energy prices.",
+          "zh": "尽管能源价格上涨，去年经济仍增长了 3%。",
+          "context": "宏观语境：the economy 指一国整体经济运行，常与 grow、shrink、recover 搭配。",
+          "form": "economy"
+        },
+        {
+          "en": "Tourism plays a vital role in the local economy of many coastal towns.",
+          "zh": "旅游业在许多沿海城镇的当地经济中起着至关重要的作用。",
+          "context": "区域语境：the local economy 指地方经济，雅思旅游类话题常用。",
+          "form": "economy"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084484
+    },
+    {
+      "id": 20,
+      "word": "export",
+      "phonetic_uk": "/ɪkˈspɔːt/",
+      "phonetic_us": "/ɪkˈspɔːrt/",
+      "pos": "v. / n.",
+      "meaning_zh": "出口；输出",
+      "meaning_en": "to send goods to another country for sale; (n.) a product that is sold abroad",
+      "prefix": "ex-（向外）",
+      "root": "port-（搬运、携带，来自拉丁语 portare）",
+      "suffix": null,
+      "etymology": "来自拉丁语 exportare：ex-（向外）+ portare（搬运），本义是“把货物运出去”。与 import（运进来）、transport（运过边界）、portable（便携的）同属 port- 家族。",
+      "mnemonic": "ex（向外）+ port（搬运）= 把货搬出国门——export 出口。",
+      "family": "port",
+      "collocations": [
+        "export goods to",
+        "main exports",
+        "export market",
+        "ban exports of"
+      ],
+      "synonyms": [
+        "sell abroad",
+        "ship out"
+      ],
+      "antonyms": [
+        "import",
+        "buy in"
+      ],
+      "examples": [
+        {
+          "en": "The country exports most of its coffee to Europe and North America.",
+          "zh": "该国将大部分咖啡出口到欧洲和北美。",
+          "context": "贸易语境：export A to B 是国际贸易的标准句式，雅思经济类阅读常见。",
+          "form": "exports"
+        },
+        {
+          "en": "Agricultural products account for nearly half of the nation's total exports.",
+          "zh": "农产品占该国出口总额的近一半。",
+          "context": "数据语境：exports 作名词复数指出口商品总额，常与 account for 连用。",
+          "form": "exports"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084484
+    },
+    {
+      "id": 21,
+      "word": "factor",
+      "phonetic_uk": "/ˈfæktə(r)/",
+      "phonetic_us": "/ˈfæktər/",
+      "pos": "n.",
+      "meaning_zh": "因素；要素",
+      "meaning_en": "one of several things that cause or influence a result",
+      "prefix": null,
+      "root": "fac-/fact-（做、造，来自拉丁语 facere）",
+      "suffix": "-or（行为者后缀）",
+      "etymology": "来自拉丁语 factor，本义是“做事者、制造者”（facere“做”+ -or“……者”）。能“促成”结果的人或事，先是经纪人，后引申为数学的因数与一般的“因素”。与 factory（做东西的地方）、benefit 同根。",
+      "mnemonic": "factor 是躲在结果背后 fact（做）的那只手——促成结果的，就是因素。",
+      "family": "fac",
+      "collocations": [
+        "a key factor",
+        "contributing factor",
+        "factor in",
+        "risk factor"
+      ],
+      "synonyms": [
+        "element",
+        "cause",
+        "aspect"
+      ],
+      "antonyms": [
+        "result",
+        "consequence"
+      ],
+      "examples": [
+        {
+          "en": "Cost is an important factor for most people when choosing a university.",
+          "zh": "对大多数人来说，费用是选择大学时的一个重要因素。",
+          "context": "论证语境：a factor in/for...，雅思写作列举原因时的核心词，常与 key、major 连用。",
+          "form": "factor"
+        },
+        {
+          "en": "Several factors contributed to the decline of the local fishing industry.",
+          "zh": "多种因素共同导致了当地渔业的衰落。",
+          "context": "因果语境：factors contribute to...，指多因素共同作用，注意与 result 的方向相反。",
+          "form": "factors"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084485
+    },
+    {
+      "id": 22,
+      "word": "finance",
+      "phonetic_uk": "/ˈfaɪnæns/",
+      "phonetic_us": "/ˈfaɪnæns/",
+      "pos": "n. / v.",
+      "meaning_zh": "财政；金融；资金；（v.）为……提供资金",
+      "meaning_en": "the management of money by governments or organisations; (v.) to provide money for something",
+      "prefix": null,
+      "root": "fin-（终点、结算，来自拉丁语 finis）",
+      "suffix": null,
+      "etymology": "来自古法语 finance，源头是拉丁语 finis（终点、终结）。中世纪时“结清一笔债务”就叫 finis——债务到此终结，需要付钱了结；由此衍生出付款、资金、财政的含义。与 define、final 同根。",
+      "mnemonic": "finance 起于 fin（终结）：把账结清、把钱了结，就是财务的源头。",
+      "family": "fin",
+      "collocations": [
+        "public finance",
+        "finance a project",
+        "personal finance",
+        "the finance minister"
+      ],
+      "synonyms": [
+        "funding",
+        "economics",
+        "banking"
+      ],
+      "antonyms": [
+        "debt",
+        "bankruptcy"
+      ],
+      "examples": [
+        {
+          "en": "The new hospital will be financed partly by the government and partly by private investors.",
+          "zh": "这家新医院将由政府和私人投资者共同出资修建。",
+          "context": "项目语境：be financed by 指资金来源，雅思阅读中描述大型项目的常用被动句。",
+          "form": "financed"
+        },
+        {
+          "en": "Many young adults receive little education in personal finance, such as budgeting and saving.",
+          "zh": "许多年轻人很少接受个人理财方面的教育，比如如何做预算和储蓄。",
+          "context": "教育语境：personal finance 指个人理财，与 public finance（公共财政）相对。",
+          "form": "finance"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084485
+    },
+    {
+      "id": 23,
+      "word": "income",
+      "phonetic_uk": "/ˈɪnkʌm/",
+      "phonetic_us": "/ˈɪnkʌm/",
+      "pos": "n.",
+      "meaning_zh": "收入；所得",
+      "meaning_en": "money that a person or organisation earns from work or business",
+      "prefix": "in-（向内）",
+      "root": "come（来，本族语动词）",
+      "suffix": null,
+      "etymology": "英语本族复合词：in（进来）+ come（来），字面就是“进来的（钱）”。最早指任何“到来的东西”，16 世纪后固定指收入。无拉丁词根可拆，如实按本族语构词理解即可。",
+      "mnemonic": "income 就是 in（进来）的钱——进账即收入。",
+      "family": "come",
+      "collocations": [
+        "a high income",
+        "income tax",
+        "household income",
+        "a source of income"
+      ],
+      "synonyms": [
+        "earnings",
+        "salary",
+        "revenue"
+      ],
+      "antonyms": [
+        "expenditure",
+        "outgoings"
+      ],
+      "examples": [
+        {
+          "en": "Families on low incomes often struggle to pay for housing in large cities.",
+          "zh": "低收入家庭往往难以承担大城市的住房开支。",
+          "context": "社会语境：on a low income 是固定说法，指靠低收入生活，雅思社会类话题高频。",
+          "form": "incomes"
+        },
+        {
+          "en": "For many rural households, farming is no longer their only source of income.",
+          "zh": "对许多农村家庭来说，务农已不再是唯一的收入来源。",
+          "context": "经济语境：a source of income 指收入来源，常与 diversify（使多样化）连用。",
+          "form": "income"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084485
+    },
+    {
+      "id": 24,
+      "word": "issue",
+      "phonetic_uk": "/ˈɪʃuː/",
+      "phonetic_us": "/ˈɪʃuː/",
+      "pos": "n. / v.",
+      "meaning_zh": "议题；问题；（v.）发布，颁发",
+      "meaning_en": "an important topic or problem that people are discussing; (v.) to officially give or announce something",
+      "prefix": "ex-（向外，演变为法语 is-）",
+      "root": "i-/it-（走，来自拉丁语 ire）",
+      "suffix": null,
+      "etymology": "来自古法语 issue（出口），源头是拉丁语 exire（ex-“向外”+ ire“走”），本义是“走出去、出口”。问题被“摆出来”供人讨论，就成了议题；文件被“发出去”，就是颁发。与 exit（出口）同源。",
+      "mnemonic": "issue 是被拿到台面上来的东西：问题被“摆出”来讨论，文件被“发”出去。",
+      "family": "it",
+      "collocations": [
+        "a key issue",
+        "raise an issue",
+        "environmental issues",
+        "issue a statement"
+      ],
+      "synonyms": [
+        "matter",
+        "topic",
+        "problem"
+      ],
+      "antonyms": [
+        "solution",
+        "answer"
+      ],
+      "examples": [
+        {
+          "en": "Climate change is one of the most pressing issues facing governments today.",
+          "zh": "气候变化是当今各国政府面临的最紧迫的议题之一。",
+          "context": "议论语境：issue 指需要讨论解决的重大议题，比 problem 更正式，雅思大作文开篇常用。",
+          "form": "issues"
+        },
+        {
+          "en": "The government issued a statement denying the reports of a tax increase.",
+          "zh": "政府发表声明，否认了有关增税的报道。",
+          "context": "官方语境：issue a statement/report 指正式发布，与第一个义项区别明显。",
+          "form": "issued"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084485
+    },
+    {
+      "id": 25,
+      "word": "labour",
+      "phonetic_uk": "/ˈleɪbə(r)/",
+      "phonetic_us": "/ˈleɪbər/",
+      "pos": "n.",
+      "meaning_zh": "劳动；劳动力；劳工（美式拼写 labor）",
+      "meaning_en": "work, especially physical work; the people who are available to work",
+      "prefix": null,
+      "root": null,
+      "suffix": null,
+      "etymology": "来自拉丁语 labor（辛劳、劳作），词根不可再作可靠拆分（与 labare“摇晃、滑倒”的关联仅为推测，此处标注词源待核对，不强行拆解）。英语经古法语 labour 借入。",
+      "mnemonic": "labour 无可靠词根可拆，直接记整体：辛苦的体力活与干活的人，都是 labour。",
+      "family": "",
+      "collocations": [
+        "labour market",
+        "labour costs",
+        "manual labour",
+        "a shortage of labour"
+      ],
+      "synonyms": [
+        "work",
+        "workforce",
+        "toil"
+      ],
+      "antonyms": [
+        "rest",
+        "leisure",
+        "capital"
+      ],
+      "examples": [
+        {
+          "en": "Rising labour costs have forced some factories to move production abroad.",
+          "zh": "劳动力成本上升迫使一些工厂将生产转移到国外。",
+          "context": "经济语境：labour costs 指用工成本，雅思全球化话题核心搭配。",
+          "form": "labour"
+        },
+        {
+          "en": "The country faces a serious shortage of skilled labour in the construction industry.",
+          "zh": "该国建筑业面临严重的技术劳动力短缺。",
+          "context": "就业语境：a shortage of labour 指劳动力不足，常与 skilled/unskilled 连用。",
+          "form": "labour"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084485
+    },
+    {
+      "id": 26,
+      "word": "legal",
+      "phonetic_uk": "/ˈliːɡl/",
+      "phonetic_us": "/ˈliːɡl/",
+      "pos": "adj.",
+      "meaning_zh": "法律的；合法的",
+      "meaning_en": "connected with the law, or allowed by the law",
+      "prefix": null,
+      "root": "leg-（法律，来自拉丁语 lex, legis）",
+      "suffix": "-al（形容词后缀）",
+      "etymology": "来自拉丁语 legalis：lex（法律，属格 legis）+ -alis（……的）。lex 的更深词源有争议（一说与 legere“诵读”有关，法律是被宣读的条文），此处只取确证的 leg-（法律）一层。与 legislate（立法）、legitimate（合法的）同根。",
+      "mnemonic": "leg- 就是法律本身：legal 合法的，legislate 立法。",
+      "family": "leg",
+      "collocations": [
+        "legal advice",
+        "a legal requirement",
+        "legal action",
+        "the legal system"
+      ],
+      "synonyms": [
+        "lawful",
+        "legitimate",
+        "statutory"
+      ],
+      "antonyms": [
+        "illegal",
+        "unlawful"
+      ],
+      "examples": [
+        {
+          "en": "Companies have a legal responsibility to provide a safe working environment.",
+          "zh": "公司在法律上有责任提供安全的工作环境。",
+          "context": "责任语境：a legal responsibility/requirement 指法定义务，雅思法律类话题高频。",
+          "form": "legal"
+        },
+        {
+          "en": "It is not legal to drive in this country until you are eighteen.",
+          "zh": "在这个国家，年满十八岁之前开车是不合法的。",
+          "context": "规则语境：It is (not) legal to do... 指法律是否允许，与 moral（道德上）相对。",
+          "form": "legal"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084485
+    },
+    {
+      "id": 27,
+      "word": "major",
+      "phonetic_uk": "/ˈmeɪdʒə(r)/",
+      "phonetic_us": "/ˈmeɪdʒər/",
+      "pos": "adj.",
+      "meaning_zh": "主要的；重大的",
+      "meaning_en": "more important, bigger or more serious than others of the same type",
+      "prefix": null,
+      "root": "maj-/magn-（大，来自拉丁语 magnus）",
+      "suffix": null,
+      "etymology": "来自拉丁语 major，是 magnus（大）的比较级，本义是“更大的”。英语借入后泛化为“主要的、重大的”。与 maximum（最大的）、magnitude（巨大）同属 magn- 家族。",
+      "mnemonic": "major 是 magn（大）里更大的那个——分量重，所以是“主要的”。",
+      "family": "magn",
+      "collocations": [
+        "a major problem",
+        "a major role in",
+        "major cities",
+        "a major cause of"
+      ],
+      "synonyms": [
+        "main",
+        "principal",
+        "significant"
+      ],
+      "antonyms": [
+        "minor",
+        "slight",
+        "trivial"
+      ],
+      "examples": [
+        {
+          "en": "Air pollution is a major cause of respiratory disease in large cities.",
+          "zh": "空气污染是大城市呼吸道疾病的一个主要成因。",
+          "context": "因果语境：a major cause of 是雅思写作表“主要原因”的标准搭配。",
+          "form": "major"
+        },
+        {
+          "en": "Technology has played a major role in transforming the way we communicate.",
+          "zh": "科技在改变我们的沟通方式方面发挥了重要作用。",
+          "context": "论证语境：play a major role in 指发挥重要作用，作文高频句型。",
+          "form": "major"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084486
+    },
+    {
+      "id": 28,
+      "word": "percent",
+      "phonetic_uk": "/pəˈsent/",
+      "phonetic_us": "/pərˈsent/",
+      "pos": "n. / adv.",
+      "meaning_zh": "百分之……；百分比",
+      "meaning_en": "one part in every hundred; used with numbers to show a proportion",
+      "prefix": "per-（按、每）",
+      "root": "cent-（百，来自拉丁语 centum）",
+      "suffix": null,
+      "etymology": "来自拉丁语 per centum，字面是“按每一百（计算）”。cent- 与 century（百年）、centimetre（厘米，百分之一米）同根。符号 % 即由 centum 的缩写演变而来。",
+      "mnemonic": "per（每）+ cent（百）= 每一百里占几份——percent 百分比。",
+      "family": "cent",
+      "collocations": [
+        "10 percent of",
+        "a percent increase",
+        "percent per year",
+        "rise by 5 percent"
+      ],
+      "synonyms": [
+        "percentage",
+        "proportion"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "en": "Only 15 percent of the population has access to clean drinking water.",
+          "zh": "该国只有 15% 的人口能用上干净的饮用水。",
+          "context": "数据语境：percent of + 名词，雅思图表作文必备；注意 percent 前数字的单复数由 of 后的名词决定。",
+          "form": "percent"
+        },
+        {
+          "en": "Sales rose by 8 percent compared with the same period last year.",
+          "zh": "与去年同期相比，销售额增长了 8%。",
+          "context": "变化语境：rise/fall by X percent 指变化幅度，图表作文描述升降的核心句型。",
+          "form": "percent"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084486
+    },
+    {
+      "id": 29,
+      "word": "policy",
+      "phonetic_uk": "/ˈpɒlɪsi/",
+      "phonetic_us": "/ˈpɑːləsi/",
+      "pos": "n.",
+      "meaning_zh": "政策；方针",
+      "meaning_en": "a set of plans or actions agreed by a government or organisation",
+      "prefix": null,
+      "root": "poli-（城邦、国家，来自希腊语 polis）",
+      "suffix": null,
+      "etymology": "经古法语 policie、拉丁语 politia，上溯希腊语 politeia（城邦治理、公民权），源头是 polis（城邦）。管理城邦的成套办法，就是政策。与 politics、police（同源于城邦治理）同属 poli- 家族。注意：表示“保险单”的 policy 是另一个词源（经意大利语源于希腊语 apodeixis“证明”），不要混为一谈。",
+      "mnemonic": "policy 是治理 poli（城邦）的一整套办法——城邦怎么管，政策怎么定。",
+      "family": "poli",
+      "collocations": [
+        "government policy",
+        "a policy on",
+        "implement a policy",
+        "public policy"
+      ],
+      "synonyms": [
+        "strategy",
+        "guideline",
+        "programme"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "en": "The government has introduced a new policy aimed at reducing carbon emissions.",
+          "zh": "政府出台了一项旨在减少碳排放的新政策。",
+          "context": "政府语境：introduce/implement a policy 指出台、实施政策，雅思环保与社会类作文核心搭配。",
+          "form": "policy"
+        },
+        {
+          "en": "There is an ongoing debate about the best policy on immigration.",
+          "zh": "关于最佳移民政策的争论一直在持续。",
+          "context": "公共讨论语境：a policy on + 议题，指针对某议题的政策立场。",
+          "form": "policy"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084486
+    },
+    {
+      "id": 30,
+      "word": "sector",
+      "phonetic_uk": "/ˈsektə(r)/",
+      "phonetic_us": "/ˈsektər/",
+      "pos": "n.",
+      "meaning_zh": "部门；行业；领域",
+      "meaning_en": "a part of an economy, society or area that can be considered separately from the rest",
+      "prefix": null,
+      "root": "sec-/sect-（切割，来自拉丁语 secare）",
+      "suffix": "-or（行为者/器物后缀）",
+      "etymology": "来自拉丁语 sector，本义是“切割者、被切下的一块”（secare“切”）。几何学中先指圆被切出的扇形，后引申为经济、社会被“切分”出的部门。与 section（同一词根的名词）是亲兄弟。",
+      "mnemonic": "sector 是被 sec（切）出来的一块——经济被切成农业、工业、服务业等 sector。",
+      "family": "sec",
+      "collocations": [
+        "the private sector",
+        "the public sector",
+        "the service sector",
+        "the energy sector"
+      ],
+      "synonyms": [
+        "industry",
+        "field",
+        "branch"
+      ],
+      "antonyms": [
+        "whole",
+        "entirety"
+      ],
+      "examples": [
+        {
+          "en": "The service sector now employs more people than manufacturing in most developed countries.",
+          "zh": "在大多数发达国家，服务业雇佣的人数现已超过制造业。",
+          "context": "经济结构语境：the service/manufacturing sector 指经济部门，雅思图表作文常考。",
+          "form": "sector"
+        },
+        {
+          "en": "Jobs in the public sector often offer greater security but lower pay.",
+          "zh": "公共部门的工作往往更稳定，但薪资较低。",
+          "context": "就业语境：public sector 与 private sector 相对，指政府及公共机构。",
+          "form": "sector"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084486
+    },
+    {
+      "id": 31,
+      "word": "significant",
+      "phonetic_uk": "/sɪɡˈnɪfɪkənt/",
+      "phonetic_us": "/sɪɡˈnɪfɪkənt/",
+      "pos": "adj.",
+      "meaning_zh": "重要的；显著的；重大的",
+      "meaning_en": "important or large enough to be noticed or to have an effect",
+      "prefix": null,
+      "root": "sign-（记号、信号，来自拉丁语 signum）",
+      "suffix": "-ficant（做成的，来自 facere“做”）",
+      "etymology": "来自拉丁语 significare（signum“记号”+ facere“做”），本义是“作出记号、表明”。能“标示出”分量的，就是重要且显著的。与 signal、design（de- + sign-）同根。",
+      "mnemonic": "significant 是能打出 sign（记号）的——醒目、有分量，所以显著而重要。",
+      "family": "sign",
+      "collocations": [
+        "a significant increase",
+        "a significant role",
+        "statistically significant",
+        "a significant number of"
+      ],
+      "synonyms": [
+        "considerable",
+        "substantial",
+        "notable"
+      ],
+      "antonyms": [
+        "insignificant",
+        "minor",
+        "negligible"
+      ],
+      "examples": [
+        {
+          "en": "There has been a significant increase in the number of older people living alone.",
+          "zh": "独居老年人的数量显著增加。",
+          "context": "数据语境：a significant increase/decrease 是图表作文描述明显变化的首选表达。",
+          "form": "significant"
+        },
+        {
+          "en": "Her research made a significant contribution to our understanding of the disease.",
+          "zh": "她的研究为我们理解这种疾病作出了重要贡献。",
+          "context": "学术语境：make a significant contribution to 指作出重要贡献，常用于评价研究价值。",
+          "form": "significant"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084487
+    },
+    {
+      "id": 32,
+      "word": "authority",
+      "phonetic_uk": "/ɔːˈθɒrəti/",
+      "phonetic_us": "/əˈθɔːrəti/",
+      "pos": "n.",
+      "meaning_zh": "权力；权威；当局",
+      "meaning_en": "the power to give orders and make decisions; an organisation with official power",
+      "prefix": null,
+      "root": "auct-/aug-（增加、创始，来自拉丁语 augere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 auctoritas，源头 auctor（创始者、提出者）来自 augere（增加、使生长）。最初提出并“增益”事物的人最有分量，于是有了权威与权力。author（作者）正是同一个 auctor——作品的创始者。",
+      "mnemonic": "authority 来自 auctor（创始者）：最先 aug（开创）的人，说话最有分量。",
+      "family": "aug",
+      "collocations": [
+        "local authorities",
+        "have authority over",
+        "an authority on",
+        "challenge authority"
+      ],
+      "synonyms": [
+        "power",
+        "control",
+        "command"
+      ],
+      "antonyms": [
+        "powerlessness",
+        "subordination"
+      ],
+      "examples": [
+        {
+          "en": "Local authorities are responsible for maintaining roads and public parks.",
+          "zh": "地方当局负责维护道路和公园等公共设施。",
+          "context": "行政语境：authorities 复数常指政府部门/当局，雅思社会类阅读高频。",
+          "form": "authorities"
+        },
+        {
+          "en": "Teachers need authority in the classroom, but it should be based on respect rather than fear.",
+          "zh": "教师在课堂上需要有权威，但这种权威应建立在尊重而非恐惧之上。",
+          "context": "教育语境：authority 不可数时指抽象的“权威、威信”，与 power 的侧重点不同。",
+          "form": "authority"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084487
+    },
+    {
+      "id": 33,
+      "word": "available",
+      "phonetic_uk": "/əˈveɪləbl/",
+      "phonetic_us": "/əˈveɪləbl/",
+      "pos": "adj.",
+      "meaning_zh": "可用的；可获得的；有空的",
+      "meaning_en": "able to be used, obtained, or reached; free to do something",
+      "prefix": null,
+      "root": "val-（强壮、有价值，来自拉丁语 valere）",
+      "suffix": "-able（能够……的）",
+      "etymology": "avail（有用、获益）+ -able。avail 来自古法语 valoir，上溯拉丁语 valere（强壮、有价值）：有价值、用得上的东西，就是“可用的”。与 evaluate、valid 同属 val- 家族。",
+      "mnemonic": "available 是 val（有价值、用得上）+ able——用得上、够得着，就是可用的。",
+      "family": "val",
+      "collocations": [
+        "be available for",
+        "widely available",
+        "available to the public",
+        "make available"
+      ],
+      "synonyms": [
+        "accessible",
+        "obtainable",
+        "at hand"
+      ],
+      "antonyms": [
+        "unavailable",
+        "inaccessible"
+      ],
+      "examples": [
+        {
+          "en": "Clean water is not available to everyone, even in some developed regions.",
+          "zh": "即使在一些发达地区，也不是人人都能获得干净的水。",
+          "context": "资源语境：be available to + 人群，指资源的可及性，雅思社会类话题常用。",
+          "form": "available"
+        },
+        {
+          "en": "The new edition of the book will be available online from next month.",
+          "zh": "这本书的新版将于下个月起在网上发售。",
+          "context": "获取语境：be available online/in shops，指可以买到、查到。",
+          "form": "available"
+        }
+      ],
+      "theme": "经济与社会",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084487
+    },
+    {
+      "id": 34,
+      "word": "consist",
+      "phonetic_uk": "/kənˈsɪst/",
+      "phonetic_us": "/kənˈsɪst/",
+      "pos": "v.",
+      "meaning_zh": "由……组成；在于",
+      "meaning_en": "to be made up of particular parts or things",
+      "prefix": "con-（共同、一起）",
+      "root": "sist-（站立，来自拉丁语 sistere/stare）",
+      "suffix": null,
+      "etymology": "来自拉丁语 consistere：con-（一起）+ sistere（站立）。各部分“站在一起”，整体就成立了——组成之义由此而来。与 exist（ex- + sist-，站出来→存在）、assist（as- + sist-，站到旁边→帮助）同根。",
+      "mnemonic": "consist 是各部分 con（一起）sist（站）成一队——站齐了，就是组成。",
+      "family": "sta",
+      "collocations": [
+        "consist of",
+        "consist mainly of",
+        "consist in"
+      ],
+      "synonyms": [
+        "be composed of",
+        "be made up of"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "en": "The human body consists of trillions of cells working together.",
+          "zh": "人体由数万亿个协同工作的细胞组成。",
+          "context": "科普语境：consist of 是正式的“由……组成”，注意不用被动语态，雅思写作偏爱此表达胜过 be made up of。",
+          "form": "consists"
+        },
+        {
+          "en": "The exam consists of two written papers and an oral test.",
+          "zh": "这场考试由两份笔试试卷和一次口试组成。",
+          "context": "说明语境：consist of 列举构成部分，常用于介绍考试、课程、组织的组成。",
+          "form": "consists"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084487
+    },
+    {
+      "id": 35,
+      "word": "constitute",
+      "phonetic_uk": "/ˈkɒnstɪtjuːt/",
+      "phonetic_us": "/ˈkɑːnstətuːt/",
+      "pos": "v.",
+      "meaning_zh": "构成；组成；被视为",
+      "meaning_en": "to form or make up something; to be considered as something",
+      "prefix": "con-（共同）",
+      "root": "stat-（设立、站立，来自拉丁语 statuere）",
+      "suffix": "-ute（动词后缀）",
+      "etymology": "来自拉丁语 constituere：con- + statuere（设立，源自 status“状态、站立”）。把各部分“设立到一起”，就构成了整体。与 statue（立像）、status、establish 的 sta-/stat- 同源。",
+      "mnemonic": "constitute 是把部分 stat（立）到一起——立齐了，整体就构成了。",
+      "family": "sta",
+      "collocations": [
+        "constitute a threat",
+        "constitute the majority",
+        "be constituted by"
+      ],
+      "synonyms": [
+        "form",
+        "make up",
+        "represent"
+      ],
+      "antonyms": [
+        "dissolve",
+        "disband"
+      ],
+      "examples": [
+        {
+          "en": "Women constitute nearly half of the workforce in this industry.",
+          "zh": "女性构成了这个行业近一半的劳动力。",
+          "context": "数据语境：constitute + 比例/群体，指构成整体的一部分，图表作文常用。",
+          "form": "constitute"
+        },
+        {
+          "en": "Such behaviour constitutes a serious violation of the school's rules.",
+          "zh": "这种行为构成对校规的严重违反。",
+          "context": "正式语境：constitute 指“（在性质上）构成、等同于”，常见于法律与正式文本。",
+          "form": "constitutes"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084487
+    },
+    {
+      "id": 36,
+      "word": "context",
+      "phonetic_uk": "/ˈkɒntekst/",
+      "phonetic_us": "/ˈkɑːntekst/",
+      "pos": "n.",
+      "meaning_zh": "背景；语境；上下文",
+      "meaning_en": "the situation or information surrounding something that helps to explain its meaning",
+      "prefix": "con-（共同、一起）",
+      "root": "tex-（编织，来自拉丁语 texere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 contextus，源自动词 contexere（con- + texere“编织”），本义是“编织在一起的东西”。话语被“织”进前言后语才显出完整意思，所以 context 是语境、背景。与 text（文本）、textile（纺织品）同根——文本本就是织出来的。",
+      "mnemonic": "context 是话语被 con（一起）tex（织）进去的那张网——抽出网眼，意思就散了。",
+      "family": "tex",
+      "collocations": [
+        "in the context of",
+        "historical context",
+        "in context",
+        "out of context"
+      ],
+      "synonyms": [
+        "background",
+        "setting",
+        "circumstances"
+      ],
+      "antonyms": [
+        "isolation"
+      ],
+      "examples": [
+        {
+          "en": "The decision should be judged in the context of the economic crisis at the time.",
+          "zh": "应当结合当时的经济危机背景来评判这一决定。",
+          "context": "论证语境：in the context of 是雅思写作交代背景的万能短语。",
+          "form": "context"
+        },
+        {
+          "en": "You can often guess the meaning of a new word from its context.",
+          "zh": "你常常可以根据上下文猜出一个生词的意思。",
+          "context": "阅读语境：context 指词语前后的文字，这正是本空间“例句猜词”模式依据的方法。",
+          "form": "context"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084487
+    },
+    {
+      "id": 37,
+      "word": "contract",
+      "phonetic_uk": "/ˈkɒntrækt/",
+      "phonetic_us": "/ˈkɑːntrækt/",
+      "pos": "n. / v.",
+      "meaning_zh": "合同；契约；（v.）收缩；签约",
+      "meaning_en": "a formal legal agreement; (v.) to become smaller, or to sign a formal agreement",
+      "prefix": "con-（共同）",
+      "root": "tract-（拉、拖，来自拉丁语 trahere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 contractus，源自 contrahere（con- + trahere“拉”），本义是“把双方拉到一起”。双方被“拉”到同一份约定里，就是合同；物体被“拉紧变小”，就是收缩。与 attract（吸引）、extract（提取）同属 tract- 家族。",
+      "mnemonic": "contract 是把双方 con（一起）tract（拉）拢——拉到一张纸上，就是合同。",
+      "family": "tract",
+      "collocations": [
+        "sign a contract",
+        "a contract with",
+        "under contract",
+        "contract out"
+      ],
+      "synonyms": [
+        "agreement",
+        "deal",
+        "pact"
+      ],
+      "antonyms": [
+        "breach",
+        "cancellation"
+      ],
+      "examples": [
+        {
+          "en": "Both parties must agree to the terms before signing the contract.",
+          "zh": "双方必须先就条款达成一致，才能签署合同。",
+          "context": "商务语境：sign a contract 是固定搭配；名词重音在前（CONtract）。",
+          "form": "contract"
+        },
+        {
+          "en": "Metals expand when heated and contract when cooled.",
+          "zh": "金属受热膨胀，遇冷收缩。",
+          "context": "科学语境：contract 作动词指体积收缩，重音在后（conTRACT），与合同义同出一源（被拉紧）。",
+          "form": "contract"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084488
+    },
+    {
+      "id": 38,
+      "word": "create",
+      "phonetic_uk": "/kriˈeɪt/",
+      "phonetic_us": "/kriˈeɪt/",
+      "pos": "v.",
+      "meaning_zh": "创造；创建；产生",
+      "meaning_en": "to make something new exist, or to cause something to happen",
+      "prefix": null,
+      "root": "cre-（生长、产生，来自拉丁语 creare）",
+      "suffix": "-ate（动词后缀）",
+      "etymology": "来自拉丁语 creare（制造、产生），与 crescere（生长）同源（印欧词根 *ker-“生长”）。无中生有地“让它长出来”，就是创造。与 increase（in- + crescere，向内生长→增长）、creature（被造之物）同族。",
+      "mnemonic": "create 是让事物 cre（生长）出来——从无到有，凭空长出新东西。",
+      "family": "cre",
+      "collocations": [
+        "create jobs",
+        "create an impression",
+        "create opportunities",
+        "newly created"
+      ],
+      "synonyms": [
+        "produce",
+        "generate",
+        "establish"
+      ],
+      "antonyms": [
+        "destroy",
+        "abolish"
+      ],
+      "examples": [
+        {
+          "en": "The new factory is expected to create over 500 jobs in the region.",
+          "zh": "这家新工厂预计将为该地区创造 500 多个就业岗位。",
+          "context": "经济语境：create jobs 是雅思经济类作文的高频搭配，指新增就业。",
+          "form": "create"
+        },
+        {
+          "en": "A clean and tidy office creates a professional impression on clients.",
+          "zh": "整洁的办公室会给客户留下专业的第一印象。",
+          "context": "引申语境：create an impression 指“营造、给人以……印象”，create 不只用于实物。",
+          "form": "creates"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084488
+    },
+    {
+      "id": 39,
+      "word": "data",
+      "phonetic_uk": "/ˈdeɪtə/",
+      "phonetic_us": "/ˈdeɪtə/",
+      "pos": "n.",
+      "meaning_zh": "数据；资料",
+      "meaning_en": "information or facts, especially numbers, collected for analysis",
+      "prefix": null,
+      "root": "dat-（给予，来自拉丁语 dare）",
+      "suffix": null,
+      "etymology": "拉丁语 data 是 datum（被给予之物）的复数，源自动词 dare（给）。研究的前提是事实先被“给”出来，再由我们分析——所以收集到的事实叫 data。与 date（日期，原指文书“签发之日”）同源。学术写作中 data 常作复数处理（data show/are），口语中作不可数亦可。",
+      "mnemonic": "data 是先被 dat（给）到你手里的事实——没有给定的事实，就无从分析。",
+      "family": "dat",
+      "collocations": [
+        "collect data",
+        "data show that...",
+        "raw data",
+        "data on/about"
+      ],
+      "synonyms": [
+        "information",
+        "statistics",
+        "figures"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "en": "The data collected over ten years show a clear upward trend in global temperatures.",
+          "zh": "十年间收集的数据显示，全球气温呈明显上升趋势。",
+          "context": "学术语境：data show... 正式写作中 data 用复数谓语，是雅思阅读常设的细节考点。",
+          "form": "data"
+        },
+        {
+          "en": "Before drawing conclusions, researchers must make sure the data are reliable.",
+          "zh": "在下结论之前，研究人员必须确保数据可靠。",
+          "context": "方法语境：data 的可靠性（reliable）是研究方法类文章的核心议题。",
+          "form": "data"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084488
+    },
+    {
+      "id": 40,
+      "word": "environment",
+      "phonetic_uk": "/ɪnˈvaɪrənmənt/",
+      "phonetic_us": "/ɪnˈvaɪrənmənt/",
+      "pos": "n.",
+      "meaning_zh": "环境（自然）；环境（周围条件）",
+      "meaning_en": "the natural world around us; also, the conditions in which someone lives or works",
+      "prefix": "en-（使、在内）",
+      "root": "viron-（圆圈、环绕，古法语，源自动词 virer“转”）",
+      "suffix": "-ment（名词后缀）",
+      "etymology": "来自法语 environner（环绕），environ 源自 virer（转）——绕着转一圈围在周围的东西，就是环境。先指“周围状况”，19 世纪后固定指自然环境。",
+      "mnemonic": "environment 是 viron（绕你一圈）的全部东西——围着你的，就是你的环境。",
+      "family": "vir",
+      "collocations": [
+        "protect the environment",
+        "the natural environment",
+        "a working environment",
+        "environmental damage"
+      ],
+      "synonyms": [
+        "surroundings",
+        "habitat",
+        "setting"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "en": "Plastic waste poses a serious threat to the marine environment.",
+          "zh": "塑料垃圾对海洋环境构成了严重威胁。",
+          "context": "环保语境：the environment 特指自然环境，雅思环保类作文的头号主题词。",
+          "form": "environment"
+        },
+        {
+          "en": "Children learn best in an environment where they feel safe to ask questions.",
+          "zh": "孩子在可以安心提问的环境中学习效果最好。",
+          "context": "引申语境：environment 也指学习、工作等抽象环境，不限于自然界。",
+          "form": "environment"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084488
+    },
+    {
+      "id": 41,
+      "word": "establish",
+      "phonetic_uk": "/ɪˈstæblɪʃ/",
+      "phonetic_us": "/ɪˈstæblɪʃ/",
+      "pos": "v.",
+      "meaning_zh": "建立；创立；确立；证实",
+      "meaning_en": "to start or create an organisation or system; to prove or discover something firmly",
+      "prefix": null,
+      "root": "sta-（站立，来自拉丁语 stare）",
+      "suffix": "-ish（动词后缀，经古法语 -iss-）",
+      "etymology": "经古法语 establir，上溯拉丁语 stabilis（稳定的），源头是 stare（站立）。让机构“站稳脚跟”，就是建立；让结论“站得住”，就是证实。与 stable（稳定的）、consist、constitute 同属 sta- 家族。",
+      "mnemonic": "establish 是让东西 sta（站）稳——机构站稳是建立，结论站稳是证实。",
+      "family": "sta",
+      "collocations": [
+        "establish a system",
+        "establish the fact that",
+        "be established in",
+        "newly established"
+      ],
+      "synonyms": [
+        "found",
+        "set up",
+        "determine"
+      ],
+      "antonyms": [
+        "abolish",
+        "demolish",
+        "disprove"
+      ],
+      "examples": [
+        {
+          "en": "The organisation was established in 1995 to protect endangered species.",
+          "zh": "该组织成立于 1995 年，旨在保护濒危物种。",
+          "context": "机构语境：be established in + 年份，指机构创立，雅思阅读介绍组织时常用。",
+          "form": "established"
+        },
+        {
+          "en": "The investigation established that the accident was caused by human error.",
+          "zh": "调查证实，这起事故是由人为失误造成的。",
+          "context": "调查语境：establish that... 指查清、证实事实，语气比 find out 更正式。",
+          "form": "established"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084488
+    },
+    {
+      "id": 42,
+      "word": "function",
+      "phonetic_uk": "/ˈfʌŋkʃn/",
+      "phonetic_us": "/ˈfʌŋkʃn/",
+      "pos": "n. / v.",
+      "meaning_zh": "功能；作用；（v.）运转，起作用",
+      "meaning_en": "the purpose or job that something is designed to do; (v.) to work or operate",
+      "prefix": null,
+      "root": "funct-（执行、履行，来自拉丁语 fungi）",
+      "suffix": "-tion（名词后缀）",
+      "etymology": "来自拉丁语 functio，源自动词 fungi（履行、执行）。一件东西“履行”的职责，就是它的功能。词根 funct- 不再细分（fungi 的更深来源不明，此处不强行拆解）。",
+      "mnemonic": "function 看 funct（履行）：它履行什么职责，就有什么功能。",
+      "family": "funct",
+      "collocations": [
+        "the function of",
+        "function as",
+        "perform a function",
+        "bodily functions"
+      ],
+      "synonyms": [
+        "purpose",
+        "role",
+        "operate"
+      ],
+      "antonyms": [
+        "malfunction",
+        "break down"
+      ],
+      "examples": [
+        {
+          "en": "The main function of the heart is to pump blood around the body.",
+          "zh": "心脏的主要功能是把血液泵送到全身。",
+          "context": "科普语境：the function of 是说明事物作用的标准表达，雅思生物类阅读高频。",
+          "form": "function"
+        },
+        {
+          "en": "In this design, the roof also functions as a rainwater collector.",
+          "zh": "在这一设计中，屋顶还充当雨水收集器。",
+          "context": "引申语境：function as 指“起……的作用、充当”，描述一物多用。",
+          "form": "functions"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084488
+    },
+    {
+      "id": 43,
+      "word": "individual",
+      "phonetic_uk": "/ˌɪndɪˈvɪdʒuəl/",
+      "phonetic_us": "/ˌɪndɪˈvɪdʒuəl/",
+      "pos": "n. / adj.",
+      "meaning_zh": "个人；个体；个人的；个别的",
+      "meaning_en": "a single person considered separately; relating to one person",
+      "prefix": "in-（不、否定）",
+      "root": "divid-（分开，来自拉丁语 dividere）",
+      "suffix": null,
+      "etymology": "来自中世纪拉丁语 individualis：in-（不）+ dividuus（可分的），本义是“不可再分的（单位）”。人是社会不可再分的最小单位，于是 individual 就是“个人”。与 divide、divorce（di- + vertere 转开）同属“分”的语义场，divid- 是确证词根。",
+      "mnemonic": "individual 是 in（不可）divid（再分）的最小单位——分到不能再分，就是个人。",
+      "family": "divid",
+      "collocations": [
+        "an individual case",
+        "individual needs",
+        "the individual and society",
+        "individual freedom"
+      ],
+      "synonyms": [
+        "person",
+        "single",
+        "personal"
+      ],
+      "antonyms": [
+        "collective",
+        "group",
+        "general"
+      ],
+      "examples": [
+        {
+          "en": "Education should respect the needs of the individual, not just those of society as a whole.",
+          "zh": "教育应当尊重个人的需求，而不仅仅是整个社会的需求。",
+          "context": "议论语境：the individual 与 society 的对照是雅思大作文的经典论证框架。",
+          "form": "individual"
+        },
+        {
+          "en": "Each individual student receives feedback tailored to their own progress.",
+          "zh": "每一名学生都会收到根据其个人进度量身定制的反馈。",
+          "context": "教育语境：individual 作形容词强调“单个的、因人而异的”。",
+          "form": "individual"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084488
+    },
+    {
+      "id": 44,
+      "word": "involve",
+      "phonetic_uk": "/ɪnˈvɒlv/",
+      "phonetic_us": "/ɪnˈvɑːlv/",
+      "pos": "v.",
+      "meaning_zh": "涉及；包含；使参与",
+      "meaning_en": "to include something as a necessary part; to cause someone to take part",
+      "prefix": "in-（向内）",
+      "root": "volv-（滚动、卷，来自拉丁语 volvere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 involvere：in-（向内）+ volvere（卷、滚），本义是“卷进去”。事情把人“卷”进来，就是牵涉、参与。与 revolve（旋转）、evolve（e- + volv-，卷出→演化）、volume（卷轴→卷）同根。",
+      "mnemonic": "involve 是被 in（向内）volv（卷）进去——卷进一件事，就是牵涉其中。",
+      "family": "volv",
+      "collocations": [
+        "involve doing something",
+        "be involved in",
+        "involve a risk",
+        "actively involve"
+      ],
+      "synonyms": [
+        "include",
+        "entail",
+        "engage"
+      ],
+      "antonyms": [
+        "exclude",
+        "avoid"
+      ],
+      "examples": [
+        {
+          "en": "The job involves travelling abroad several times a year.",
+          "zh": "这份工作需要每年数次出国出差。",
+          "context": "工作语境：involve doing something 指工作内容必然包含某事，注意后接动名词。",
+          "form": "involves"
+        },
+        {
+          "en": "Parents should be involved in decisions about their children's education.",
+          "zh": "家长应当参与有关子女教育的决策。",
+          "context": "参与语境：be involved in 指人参与、卷入某事，雅思教育类话题常用。",
+          "form": "involved"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084489
+    },
+    {
+      "id": 45,
+      "word": "occur",
+      "phonetic_uk": "/əˈkɜː(r)/",
+      "phonetic_us": "/əˈkɜːr/",
+      "pos": "v.",
+      "meaning_zh": "发生；出现",
+      "meaning_en": "to happen, especially without being planned; to exist or be found somewhere",
+      "prefix": "oc-（= ob-，迎面、朝着）",
+      "root": "curr-（跑，来自拉丁语 currere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 occurrere：ob-（迎面）+ currere（跑），本义是“迎面跑来、撞上”。事情“迎面跑来”撞上你，就是发生了。与 current（正在流淌的）、course（跑道→课程）同属 curr- 家族。",
+      "mnemonic": "occur 是事件 curr（跑）着迎面撞上你——不期而至，就是发生。",
+      "family": "curr",
+      "collocations": [
+        "occur in",
+        "occur naturally",
+        "occur to somebody",
+        "frequently occur"
+      ],
+      "synonyms": [
+        "happen",
+        "take place",
+        "arise"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "en": "Most earthquakes occur along the edges of tectonic plates.",
+          "zh": "大多数地震发生在构造板块的边缘地带。",
+          "context": "科普语境：occur 指自然现象的发生、分布，比 happen 更正式，雅思地理类阅读高频。",
+          "form": "occur"
+        },
+        {
+          "en": "It occurred to her that she had left the documents at home.",
+          "zh": "她突然想到，自己把文件落在家里了。",
+          "context": "固定句型：It occurred to somebody that... 指“某人突然想到”，是 occur 的特殊用法，写作加分句型。",
+          "form": "occurred"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084489
+    },
+    {
+      "id": 46,
+      "word": "period",
+      "phonetic_uk": "/ˈpɪəriəd/",
+      "phonetic_us": "/ˈpɪriəd/",
+      "pos": "n.",
+      "meaning_zh": "时期；阶段；一段时间",
+      "meaning_en": "a length of time with particular characteristics",
+      "prefix": "peri-（环绕，希腊语）",
+      "root": "hod-（道路，希腊语 hodos）",
+      "suffix": null,
+      "etymology": "来自希腊语 periodos：peri-（环绕）+ hodos（道路），本义是“绕行一周的路程”。绕一圈回到起点，就是一个周期、一段时期。与 method（meta- + hodos）共享 hod-（道路）。",
+      "mnemonic": "period 是 peri（绕）着 hod（路）走完一圈——一圈就是一个时期。",
+      "family": "hod",
+      "collocations": [
+        "a period of",
+        "over a period of time",
+        "a long period",
+        "during this period"
+      ],
+      "synonyms": [
+        "era",
+        "phase",
+        "span"
+      ],
+      "antonyms": [
+        "moment",
+        "instant"
+      ],
+      "examples": [
+        {
+          "en": "The region experienced a long period of drought in the 1990s.",
+          "zh": "该地区在 20 世纪 90 年代经历了漫长的干旱时期。",
+          "context": "历史/地理语境：a period of + 名词，指持续一段时间的状态，雅思阅读高频。",
+          "form": "period"
+        },
+        {
+          "en": "Sales increased steadily over a six-month period.",
+          "zh": "在六个月的时间里，销售额稳步增长。",
+          "context": "数据语境：over a ... period 是图表作文描述时间跨度的标准短语。",
+          "form": "period"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084489
+    },
+    {
+      "id": 47,
+      "word": "principle",
+      "phonetic_uk": "/ˈprɪnsəpl/",
+      "phonetic_us": "/ˈprɪnsəpl/",
+      "pos": "n.",
+      "meaning_zh": "原则；原理；准则",
+      "meaning_en": "a basic rule or belief that guides behaviour; a basic law of science",
+      "prefix": "prin-（第一，来自拉丁语 primus）",
+      "root": "cip-（拿取，来自拉丁语 capere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 principium（开端、基础），源头 princeps 由 primus（第一）+ capere（拿）构成——“拿住第一位”的就是首要者、根本。根本性的规则就是原则。与 principal（主要的；校长）同源同音，注意拼写：principle 是名词“原则”，principal 是“主要的/校长”。",
+      "mnemonic": "principle 是排在 prin（第一位）的规则——最根本的那条，就是原则。",
+      "family": "cap",
+      "collocations": [
+        "the principle of",
+        "in principle",
+        "basic principles",
+        "on principle"
+      ],
+      "synonyms": [
+        "rule",
+        "doctrine",
+        "standard"
+      ],
+      "antonyms": [
+        "exception",
+        "practice"
+      ],
+      "examples": [
+        {
+          "en": "The principle of equality before the law is fundamental to a fair society.",
+          "zh": "法律面前人人平等是公平社会的基本原则。",
+          "context": "社会语境：the principle of 指根本性原则，雅思法律/社会类作文常用。",
+          "form": "principle"
+        },
+        {
+          "en": "In principle, I agree with the proposal, but I worry about the cost.",
+          "zh": "原则上我同意这个提议，但我担心成本问题。",
+          "context": "固定短语：in principle 指“原则上、大体上”，常与 but 后的保留意见连用。",
+          "form": "principle"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084489
+    },
+    {
+      "id": 48,
+      "word": "proceed",
+      "phonetic_uk": "/prəˈsiːd/",
+      "phonetic_us": "/prəˈsiːd/",
+      "pos": "v.",
+      "meaning_zh": "继续进行；着手；前往",
+      "meaning_en": "to continue doing something that has already started; to move forward",
+      "prefix": "pro-（向前）",
+      "root": "ceed-（走，来自拉丁语 cedere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 procedere：pro-（向前）+ cedere（走、让行），本义是“向前走”。事情向前推进，就是继续进行。与 process（同一来源的名词）、succeed（sub- + cedere，跟在后面走→成功）、exceed（ex- + cedere，走出去→超过）同根。",
+      "mnemonic": "proceed 是 pro（向前）ceed（走）——不停步，继续向前推进。",
+      "family": "ced",
+      "collocations": [
+        "proceed with",
+        "proceed to do",
+        "work proceeds",
+        "proceed carefully"
+      ],
+      "synonyms": [
+        "continue",
+        "go ahead",
+        "advance"
+      ],
+      "antonyms": [
+        "stop",
+        "halt",
+        "retreat"
+      ],
+      "examples": [
+        {
+          "en": "Despite the bad weather, the construction work proceeded as planned.",
+          "zh": "尽管天气恶劣，施工仍按计划推进。",
+          "context": "工程语境：proceed 指事情按计划向前推进，比 continue 更正式。",
+          "form": "proceeded"
+        },
+        {
+          "en": "After the break, the speaker proceeded to explain the second part of the theory.",
+          "zh": "休息之后，演讲者接着讲解了该理论的第二部分。",
+          "context": "叙事语境：proceed to do 指“继而做某事”，用于正式叙述的先后衔接。",
+          "form": "proceeded"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084489
+    },
+    {
+      "id": 49,
+      "word": "process",
+      "phonetic_uk": "/ˈprəʊses/",
+      "phonetic_us": "/ˈprɑːses/",
+      "pos": "n. / v.",
+      "meaning_zh": "过程；流程；（v.）处理；加工",
+      "meaning_en": "a series of actions taken to achieve a result; (v.) to deal with information or materials in a systematic way",
+      "prefix": "pro-（向前）",
+      "root": "cess-（走，来自拉丁语 cedere 的过去分词词干）",
+      "suffix": null,
+      "etymology": "来自拉丁语 processus（前进），源头同 proceed：pro- + cedere（走）。一步步向前走完的路，就是过程。名词重音在前，动词用法（处理数据、加工）是后起义。",
+      "mnemonic": "process 是 pro（向前）cess（走）完的整条路——一步不落，就是过程。",
+      "family": "ced",
+      "collocations": [
+        "the process of",
+        "a slow process",
+        "in the process of",
+        "process data"
+      ],
+      "synonyms": [
+        "procedure",
+        "course",
+        "system"
+      ],
+      "antonyms": [
+        "result",
+        "outcome"
+      ],
+      "examples": [
+        {
+          "en": "Learning a language is a gradual process that cannot be rushed.",
+          "zh": "学习语言是一个循序渐进的过程，急不得。",
+          "context": "学习语境：a gradual process 强调渐进性，常用于反驳速成心态的论述。",
+          "form": "process"
+        },
+        {
+          "en": "The brain processes visual information in a fraction of a second.",
+          "zh": "大脑在不到一秒的时间内处理视觉信息。",
+          "context": "科技语境：process 作动词指系统处理信息/材料，计算机与生物类文章常见。",
+          "form": "processes"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084489
+    },
+    {
+      "id": 50,
+      "word": "require",
+      "phonetic_uk": "/rɪˈkwaɪə(r)/",
+      "phonetic_us": "/rɪˈkwaɪr/",
+      "pos": "v.",
+      "meaning_zh": "需要；要求；规定",
+      "meaning_en": "to need something, or to make something necessary by law or rules",
+      "prefix": "re-（反复、再）",
+      "root": "quir-/quest-（寻求、询问，来自拉丁语 quaerere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 requirere：re-（再）+ quaerere（寻求、追问），本义是“反复追索、索要”。索要到成为硬性条件，就是“需要、要求”。与 question（追问）、request（re- + quest，请求）、acquire（ac- + quaerere，获得）同根。",
+      "mnemonic": "require 是 re（一再）quir（追索）——一再索要到不可或缺，就是“需要”。",
+      "family": "quaer",
+      "collocations": [
+        "require that...",
+        "be required to do",
+        "require effort",
+        "as required by law"
+      ],
+      "synonyms": [
+        "need",
+        "demand",
+        "necessitate"
+      ],
+      "antonyms": [
+        "provide",
+        "supply"
+      ],
+      "examples": [
+        {
+          "en": "This type of work requires patience and close attention to detail.",
+          "zh": "这类工作需要耐心和对细节的高度关注。",
+          "context": "能力语境：require + 抽象名词，指胜任某事所需的品质，雅思工作类话题常用。",
+          "form": "requires"
+        },
+        {
+          "en": "All visitors are required to show identification at the entrance.",
+          "zh": "所有访客都必须在入口处出示身份证件。",
+          "context": "规定语境：be required to do 指按规章被要求做某事，语气正式而强制。",
+          "form": "required"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084490
+    },
+    {
+      "id": 51,
+      "word": "respond",
+      "phonetic_uk": "/rɪˈspɒnd/",
+      "phonetic_us": "/rɪˈspɑːnd/",
+      "pos": "v.",
+      "meaning_zh": "回应；响应；作出反应",
+      "meaning_en": "to say or do something in reply to something; to react to a change or treatment",
+      "prefix": "re-（回、反）",
+      "root": "spond-/spons-（承诺，来自拉丁语 spondere）",
+      "suffix": null,
+      "etymology": "来自拉丁语 respondere：re-（回）+ spondere（承诺、发誓），本义是“以承诺作答”——法庭上对质问作出正式答复。答复是一种“回敬的承诺”，由此泛化为一切回应。与 sponsor（担保人）、spouse（配偶，立誓之人）同根。",
+      "mnemonic": "respond 是 re（回）spond（承诺）：你给我一问，我还你一诺——回应。",
+      "family": "spond",
+      "collocations": [
+        "respond to",
+        "respond by doing",
+        "respond well to treatment",
+        "respond quickly"
+      ],
+      "synonyms": [
+        "reply",
+        "react",
+        "answer"
+      ],
+      "antonyms": [
+        "ignore",
+        "overlook"
+      ],
+      "examples": [
+        {
+          "en": "The government responded quickly to the crisis by sending emergency supplies.",
+          "zh": "政府迅速回应危机，运送了紧急物资。",
+          "context": "社会语境：respond to + 事件，指对突发情况作出反应，雅思新闻类阅读高频。",
+          "form": "responded"
+        },
+        {
+          "en": "Most patients responded well to the new treatment within a few weeks.",
+          "zh": "大多数患者在几周内对新疗法反应良好。",
+          "context": "医学语境：respond to treatment 指身体对治疗的反应，是 respond 的专业用法。",
+          "form": "responded"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084490
+    },
+    {
+      "id": 52,
+      "word": "role",
+      "phonetic_uk": "/rəʊl/",
+      "phonetic_us": "/roʊl/",
+      "pos": "n.",
+      "meaning_zh": "作用；角色；职责",
+      "meaning_en": "the function or purpose that someone or something has; a part played by an actor",
+      "prefix": null,
+      "root": "rot-（滚动，来自拉丁语 rota“轮”）",
+      "suffix": null,
+      "etymology": "来自法语 rôle，源头是拉丁语 rotula（小轮子、卷轴）。古代演员的台词写在卷轴（roll）上，一卷就是一个角色；角色引申为人在社会中“扮演”的职能，就是作用与职责。与 roll、rotate 同源。",
+      "mnemonic": "role 原是演员的一卷 rot（卷轴）台词——你拿哪一卷，就演什么角色、担什么作用。",
+      "family": "rot",
+      "collocations": [
+        "play a role in",
+        "the role of",
+        "a key role",
+        "role model"
+      ],
+      "synonyms": [
+        "function",
+        "part",
+        "position"
+      ],
+      "antonyms": [],
+      "examples": [
+        {
+          "en": "Parents play a crucial role in shaping their children's values.",
+          "zh": "父母在塑造孩子的价值观方面起着至关重要的作用。",
+          "context": "论证语境：play a role in 是雅思大作文的万能句型，指发挥作用。",
+          "form": "role"
+        },
+        {
+          "en": "In a modern economy, the role of the state is still widely debated.",
+          "zh": "在现代经济中，国家应当扮演什么角色，仍是广泛争论的话题。",
+          "context": "抽象语境：the role of 指某事物应有的职能定位，常用于讨论政府、媒体、科技的定位。",
+          "form": "role"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084490
+    },
+    {
+      "id": 53,
+      "word": "section",
+      "phonetic_uk": "/ˈsekʃn/",
+      "phonetic_us": "/ˈsekʃn/",
+      "pos": "n.",
+      "meaning_zh": "部分；章节；部门",
+      "meaning_en": "one of the parts that something is divided into",
+      "prefix": null,
+      "root": "sec-/sect-（切割，来自拉丁语 secare）",
+      "suffix": "-tion（名词后缀）",
+      "etymology": "来自拉丁语 sectio（切割；切下的一段），源自 secare（切）。整体被“切”出来的一段，就是部分、章节。与 sector（切出的一块→部门）是同根兄弟。",
+      "mnemonic": "section 是被 sec（切）下来的一段——书切成章节，城市切成区。",
+      "family": "sec",
+      "collocations": [
+        "a section of",
+        "the final section",
+        "in this section",
+        "a separate section"
+      ],
+      "synonyms": [
+        "part",
+        "segment",
+        "portion"
+      ],
+      "antonyms": [
+        "whole",
+        "entirety"
+      ],
+      "examples": [
+        {
+          "en": "The final section of the report focuses on possible solutions to the problem.",
+          "zh": "报告的最后一部分着重讨论该问题的可能解决方案。",
+          "context": "写作语境：section 指文章、报告的组成部分，雅思阅读定位题常考。",
+          "form": "section"
+        },
+        {
+          "en": "A large section of the city's population lives below the poverty line.",
+          "zh": "该市有相当一部分人口生活在贫困线以下。",
+          "context": "引申语境：a section of the population 指人群中的一部分。",
+          "form": "section"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084491
+    },
+    {
+      "id": 54,
+      "word": "similar",
+      "phonetic_uk": "/ˈsɪmələ(r)/",
+      "phonetic_us": "/ˈsɪmələr/",
+      "pos": "adj.",
+      "meaning_zh": "相似的；类似的",
+      "meaning_en": "almost the same, but not exactly the same",
+      "prefix": null,
+      "root": "sim-（像、相同，来自拉丁语 similis）",
+      "suffix": null,
+      "etymology": "来自拉丁语 similis（相似的），与 simul（同时、一起）、same 的印欧祖先同源。sim- 表“同、像”，见于 simulate（模仿，使之像）、simultaneous（同时发生的）。本词无前缀后缀可拆，词根即词干。",
+      "mnemonic": "sim- 就是“像”：similar 像而不全同，simulate 把假的做得像真的。",
+      "family": "sim",
+      "collocations": [
+        "similar to",
+        "a similar effect",
+        "in a similar way",
+        "similar in size"
+      ],
+      "synonyms": [
+        "alike",
+        "comparable",
+        "resembling"
+      ],
+      "antonyms": [
+        "different",
+        "unlike",
+        "dissimilar"
+      ],
+      "examples": [
+        {
+          "en": "The two cities face similar problems, such as traffic congestion and air pollution.",
+          "zh": "这两座城市面临着类似的问题，如交通拥堵和空气污染。",
+          "context": "比较语境：similar to 是雅思写作做类比的核心表达，注意介词是 to 不是 with。",
+          "form": "similar"
+        },
+        {
+          "en": "In a similar way, online courses require a high degree of self-discipline.",
+          "zh": "与此类似，在线课程也需要高度的自律。",
+          "context": "衔接语境：In a similar way 是段落间做类比衔接的连接短语。",
+          "form": "similar"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084491
+    },
+    {
+      "id": 55,
+      "word": "source",
+      "phonetic_uk": "/sɔːs/",
+      "phonetic_us": "/sɔːrs/",
+      "pos": "n.",
+      "meaning_zh": "来源；源头；出处",
+      "meaning_en": "the place or thing that something comes from",
+      "prefix": null,
+      "root": "surg-（升起、涌出，来自拉丁语 surgere）",
+      "suffix": null,
+      "etymology": "经古法语 sourse，上溯拉丁语 surgere（升起、涌起）。水从地下“涌起”之处是水源，信息、收入涌出之处就是来源。与 surge（汹涌）、resurgence（复苏）同根。",
+      "mnemonic": "source 是事物 surg（涌起）的地方——追到涌出处，就是源头。",
+      "family": "surg",
+      "collocations": [
+        "a source of",
+        "the main source",
+        "a reliable source",
+        "source material"
+      ],
+      "synonyms": [
+        "origin",
+        "root",
+        "supplier"
+      ],
+      "antonyms": [
+        "result",
+        "destination"
+      ],
+      "examples": [
+        {
+          "en": "The sun is the ultimate source of almost all energy on Earth.",
+          "zh": "太阳是地球上几乎所有能量的最终来源。",
+          "context": "科普语境：the source of 指根本源头，常与 ultimate、main 连用。",
+          "form": "source"
+        },
+        {
+          "en": "Students should check whether an online source is reliable before citing it.",
+          "zh": "学生在引用网络资料前，应核查其来源是否可靠。",
+          "context": "学术规范语境：source 指引用资料的出处，雅思学术写作强调 source 的可靠性。",
+          "form": "source"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084496
+    },
+    {
+      "id": 56,
+      "word": "specific",
+      "phonetic_uk": "/spəˈsɪfɪk/",
+      "phonetic_us": "/spəˈsɪfɪk/",
+      "pos": "adj.",
+      "meaning_zh": "具体的；特定的；明确的",
+      "meaning_en": "relating to one particular thing; clearly defined or stated",
+      "prefix": null,
+      "root": "speci-（种类、外观，来自拉丁语 species）",
+      "suffix": "-fic（做成的，来自 facere）",
+      "etymology": "来自拉丁语 specificus：species（种类）+ facere（做），本义是“构成（某个）种类的”。能把事物定到某一个种类、某一个对象上，就是具体的、特定的。species（物种）与 special（特殊的）同源。",
+      "mnemonic": "specific 是把对象 speci（定到某个种类）——定得越准，越具体。",
+      "family": "speci",
+      "collocations": [
+        "a specific example",
+        "specific to",
+        "be specific about",
+        "specific needs"
+      ],
+      "synonyms": [
+        "particular",
+        "precise",
+        "definite"
+      ],
+      "antonyms": [
+        "general",
+        "vague",
+        "broad"
+      ],
+      "examples": [
+        {
+          "en": "The essay question asks for specific examples rather than general statements.",
+          "zh": "这道作文题要求给出具体例子，而不是泛泛而谈。",
+          "context": "写作语境：specific 与 general 相对，雅思作文评分明确偏好具体例证。",
+          "form": "specific"
+        },
+        {
+          "en": "These problems are not specific to one country; they exist across the whole region.",
+          "zh": "这些问题并非某一个国家独有，而是遍及整个地区。",
+          "context": "固定搭配：specific to 指“为……所特有”，常用于限定论断范围。",
+          "form": "specific"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084496
+    },
+    {
+      "id": 57,
+      "word": "structure",
+      "phonetic_uk": "/ˈstrʌktʃə(r)/",
+      "phonetic_us": "/ˈstrʌktʃər/",
+      "pos": "n. / v.",
+      "meaning_zh": "结构；构造；（v.）组织，安排",
+      "meaning_en": "the way in which the parts of something are arranged or organised",
+      "prefix": null,
+      "root": "stru-/struct-（建造、堆放，来自拉丁语 struere）",
+      "suffix": "-ure（名词后缀）",
+      "etymology": "来自拉丁语 structura，源自动词 struere（建造、排列）。砖石一层层“堆建”起来的方式，就是结构。与 construct（con- + struct-，建造）、instruct（in- + struct-，把知识“建”进头脑→教导）同根。",
+      "mnemonic": "structure 是 stru（建造）的方式——零件怎么搭起来，就是结构。",
+      "family": "stru",
+      "collocations": [
+        "the structure of",
+        "social structure",
+        "a clear structure",
+        "sentence structure"
+      ],
+      "synonyms": [
+        "framework",
+        "organisation",
+        "construction"
+      ],
+      "antonyms": [
+        "chaos",
+        "disorder"
+      ],
+      "examples": [
+        {
+          "en": "Understanding the structure of an essay helps readers follow the argument more easily.",
+          "zh": "理解文章的结构有助于读者更轻松地跟上论证思路。",
+          "context": "写作语境：the structure of 指文章、组织的内部构造，雅思写作教学核心词。",
+          "form": "structure"
+        },
+        {
+          "en": "Changes in family structure have had a profound effect on modern society.",
+          "zh": "家庭结构的变化对现代社会产生了深远影响。",
+          "context": "社会语境：family/social structure 指社会层面的结构，社会类作文高频。",
+          "form": "structure"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084496
+    },
+    {
+      "id": 58,
+      "word": "vary",
+      "phonetic_uk": "/ˈveəri/",
+      "phonetic_us": "/ˈveri/",
+      "pos": "v.",
+      "meaning_zh": "变化；不同；使多样化",
+      "meaning_en": "to be different in different situations; to change or cause to change",
+      "prefix": null,
+      "root": "vari-（多样的、变化的，来自拉丁语 varius）",
+      "suffix": null,
+      "etymology": "来自拉丁语 variare，源头 varius（多样的、杂色的）。vari- 词根贯穿一大家族：various（各种各样的）、variety（多样性）、variable（变量）。本词无前后缀可拆，词根即词干。",
+      "mnemonic": "vari- 就是“变”：vary 在变，various 是变出的各种各样，variety 是变化的总和。",
+      "family": "vari",
+      "collocations": [
+        "vary from... to...",
+        "vary widely",
+        "vary in size",
+        "vary according to"
+      ],
+      "synonyms": [
+        "differ",
+        "change",
+        "fluctuate"
+      ],
+      "antonyms": [
+        "remain constant",
+        "standardise"
+      ],
+      "examples": [
+        {
+          "en": "Prices vary widely depending on the location and quality of the hotel.",
+          "zh": "价格因酒店的位置和档次不同而差异很大。",
+          "context": "数据语境：vary widely 指差异悬殊，图表作文描述数据差异的常用表达。",
+          "form": "vary"
+        },
+        {
+          "en": "The climate varies from region to region, even within a single country.",
+          "zh": "即使在同一个国家内，不同地区的气候也各不相同。",
+          "context": "比较语境：vary from A to B 指在不同对象之间呈现差异。",
+          "form": "varies"
+        }
+      ],
+      "theme": "结构与过程",
+      "band": "AWL 子表1 · 最高频",
+      "is_custom": 0,
+      "created_at": 1796123084496
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+[
+  {
+    "lv": "aa",
+    "grade": "幼儿园",
+    "lexile": "BR70L–10L",
+    "cefr": "Pre-A1 启蒙",
+    "vocab": "约 50"
+  },
+  {
+    "lv": "A",
+    "grade": "幼儿园",
+    "lexile": "BR70L–10L",
+    "cefr": "Pre-A1 启蒙",
+    "vocab": "约 100"
+  },
+  {
+    "lv": "B",
+    "grade": "幼儿园",
+    "lexile": "BR40L–160L",
+    "cefr": "A1 起步",
+    "vocab": "约 150"
+  },
+  {
+    "lv": "C",
+    "grade": "幼儿园",
+    "lexile": "BR40L–160L",
+    "cefr": "A1",
+    "vocab": "约 200"
+  },
+  {
+    "lv": "D",
+    "grade": "1 年级",
+    "lexile": "160L–310L",
+    "cefr": "A1",
+    "vocab": "约 300"
+  },
+  {
+    "lv": "E",
+    "grade": "1 年级",
+    "lexile": "160L–310L",
+    "cefr": "A1",
+    "vocab": "约 350"
+  },
+  {
+    "lv": "F",
+    "grade": "1 年级",
+    "lexile": "300L–450L",
+    "cefr": "A1",
+    "vocab": "约 450"
+  },
+  {
+    "lv": "G",
+    "grade": "1 年级",
+    "lexile": "300L–450L",
+    "cefr": "A1–A2",
+    "vocab": "约 550"
+  },
+  {
+    "lv": "H",
+    "grade": "1 年级",
+    "lexile": "430L–530L",
+    "cefr": "A2",
+    "vocab": "约 700"
+  },
+  {
+    "lv": "I",
+    "grade": "1 年级",
+    "lexile": "430L–530L",
+    "cefr": "A2",
+    "vocab": "约 800"
+  },
+  {
+    "lv": "J",
+    "grade": "1 年级",
+    "lexile": "430L–530L",
+    "cefr": "A2",
+    "vocab": "约 900"
+  },
+  {
+    "lv": "K",
+    "grade": "2 年级",
+    "lexile": "510L–620L",
+    "cefr": "A2",
+    "vocab": "约 1,000"
+  },
+  {
+    "lv": "L",
+    "grade": "2 年级",
+    "lexile": "510L–620L",
+    "cefr": "A2",
+    "vocab": "约 1,100"
+  },
+  {
+    "lv": "M",
+    "grade": "2 年级",
+    "lexile": "530L–810L",
+    "cefr": "A2–B1",
+    "vocab": "约 1,300"
+  },
+  {
+    "lv": "N",
+    "grade": "2 年级",
+    "lexile": "530L–810L",
+    "cefr": "A2–B1",
+    "vocab": "约 1,500"
+  },
+  {
+    "lv": "O",
+    "grade": "2 年级",
+    "lexile": "600L–850L",
+    "cefr": "B1",
+    "vocab": "约 1,700"
+  },
+  {
+    "lv": "P",
+    "grade": "2 年级",
+    "lexile": "600L–850L",
+    "cefr": "B1",
+    "vocab": "约 1,900"
+  },
+  {
+    "lv": "Q",
+    "grade": "3 年级",
+    "lexile": "660L–930L",
+    "cefr": "B1",
+    "vocab": "约 2,100"
+  },
+  {
+    "lv": "R",
+    "grade": "3 年级",
+    "lexile": "660L–930L",
+    "cefr": "B1",
+    "vocab": "约 2,300"
+  },
+  {
+    "lv": "S",
+    "grade": "3 年级",
+    "lexile": "790L–940L",
+    "cefr": "B1–B2",
+    "vocab": "约 2,600"
+  },
+  {
+    "lv": "T",
+    "grade": "3 年级",
+    "lexile": "790L–940L",
+    "cefr": "B1–B2",
+    "vocab": "约 2,900"
+  },
+  {
+    "lv": "U",
+    "grade": "4 年级",
+    "lexile": "820L–1030L",
+    "cefr": "B2",
+    "vocab": "约 3,200"
+  },
+  {
+    "lv": "V",
+    "grade": "4 年级",
+    "lexile": "820L–1030L",
+    "cefr": "B2",
+    "vocab": "约 3,500"
+  },
+  {
+    "lv": "W",
+    "grade": "4 年级",
+    "lexile": "820L–1030L",
+    "cefr": "B2",
+    "vocab": "约 3,800"
+  },
+  {
+    "lv": "X",
+    "grade": "5 年级",
+    "lexile": "890L–1080L",
+    "cefr": "B2",
+    "vocab": "约 4,100"
+  },
+  {
+    "lv": "Y",
+    "grade": "5 年级",
+    "lexile": "890L–1080L",
+    "cefr": "B2",
+    "vocab": "约 4,400"
+  },
+  {
+    "lv": "Z",
+    "grade": "5 年级",
+    "lexile": "890L–1080L",
+    "cefr": "B2–C1",
+    "vocab": "约 4,700"
+  },
+  {
+    "lv": "Z1",
+    "grade": "5 年级+",
+    "lexile": "920L–1120L",
+    "cefr": "C1",
+    "vocab": "约 5,500"
+  },
+  {
+    "lv": "Z2",
+    "grade": "5 年级+",
+    "lexile": "920L–1120L",
+    "cefr": "C1",
+    "vocab": "约 6,500"
+  }
+]

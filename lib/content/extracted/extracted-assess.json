@@ -1,0 +1,264 @@
+{
+ "PLACEMENT": [
+  {
+   "level": "A1",
+   "skill": "语法",
+   "q": "She ___ a teacher in a small school.",
+   "options": [
+    "is",
+    "are",
+    "am"
+   ],
+   "answer": 0,
+   "explain": "主语 she 是第三人称单数，be 动词用 is——先认主语，再选谓语。"
+  },
+  {
+   "level": "A1",
+   "skill": "词汇",
+   "q": "I get up at seven in the ___.",
+   "options": [
+    "morning",
+    "yesterday",
+    "tomorrow"
+   ],
+   "answer": 0,
+   "explain": "in the morning 是固定说法：早上七点起床。"
+  },
+  {
+   "level": "A1",
+   "skill": "阅读",
+   "q": "Tom has a dog. The dog is black and very friendly. — What colour is Tom's dog?",
+   "options": [
+    "Black",
+    "White",
+    "Brown"
+   ],
+   "answer": 0,
+   "explain": "原文第二句直接说了：The dog is black。"
+  },
+  {
+   "level": "A2",
+   "skill": "语法",
+   "q": "Yesterday we ___ to the park and played football.",
+   "options": [
+    "went",
+    "go",
+    "goes"
+   ],
+   "answer": 0,
+   "explain": "yesterday 把整句的时间定在过去，谓语整体搬家到过去式 went。"
+  },
+  {
+   "level": "A2",
+   "skill": "词汇",
+   "q": "I need to ___ some money from the bank for a new bike.",
+   "options": [
+    "borrow",
+    "lend",
+    "spend"
+   ],
+   "answer": 0,
+   "explain": "从银行「借入」是 borrow；lend 是借出，spend 是花掉。"
+  },
+  {
+   "level": "A2",
+   "skill": "语法",
+   "q": "There are ___ apples on the table. Take one if you like.",
+   "options": [
+    "some",
+    "any",
+    "much"
+   ],
+   "answer": 0,
+   "explain": "肯定句里用 some；any 多用于疑问和否定，much 修饰不可数名词。"
+  },
+  {
+   "level": "B1",
+   "skill": "语法",
+   "q": "I have lived in this city ___ 2019.",
+   "options": [
+    "since",
+    "for",
+    "from"
+   ],
+   "answer": 0,
+   "explain": "现在完成时 + 时间点用 since；for 后面跟一段时间（for five years）。"
+  },
+  {
+   "level": "B1",
+   "skill": "语法",
+   "q": "The report ___ by the team last week.",
+   "options": [
+    "was written",
+    "wrote",
+    "writes"
+   ],
+   "answer": 0,
+   "explain": "报告是被写的：被动语态 was written；last week 定了过去时间。"
+  },
+  {
+   "level": "B1",
+   "skill": "词汇",
+   "q": "After ten years in the office, she decided to ___ her job and travel around the world.",
+   "options": [
+    "give up",
+    "look up",
+    "take off"
+   ],
+   "answer": 0,
+   "explain": "give up = 放弃；look up = 查（词典）；take off = 起飞/脱下。"
+  },
+  {
+   "level": "B2",
+   "skill": "语法",
+   "q": "If I ___ rich, I would travel the world.",
+   "options": [
+    "were",
+    "am",
+    "will be"
+   ],
+   "answer": 0,
+   "explain": "与现在事实相反的假设：if 从句用过去式（be 动词一律 were），主句 would + 原形。"
+  },
+  {
+   "level": "B2",
+   "skill": "语法",
+   "q": "The man ___ car was stolen called the police at once.",
+   "options": [
+    "whose",
+    "who",
+    "which"
+   ],
+   "answer": 0,
+   "explain": "car 是 man 的所属物，定语从句用 whose 引导（= the man's）。"
+  },
+  {
+   "level": "B2",
+   "skill": "词汇",
+   "q": "The new law will have a big ___ on small businesses.",
+   "options": [
+    "effect",
+    "affect",
+    "effort"
+   ],
+   "answer": 0,
+   "explain": "have an effect on 是固定搭配（名词 effect）；affect 是动词，不能放在 an 后面。"
+  },
+  {
+   "level": "C1",
+   "skill": "语法",
+   "q": "Hardly ___ the door when the phone rang.",
+   "options": [
+    "had I closed",
+    "I had closed",
+    "I close"
+   ],
+   "answer": 0,
+   "explain": "Hardly 放句首要倒装：had I closed…when…（一……就……）。"
+  },
+  {
+   "level": "C1",
+   "skill": "词汇",
+   "q": "Far from being discouraged, she was ___ by the criticism and worked even harder.",
+   "options": [
+    "spurred on",
+    "put off",
+    "held up"
+   ],
+   "answer": 0,
+   "explain": "spur on = 激励、鞭策；put off = 推迟/使反感；hold up = 耽搁。"
+  },
+  {
+   "level": "C1",
+   "skill": "语法",
+   "q": "It's high time we ___ home — it's already midnight.",
+   "options": [
+    "went",
+    "go",
+    "will go"
+   ],
+   "answer": 0,
+   "explain": "It's high time + 过去式，表「早就该……了」的虚拟语气。"
+  },
+  {
+   "level": "C2",
+   "skill": "语法",
+   "q": "___ the minister's claims, the data tells a very different story.",
+   "options": [
+    "Contrary to",
+    "Despite of",
+    "Although"
+   ],
+   "answer": 0,
+   "explain": "Contrary to + 名词 = 与……相反；despite 后不加 of；although 要带完整从句。"
+  },
+  {
+   "level": "C2",
+   "skill": "词汇",
+   "q": "The novel's ending is deliberately ___ — twenty years on, readers still argue about what it means.",
+   "options": [
+    "ambiguous",
+    "confused",
+    "vague memory"
+   ],
+   "answer": 0,
+   "explain": "ambiguous = 有意留出多重解读（褒义的文学手法）；confused 是人糊涂，vague memory 搭配不对。"
+  },
+  {
+   "level": "C2",
+   "skill": "语法",
+   "q": "Scarcely had the meeting begun ___ the fire alarm went off.",
+   "options": [
+    "when",
+    "than",
+    "then"
+   ],
+   "answer": 0,
+   "explain": "Scarcely/Hardly … when …；No sooner … than …——两组固定搭档别混。"
+  }
+ ],
+ "LEVEL_ADVICE": {
+  "A1 起步": {
+   "can": "最基础的句子还在成形阶段，这很正常——所有人都是从这里开始的。",
+   "advice": "先走框架地图第 0–1 层：声音入门 + 一词一谓主干；每天读分级阅读坡道 1 的文章，生词全部存进认人档案。",
+   "tab": "map",
+   "tabLabel": "去框架地图第 0 层"
+  },
+  "A1": {
+   "can": "能处理最日常的短句（介绍自己、买东西、问路）。",
+   "advice": "主攻语法篇第 0–1 层（主干 + 时态）和分级阅读坡道 1；每日三篇选 A1，每天读完三篇再打卡。",
+   "tab": "ramp",
+   "tabLabel": "去分级阅读坡道 1"
+  },
+  "A2": {
+   "can": "能应付购物、问路、点餐，能读懂短通知和简单故事。",
+   "advice": "往 B1 爬：语法篇第 2–3 层（提问否定、从句入门）+ 分级阅读坡道 2；长难句从 Day 1 开始拆，每天 3 句。",
+   "tab": "grammar",
+   "tabLabel": "去语法篇第 2–3 层"
+  },
+  "B1": {
+   "can": "能连贯讲经历和计划，能自己应付旅行中的大多数情况。",
+   "advice": "主攻从句与非谓语（语法篇第 3–4 层），写作篇按 B1 打卡练「立主干挂修饰」，兴趣阅读可以开读了。",
+   "tab": "writing",
+   "tabLabel": "去写作篇练组装"
+  },
+  "B2": {
+   "can": "能读懂复杂文章主旨，能就话题写清利弊、表明立场。",
+   "advice": "往 C1 爬：分级阅读坡道 3 的学术英语专项 + 兴趣阅读原版书单；写作打卡选 B2 以上，专练论证结构。",
+   "tab": "ramp",
+   "tabLabel": "去坡道 3 学术英语"
+  },
+  "C1": {
+   "can": "能读懂长而难的文章并看出言外之意，表达基本不用苦找词。",
+   "advice": "保持输入量：AO3 原版长篇 + 学术材料；把精力放在文风与精确表达上，费曼输出改用英文写。",
+   "tab": "reading",
+   "tabLabel": "去兴趣阅读读原版"
+  },
+  "C2": {
+   "can": "接近精通：几乎什么都能读懂，还能品出语气差别。",
+   "advice": "这个级别靠大量真实阅读维持：原版书单往下读，写作专练论证与文风，错题本保持清零。",
+   "tab": "reading",
+   "tabLabel": "去兴趣阅读读原版"
+  }
+ }
+}

@@ -1,0 +1,611 @@
+[
+  {
+    "id": "phA",
+    "name": "阶段 1 · 字母音：字母的「音」不是「名」",
+    "cefr": "起步",
+    "rule": "每个字母有两个身份：名字（A 读 /eɪ/）和它在单词里发的音（a 在 cat 里读 /æ/）。拼读用的是「音」。先把 26 个字母的音立住，重点是五个元音字母的短音。",
+    "lessons": [
+      {
+        "key": "ph-letters1",
+        "title": "字母名 vs 字母音：拼读拼的是音",
+        "logic": "唱字母歌唱的是名字；拼 cat 时用的是 c=/k/、a=/æ/、t=/t/ 三个音。名字是社交称呼，音才是干活的工具——这和单词篇认人一样：先认它干活时的样子。"
+      },
+      {
+        "key": "ph-letters2",
+        "title": "五个元音字母的短音：a e i o u",
+        "logic": "短音就是它们在 cat、bed、pig、dog、bus 里的读法，也是五个元音音标 æ e ɪ ɒ ʌ——拼读阶段 1 和音标线第 0、1 层在这里第一次握手。"
+      }
+    ],
+    "practiceTitle": "字母音速认（点字母听例词，先自己读再对照）",
+    "items": [
+      {
+        "show": "a /æ/",
+        "speak": "apple",
+        "note": "apple 苹果"
+      },
+      {
+        "show": "b /b/",
+        "speak": "bed",
+        "note": "bed 床"
+      },
+      {
+        "show": "c /k/",
+        "speak": "cat",
+        "note": "cat 猫"
+      },
+      {
+        "show": "d /d/",
+        "speak": "dog",
+        "note": "dog 狗"
+      },
+      {
+        "show": "e /e/",
+        "speak": "egg",
+        "note": "egg 蛋"
+      },
+      {
+        "show": "f /f/",
+        "speak": "fish",
+        "note": "fish 鱼"
+      },
+      {
+        "show": "g /ɡ/",
+        "speak": "go",
+        "note": "go 去"
+      },
+      {
+        "show": "h /h/",
+        "speak": "hat",
+        "note": "hat 帽子"
+      },
+      {
+        "show": "i /ɪ/",
+        "speak": "pig",
+        "note": "pig 猪"
+      },
+      {
+        "show": "j /dʒ/",
+        "speak": "jam",
+        "note": "jam 果酱"
+      },
+      {
+        "show": "k /k/",
+        "speak": "key",
+        "note": "key 钥匙"
+      },
+      {
+        "show": "l /l/",
+        "speak": "leg",
+        "note": "leg 腿"
+      },
+      {
+        "show": "m /m/",
+        "speak": "map",
+        "note": "map 地图"
+      },
+      {
+        "show": "n /n/",
+        "speak": "nose",
+        "note": "nose 鼻子"
+      },
+      {
+        "show": "o /ɒ/",
+        "speak": "dog",
+        "note": "dog 狗（o 的短音）"
+      },
+      {
+        "show": "p /p/",
+        "speak": "pen",
+        "note": "pen 笔"
+      },
+      {
+        "show": "q /kw/",
+        "speak": "queen",
+        "note": "queen 女王（q 后面总跟 u）"
+      },
+      {
+        "show": "r /r/",
+        "speak": "red",
+        "note": "red 红色"
+      },
+      {
+        "show": "s /s/",
+        "speak": "sun",
+        "note": "sun 太阳"
+      },
+      {
+        "show": "t /t/",
+        "speak": "ten",
+        "note": "ten 十"
+      },
+      {
+        "show": "u /ʌ/",
+        "speak": "bus",
+        "note": "bus 公交车"
+      },
+      {
+        "show": "v /v/",
+        "speak": "van",
+        "note": "van 货车"
+      },
+      {
+        "show": "w /w/",
+        "speak": "we",
+        "note": "we 我们"
+      },
+      {
+        "show": "x /ks/",
+        "speak": "box",
+        "note": "box 盒子（x 读两个音）"
+      },
+      {
+        "show": "y /j/",
+        "speak": "yes",
+        "note": "yes 是的（词首读 /j/）"
+      },
+      {
+        "show": "z /z/",
+        "speak": "zoo",
+        "note": "zoo 动物园"
+      }
+    ],
+    "selfTest": "自测：随机指一个字母，能立刻说出它的音（不是名），并读出例词。"
+  },
+  {
+    "id": "phB",
+    "name": "阶段 2 · 短元音 CVC：把音滑成词",
+    "cefr": "起步 → A1",
+    "rule": "辅音+元音+辅音（CVC）是最早能拼的词形。拼读动作是「滑」：/k/→/æ/→/t/ 一口气滑成 cat，不要蹦成「咳-哎-特」三个孤立的音。五个元音各成一个家族，换首尾字母批量认词。",
+    "lessons": [
+      {
+        "key": "ph-cvc1",
+        "title": "拼读动作：滑过去，不蹦跶",
+        "logic": "初学最常见的错是把每个音读得字正腔圆再拼——反而拼不出来。正确动作是让音与音黏住滑动，像溜滑梯。这和句子层的连读是同一个道理：声音本来就是流。"
+      },
+      {
+        "key": "ph-cvc2",
+        "title": "词族批量认：-at -et -ig -og -ub",
+        "logic": "固定韵脚、只换首字母，一个家族一次认五六个词。词族就是单词篇认人法里的「一家人」——认出韵脚这个共同特征，新词见面就脸熟。"
+      }
+    ],
+    "practiceTitle": "词族滑读（先自己滑读，再点词对照）",
+    "items": [
+      {
+        "show": "cat",
+        "speak": "cat",
+        "note": "-at 家族"
+      },
+      {
+        "show": "hat",
+        "speak": "hat",
+        "note": "-at 家族"
+      },
+      {
+        "show": "map",
+        "speak": "map",
+        "note": "-ap 家族"
+      },
+      {
+        "show": "bed",
+        "speak": "bed",
+        "note": "-et 家族：bed"
+      },
+      {
+        "show": "ten",
+        "speak": "ten",
+        "note": "-en 家族"
+      },
+      {
+        "show": "pig",
+        "speak": "pig",
+        "note": "-ig 家族"
+      },
+      {
+        "show": "big",
+        "speak": "big",
+        "note": "-ig 家族"
+      },
+      {
+        "show": "dog",
+        "speak": "dog",
+        "note": "-og 家族"
+      },
+      {
+        "show": "hot",
+        "speak": "hot",
+        "note": "-ot 家族"
+      },
+      {
+        "show": "bus",
+        "speak": "bus",
+        "note": "-us 家族"
+      },
+      {
+        "show": "cup",
+        "speak": "cup",
+        "note": "-up 家族"
+      },
+      {
+        "show": "sun",
+        "speak": "sun",
+        "note": "-un 家族"
+      }
+    ],
+    "selfTest": "自测：拿一个没练过的 CVC 词（如 top、hen、sit），能一次滑读出来，不逐个蹦音。"
+  },
+  {
+    "id": "phC",
+    "name": "阶段 3 · 辅音组合与连缀",
+    "cefr": "A1",
+    "rule": "两个辅音字母站在一起有两种命运：合成一个新音（二合字母 sh ch th wh ph ck ng qu），或各读各的黏在一起（连缀 bl cr st tr…）。先分清是哪一种，再拼。",
+    "lessons": [
+      {
+        "key": "ph-combo1",
+        "title": "二合字母：两个字母，一个音",
+        "logic": "sh=/ʃ/、ch=/tʃ/、th=/θ/ 或 /ð/、ph=/f/、ck=/k/、ng=/ŋ/——它们整体对应音标线的一个音。见到先圈成一个单位，别拆开读。th 的清浊看词：功能词（the、this）多浊，实词（think、three）多清。"
+      },
+      {
+        "key": "ph-combo2",
+        "title": "辅音连缀：两个音，滑着连",
+        "logic": "bl、cl、cr、dr、st、tr、-nd、-st 这类组合里每个音都在，只是要滑连不能加元音：stop 不能读成「斯托普」中间塞 ə。中文没有词首连缀，这是要专门练的肌肉。"
+      }
+    ],
+    "practiceTitle": "组合词拼读（先圈出组合单位，再滑读）",
+    "items": [
+      {
+        "show": "ship",
+        "speak": "ship",
+        "note": "sh=/ʃ/"
+      },
+      {
+        "show": "chair",
+        "speak": "chair",
+        "note": "ch=/tʃ/"
+      },
+      {
+        "show": "this",
+        "speak": "this",
+        "note": "th=/ð/（浊）"
+      },
+      {
+        "show": "three",
+        "speak": "three",
+        "note": "th=/θ/（清）"
+      },
+      {
+        "show": "phone",
+        "speak": "phone",
+        "note": "ph=/f/"
+      },
+      {
+        "show": "duck",
+        "speak": "duck",
+        "note": "ck=/k/"
+      },
+      {
+        "show": "sing",
+        "speak": "sing",
+        "note": "ng=/ŋ/"
+      },
+      {
+        "show": "queen",
+        "speak": "queen",
+        "note": "qu=/kw/"
+      },
+      {
+        "show": "black",
+        "speak": "black",
+        "note": "bl 连缀 + ck"
+      },
+      {
+        "show": "stop",
+        "speak": "stop",
+        "note": "st 连缀，别塞元音"
+      },
+      {
+        "show": "tree",
+        "speak": "tree",
+        "note": "tr=/tr/"
+      },
+      {
+        "show": "hand",
+        "speak": "hand",
+        "note": "-nd 词尾连缀"
+      }
+    ],
+    "selfTest": "自测：读 fish、much、long 三个词，能先说出每个词里的组合单位再读出声。"
+  },
+  {
+    "id": "phD",
+    "name": "阶段 4 · 魔法 e 与长元音",
+    "cefr": "A1 → A2",
+    "rule": "词尾不发音的 e 是个「魔法 e」：它让前面的元音字母改读自己的名字（长音）。cap→cape、kit→kite、hop→hope——有没有这根魔法棒，元音完全换人。长元音组合 ai/ay、ee/ea、oa/ow 同理成组记。",
+    "lessons": [
+      {
+        "key": "ph-magic1",
+        "title": "魔法 e：不发音，却改变别人",
+        "logic": "英语拼写里最重要的一条规则。判断顺序：先看词尾有没有 e，再定前面元音读短还是读长。这和语法里「助动词一来主动词卸妆」是同一种结构感：一个成分的存在改变另一个成分的形态。"
+      },
+      {
+        "key": "ph-magic2",
+        "title": "长元音组合：ai ee ea oa 先认高频组",
+        "logic": "元音组合多，先拿最高频的四组：ai/ay 读 /eɪ/，ee/ea 读 /iː/，oa 读 /əʊ/。位置有规律：ay 多在词尾，ai 多在词中。每组配一组例词成组认，不逐词背。"
+      }
+    ],
+    "practiceTitle": "短长对比读（每对先读短的，再读带魔法 e 的）",
+    "items": [
+      {
+        "show": "cap → cape",
+        "speak": "cape",
+        "note": "a 短→长"
+      },
+      {
+        "show": "kit → kite",
+        "speak": "kite",
+        "note": "i 短→长"
+      },
+      {
+        "show": "hop → hope",
+        "speak": "hope",
+        "note": "o 短→长"
+      },
+      {
+        "show": "cut → cute",
+        "speak": "cute",
+        "note": "u 短→长"
+      },
+      {
+        "show": "rain",
+        "speak": "rain",
+        "note": "ai=/eɪ/"
+      },
+      {
+        "show": "day",
+        "speak": "day",
+        "note": "ay=/eɪ/（词尾）"
+      },
+      {
+        "show": "see",
+        "speak": "see",
+        "note": "ee=/iː/"
+      },
+      {
+        "show": "eat",
+        "speak": "eat",
+        "note": "ea=/iː/"
+      },
+      {
+        "show": "boat",
+        "speak": "boat",
+        "note": "oa=/əʊ/"
+      },
+      {
+        "show": "snow",
+        "speak": "snow",
+        "note": "ow=/əʊ/（也可读 /aʊ/，看词）"
+      }
+    ],
+    "selfTest": "自测：给出生词 made、Pete、note，能先指出魔法 e，再读对长元音。"
+  },
+  {
+    "id": "phE",
+    "name": "阶段 5 · 元音组合进阶与 r 控元音",
+    "cefr": "A2",
+    "rule": "剩下的常见组合：oo 有两读（长 /uː/ 在 food，短 /ʊ/ 在 book），ou/ow 读 /aʊ/，oi/oy 读 /ɔɪ/，aw/au 读 /ɔː/；元音 + r 被 r 带跑：ar=/ɑː/、or=/ɔː/、er/ir/ur 都读 /ɜː/。这一阶段和音标线第 1、2 层完全合流。",
+    "lessons": [
+      {
+        "key": "ph-vowel2",
+        "title": "oo 两读与 ou/ow：成组认，不逐词背",
+        "logic": "oo 的两读没有完美规则，靠词群：food、moon、zoo 是长的一队，book、good、foot 是短的一队——这正是发音篇旧课 p-phonics2 的内容，在这里系统化。和认人法一样：认不出规律时，就认它常和谁在一起。"
+      },
+      {
+        "key": "ph-rcontrol",
+        "title": "r 控元音：r 把元音拽变了声",
+        "logic": "元音字母后面跟 r，读法整体改变：car 的 a 不读 æ 读 ɑː，bird 的 i 和 girl 的 i、her 的 e 都读同一个 ɜː。见到「元音 + r」先当一个整体单位处理（英式读法 r 本身不发音，只改变元音）。"
+      }
+    ],
+    "practiceTitle": "组合分组读（先判断属于哪一组，再读）",
+    "items": [
+      {
+        "show": "food",
+        "speak": "food",
+        "note": "oo 长 /uː/ 组"
+      },
+      {
+        "show": "book",
+        "speak": "book",
+        "note": "oo 短 /ʊ/ 组"
+      },
+      {
+        "show": "house",
+        "speak": "house",
+        "note": "ou=/aʊ/"
+      },
+      {
+        "show": "cow",
+        "speak": "cow",
+        "note": "ow=/aʊ/"
+      },
+      {
+        "show": "boy",
+        "speak": "boy",
+        "note": "oy=/ɔɪ/"
+      },
+      {
+        "show": "coin",
+        "speak": "coin",
+        "note": "oi=/ɔɪ/"
+      },
+      {
+        "show": "car",
+        "speak": "car",
+        "note": "ar=/ɑː/"
+      },
+      {
+        "show": "door",
+        "speak": "door",
+        "note": "or=/ɔː/"
+      },
+      {
+        "show": "bird",
+        "speak": "bird",
+        "note": "ir=/ɜː/"
+      },
+      {
+        "show": "her",
+        "speak": "her",
+        "note": "er=/ɜː/"
+      },
+      {
+        "show": "nurse",
+        "speak": "nurse",
+        "note": "ur=/ɜː/"
+      },
+      {
+        "show": "saw",
+        "speak": "saw",
+        "note": "aw=/ɔː/"
+      }
+    ],
+    "selfTest": "自测：读 moon、cook、car、girl 四个词，能先说出每个属于哪一组再读出声。"
+  },
+  {
+    "id": "phF",
+    "name": "阶段 6 · 多音节与整句拼读",
+    "cefr": "A2 → B1",
+    "rule": "长词不可怕：按音节切开，一块一块拼——每个音节里必有一个元音音。切法先找元音、再定边界；重音落在哪个音节，那个音节读得响而清，其余音节的元音多半塌成 ə。最后把拼读放进整句：词认出来了，还要在句子节奏里读出来。",
+    "lessons": [
+      {
+        "key": "ph-syllable",
+        "title": "拍手分音节：一个元音一组",
+        "logic": "ba-na-na 拍三下、el-e-phant 拍三下。切开之后，每一小块都回到阶段 2–5 的规则里去拼。重音规则先抓大头：多数双音节名词重音在前（TA-ble、PIC-ture），动词在后（be-GIN、ar-RIVE）。"
+      },
+      {
+        "key": "ph-sentence",
+        "title": "从词到句：在节奏里读出来",
+        "logic": "整句读 = 拼读 + 发音篇句子层：重读词撑起来、功能词弱读带过、辅音+元音处连读。拼读解决「读得出」，节奏解决「读得像」——两条线在这一阶段正式合流。"
+      }
+    ],
+    "practiceTitle": "分音节与整句（先拍手切音节，再整句读）",
+    "items": [
+      {
+        "show": "banana",
+        "speak": "banana",
+        "note": "ba-na-na，三拍"
+      },
+      {
+        "show": "elephant",
+        "speak": "elephant",
+        "note": "el-e-phant，重音在前"
+      },
+      {
+        "show": "computer",
+        "speak": "computer",
+        "note": "com-pu-ter，重音在中"
+      },
+      {
+        "show": "beautiful",
+        "speak": "beautiful",
+        "note": "beau-ti-ful，重音在前"
+      },
+      {
+        "show": "The cat is on the mat.",
+        "speak": "The cat is on the mat.",
+        "note": "整句：重读 cat、mat，其余带过"
+      },
+      {
+        "show": "I want to read this book.",
+        "speak": "I want to read this book.",
+        "note": "整句：want、read、book 重读，to 弱读成 /tə/"
+      }
+    ],
+    "selfTest": "自测：拿一个没见过的三音节词，能先切音节、定重音，再整词读出；整句读时重读弱读分明。"
+  },
+  {
+    "id": "phG",
+    "name": "阶段 7 · 例外专区：不守规则的词整词认",
+    "cefr": "全程",
+    "rule": "拼读规则覆盖大约八成词，剩下两成高频词不守规则——它们太常用了，等不起规则，只能整词认（sight words）：看一眼就认出，不拼。这不是失败，是分工：规则管大多数，整词认管最高频的例外。",
+    "lessons": [
+      {
+        "key": "ph-exceptions",
+        "title": "例外词：the、was、said 为什么不能拼",
+        "logic": "the 的 th 读浊音、e 读 ə；was 的 a 读 /ɒ/；said 的 ai 读 /e/——全是例外。但它们是英语里出现最频繁的词，读任何一页都会遇见几十次，靠重复遇见整词认熟，正是认人法对「最熟的人不用看特征也认得」的同一种道理。"
+      }
+    ],
+    "practiceTitle": "例外词速认（不拼，直接认，点词核对读音）",
+    "items": [
+      {
+        "show": "the",
+        "speak": "the",
+        "note": "/ðə/ 最高频"
+      },
+      {
+        "show": "was",
+        "speak": "was",
+        "note": "/wɒz/ a 不读 æ"
+      },
+      {
+        "show": "said",
+        "speak": "said",
+        "note": "/sed/ ai 读 e"
+      },
+      {
+        "show": "one",
+        "speak": "one",
+        "note": "/wʌn/ 开头藏了个 w 音"
+      },
+      {
+        "show": "two",
+        "speak": "two",
+        "note": "/tuː/ w 不发音"
+      },
+      {
+        "show": "of",
+        "speak": "of",
+        "note": "/ɒv/ f 读 v"
+      },
+      {
+        "show": "are",
+        "speak": "are",
+        "note": "/ɑː/ e 不发音"
+      },
+      {
+        "show": "were",
+        "speak": "were",
+        "note": "/wɜː/"
+      },
+      {
+        "show": "come",
+        "speak": "come",
+        "note": "/kʌm/ o 读 ʌ"
+      },
+      {
+        "show": "some",
+        "speak": "some",
+        "note": "/sʌm/ 同上"
+      },
+      {
+        "show": "who",
+        "speak": "who",
+        "note": "/huː/ w 不发音"
+      },
+      {
+        "show": "what",
+        "speak": "what",
+        "note": "/wɒt/ a 读 ɒ"
+      },
+      {
+        "show": "there",
+        "speak": "there",
+        "note": "/ðeə/"
+      },
+      {
+        "show": "eye",
+        "speak": "eye",
+        "note": "/aɪ/ 整个词读一个音"
+      }
+    ],
+    "selfTest": "自测：这组词随机抽 8 个，能不拼、直接读出并说出意思。"
+  }
+]

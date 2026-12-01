@@ -1,0 +1,677 @@
+[
+  {
+    "key": "long-d1-s1",
+    "kind": "long",
+    "title": "长难句 Day 1 第 1 句（目标词 bridge）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe old stone bridge that my grandfather helped to build when he was a young man still carries the villagers who cross the river every morning to sell vegetables in the town market.",
+    "answer": "主干：主干：The bridge still carries the villagers.（主语 the old stone bridge + 谓语 carries + 宾语 the villagers）——全句只有这一个带时态的谓语。\n拆解：定语从句 1：that my grandfather helped to build 修饰 bridge。其中 to build 是不定式作 helped 的宾补（help sb (to) do），已降级、不是谓语；when he was a young man 是从句内部的时间状语从句，was 只在它自己的小句里当谓语。；定语从句 2：who cross the river every morning 修饰 villagers——villagers 是复数，所以从句谓语 cross 用原形。；非谓语：to sell vegetables in the town market 是不定式作目的状语（过河是为了卖菜），动作再多也只能降级进句，这正是一词一谓逼出来的。\n翻译：我祖父年轻时参与建造的那座老石桥，至今仍承载着每天清晨过河、去镇上集市卖菜的村民们。",
+    "source_label": "每日长难句 · Day 1「桥：从实物到比喻」",
+    "source_json": "{\"source\":\"long\",\"day\":1}"
+  },
+  {
+    "key": "long-d1-s2",
+    "kind": "long",
+    "title": "长难句 Day 1 第 2 句（目标词 bridge）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nWhat surprised the engineers most was that the bridge, designed more than a century ago, had survived floods that destroyed far stronger structures built in recent years.",
+    "answer": "主干：主干：What surprised the engineers most was that…（主语从句 + 系动词 was + 表语从句）。surprised 活在主语从句内部，was 才是主句唯一的谓语。\n拆解：非谓语 1：designed more than a century ago 是过去分词短语，插在 bridge 后面作修饰（= which was designed…），被动含义：桥是被设计的。；定语从句：that destroyed far stronger structures 修饰 floods，destroyed 是这个小句自己的谓语。；非谓语 2：built in recent years 是过去分词修饰 structures（近年建成的建筑），和 designed 同一种降级方式——全句只有 was、had survived 所在的表语从句谓语等各就其位，每个小句各一个。\n翻译：最让工程师们吃惊的是，这座一百多年前设计的大桥，竟然挺过了那些洪水——那些洪水冲毁了许多近年建成的、坚固得多的建筑。",
+    "source_label": "每日长难句 · Day 1「桥：从实物到比喻」",
+    "source_json": "{\"source\":\"long\",\"day\":1}"
+  },
+  {
+    "key": "long-d1-s3",
+    "kind": "long",
+    "title": "长难句 Day 1 第 3 句（目标词 bridge）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nStanding on the bridge at sunset, Maria realised that language, like a bridge, could either connect two distant worlds or leave them forever apart.",
+    "answer": "主干：主干：Maria realised that…（主语 Maria + 谓语 realised + 宾语从句）。\n拆解：非谓语：Standing on the bridge at sunset 是现在分词短语作状语，逻辑主语就是主句主语 Maria（她站着）——分词没有自己的时态，时间跟主干走。；宾语从句：that language could either connect two distant worlds or leave them forever apart，从句谓语是 could connect / leave 构成的 either…or… 并列谓语组，仍算一组谓语。；比喻：like a bridge 是插入的明喻短语，把目标词 bridge 从实物义切换到比喻义——同一词在三句里先实、再实、后虚，就是今天的复现设计。\n翻译：日落时分站在桥上，玛丽亚意识到，语言就像一座桥：它既能连接两个遥远的世界，也可能让它们永远隔绝。",
+    "source_label": "每日长难句 · Day 1「桥：从实物到比喻」",
+    "source_json": "{\"source\":\"long\",\"day\":1}"
+  },
+  {
+    "key": "longword-d1",
+    "kind": "long",
+    "title": "长难句目标词：bridge",
+    "prompt": "先别看答案：bridge 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+    "answer": "bridge /brɪdʒ/ · n. 桥；桥梁（比喻义：连接两方的东西）\n单词特征：词形特点：br- 开头、词尾 -dge 读 /dʒ/，和 fridge、judge 同尾；核心画面是「跨过障碍、连接两岸」，所以实物是桥，引申到抽象事物就是任何起连接作用的东西；常见搭配 build a bridge（建桥；也比喻搭建联系）、a bridge between A and B。",
+    "source_label": "每日长难句 · Day 1「桥：从实物到比喻」目标词",
+    "source_json": "{\"source\":\"long\",\"day\":1}"
+  },
+  {
+    "key": "long-d2-s1",
+    "kind": "long",
+    "title": "长难句 Day 2 第 1 句（目标词 memory）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe photograph that hung in the hallway, faded though it was, brought back a memory so vivid that Anna could almost hear her mother's voice calling her home for dinner.",
+    "answer": "主干：主干：The photograph brought back a memory.（谓语 brought back，宾语 a memory）\n拆解：定语从句：that hung in the hallway 修饰 photograph；faded though it was 是让步状语从句的倒装变体（= though it was faded），形容词 faded 被提到 though 前面。；结果状语从句：so vivid that… 中 so…that… 表「如此……以至于」，that 后是结果；Anna could hear 是结果小句的谓语组。；非谓语：calling her home for dinner 是现在分词作宾语补足语（hear sb doing 结构：听见某人正在做某事），已降级。\n翻译：挂在走廊里的那张照片，尽管已经褪了色，却唤起了一段如此鲜活的记忆——安娜几乎能听见母亲喊她回家吃晚饭的声音。",
+    "source_label": "每日长难句 · Day 2「记忆：被重建的过去」",
+    "source_json": "{\"source\":\"long\",\"day\":2}"
+  },
+  {
+    "key": "long-d2-s2",
+    "kind": "long",
+    "title": "长难句 Day 2 第 2 句（目标词 memory）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nScientists who study how memory works have found that the stories we tell ourselves about the past are rebuilt every time we remember them, rather than played back like a film.",
+    "answer": "主干：主干：Scientists have found that…（主语 Scientists + 谓语 have found + 宾语从句）。\n拆解：定语从句 1：who study how memory works 修饰 Scientists；其中 how memory works 是宾语从句作 study 的宾语——从句套从句，每层内部各有一词一谓（study / works）。；宾语从句内部：the stories we tell ourselves about the past are rebuilt…，we tell ourselves about the past 是省略了 that 的定语从句修饰 stories；are rebuilt 是这个小句的谓语（被动）。；非谓语：rather than played back like a film 中 played back 与 are rebuilt 共用 are，构成被动的并列（被重新建构，而不是被原样播放）—— rather than 连接的是两种命运，不是新谓语。\n翻译：研究记忆如何运作的科学家发现：我们向自己讲述的关于过去的那些故事，每一次回忆时都被重新建构，而不是像放电影一样原样回放。",
+    "source_label": "每日长难句 · Day 2「记忆：被重建的过去」",
+    "source_json": "{\"source\":\"long\",\"day\":2}"
+  },
+  {
+    "key": "long-d2-s3",
+    "kind": "long",
+    "title": "长难句 Day 2 第 3 句（目标词 memory）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nIn memory of those who never returned from the sea, the town built a small lighthouse whose light, visible for miles, reminds every sailor that home is waiting.",
+    "answer": "主干：主干：the town built a small lighthouse.（全句骨架就这么短）\n拆解：状语：In memory of those… 是介词短语作状语先交代目的；who never returned from the sea 是定语从句修饰 those（那些人）。；定语从句：whose light… reminds every sailor that… 修饰 lighthouse，whose = the lighthouse's；visible for miles 是形容词短语插入作 light 的修饰（= which is visible for miles）。；宾语从句：that home is waiting 作 reminds 的宾语（remind sb that… 提醒某人……）——今天三句里 memory 从「记忆」到「纪念」，靠的都是 in memory of 这个固定搭配切换含义。\n翻译：为纪念那些再也没能从海上归来的人，小镇建了一座小灯塔；它的光在数英里外都看得见，提醒每一位水手：家，正在等他回去。",
+    "source_label": "每日长难句 · Day 2「记忆：被重建的过去」",
+    "source_json": "{\"source\":\"long\",\"day\":2}"
+  },
+  {
+    "key": "longword-d2",
+    "kind": "long",
+    "title": "长难句目标词：memory",
+    "prompt": "先别看答案：memory 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+    "answer": "memory /ˈmeməri/ · n. 记忆；记忆力；回忆\n单词特征：词形特点：三个音节，重音在第一个 me-，后面 -mory 弱读成 /məri/ 别读成「么瑞」；词根 mem- 表示「记着」（法语同源），家族成员 remember（动词）、memorial（纪念碑/纪念的）；常见搭配 in memory of（为纪念……）、a vivid memory（鲜活的记忆）、lose one's memory（失忆）。易混词：memery 不是词，别自造。",
+    "source_label": "每日长难句 · Day 2「记忆：被重建的过去」目标词",
+    "source_json": "{\"source\":\"long\",\"day\":2}"
+  },
+  {
+    "key": "long-d3-s1",
+    "kind": "long",
+    "title": "长难句 Day 3 第 1 句（目标词 promise）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe promise that the mayor made to the flood victims, though welcomed by the press, would mean little unless the money promised in the budget actually reached the villages that needed it most.",
+    "answer": "主干：主干：The promise would mean little unless…（主语 The promise + 谓语 would mean + 表语 little）。\n拆解：定语从句：that the mayor made to the flood victims 修饰 promise（make a promise 搭配就藏在这里）。；让步状语：though welcomed by the press 是省略了主语和 be 的让步从句（= though it was welcomed…），welcomed 是过去分词。；非谓语：promised in the budget 是过去分词修饰 money（预算中承诺的那笔钱）；unless… 是条件状语从句，其中的 that needed it most 是定语从句修饰 villages——从句里套从句，仍各守一词一谓。\n翻译：市长向洪灾受灾者作出的承诺，尽管受到媒体的欢迎，但除非预算中承诺的那笔钱真正到达最需要它的村庄，否则就没什么意义。",
+    "source_label": "每日长难句 · Day 3「承诺：说出口的重量」",
+    "source_json": "{\"source\":\"long\",\"day\":3}"
+  },
+  {
+    "key": "long-d3-s2",
+    "kind": "long",
+    "title": "长难句 Day 3 第 2 句（目标词 promise）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nShe kept the promise she had made to herself on the night her father died: that no matter how hard life became, she would finish her studies and come back to teach in the village school.",
+    "answer": "主干：主干：She kept the promise: that…（谓语 kept，宾语 the promise，冒号后是同位语从句解释 promise 的内容）。\n拆解：定语从句：she had made to herself 修饰 promise，关系词 that 被省略（作宾语时可省）；on the night her father died 中 her father died 是省略 when 的时间状语从句修饰 night。；同位语从句：that no matter how hard life became, she would finish… and come back…——no matter how… 是让步状语从句（无论生活变得多难）；finish 与 come back 是 would 后的并列谓语组。；非谓语：to teach in the village school 是不定式作目的状语（回来是为了教书）。\n翻译：她守住了父亲去世那晚对自己许下的诺言：无论生活变得多么艰难，她都要读完书，回到村里的学校教书。",
+    "source_label": "每日长难句 · Day 3「承诺：说出口的重量」",
+    "source_json": "{\"source\":\"long\",\"day\":3}"
+  },
+  {
+    "key": "long-d3-s3",
+    "kind": "long",
+    "title": "长难句 Day 3 第 3 句（目标词 promise）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nWhat the young doctor could not promise was a cure, but the honesty with which he explained the risks gave the family more comfort than any empty promise could have done.",
+    "answer": "主干：主干（前）：What the young doctor could not promise was a cure.（主语从句 + was + 表语）主干（后）：the honesty gave the family more comfort than…\n拆解：主语从句：What the young doctor could not promise 整体作主语，内部谓语是 could not promise——promise 在这里是动词用法（无法承诺治愈）。；定语从句：with which he explained the risks 修饰 honesty（= the honesty with which… = 他解释风险时所带的那份诚实），介词 with 提前是正式文体，口语会说 the honesty that he explained the risks with。；比较状语从句：than any empty promise could have done（比任何空洞承诺所能给予的还多），could have done 是虚拟意味的完成式——三句里 promise 走了名词、名词、动词+名词三条路线。\n翻译：这位年轻医生无法承诺的是一定能治好，但他解释风险时那份诚实，给了这一家人比任何空洞承诺所能给的还要多的安慰。",
+    "source_label": "每日长难句 · Day 3「承诺：说出口的重量」",
+    "source_json": "{\"source\":\"long\",\"day\":3}"
+  },
+  {
+    "key": "longword-d3",
+    "kind": "long",
+    "title": "长难句目标词：promise",
+    "prompt": "先别看答案：promise 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+    "answer": "promise /ˈprɒmɪs/ · n. / v. 承诺，诺言；答应，保证\n单词特征：词性特点：一词两职——名词 a promise，动词 promise to do（答应做某事）；发音特点：重音在第一音节 pro-，词尾 -mise 读 /mɪs/ 不读「麦斯」；搭配三件套：make a promise（许诺）、keep a promise（守诺）、break a promise（违诺）；名词还有引申义「有希望、有前途」：a young writer of great promise（前途无量的年轻作家）。",
+    "source_label": "每日长难句 · Day 3「承诺：说出口的重量」目标词",
+    "source_json": "{\"source\":\"long\",\"day\":3}"
+  },
+  {
+    "key": "long-d4-s1",
+    "kind": "long",
+    "title": "长难句 Day 4 第 1 句（目标词 journey）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe journey that had begun as a simple holiday turned, after the train broke down in the mountains, into an adventure that none of the passengers would ever forget.",
+    "answer": "主干：主干：The journey turned into an adventure.（turn into = 变成，主干短得惊人）\n拆解：定语从句 1：that had begun as a simple holiday 修饰 journey，had begun 是过去完成时（在 turned 之前就已开始）。；时间状语从句：after the train broke down in the mountains 交代转折发生的时刻，broke down 是这个小句的谓语短语。；定语从句 2：that none of the passengers would ever forget 修饰 adventure，would forget 在从句内部当谓语——长句不难，难的是先找到 turned 这根主干。\n翻译：这趟起初不过是个普通假期的旅程，在火车在山里抛锚之后，变成了一场所有乘客都永远不会忘记的冒险。",
+    "source_label": "每日长难句 · Day 4「旅程：人不只是到达」",
+    "source_json": "{\"source\":\"long\",\"day\":4}"
+  },
+  {
+    "key": "long-d4-s2",
+    "kind": "long",
+    "title": "长难句 Day 4 第 2 句（目标词 journey）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nIt is not the speed of the journey but the attention we pay along the way that determines whether a traveller returns home merely tired or genuinely changed.",
+    "answer": "主干：主干：the attention determines whether…（强调句 It is not A but B that… 把主语 attention 拎出来强调；剥掉强调外壳，主干是 attention determines whether…）。\n拆解：定语从句：we pay along the way 修饰 attention，省略了关系词 that（作 pay 的宾语）。；宾语从句：whether a traveller returns home merely tired or genuinely changed 作 determines 的宾语（决定的是「是否」问题，所以用 whether）；merely tired / genuinely changed 是 returns home 后的并列状态补语。；对照结构：not the speed… but the attention… 是全句的观点骨架——读长句先抓这种对照，比逐词读快得多。\n翻译：决定一位旅行者回到家时只是疲惫不堪、还是真正脱胎换骨的，不是旅程的速度，而是我们一路上投入的注意力。",
+    "source_label": "每日长难句 · Day 4「旅程：人不只是到达」",
+    "source_json": "{\"source\":\"long\",\"day\":4}"
+  },
+  {
+    "key": "long-d4-s3",
+    "kind": "long",
+    "title": "长难句 Day 4 第 3 句（目标词 journey）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nEvery great journey, whether it crosses oceans or simply moves from ignorance to understanding, begins with a single decision that the traveller must make alone.",
+    "answer": "主干：主干：Every great journey begins with a single decision.\n拆解：让步状语从句：whether it crosses oceans or simply moves from ignorance to understanding（无论是跨越海洋，还是仅仅从无知走向理解），whether…or… 在这里表「无论……还是……」。；定语从句：that the traveller must make alone 修饰 decision；make alone（独自作出）提醒你：关系词 that 在从句里作 make 的宾语。；修辞：journey 的第三层用法——从实指行程到比喻人生/求知历程，三句走完实→实→虚，和 Day 1 的 bridge 同一种复现节奏。\n翻译：每一次伟大的旅程，无论是跨越海洋，还是仅仅从无知走向理解，都始于一个决定——一个必须由旅行者独自作出的决定。",
+    "source_label": "每日长难句 · Day 4「旅程：人不只是到达」",
+    "source_json": "{\"source\":\"long\",\"day\":4}"
+  },
+  {
+    "key": "longword-d4",
+    "kind": "long",
+    "title": "长难句目标词：journey",
+    "prompt": "先别看答案：journey 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+    "answer": "journey /ˈdʒɜːni/ · n. （尤指长途）旅行，旅程；历程\n单词特征：词源特征：和 journal（日志/期刊）、journey 同出法语 journée「一天（的行程）」——旅程最初就是按天算的路；发音特点：jour- 读 /dʒɜː/，不要读成「焦尼」；搭配 go on a journey（去旅行）、a long journey；和 travel 的区别：journey 是可数名词指「一次行程」，travel 是不可数总称——这就是它本身的词性特征。引申义：人生/学习的历程（a journey of discovery）。",
+    "source_label": "每日长难句 · Day 4「旅程：人不只是到达」目标词",
+    "source_json": "{\"source\":\"long\",\"day\":4}"
+  },
+  {
+    "key": "long-d5-s1",
+    "kind": "long",
+    "title": "长难句 Day 5 第 1 句（目标词 silence）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe silence that followed the announcement was so complete that even the rain, tapping gently against the windows, seemed to apologise for disturbing it.",
+    "answer": "主干：主干：The silence was so complete that…（主系表 + so…that… 结果状语从句）。\n拆解：定语从句：that followed the announcement 修饰 silence（公告之后随之而来的沉默）。；非谓语：tapping gently against the windows 是现在分词短语插入作 rain 的后置修饰（= which was tapping…），把雨拟人化之前先把它降级。；结果从句内部：seemed to apologise for disturbing it——to apologise 是不定式跟在 seem 后面（seem to do 结构），disturbing 是介词 for 后的动名词：两个动作都降了级。\n翻译：宣布之后的那阵沉默是如此彻底，连轻轻敲打着窗户的雨声，都仿佛在为打扰了它而道歉。",
+    "source_label": "每日长难句 · Day 5「沉默：没说出来的话」",
+    "source_json": "{\"source\":\"long\",\"day\":5}"
+  },
+  {
+    "key": "long-d5-s2",
+    "kind": "long",
+    "title": "长难句 Day 5 第 2 句（目标词 silence）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nWhat the old fisherman taught his grandson was not how to read the sea, but how to listen to its silence, in which every coming storm first announces itself.",
+    "answer": "主干：主干：What the old fisherman taught his grandson was not A but B.（主语从句 + was + 两个并列的 how to do 表语）\n拆解：主语从句：What the old fisherman taught his grandson 整体作主语，taught 是它内部的谓语（双宾语：taught sb sth，这里 sth 就是 what）。；表语：how to read the sea / how to listen to its silence 是「疑问词 + 不定式」作表语——没有时态，所以不是谓语，是被降级的动作方案。；定语从句：in which every coming storm first announces itself 修饰 silence（在寂静之中，每场将至的风暴先宣告自己）；coming 是现在分词作 storm 的前置修饰。\n翻译：老渔夫教给孙子的，不是怎样读懂大海，而是怎样倾听大海的寂静——每一场即将到来的风暴，最先都是在寂静中宣告自己的。",
+    "source_label": "每日长难句 · Day 5「沉默：没说出来的话」",
+    "source_json": "{\"source\":\"long\",\"day\":5}"
+  },
+  {
+    "key": "long-d5-s3",
+    "kind": "long",
+    "title": "长难句 Day 5 第 3 句（目标词 silence）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nOrdered to keep silence about what they had seen, the witnesses nevertheless found ways to tell the truth, proving that silence imposed from above rarely survives the courage of ordinary people.",
+    "answer": "主干：主干：the witnesses found ways to tell the truth.（nevertheless 是插入副词）\n拆解：非谓语 1：Ordered to keep silence about… 是过去分词短语作状语（= Although they were ordered…），被动含义：目击者是被命令的一方；what they had seen 是宾语从句作 about 的宾语。；非谓语 2：proving that… 是现在分词作结果状语（这一做法证明了……），主动含义，和 Ordered 的被动形成对照——同一句里 -ed 与 -ing 的分工，全看逻辑主语是承受者还是发出者。；宾语从句：that silence imposed from above rarely survives… 中 imposed from above 是过去分词修饰 silence（自上而下强加的沉默）——目标词 silence 在一句里出现两次，一次是被命令保持的，一次是被勇气击穿的。\n翻译：尽管被命令对所见之事保持沉默，目击者们还是找到了说出真相的办法——这证明：自上而下强加的沉默，很少能在普通人的勇气面前存活下去。",
+    "source_label": "每日长难句 · Day 5「沉默：没说出来的话」",
+    "source_json": "{\"source\":\"long\",\"day\":5}"
+  },
+  {
+    "key": "longword-d5",
+    "kind": "long",
+    "title": "长难句目标词：silence",
+    "prompt": "先别看答案：silence 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+    "answer": "silence /ˈsaɪləns/ · n. 沉默；寂静，无声\n单词特征：词形特点：-ence 是名词后缀（和 difference、evidence 同队）；词族：silent（形容词，安静的/沉默的）、silently（副词）；发音特点：si- 读 /saɪ/ 长双元音，重音在第一音节；搭配 in silence（默默地）、break the silence（打破沉默）、keep silence（保持沉默）。易混：silence 是名词不能直接作谓语，要说 keep silence 或 be silent。",
+    "source_label": "每日长难句 · Day 5「沉默：没说出来的话」目标词",
+    "source_json": "{\"source\":\"long\",\"day\":5}"
+  },
+  {
+    "key": "long-d6-s1",
+    "kind": "long",
+    "title": "长难句 Day 6 第 1 句（目标词 evidence）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe evidence that the committee had gathered over two years, though largely circumstantial, was strong enough to convince even those members who had doubted the report from the beginning.",
+    "answer": "主干：主干：The evidence was strong enough to convince even those members.（主系表 + enough to do 结果/程度结构）\n拆解：定语从句：that the committee had gathered over two years 修饰 evidence，that 在从句里作 gathered 的宾语（委员会收集的证据）。；让步状语：though largely circumstantial = though it was largely circumstantial，主语和系动词被省掉，只剩形容词短语——读到这种碎片先补回 it was。；定语从句 2：who had doubted the report from the beginning 修饰 those members；to convince… 是不定式（强有力到足以说服……），降级动作。\n翻译：委员会两年来收集的证据，尽管大多属于间接证据，却有力到足以说服那些从一开始就怀疑这份报告的成员。",
+    "source_label": "每日长难句 · Day 6「证据：什么算数」",
+    "source_json": "{\"source\":\"long\",\"day\":6}"
+  },
+  {
+    "key": "long-d6-s2",
+    "kind": "long",
+    "title": "长难句 Day 6 第 2 句（目标词 evidence）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nWhat counts as evidence in a courtroom differs sharply from what passes for evidence online, where a screenshot shared a thousand times can feel like proof even when it shows nothing at all.",
+    "answer": "主干：主干：What counts as evidence in a courtroom differs sharply from what passes for evidence online.\n拆解：两个名词性从句：What counts as evidence…（主语从句，counts 是其内部谓语）和 what passes for evidence online（作介词 from 的宾语，passes 是其内部谓语）——同一词 evidence 在两个从句里各站一次岗。；定语从句：where a screenshot… can feel like proof… 修饰 online 这个场合（where = in which），can feel 是这个小句的谓语组。；非谓语：shared a thousand times 是过去分词修饰 screenshot（被转发上千次的截图，被动）；even when it shows nothing at all 是让步状语从句。\n翻译：在法庭上算作证据的东西，与在网上被当作证据的东西截然不同——在网上，一张被转发上千次的截图，即使什么都没显示，也会让人感觉像是铁证。",
+    "source_label": "每日长难句 · Day 6「证据：什么算数」",
+    "source_json": "{\"source\":\"long\",\"day\":6}"
+  },
+  {
+    "key": "long-d6-s3",
+    "kind": "long",
+    "title": "长难句 Day 6 第 3 句（目标词 evidence）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nGathering evidence patiently, the young historian uncovered letters that proved the official story, repeated in textbooks for decades, had left out the voices of the women who built the town.",
+    "answer": "主干：主干：the young historian uncovered letters.\n拆解：非谓语：Gathering evidence patiently 是现在分词作状语，逻辑主语是 historian（她主动收集）——主动用 -ing，被动才用 -ed，这是判断分词形态的第一原则。；定语从句 + 宾语从句嵌套：that proved the official story (that) had left out the voices… —— proved 的宾语从句省略了 that：官方说法「遗漏了声音」才是被证明的内容。；非谓语 2：repeated in textbooks for decades 是过去分词插入修饰 the official story（在教科书里重复了几十年的说法，被动）；who built the town 是定语从句修饰 the women——一句拆完，目标词 evidence 只出现一次，但全句的动作都围绕它展开。\n翻译：这位年轻的历史学家耐心地收集证据，发现了一些信件，证明那个官方说法——那个在教科书里重复了几十年的说法——遗漏了建造这座小镇的女人们的声音。",
+    "source_label": "每日长难句 · Day 6「证据：什么算数」",
+    "source_json": "{\"source\":\"long\",\"day\":6}"
+  },
+  {
+    "key": "longword-d6",
+    "kind": "long",
+    "title": "长难句目标词：evidence",
+    "prompt": "先别看答案：evidence 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+    "answer": "evidence /ˈevɪdəns/ · n. 证据，证明\n单词特征：词性特征（最重要）：不可数名词！不能说 an evidence、evidences，一份证据说 a piece of evidence；词形特点：-ence 名词后缀，evi- 源自拉丁语 videre「看」——证据就是「能被看见的东西」，同源词 evident（明显的）、video；搭配 clear / strong / solid evidence、provide evidence、evidence suggests that…（证据表明）。",
+    "source_label": "每日长难句 · Day 6「证据：什么算数」目标词",
+    "source_json": "{\"source\":\"long\",\"day\":6}"
+  },
+  {
+    "key": "long-d7-s1",
+    "kind": "long",
+    "title": "长难句 Day 7 第 1 句（目标词 curious）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nCurious about the light that appeared on the hill every midnight, the children decided to climb up one night and discover who was living in the house that everyone said was empty.",
+    "answer": "主干：主干：the children decided to climb up one night and discover who…（decided 是谓语，to climb 与 discover 是其后的并列不定式）。\n拆解：状语：Curious about the light… 是形容词短语作原因状语（= Because they were curious…），主语 children 被省——形容词也能带宾语领队，这是它和分词短语的共同点。；定语从句 1：that appeared on the hill every midnight 修饰 light；定语从句 2：that everyone said was empty 修饰 house，其中 said 后省略了 that（人人都说「是空的」那栋房子）。；宾语从句：who was living in the house 作 discover 的宾语——注意从句用陈述词序（who was living），不像直接疑问句那样倒装，这是宾语从句的铁律。\n翻译：孩子们对那盏每晚午夜在山丘上亮起的灯感到好奇，便决定在某天夜里爬上去，弄清楚那栋人人都说空着的房子里，到底住着谁。",
+    "source_label": "每日长难句 · Day 7「好奇：问题比答案先行」",
+    "source_json": "{\"source\":\"long\",\"day\":7}"
+  },
+  {
+    "key": "long-d7-s2",
+    "kind": "long",
+    "title": "长难句 Day 7 第 2 句（目标词 curious）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nIt is a curious fact of learning that the students who ask the most questions, far from slowing the class down, often carry the whole room forward with them.",
+    "answer": "主干：主干：It is a curious fact of learning that…（it 是形式主语，真正的主语是 that 引导的从句：提问最多的学生常常带动全班）。\n拆解：主语从句：that the students… often carry the whole room forward with them——剥开形式主语的外壳，这个从句内部的主干是 students carry the room forward。；定语从句：who ask the most questions 修饰 students；far from slowing the class down 是插入短语（远非拖慢课堂），far from + doing 表「根本不……」。；义项切换：这里的 curious 修饰 fact（事情），取「奇特的」义——和第一句修饰人（孩子们）的「好奇的」正好对照，同一个词靠主语分义。\n翻译：学习中有这样一件奇特的事实：提问最多的学生，非但不会拖慢课堂，反而常常带动整个教室和他们一起向前。",
+    "source_label": "每日长难句 · Day 7「好奇：问题比答案先行」",
+    "source_json": "{\"source\":\"long\",\"day\":7}"
+  },
+  {
+    "key": "long-d7-s3",
+    "kind": "long",
+    "title": "长难句 Day 7 第 3 句（目标词 curious）",
+    "prompt": "先自己拆这句：主干的谓语是哪一个？再把整句翻译出来。\nThe more curious she became about the old maps, the more she realised that history is not a list of dates but a conversation between the dead and the living that never truly ends.",
+    "answer": "主干：主干：The more curious she became…, the more she realised that…（「越……越……」比较结构，前半是状语，后半才是主句，主句谓语是 realised）。\n拆解：前半结构：The more curious she became about the old maps——became 是系动词（变得好奇），curious 在这里作表语，仍是形容人。；宾语从句：that history is not a list of dates but a conversation…——not…but… 对照结构（不是 A 而是 B）是这个从句的骨架。；定语从句：that never truly ends 修饰 a conversation（对话从未真正结束）；排除 dates 的依据：ends 的主语回指最近的单数先行词 conversation，且语义上「清单结束」不通——先行词靠数（单复数）和义（通不通）双重确认。\n翻译：她对那些古地图越是好奇，就越意识到：历史不是一串日期的清单，而是死者与生者之间一场从未真正结束的对话。",
+    "source_label": "每日长难句 · Day 7「好奇：问题比答案先行」",
+    "source_json": "{\"source\":\"long\",\"day\":7}"
+  },
+  {
+    "key": "longword-d7",
+    "kind": "long",
+    "title": "长难句目标词：curious",
+    "prompt": "先别看答案：curious 是什么意思？它本身有什么特征（词形/发音/词根/搭配/易混）？再用它造一句。",
+    "answer": "curious /ˈkjʊəriəs/ · adj. 好奇的；奇特的，古怪的\n单词特征：词形特点：-ous 是形容词后缀（famous、dangerous 同队）；词族：curiosity /ˌkjʊəriˈɒsəti/ 是名词（好奇心），重音从第一音节搬到第三音节——词一变长重音搬家，和发音篇词族重音迁移是同一条规律；搭配 be curious about（对……好奇）、be curious to know（很想知道）；两个义项：形容人是「好奇的」，形容事是「奇特的」，靠主语是人是物来分。",
+    "source_label": "每日长难句 · Day 7「好奇：问题比答案先行」目标词",
+    "source_json": "{\"source\":\"long\",\"day\":7}"
+  },
+  {
+    "key": "gp-stem",
+    "kind": "grammar",
+    "title": "一词一谓：先找唯一的谓语",
+    "prompt": "随手拿一个长句：你先找什么？为什么说每个小句只能有一个谓语？",
+    "answer": "先找带时态的那个动词（组）——它就是全句唯一的谓语开关，时态、否定、提问全挂在它身上。再找主语，其余全是修饰。一词一谓是全空间的发动机：多出来的动作只能降级成非谓语，或躲进自己的从句。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-five",
+    "kind": "grammar",
+    "title": "五大基本句型",
+    "prompt": "五大基本句型是哪五种？长句拆到最后为什么只剩这五种？",
+    "answer": "主谓 / 主谓宾 / 主谓双宾 / 主谓宾+宾补 / 主系表。任何长句都是这五种主干之一加上层层修饰，拆句就是把修饰剥掉、认出主干是哪一种。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-be",
+    "kind": "grammar",
+    "title": "be 动词：最裸的谓语",
+    "prompt": "be 动词的本质是什么？它和普通动词作谓语时有什么不同？",
+    "answer": "be 是最裸的谓语：它不表示动作，只负责把主语和一个状态/身份接起来（主系表）。后面所有时态、提问、否定都是在这个开关上加零件。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-tense3",
+    "kind": "grammar",
+    "title": "一般三时：谓语的时间标签",
+    "prompt": "一般现在时、过去时、将来时，变的到底是什么？",
+    "answer": "变的是谓语的形态——时态不是另背一张表，而是给同一个谓语贴时间标签：现在（原形/三单 -s）、过去（-ed/不规则）、将来（will + 原形）。先定时间点，再选形态。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-aspect",
+    "kind": "grammar",
+    "title": "进行与完成：谓语的两种状态",
+    "prompt": "be + doing 和 have + done 分别在报告什么？",
+    "answer": "进行 = 动作正在展开（be + doing）；完成 = 动作已经留下结果（have + done）。时态 = 时间 × 状态的组合，先想清「什么时候、进行还是完成」再选形式。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-negative",
+    "kind": "grammar",
+    "title": "否定句：否定挂在谓语上",
+    "prompt": "为什么否定句要先找助动词？He doesn't play 里 play 为什么用原形？",
+    "answer": "英语的否定必须依附于助动词——谓语才是句子的开关。does 已经承担了三单和时态，主动词就卸妆回原形；重复加 -s 等于重复收费。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-yesno",
+    "kind": "grammar",
+    "title": "一般疑问句：把开关拎出来问",
+    "prompt": "一般疑问句的底层动作是什么？",
+    "answer": "把谓语里的助动词提到主语前面，本质是把句子的「开关」拎出来问真假。没有现成助动词时，临时请 do/does/did 来当开关。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-wh",
+    "kind": "grammar",
+    "title": "特殊疑问句：在骨架前面加疑问词",
+    "prompt": "特殊疑问句和一般疑问句是什么关系？",
+    "answer": "先有一个一般疑问的骨架，再把要问的那一块换成疑问词（what/when/why…）提到最前面。骨架没变，只是多了一个提问焦点。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-attr",
+    "kind": "grammar",
+    "title": "定语从句：句子当形容词",
+    "prompt": "定语从句在主干里扮演什么角色？限制性与非限制性的区别是什么？",
+    "answer": "把一整句话挂在名词后面当修饰（= 一个大号形容词）。限制性 = 这句修饰删掉意思就不完整；非限制性 = 只是补充说明，删掉主干依然成立。从句内部依然一词一谓。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-noun",
+    "kind": "grammar",
+    "title": "名词性从句：句子当名词",
+    "prompt": "宾语从句、主语从句、表语从句、同位语从句有什么共同点？",
+    "answer": "同一个小句整体当成一个大名词，塞回主干的不同位置：当宾语、当主语（含形式主语 it）、当表语、给抽象名词作同位语解释。位置变了，内部一词一谓不变。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-adv",
+    "kind": "grammar",
+    "title": "状语从句：连词把小句降为背景",
+    "prompt": "when / because / so…that… 这类从句的共同本质是什么？",
+    "answer": "连词把一个完整小句降级成时间、原因、条件、结果等背景信息，主句的谓语不受影响。读文章时它们是段与段之间的逻辑路标。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-nonfinite",
+    "kind": "grammar",
+    "title": "非谓语三形态：to do / doing / done",
+    "prompt": "主干已经有谓语了，再想加动作怎么办？三种降级形态各自偏向什么？",
+    "answer": "多余动作必须降级：to do 偏目的/将来，doing 偏主动/进行，done 偏被动/完成。区别不在修饰人还是物，在逻辑关系——主动还是被动、先还是后。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-absolute",
+    "kind": "grammar",
+    "title": "独立主格：降级到极限",
+    "prompt": "独立主格是什么？它为什么存在？",
+    "answer": "自带小主语的非谓语结构，是「一个小句不能再立第二个谓语」逼出来的最紧凑写法，学术长句里最常见。看到它先拎出去，主干就短了。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-offrom",
+    "kind": "grammar",
+    "title": "of / from 的核心画面",
+    "prompt": "of 和 from 各自的核心画面是什么？",
+    "answer": "of = 从属于、连着（一个东西属于另一个）；from = 从……分离出来（有来源、有距离）。先认核心画面，再推全部用法，不要背搭配表。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-tofor",
+    "kind": "grammar",
+    "title": "to / for 的核心画面",
+    "prompt": "to 和 for 各自的核心画面是什么？",
+    "answer": "to = 朝向一个终点（有方向、有抵达）；for = 为了一个受益者/目的（有指向、有交换）。四个小词都是先有一个空间画面，再引申到抽象用法。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "gp-linking",
+    "kind": "grammar",
+    "title": "系动词：只负责连接",
+    "prompt": "系动词后面为什么跟的不是宾语而是表语？",
+    "answer": "系动词只负责「等于/变成/保持/显得」这类连接关系，它后面的成分是在说明主语本身，所以叫主语补语（表语），构成主系表句型。",
+    "source_label": "语法篇 · 框架地图语法站",
+    "source_json": "{\"source\":\"grammar\"}"
+  },
+  {
+    "key": "wc-d1-morning",
+    "kind": "writing",
+    "title": "写作必用词：morning",
+    "prompt": "先别看答案：morning /ˈmɔːnɪŋ/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "morning /ˈmɔːnɪŋ/ · n. 早晨\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：In the morning, I get up at seven.",
+    "source_label": "每日写作打卡 · Day 1《我的一天》",
+    "source_json": "{\"source\":\"writing\",\"day\":1}"
+  },
+  {
+    "key": "wc-d1-breakfast",
+    "kind": "writing",
+    "title": "写作必用词：breakfast",
+    "prompt": "先别看答案：breakfast /ˈbrekfəst/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "breakfast /ˈbrekfəst/ · n. 早餐\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：I eat breakfast with my mother.",
+    "source_label": "每日写作打卡 · Day 1《我的一天》",
+    "source_json": "{\"source\":\"writing\",\"day\":1}"
+  },
+  {
+    "key": "wc-d1-school",
+    "kind": "writing",
+    "title": "写作必用词：school",
+    "prompt": "先别看答案：school /skuːl/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "school /skuːl/ · n. 学校\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：Then I go to school by bus.",
+    "source_label": "每日写作打卡 · Day 1《我的一天》",
+    "source_json": "{\"source\":\"writing\",\"day\":1}"
+  },
+  {
+    "key": "wc-d1-friend",
+    "kind": "writing",
+    "title": "写作必用词：friend",
+    "prompt": "先别看答案：friend /frend/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "friend /frend/ · n. 朋友\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：At school, I meet my friend Tom.",
+    "source_label": "每日写作打卡 · Day 1《我的一天》",
+    "source_json": "{\"source\":\"writing\",\"day\":1}"
+  },
+  {
+    "key": "wc-d1-happy",
+    "kind": "writing",
+    "title": "写作必用词：happy",
+    "prompt": "先别看答案：happy /ˈhæpi/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "happy /ˈhæpi/ · adj. 开心的\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：I am happy every day.",
+    "source_label": "每日写作打卡 · Day 1《我的一天》",
+    "source_json": "{\"source\":\"writing\",\"day\":1}"
+  },
+  {
+    "key": "wc-d2-yesterday",
+    "kind": "writing",
+    "title": "写作必用词：yesterday",
+    "prompt": "先别看答案：yesterday /ˈjestədeɪ/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "yesterday /ˈjestədeɪ/ · adv. 昨天\n出自写作打卡 Day 2《昨天的一件小事》（A2），要求写进正文至少 1 次。范文里的用法：Yesterday I went to the market in the morning.",
+    "source_label": "每日写作打卡 · Day 2《昨天的一件小事》",
+    "source_json": "{\"source\":\"writing\",\"day\":2}"
+  },
+  {
+    "key": "wc-d2-suddenly",
+    "kind": "writing",
+    "title": "写作必用词：suddenly",
+    "prompt": "先别看答案：suddenly /ˈsʌdənli/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "suddenly /ˈsʌdənli/ · adv. 突然地\n出自写作打卡 Day 2《昨天的一件小事》（A2），要求写进正文至少 1 次。范文里的用法：Suddenly, it began to rain.",
+    "source_label": "每日写作打卡 · Day 2《昨天的一件小事》",
+    "source_json": "{\"source\":\"writing\",\"day\":2}"
+  },
+  {
+    "key": "wc-d2-remember",
+    "kind": "writing",
+    "title": "写作必用词：remember",
+    "prompt": "先别看答案：remember /rɪˈmembə/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "remember /rɪˈmembə/ · v. 记起；记得\n出自写作打卡 Day 2《昨天的一件小事》（A2），要求写进正文至少 1 次。范文里的用法：Then I remembered: my friend Anna lived near the market.",
+    "source_label": "每日写作打卡 · Day 2《昨天的一件小事》",
+    "source_json": "{\"source\":\"writing\",\"day\":2}"
+  },
+  {
+    "key": "wc-d2-finally",
+    "kind": "writing",
+    "title": "写作必用词：finally",
+    "prompt": "先别看答案：finally /ˈfaɪnəli/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "finally /ˈfaɪnəli/ · adv. 终于，最后\n出自写作打卡 Day 2《昨天的一件小事》（A2），要求写进正文至少 1 次。范文里的用法：Finally, I got home, wet but happy.",
+    "source_label": "每日写作打卡 · Day 2《昨天的一件小事》",
+    "source_json": "{\"source\":\"writing\",\"day\":2}"
+  },
+  {
+    "key": "wc-d3-invite",
+    "kind": "writing",
+    "title": "写作必用词：invite",
+    "prompt": "先别看答案：invite /ɪnˈvaɪt/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "invite /ɪnˈvaɪt/ · v. 邀请\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：Dear Mia, I am writing to invite you to a small dinner at my home this Saturday evening.",
+    "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+    "source_json": "{\"source\":\"writing\",\"day\":3}"
+  },
+  {
+    "key": "wc-d3-hope",
+    "kind": "writing",
+    "title": "写作必用词：hope",
+    "prompt": "先别看答案：hope /həʊp/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "hope /həʊp/ · v. 希望\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：I hope you can come — it has been too long since we last talked.",
+    "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+    "source_json": "{\"source\":\"writing\",\"day\":3}"
+  },
+  {
+    "key": "wc-d3-bring",
+    "kind": "writing",
+    "title": "写作必用词：bring",
+    "prompt": "先别看答案：bring /brɪŋ/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "bring /brɪŋ/ · v. 带来\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：You do not need to bring anything, but please decide soon so I can buy the food.",
+    "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+    "source_json": "{\"source\":\"writing\",\"day\":3}"
+  },
+  {
+    "key": "wc-d3-decide",
+    "kind": "writing",
+    "title": "写作必用词：decide",
+    "prompt": "先别看答案：decide /dɪˈsaɪd/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "decide /dɪˈsaɪd/ · v. 决定\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：You do not need to bring anything, but please decide soon so I can buy the food.",
+    "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+    "source_json": "{\"source\":\"writing\",\"day\":3}"
+  },
+  {
+    "key": "wc-d3-plan",
+    "kind": "writing",
+    "title": "写作必用词：plan",
+    "prompt": "先别看答案：plan /plæn/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "plan /plæn/ · n./v. 计划\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：I plan to cook the noodles you liked last time.",
+    "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+    "source_json": "{\"source\":\"writing\",\"day\":3}"
+  },
+  {
+    "key": "wc-d4-however",
+    "kind": "writing",
+    "title": "写作必用词：however",
+    "prompt": "先别看答案：however /haʊˈevə/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "however /haʊˈevə/ · adv. 然而（转折）\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：However, the countryside offers something the city cannot buy: a peaceful life.",
+    "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+    "source_json": "{\"source\":\"writing\",\"day\":4}"
+  },
+  {
+    "key": "wc-d4-advantage",
+    "kind": "writing",
+    "title": "写作必用词：advantage",
+    "prompt": "先别看答案：advantage /ədˈvɑːntɪdʒ/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "advantage /ədˈvɑːntɪdʒ/ · n. 优势，好处\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：Living in a big city has clear advantages.",
+    "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+    "source_json": "{\"source\":\"writing\",\"day\":4}"
+  },
+  {
+    "key": "wc-d4-convenient",
+    "kind": "writing",
+    "title": "写作必用词：convenient",
+    "prompt": "先别看答案：convenient /kənˈviːniənt/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "convenient /kənˈviːniənt/ · adj. 方便的\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：Transport is convenient, hospitals and schools are close, and young people can find more chances to grow.",
+    "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+    "source_json": "{\"source\":\"writing\",\"day\":4}"
+  },
+  {
+    "key": "wc-d4-peaceful",
+    "kind": "writing",
+    "title": "写作必用词：peaceful",
+    "prompt": "先别看答案：peaceful /ˈpiːsfəl/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "peaceful /ˈpiːsfəl/ · adj. 宁静的\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：However, the countryside offers something the city cannot buy: a peaceful life.",
+    "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+    "source_json": "{\"source\":\"writing\",\"day\":4}"
+  },
+  {
+    "key": "wc-d4-prefer",
+    "kind": "writing",
+    "title": "写作必用词：prefer",
+    "prompt": "先别看答案：prefer /prɪˈfɜː/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "prefer /prɪˈfɜː/ · v. 更喜欢（prefer A to B）\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：Although the city is more convenient, I prefer the countryside to the city, because a quiet mind, once lost, is hard to find again.",
+    "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+    "source_json": "{\"source\":\"writing\",\"day\":4}"
+  },
+  {
+    "key": "wc-d5-patient",
+    "kind": "writing",
+    "title": "写作必用词：patient",
+    "prompt": "先别看答案：patient /ˈpeɪʃənt/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "patient /ˈpeɪʃənt/ · adj. 耐心的\n出自写作打卡 Day 5《一个对我重要的人》（B1），要求写进正文至少 1 次。范文里的用法：He was a patient teacher.",
+    "source_label": "每日写作打卡 · Day 5《一个对我重要的人》",
+    "source_json": "{\"source\":\"writing\",\"day\":5}"
+  },
+  {
+    "key": "wc-d5-encourage",
+    "kind": "writing",
+    "title": "写作必用词：encourage",
+    "prompt": "先别看答案：encourage /ɪnˈkʌrɪdʒ/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "encourage /ɪnˈkʌrɪdʒ/ · v. 鼓励\n出自写作打卡 Day 5《一个对我重要的人》（B1），要求写进正文至少 1 次。范文里的用法：Whenever I read a word wrong, he never laughed at me; he just encouraged me to try again, slowly.",
+    "source_label": "每日写作打卡 · Day 5《一个对我重要的人》",
+    "source_json": "{\"source\":\"writing\",\"day\":5}"
+  },
+  {
+    "key": "wc-d5-proud",
+    "kind": "writing",
+    "title": "写作必用词：proud",
+    "prompt": "先别看答案：proud /praʊd/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "proud /praʊd/ · adj. 自豪的（be proud of）\n出自写作打卡 Day 5《一个对我重要的人》（B1），要求写进正文至少 1 次。范文里的用法：Last year, when I won a prize for writing, he said nothing in front of others, but I knew he was proud of me.",
+    "source_label": "每日写作打卡 · Day 5《一个对我重要的人》",
+    "source_json": "{\"source\":\"writing\",\"day\":5}"
+  },
+  {
+    "key": "wc-d5-whenever",
+    "kind": "writing",
+    "title": "写作必用词：whenever",
+    "prompt": "先别看答案：whenever /wenˈevə/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "whenever /wenˈevə/ · conj. 每当，无论何时\n出自写作打卡 Day 5《一个对我重要的人》（B1），要求写进正文至少 1 次。范文里的用法：Whenever I read a word wrong, he never laughed at me; he just encouraged me to try again, slowly.",
+    "source_label": "每日写作打卡 · Day 5《一个对我重要的人》",
+    "source_json": "{\"source\":\"writing\",\"day\":5}"
+  },
+  {
+    "key": "wc-d6-connect",
+    "kind": "writing",
+    "title": "写作必用词：connect",
+    "prompt": "先别看答案：connect /kəˈnekt/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "connect /kəˈnekt/ · v. 连接；联系\n出自写作打卡 Day 6《科技改变了我们交朋友的方式吗》（C1），要求写进正文至少 1 次。范文里的用法：Technology has made it easier than ever to connect with people, yet easier connection has not meant closer friendship.",
+    "source_label": "每日写作打卡 · Day 6《科技改变了我们交朋友的方式吗》",
+    "source_json": "{\"source\":\"writing\",\"day\":6}"
+  },
+  {
+    "key": "wc-d6-distant",
+    "kind": "writing",
+    "title": "写作必用词：distant",
+    "prompt": "先别看答案：distant /ˈdɪstənt/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "distant /ˈdɪstənt/ · adj. 遥远的；疏远的\n出自写作打卡 Day 6《科技改变了我们交朋友的方式吗》（C1），要求写进正文至少 1 次。范文里的用法：We can send a message across the world in a second, but a friend who lives in the same city may still feel distant if every meeting is replaced by a screen.",
+    "source_label": "每日写作打卡 · Day 6《科技改变了我们交朋友的方式吗》",
+    "source_json": "{\"source\":\"writing\",\"day\":6}"
+  },
+  {
+    "key": "wc-d6-replace",
+    "kind": "writing",
+    "title": "写作必用词：replace",
+    "prompt": "先别看答案：replace /rɪˈpleɪs/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "replace /rɪˈpleɪs/ · v. 取代\n出自写作打卡 Day 6《科技改变了我们交朋友的方式吗》（C1），要求写进正文至少 1 次。范文里的用法：We can send a message across the world in a second, but a friend who lives in the same city may still feel distant if every meeting is replaced by a screen.",
+    "source_label": "每日写作打卡 · Day 6《科技改变了我们交朋友的方式吗》",
+    "source_json": "{\"source\":\"writing\",\"day\":6}"
+  },
+  {
+    "key": "wc-d6-genuine",
+    "kind": "writing",
+    "title": "写作必用词：genuine",
+    "prompt": "先别看答案：genuine /ˈdʒenjuɪn/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "genuine /ˈdʒenjuɪn/ · adj. 真诚的，真正的\n出自写作打卡 Day 6《科技改变了我们交朋友的方式吗》（C1），要求写进正文至少 1 次。范文里的用法：It is true that online groups help shy people find genuine companions; a shared interest, honestly pursued, can grow into real trust.",
+    "source_label": "每日写作打卡 · Day 6《科技改变了我们交朋友的方式吗》",
+    "source_json": "{\"source\":\"writing\",\"day\":6}"
+  },
+  {
+    "key": "wc-d7-deliberate",
+    "kind": "writing",
+    "title": "写作必用词：deliberate",
+    "prompt": "先别看答案：deliberate /dɪˈlɪbərət/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "deliberate /dɪˈlɪbərət/ · adj. 故意的；从容不迫的\n出自写作打卡 Day 7《论「慢」的价值》（C2），要求写进正文至少 1 次。范文里的用法：She would call this deliberate; her grandchildren, kindly, call it slow.",
+    "source_label": "每日写作打卡 · Day 7《论「慢」的价值》",
+    "source_json": "{\"source\":\"writing\",\"day\":7}"
+  },
+  {
+    "key": "wc-d7-haste",
+    "kind": "writing",
+    "title": "写作必用词：haste",
+    "prompt": "先别看答案：haste /heɪst/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "haste /heɪst/ · n. 匆忙，仓促\n出自写作打卡 Day 7《论「慢」的价值》（C2），要求写进正文至少 1 次。范文里的用法：In haste we collect facts; at leisure we reflect on them, and reflection — not speed — is where facts become understanding.",
+    "source_label": "每日写作打卡 · Day 7《论「慢」的价值》",
+    "source_json": "{\"source\":\"writing\",\"day\":7}"
+  },
+  {
+    "key": "wc-d7-reflect",
+    "kind": "writing",
+    "title": "写作必用词：reflect",
+    "prompt": "先别看答案：reflect /rɪˈflekt/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "reflect /rɪˈflekt/ · v. 反思；映照\n出自写作打卡 Day 7《论「慢」的价值》（C2），要求写进正文至少 1 次。范文里的用法：In haste we collect facts; at leisure we reflect on them, and reflection — not speed — is where facts become understanding.",
+    "source_label": "每日写作打卡 · Day 7《论「慢」的价值》",
+    "source_json": "{\"source\":\"writing\",\"day\":7}"
+  },
+  {
+    "key": "wc-d7-profound",
+    "kind": "writing",
+    "title": "写作必用词：profound",
+    "prompt": "先别看答案：profound /prəˈfaʊnd/ 是什么意思？在写作里怎么用它造句？",
+    "answer": "profound /prəˈfaʊnd/ · adj. 深刻的\n出自写作打卡 Day 7《论「慢」的价值》（C2），要求写进正文至少 1 次。范文里的用法：The most profound changes in a life rarely announce themselves with noise.",
+    "source_label": "每日写作打卡 · Day 7《论「慢」的价值》",
+    "source_json": "{\"source\":\"writing\",\"day\":7}"
+  }
+]

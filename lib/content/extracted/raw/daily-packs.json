@@ -1,0 +1,3332 @@
+{
+  "A1": [
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "早晨与上学",
+      "words": [
+        {
+          "w": "morning",
+          "pos": "n.",
+          "zh": "早晨",
+          "f": "词尾 -ing；固定搭配 in the morning"
+        },
+        {
+          "w": "wake",
+          "pos": "v.",
+          "zh": "醒来",
+          "f": "wake up 连用；过去式 woke，不规则"
+        },
+        {
+          "w": "breakfast",
+          "pos": "n.",
+          "zh": "早餐",
+          "f": "break + fast 合成词，本义「打破一夜的空腹」"
+        },
+        {
+          "w": "bread",
+          "pos": "n.",
+          "zh": "面包",
+          "f": "发音 /bred/，ea 在这里读短音 e，和 head 同韵"
+        },
+        {
+          "w": "milk",
+          "pos": "n.",
+          "zh": "牛奶",
+          "f": "不可数名词，不能说 a milk（要说 a glass of milk）"
+        },
+        {
+          "w": "school",
+          "pos": "n.",
+          "zh": "学校",
+          "f": "sch 读 /sk/ 不读 /ʃ/；go to school 不加 the"
+        },
+        {
+          "w": "friend",
+          "pos": "n.",
+          "zh": "朋友",
+          "f": "ie 顺序易写反；fri-end 拆开记：朋友到最后（end）"
+        },
+        {
+          "w": "happy",
+          "pos": "adj.",
+          "zh": "开心的",
+          "f": "y 结尾变比较级 happier；反义词 sad"
+        }
+      ],
+      "passages": [
+        {
+          "title": "My Morning",
+          "text": "In the morning, I wake up at seven. I eat breakfast at home. I like bread and milk. Then I go to school. At school, I see my friend Tom. Tom is happy. I am happy too. The morning is good.",
+          "gist": "我的早晨：七点起床、在家吃早餐、去学校见朋友。"
+        },
+        {
+          "title": "Anna's Morning",
+          "text": "Anna is my friend. In the morning, Anna wakes up at six. She eats breakfast with her mother. She likes milk and bread. Then she goes to school. Anna is happy at school. Her teacher is happy too.",
+          "gist": "朋友 Anna 的早晨：六点起床，和妈妈一起吃早餐再去上学。"
+        },
+        {
+          "title": "Sunday Morning",
+          "text": "On Sunday morning, I do not go to school. I wake up at nine. I eat a big breakfast. My mother drinks milk, and I eat bread. My friend comes to my home. We are happy. Sunday morning is slow and good.",
+          "gist": "周日早晨不上学：睡到九点，朋友来家里玩。"
+        }
+      ],
+      "imitate": "仿写：照 My Morning 的样子，把主语换成你的家人，写 4 句他的早晨（必须用上 wake、breakfast、happy）。",
+      "para": "写一段：用本组至少 5 个词，写一段 5 句的「我的一天从早晨开始」，每句只许一个谓语。",
+      "apply": [
+        "明天早上出门前，用英语自言自语说出你的早晨五步：wake、breakfast、bread、milk、school。",
+        "给朋友发一条英文消息，约他周末 morning 来家里吃 breakfast。"
+      ],
+      "ref": "参考讲法：这组词全是「早晨场景」的零件：先用 morning 定时间，wake 是第一个动作，breakfast、bread、milk 是桌上有什么，school 是要去哪，friend 和 happy 是谁在、心情怎样。用任何一组词，都先找场景，再把词按「时间→动作→东西→地点→人→心情」排进最短主干句，句子自己就站住了。"
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "我的家",
+      "words": [
+        {
+          "w": "room",
+          "pos": "n.",
+          "zh": "房间",
+          "f": "oo 读长音 /uː/，和 food 同类"
+        },
+        {
+          "w": "door",
+          "pos": "n.",
+          "zh": "门",
+          "f": "oo 在这里读 /ɔː/，和 floor 同韵——oo 有两读，要分组记"
+        },
+        {
+          "w": "table",
+          "pos": "n.",
+          "zh": "桌子",
+          "f": "词尾 -le 读 /əl/，不要漏掉这个小尾巴音"
+        },
+        {
+          "w": "chair",
+          "pos": "n.",
+          "zh": "椅子",
+          "f": "ch 读 /tʃ/；air 在词尾读 /eə/"
+        },
+        {
+          "w": "bed",
+          "pos": "n.",
+          "zh": "床",
+          "f": "短音 e；和 bad（元音 æ）只差一点，成组对比"
+        },
+        {
+          "w": "small",
+          "pos": "adj.",
+          "zh": "小的",
+          "f": "反义词 big；all 在词尾，l 要读出来"
+        },
+        {
+          "w": "clean",
+          "pos": "adj./v.",
+          "zh": "干净的；打扫",
+          "f": "既是形容词也是动词，一词两职，看它在句中站的位置"
+        },
+        {
+          "w": "like",
+          "pos": "v.",
+          "zh": "喜欢",
+          "f": "like + 名词 / like to do；和 would like（想要）语气不同"
+        }
+      ],
+      "passages": [
+        {
+          "title": "My Room",
+          "text": "This is my room. My room is small. In my room, I have a table and a chair. My bed is near the door. I like my room. I clean my room every Sunday. A small room can be clean and nice.",
+          "gist": "我的房间不大，但有桌椅和床，我每周打扫。"
+        },
+        {
+          "title": "A New Chair",
+          "text": "Today my father buys a chair. The chair is for my room. I put the chair near the table. My bed is big, but my room is small. I like the new chair. Now my room is clean and good. Mum opens the door and smiles: the room looks new.",
+          "gist": "爸爸买了新椅子，放进我的小房间。"
+        },
+        {
+          "title": "Clean Day",
+          "text": "On Saturday, we clean the home. I clean my room. My sister cleans the table and the chair. Mother opens the door. The bed is clean. The room is small but we like it. A clean home makes us happy.",
+          "gist": "周六全家大扫除，小房间收拾干净大家都开心。"
+        }
+      ],
+      "imitate": "仿写：照 My Room 的样子写你自己的房间，只换东西和位置，必须用上 room、table、clean。",
+      "para": "写一段：用本组至少 5 个词写一段「我最喜欢家里哪个角落」，说清那里有什么、为什么喜欢。",
+      "apply": [
+        "参观朋友家时，用英语在心里默念你看到的：door、table、chair、bed，先认物再说话。",
+        "打扫房间时给每件家具贴一张英文小纸条，一周后撤掉纸条自测。"
+      ],
+      "ref": "参考讲法：这组词是「空间场景」的零件：room 是大框，door、table、chair、bed 是框里的东西，small 和 clean 是给它们的评价，like 是你的态度。描述任何空间都按这个顺序：先说是什么地方，再从大到小点东西，最后加一句评价和态度——这就是英文描述段落的基本骨架。"
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "吃与喝",
+      "words": [
+        {
+          "w": "eat",
+          "pos": "v.",
+          "zh": "吃",
+          "f": "过去式 ate 读 /eɪt/；eat out 是在外面吃"
+        },
+        {
+          "w": "drink",
+          "pos": "v.",
+          "zh": "喝",
+          "f": "过去式 drank；drink 和 food 常成对出现"
+        },
+        {
+          "w": "rice",
+          "pos": "n.",
+          "zh": "米饭",
+          "f": "不可数；词尾 ce 读 /s/，和 nice 同韵"
+        },
+        {
+          "w": "egg",
+          "pos": "n.",
+          "zh": "鸡蛋",
+          "f": "可数名词，能说 two eggs；短音 e 开头"
+        },
+        {
+          "w": "fish",
+          "pos": "n.",
+          "zh": "鱼；鱼肉",
+          "f": "sh 读 /ʃ/；作食物时不可数，作动物时复数还是 fish"
+        },
+        {
+          "w": "fruit",
+          "pos": "n.",
+          "zh": "水果",
+          "f": "ui 在这里读 /uː/；总称时不可数"
+        },
+        {
+          "w": "hungry",
+          "pos": "adj.",
+          "zh": "饿的",
+          "f": "hungry 和 angry 只差一个字母 h 的位置，易混，成组记"
+        },
+        {
+          "w": "yummy",
+          "pos": "adj.",
+          "zh": "好吃的",
+          "f": "口语词，yummy 是小孩说法，正式说法 delicious；双写 m"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Lunch Time",
+          "text": "At twelve, I am hungry. I eat lunch at school. I eat rice and an egg. My friend eats fish. We drink water. The food is yummy. After lunch, I am not hungry. I am happy and full. After lunch, I eat fruit — a sweet apple.",
+          "gist": "午餐时间：饿了，吃米饭鸡蛋，朋友吃鱼，吃饱很开心。"
+        },
+        {
+          "title": "Fruit Day",
+          "text": "Today is Fruit Day. We eat fruit at school. I eat an apple and a banana. My friend drinks juice. Fruit is good for us. I like fruit very much. Yummy fruit makes a happy day. At lunch I am hungry again, so I eat rice, an egg, and some fish too.",
+          "gist": "水果日：在学校吃水果、喝果汁，健康又开心。"
+        },
+        {
+          "title": "Dinner at Home",
+          "text": "In the evening, I eat dinner at home. Mother cooks fish and rice. Father drinks tea. I eat an egg too. The fish is yummy. We are hungry no more. Dinner at home is warm and good. After dinner, we eat fruit and talk.",
+          "gist": "在家吃晚饭：妈妈做鱼和米饭，一家人吃得暖暖的。"
+        }
+      ],
+      "imitate": "仿写：照 Lunch Time 写你的午餐，换掉食物，必须用上 hungry、eat、drink。",
+      "para": "写一段：用本组至少 5 个词写「我最喜欢的一顿饭」，说清吃什么、和谁吃、味道怎样。",
+      "apply": [
+        "点餐前先用英语说一遍你想吃的：I want rice and an egg. 再开口点。",
+        "吃水果时把三样水果的英文名说出来再吃，fruit 这组词当天就能遇见五次。"
+      ],
+      "ref": "参考讲法：这组词管「吃喝场景」：hungry 是起点（为什么吃），eat 和 drink 是两个动作，rice、egg、fish、fruit 是四类食物，yummy 是吃完的评价。讲一顿饭的顺序永远是：先说饿不饿，再说吃什么喝什么，最后给评价。注意 rice、fruit 作总称不可数，egg 可数——数得出个数的用可数，数不出的一整类用不可数。"
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "天气与出门",
+      "words": [
+        {
+          "w": "sunny",
+          "pos": "adj.",
+          "zh": "晴朗的",
+          "f": "sun + ny；y 结尾形容词一大批：rainy、windy、cloudy"
+        },
+        {
+          "w": "rain",
+          "pos": "n./v.",
+          "zh": "雨；下雨",
+          "f": "ai 读 /eɪ/；既是名词也是动词"
+        },
+        {
+          "w": "wind",
+          "pos": "n.",
+          "zh": "风",
+          "f": "名词读 /wɪnd/；动词 wind（绕）读 /waɪnd/，同形不同音"
+        },
+        {
+          "w": "cold",
+          "pos": "adj.",
+          "zh": "冷的",
+          "f": "反义词 hot；old 藏在词尾，c + old 拆记"
+        },
+        {
+          "w": "warm",
+          "pos": "adj.",
+          "zh": "温暖的",
+          "f": "w + arm，手臂暖和的感觉；ar 读 /ɔː/"
+        },
+        {
+          "w": "coat",
+          "pos": "n.",
+          "zh": "外套",
+          "f": "oa 读 /əʊ/，和 boat、goat 同组"
+        },
+        {
+          "w": "umbrella",
+          "pos": "n.",
+          "zh": "雨伞",
+          "f": "重音在中间 bre；四音节 um-brel-la 慢拆读"
+        },
+        {
+          "w": "outside",
+          "pos": "adv./n.",
+          "zh": "在外面",
+          "f": "out + side 合成词；反义词 inside"
+        }
+      ],
+      "passages": [
+        {
+          "title": "A Sunny Day",
+          "text": "Today is sunny and warm. The wind is light. I play outside with my friend. We do not need a coat. A sunny day is good for games. We are happy outside. There is no rain and no cold wind today, so my umbrella stays at home.",
+          "gist": "晴天暖和，风小，和朋友在外面玩，不用穿外套。"
+        },
+        {
+          "title": "Rain Is Coming",
+          "text": "Now the sky is grey. The wind is strong and cold. Rain is coming! I take my umbrella and my coat. I run home. Outside, the rain is heavy. At home, it is warm and dry. I miss the sunny morning already.",
+          "gist": "要下雨了：风大天冷，拿上伞和外套跑回家。"
+        },
+        {
+          "title": "Cold Morning",
+          "text": "In the morning, it is cold. The wind comes from the north. I wear a warm coat. My friend has no umbrella, so we walk fast. At school, the room is warm. On a cold day, a warm room is the best place in the world. We do not play outside in the rain; we wait for a sunny day.",
+          "gist": "寒冷的早晨：穿暖外套快步走，到了教室格外暖和。"
+        }
+      ],
+      "imitate": "仿写：照 A Sunny Day 写今天的天气，换掉两个词，必须用上 outside 和一个天气词。",
+      "para": "写一段：用本组至少 5 个词写「我最喜欢的天气」，说清那天你穿什么、在外面做什么。",
+      "apply": [
+        "出门前看天，用一句英语判断：It is cold. I need a coat. 说对了再穿。",
+        "下雨天把 umbrella、rain、wind、cold 四个词各说一遍再出门，当天全遇见。"
+      ],
+      "ref": "参考讲法：这组词是「天气场景」：sunny、rain、wind 先报天气，cold、warm 给温度，coat 和 umbrella 是应对装备，outside 是活动地点。说天气的固定骨架是 It is + 天气词（如 It is sunny / It is cold），这里的 it 不是「它」，是占位的主语——记住这个骨架，天气、电量、时间（It is seven）都能往里套。"
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "动物朋友",
+      "words": [
+        {
+          "w": "dog",
+          "pos": "n.",
+          "zh": "狗",
+          "f": "短音 o；复数 dogs；和 cat 是最常成对的两个词"
+        },
+        {
+          "w": "cat",
+          "pos": "n.",
+          "zh": "猫",
+          "f": "短音 æ，嘴巴张大；c 开头的动物词一串：cat、cow、camel"
+        },
+        {
+          "w": "bird",
+          "pos": "n.",
+          "zh": "鸟",
+          "f": "ir 读 /ɜː/，和 girl、first 同组"
+        },
+        {
+          "w": "run",
+          "pos": "v.",
+          "zh": "跑",
+          "f": "现在分词 running 双写 n；过去式 ran"
+        },
+        {
+          "w": "jump",
+          "pos": "v.",
+          "zh": "跳",
+          "f": "u 读短音 ʌ，和 sun、fun 同组"
+        },
+        {
+          "w": "fast",
+          "pos": "adj./adv.",
+          "zh": "快的；快地",
+          "f": "既是形容词也是副词，不用加 -ly；反义词 slow"
+        },
+        {
+          "w": "cute",
+          "pos": "adj.",
+          "zh": "可爱的",
+          "f": "词尾 e 不发音但让 u 读长音 /juː/，和 tube 同类"
+        },
+        {
+          "w": "love",
+          "pos": "v.",
+          "zh": "爱；非常喜欢",
+          "f": "o 在这里读 ʌ，和 come、son 同组，易读错"
+        }
+      ],
+      "passages": [
+        {
+          "title": "My Dog",
+          "text": "I have a dog. My dog is small and cute. It can run fast. It can jump high. In the morning, my dog runs with me outside. I love my dog. My dog loves me too. A bird sings in the tree, and our cat watches it quietly.",
+          "gist": "我的小狗又可爱又能跑能跳，每天早上陪我。"
+        },
+        {
+          "title": "A Cat and a Bird",
+          "text": "A cat sits under the tree. A bird sings in the tree. The cat can jump, but the bird can fly. The bird is fast. The cat looks and looks. I love this funny picture: a cat, a bird, and a big tree. Then a dog runs into the garden — a cute, happy dog — and the bird flies away.",
+          "gist": "树下的猫和树上的鸟，一幅有趣的画面。"
+        },
+        {
+          "title": "Animals Play",
+          "text": "In the park, animals play. A dog runs fast. A cat jumps on the grass. Birds sing in the trees. Children watch and laugh. The animals are cute. We all love the park in the morning sun.",
+          "gist": "公园里的动物们：狗跑、猫跳、鸟唱，孩子们看得直笑。"
+        }
+      ],
+      "imitate": "仿写：照 My Dog 写一种你喜欢的动物，必须用上 run 或 jump，再加 cute。",
+      "para": "写一段：用本组至少 5 个词写「如果我有一只宠物」，说清它长什么样、会做什么、你为什么爱它。",
+      "apply": [
+        "在公园见到动物，先用英语说出名字再说一个动作：The dog runs fast. 一天能练十句。",
+        "看动物视频时关掉解说，自己用本组词配三句英文旁白。"
+      ],
+      "ref": "参考讲法：这组词是「动物场景」：dog、cat、bird 是主角，run、jump 是它们的招牌动作，fast 是速度，cute 和 love 是你的评价和感情。描写动物的骨架是「动物 + can + 动作」（It can run fast）——can 后面动词永远用原形，这个骨架以后学任何技能（swim、sing、read）都能套。"
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "数字与时间",
+      "words": [
+        {
+          "w": "clock",
+          "pos": "n.",
+          "zh": "时钟",
+          "f": "cl 开头；o'clock 只用在整点，如 seven o'clock"
+        },
+        {
+          "w": "hour",
+          "pos": "n.",
+          "zh": "小时",
+          "f": "h 不发音！读 /aʊə/，an hour 用 an 不用 a"
+        },
+        {
+          "w": "minute",
+          "pos": "n.",
+          "zh": "分钟",
+          "f": "重音在第一音节 MIN-ute；作名词读 /ˈmɪnɪt/"
+        },
+        {
+          "w": "early",
+          "pos": "adj./adv.",
+          "zh": "早的；早地",
+          "f": "ear + ly；反义词 late；ear 读 /ɪə/ 不要读成「耳」"
+        },
+        {
+          "w": "late",
+          "pos": "adj./adv.",
+          "zh": "晚的；晚地",
+          "f": "a 读 /eɪ/ 加不发音的 e；be late for 是迟到"
+        },
+        {
+          "w": "wait",
+          "pos": "v.",
+          "zh": "等待",
+          "f": "ai 读 /eɪ/；wait for + 人/物，不能漏 for"
+        },
+        {
+          "w": "hurry",
+          "pos": "v./n.",
+          "zh": "赶快",
+          "f": "双写 r；in a hurry 是赶时间的状态"
+        },
+        {
+          "w": "always",
+          "pos": "adv.",
+          "zh": "总是",
+          "f": "频率词家族：always、usually、often、sometimes、never 按多少排队"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Clock Says Seven",
+          "text": "The clock says seven. I wake up early. I eat breakfast in ten minutes. I do not wait. I hurry to school. I am not late. Early is good. I am always early on school days. One hour has sixty minutes, and I use them well.",
+          "gist": "时钟指到七点：我起得早，吃得快，从不迟到。"
+        },
+        {
+          "title": "Wait for the Bus",
+          "text": "The bus is late today. I wait for the bus for twenty minutes. An hour has sixty minutes, but waiting minutes are long minutes. At last the bus comes. I hurry in. I am late for school today. The station clock says eight. I am always early, but today the bus makes me wait.",
+          "gist": "今天公交迟到，等了二十分钟，上学迟到了。"
+        },
+        {
+          "title": "An Early Bird",
+          "text": "Grandpa is an early bird. He wakes up at five o'clock. He walks for an hour in the park. He always eats breakfast early. Grandpa says: early to bed, early to rise. I want to be an early bird too. He never hurries and never waits — and he is never late, not even by one minute.",
+          "gist": "爷爷是只早起鸟：五点起床，散步一小时。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写你早上几点做什么，必须用上 clock、early、hurry。",
+      "para": "写一段：用本组至少 5 个词写「一次差点迟到的经历」，没有经历就编一个，说清几点、等了多久、最后怎样。",
+      "apply": [
+        "看钟表时用英语报时：It is seven o'clock. 一天报三次，时间词就熟了。",
+        "等车等电梯时在心里用英语数分钟：one minute, two minutes…把 wait 变成练习。"
+      ],
+      "ref": "参考讲法：这组词管「时间场景」：clock 是看时间的工具，hour 和 minute 是时间的尺子，early 和 late 是和约定比早还是晚，wait 和 hurry 是时间不够时的两个动作，always 是习惯的频率。说时间的骨架有两个：报钟点用 It is + 时间；说习惯在谓语前加频率词（I always wake up early）——频率词永远站在谓语前面，这是它们固定的工位。"
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "周末与玩",
+      "words": [
+        {
+          "w": "park",
+          "pos": "n.",
+          "zh": "公园",
+          "f": "ar 读 /ɑː/，和 car、star 同组"
+        },
+        {
+          "w": "play",
+          "pos": "v.",
+          "zh": "玩；玩耍",
+          "f": "ay 读 /eɪ/；play + 球类不加 the，play the + 乐器要加"
+        },
+        {
+          "w": "ball",
+          "pos": "n.",
+          "zh": "球",
+          "f": "all 读 /ɔː/，和 tall、wall 同组"
+        },
+        {
+          "w": "read",
+          "pos": "v.",
+          "zh": "读；阅读",
+          "f": "现在时读 /riːd/，过去式同形 read 却读 /red/——同形不同音的典型"
+        },
+        {
+          "w": "draw",
+          "pos": "v.",
+          "zh": "画画",
+          "f": "aw 读 /ɔː/；过去式 drew 不规则"
+        },
+        {
+          "w": "sing",
+          "pos": "v.",
+          "zh": "唱歌",
+          "f": "ng 读 /ŋ/ 不要读成 /n/；过去式 sang"
+        },
+        {
+          "w": "weekend",
+          "pos": "n.",
+          "zh": "周末",
+          "f": "week + end 合成词；at the weekend（英）/ on the weekend（美）"
+        },
+        {
+          "w": "together",
+          "pos": "adv.",
+          "zh": "一起",
+          "f": "to-gether 三音节慢拆；重音在中间 ge"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Weekend in the Park",
+          "text": "On the weekend, I go to the park. I play ball with my friend. We run and jump together. The sun is warm. Birds sing in the trees. A weekend in the park is a happy day. In the evening, I read about the park and draw its trees.",
+          "gist": "周末去公园：和朋友玩球，在阳光下跑跳。"
+        },
+        {
+          "title": "Read and Draw",
+          "text": "On Sunday, I stay at home. I read a book about animals. Then I draw a dog and a cat. My sister sings a song. We are together at home. Reading and drawing make a quiet, happy weekend. Later, we play ball in the park together.",
+          "gist": "周日在家：读书、画画，姐姐唱歌，安静又开心。"
+        },
+        {
+          "title": "A Happy Weekend",
+          "text": "What do you do on the weekend? I play, I read, and I sing with friends. We play ball in the park. We draw pictures together. The weekend is short, but it is full of fun. I love the weekend!",
+          "gist": "快乐的周末：玩、读、唱、画，两天短却满满都是乐趣。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写你的周末，只写三句，必须用上 weekend、play、together。",
+      "para": "写一段：用本组至少 5 个词写「我理想中的周末」，说清去哪、做什么、和谁一起。",
+      "apply": [
+        "周末出门前用英语列一张三件事清单：play ball, read, sing. 做完一件划掉一件。",
+        "和朋友玩时教他三个本组词，你们一起用英语喊出来：一起玩就是一起学。"
+      ],
+      "ref": "参考讲法：这组词是「休闲场景」：weekend 定时间，park 定地点，play、read、draw、sing 是四种玩法，ball 是道具，together 是和谁。介绍爱好的骨架是 I like to + 动词 / I + 动词 + on the weekend。注意 read 的过去式和原形同形不同音，这是英语里少数「长得一样读得不一样」的词，靠读音分时态，正好提醒你：语言先是声音。"
+    }
+  ],
+  "A2": [
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "昨天去哪儿了",
+      "words": [
+        {
+          "w": "yesterday",
+          "pos": "adv./n.",
+          "zh": "昨天",
+          "f": "过去时的信号词：见到它，谓语多半用过去式"
+        },
+        {
+          "w": "visit",
+          "pos": "v.",
+          "zh": "参观；拜访",
+          "f": "重音在第一音节；visit + 地点不加介词，visit my grandma 直接跟人"
+        },
+        {
+          "w": "museum",
+          "pos": "n.",
+          "zh": "博物馆",
+          "f": "三音节 mu-se-um，重音在 se；eu 读 /iː/"
+        },
+        {
+          "w": "buy",
+          "pos": "v.",
+          "zh": "买",
+          "f": "过去式 bought 完全变脸，不规则动词要整组记"
+        },
+        {
+          "w": "ticket",
+          "pos": "n.",
+          "zh": "票",
+          "f": "ck 读 /k/；ticket 和 card 易混：票是 ticket，卡才是 card"
+        },
+        {
+          "w": "photo",
+          "pos": "n.",
+          "zh": "照片",
+          "f": "ph 读 /f/；take a photo 是拍照的固定说法"
+        },
+        {
+          "w": "walk",
+          "pos": "v.",
+          "zh": "走路；散步",
+          "f": "l 不发音！读 /wɔːk/，和 talk 一样 l 沉默"
+        },
+        {
+          "w": "tired",
+          "pos": "adj.",
+          "zh": "累的",
+          "f": "tire + d；人累用 tired，事累人用 tiring——-ed 给人，-ing 给事"
+        }
+      ],
+      "passages": [
+        {
+          "title": "A Trip to the Museum",
+          "text": "Yesterday I visited a museum with my friend. We bought two tickets at the door. In the museum, we saw old photos and beautiful pictures. We walked for two hours. At the end, we were tired but happy. It was a great day.",
+          "gist": "昨天和朋友去博物馆：买票、看老照片，走了两小时，累但开心。"
+        },
+        {
+          "title": "Grandma's Photos",
+          "text": "Yesterday afternoon, I visited my grandma. She showed me her old photos. In one photo, she was young and happy. We talked and laughed. Then we walked in the garden. I was a little tired, but my heart was warm. On the table lay an old museum ticket. 'I bought it in 1980,' Grandma said.",
+          "gist": "昨天下午去看奶奶，她给我看老照片，又在花园散步。"
+        },
+        {
+          "title": "Buying Tickets",
+          "text": "Yesterday morning, Dad and I went to the zoo. We bought tickets and walked in. I took photos of monkeys and birds. The monkeys jumped and played. After three hours, we were tired. We bought juice and went home happily. Next Sunday, we will visit the city museum together.",
+          "gist": "昨天和爸爸去动物园：买票、拍照、看猴子，玩累了回家。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的样子写你昨天去的一个地方，必须用上 yesterday、visited、bought 中的两个，谓语全部用过去式。",
+      "para": "写一段：用本组至少 6 个词写「昨天我做的一件事」，按时间顺序写清先做什么、再做什么、最后感觉怎样。",
+      "apply": [
+        "晚上睡前用英语复盘昨天：用 yesterday 开头说三句今天做的事，录下来听一遍。",
+        "下次出门买票时，把 ticket、buy 的过去式 bought 在心里先演一遍再开口。"
+      ],
+      "ref": "参考讲法：这组词是「讲过去」的工具箱：yesterday 是时间信号灯，它一亮，visit、buy、walk 的谓语都要变成过去式（visited、bought、walked）——规则动词加 -ed，不规则的整组换脸（buy→bought）。tired 站在句尾报告状态。讲过去的骨架就是：时间信号 + 过去式谓语 + 最后一句感受。"
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "做一顿饭",
+      "words": [
+        {
+          "w": "cook",
+          "pos": "v./n.",
+          "zh": "做饭；厨师",
+          "f": "oo 在这里读短音 /ʊ/，和 book 同组——oo 两读的短音组"
+        },
+        {
+          "w": "kitchen",
+          "pos": "n.",
+          "zh": "厨房",
+          "f": "ch 读 /tʃ/；词尾 -en 弱读，重音在第一音节"
+        },
+        {
+          "w": "vegetable",
+          "pos": "n.",
+          "zh": "蔬菜",
+          "f": "四音节常读成三音节 VEJ-tə-bəl，中间的 e 常被吞掉"
+        },
+        {
+          "w": "potato",
+          "pos": "n.",
+          "zh": "土豆",
+          "f": "复数 potatoes 加 es；o 结尾的名词复数常加 es：tomato 同理"
+        },
+        {
+          "w": "soup",
+          "pos": "n.",
+          "zh": "汤",
+          "f": "ou 在这里读 /uː/，和 group 同组"
+        },
+        {
+          "w": "taste",
+          "pos": "v.",
+          "zh": "尝起来；品尝",
+          "f": "系动词用法：taste + 形容词（tastes good），后面不跟副词"
+        },
+        {
+          "w": "careful",
+          "pos": "adj.",
+          "zh": "小心的",
+          "f": "care + ful：满满的在意；副词 carefully"
+        },
+        {
+          "w": "delicious",
+          "pos": "adj.",
+          "zh": "美味的",
+          "f": "三音节，重音在第二音节 li；比 yummy 正式"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Cooking with Mum",
+          "text": "Last Sunday, Mum cooked in the kitchen. I helped her wash the vegetables. We made potato soup together. Mum was careful with the hot soup. The soup tasted delicious. Cooking with Mum was slow but happy work.",
+          "gist": "上周日和妈妈做饭：洗菜、做土豆汤，小心烫，最后很好喝。"
+        },
+        {
+          "title": "My First Soup",
+          "text": "Yesterday I cooked soup for the first time. I put potatoes and vegetables in the water. I was careful and waited. My little soup tasted good! Dad said it was delicious. I was proud. Cooking is not easy, but it is fun. The little kitchen was full of warm steam and quiet pride.",
+          "gist": "昨天第一次做汤：爸爸夸好喝，我很自豪。"
+        },
+        {
+          "title": "A Vegetable Market",
+          "text": "In the morning, Grandma and I went to the market. We bought potatoes, tomatoes, and green vegetables. Grandma is a good cook. At home, she worked in the kitchen. Soon a delicious smell came out. Lunch tasted wonderful. She is always careful with hot soup, and she tastes it twice before lunch.",
+          "gist": "早上和奶奶买菜，她做饭，午饭香极了。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写一次你帮忙做饭的经历，必须用上 cooked、kitchen、delicious。",
+      "para": "写一段：用本组至少 6 个词写「一道我会做的菜」，按步骤写：准备什么、先做什么、要注意什么、味道怎样。",
+      "apply": [
+        "进厨房帮忙时，把看到的蔬菜用英语报一遍名：potato、vegetable、soup 先认物。",
+        "吃饭时用一句英语评价：The soup tastes delicious. 系动词 taste 后面记得跟形容词。"
+      ],
+      "ref": "参考讲法：这组词是「厨房场景」：cook 是核心动作，kitchen 是地点，vegetable、potato、soup 是食材和成品，careful 是做事的态度，taste 和 delicious 是评价——注意 taste 在这里是系动词，后面跟形容词（tastes delicious），和一词一谓里的系动词站连上了：它不表示动作，表示主语的状态。"
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "生病与看医生",
+      "words": [
+        {
+          "w": "ill",
+          "pos": "adj.",
+          "zh": "生病的",
+          "f": "ill 多作表语（be ill）；作定语常用 sick，美式口语多用 sick"
+        },
+        {
+          "w": "doctor",
+          "pos": "n.",
+          "zh": "医生",
+          "f": "词尾 -or 读弱音 /ə/；职业词尾家族：teacher、driver、doctor"
+        },
+        {
+          "w": "medicine",
+          "pos": "n.",
+          "zh": "药",
+          "f": "三音节 MED-i-cine，重音在第一音节；take medicine 是吃药"
+        },
+        {
+          "w": "rest",
+          "pos": "v./n.",
+          "zh": "休息",
+          "f": "have a rest / take a rest；其余的意思也是这个词（the rest）易混"
+        },
+        {
+          "w": "headache",
+          "pos": "n.",
+          "zh": "头痛",
+          "f": "head + ache 合成；ache 读 /eɪk/，家族：toothache、stomachache"
+        },
+        {
+          "w": "fever",
+          "pos": "n.",
+          "zh": "发烧",
+          "f": "have a fever；重音在第一音节，fe-ver"
+        },
+        {
+          "w": "better",
+          "pos": "adj./adv.",
+          "zh": "更好的；好转的",
+          "f": "good 的比较级就是它，不规则；get better 是好起来"
+        },
+        {
+          "w": "worry",
+          "pos": "v.",
+          "zh": "担心",
+          "f": "y 变 i 加 ed：worried；don't worry 是安慰人的固定句"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Tom Is Ill",
+          "text": "Yesterday Tom was ill. He had a headache and a fever. His mother took him to the doctor. The doctor gave him some medicine and said, 'Rest at home and drink water.' Today Tom feels better. His mother does not worry now.",
+          "gist": "Tom 昨天病了：头痛发烧看医生，吃药休息，今天好多了。"
+        },
+        {
+          "title": "A Day in Bed",
+          "text": "Last week I was ill. I had a bad fever. I stayed in bed all day and rested. Mum brought me medicine and warm soup. I slept and slept. The next day, I felt much better. Being ill is not fun, but rest really helps. The doctor said my headache would pass, so Mum worried a little less.",
+          "gist": "上周我病了一天：躺床休息、吃药喝汤，第二天好多了。"
+        },
+        {
+          "title": "Don't Worry",
+          "text": "My little sister had a toothache. She cried and Mum worried a lot. The doctor looked at her tooth and smiled. 'It is not bad,' he said. 'Take this medicine and rest.' Soon my sister felt better and smiled too. Nobody worried anymore. Being ill with a headache is no fun, but she had no fever, and by dinner she was laughing again.",
+          "gist": "妹妹牙疼，全家担心，医生说没事，吃药休息很快好了。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写一次你或家人生病的小经历，必须用上 ill、doctor、better。",
+      "para": "写一段：用本组至少 6 个词写「生病时的一天」，说清哪里不舒服、看了医生没有、怎么好起来的。",
+      "apply": [
+        "身体不舒服时试着用英语说清症状：I have a headache. 这是任务型学习最真实的用法。",
+        "安慰别人时用英语说一句 Don't worry. You will feel better. 说出口就记住了。"
+      ],
+      "ref": "参考讲法：这组词是「健康场景」：ill 是总状态，headache 和 fever 是具体症状，doctor 和 medicine 是求助对象，rest 是治疗方法，better 是结果，worry 是情绪。描述生病的骨架是 have + 病痛（have a fever / have a headache）和 feel + 状态（feel better）——have 在这里不是「有」，是「正经历」，这是高频词长出的引申义。"
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "坐车去旅行",
+      "words": [
+        {
+          "w": "trip",
+          "pos": "n.",
+          "zh": "旅行；出行",
+          "f": "短程出行用 trip，长途远行用 journey，天天通勤是 travel（多作动词/总称）"
+        },
+        {
+          "w": "train",
+          "pos": "n.",
+          "zh": "火车",
+          "f": "ai 读 /eɪ/，和 rain 同组；by train 不加 the"
+        },
+        {
+          "w": "station",
+          "pos": "n.",
+          "zh": "车站",
+          "f": "tion 读 /ʃn/；重音在第一音节 STA-tion"
+        },
+        {
+          "w": "arrive",
+          "pos": "v.",
+          "zh": "到达",
+          "f": "arrive in + 大地方，arrive at + 小地点；双写 r"
+        },
+        {
+          "w": "leave",
+          "pos": "v.",
+          "zh": "离开；出发",
+          "f": "过去式 left；leave for 是出发去某地，for 标方向的目的地"
+        },
+        {
+          "w": "window",
+          "pos": "n.",
+          "zh": "窗户",
+          "f": "ow 在词尾读 /əʊ/；win-dow 两音节"
+        },
+        {
+          "w": "view",
+          "pos": "n.",
+          "zh": "景色；视野",
+          "f": "v 开头读 /vjuː/；和 sight 易混：view 是从某处看到的景"
+        },
+        {
+          "w": "excited",
+          "pos": "adj.",
+          "zh": "兴奋的",
+          "f": "人兴奋用 excited，让人兴奋的事用 exciting——和 tired/tiring 同一条 -ed/-ing 规则"
+        }
+      ],
+      "passages": [
+        {
+          "title": "A Train Trip",
+          "text": "Last month, we had a trip to the mountains. We left home early and arrived at the station at seven. The train was fast and clean. From the window, I saw green hills and rivers. What a beautiful view! I felt excited all the way.",
+          "gist": "上个月坐火车去山里：从窗口看青山绿水，一路兴奋。"
+        },
+        {
+          "title": "Leaving the City",
+          "text": "On Friday, we left the noisy city by train. The station was busy, but our train came on time. I sat by the window. Outside, fields and small houses ran past. We arrived at a quiet town in the evening. I was tired but excited. A train trip is never just travel; the view from the window is half the journey.",
+          "gist": "周五离开喧闹的城市，傍晚到达安静的小镇。"
+        },
+        {
+          "title": "The Window View",
+          "text": "I love train trips because of the window view. Yesterday our train passed lakes and forests. A bird flew beside the window for a minute. When we arrived, I did not want to leave my seat. A good view makes a short trip feel like a holiday. Back at the station, I was still excited, telling everyone about the lakes.",
+          "gist": "我爱坐火车就是为了窗口的景色：湖、森林，还有陪飞的小鸟。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写一次你坐车出门的经历，必须用上 left、arrived、window。",
+      "para": "写一段：用本组至少 6 个词写「一次让我兴奋的出行」，说清从哪出发、怎么去、路上看见了什么。",
+      "apply": [
+        "坐车时用英语默念三站：station、window、view，把真实旅途变成移动课堂。",
+        "出发前用英语说一句计划：We leave at seven and arrive at nine. 时态和介词一次练全。"
+      ],
+      "ref": "参考讲法：这组词是「出行场景」：trip 是整件事，leave 和 arrive 是一头一尾两个动作，station 是起点，train 是工具，window 和 view 是路上的收获，excited 是心情。注意 arrive 的介词分工：in 管大地方（城市、国家），at 管小地点（车站、学校）——介词的核心画面又出现了：in 是进到大容器里，at 是落到一个点上。"
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "朋友与帮忙",
+      "words": [
+        {
+          "w": "help",
+          "pos": "v./n.",
+          "zh": "帮助",
+          "f": "help sb (to) do：帮某人做某事；helpful 是形容词「有帮助的」"
+        },
+        {
+          "w": "share",
+          "pos": "v.",
+          "zh": "分享",
+          "f": "share sth with sb：和某人分享某物，with 不能漏"
+        },
+        {
+          "w": "problem",
+          "pos": "n.",
+          "zh": "问题；难题",
+          "f": "重音在第一音节；have a problem / solve a problem（解决问题）"
+        },
+        {
+          "w": "together",
+          "pos": "adv.",
+          "zh": "一起",
+          "f": "A1 已见过的老朋友：这次它在更长的句子里出现——螺旋复现"
+        },
+        {
+          "w": "laugh",
+          "pos": "v.",
+          "zh": "笑",
+          "f": "gh 读 /f/！读 /lɑːf/；和 cough（咳嗽）同组"
+        },
+        {
+          "w": "kind",
+          "pos": "adj.",
+          "zh": "友善的",
+          "f": "kind 还有「种类」的意思（a kind of），一词两义靠位置分"
+        },
+        {
+          "w": "true",
+          "pos": "adj.",
+          "zh": "真正的；真实的",
+          "f": "a true friend 是真朋友；true 和 real 易混：true 偏「真不假」"
+        },
+        {
+          "w": "need",
+          "pos": "v.",
+          "zh": "需要",
+          "f": "need to do：需要做某事；need 后面直接跟名词也行"
+        }
+      ],
+      "passages": [
+        {
+          "title": "A True Friend",
+          "text": "Lucy is my true friend. When I have a problem, she always helps me. Yesterday I needed help with maths. Lucy sat with me and we worked together. At last, I understood. We laughed happily. A true friend shares your problems, not only your fun. That is what a kind friend does: she stays.",
+          "gist": "Lucy 是真朋友：有难题时她陪我一起解决。"
+        },
+        {
+          "title": "Sharing Lunch",
+          "text": "Yesterday my friend forgot his lunch. I shared my bread and fruit with him. He smiled and said thanks. Then we played together in the sun. Sharing is easy, but it makes people kind and warm. I need friends, and my friends need me too. That is true friendship: a friend helps with every problem, big or small, and laughs with you after.",
+          "gist": "昨天朋友忘带午餐，我分给他面包水果。"
+        },
+        {
+          "title": "Helping Hands",
+          "text": "Our class had a problem: the room was dirty before the party. Everyone helped. We cleaned the tables together, and Tom fixed the chairs. When the teacher came in, she laughed with surprise. 'What a kind class!' she said. Helping together turned a problem into fun. We shared the work because everyone needs a hand sometimes — that is the true meaning of a class.",
+          "gist": "班级派对前教室很脏，大家一起动手，难题变成了乐趣。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写一位帮过你的朋友，必须用上 helped、shared、together。",
+      "para": "写一段：用本组至少 6 个词写「我心目中的真朋友」，先给标准，再举一个真实例子。",
+      "apply": [
+        "别人帮你时用英语说全句：Thank you for your help. I really need it. 礼貌也是练习。",
+        "和朋友一起做事时用英语起头：Let's do it together. 说多了 together 就成了口头禅。"
+      ],
+      "ref": "参考讲法：这组词是「关系场景」：help 和 share 是给出的动作，problem 和 need 是对方的处境，together 是方式，kind 和 true 是评价，laugh 是结果。注意 share 的骨架 share sth with sb 和 help 的骨架 help sb (to) do——动词后面跟什么、漏什么，是每个动词自己的「脾气」，这正是认人法里说的单词特征：记动词必须连它的搭配骨架一起记。"
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "四季",
+      "words": [
+        {
+          "w": "season",
+          "pos": "n.",
+          "zh": "季节",
+          "f": "sea + son；ea 在这里读 /iː/，重音在第一音节"
+        },
+        {
+          "w": "spring",
+          "pos": "n.",
+          "zh": "春天",
+          "f": "spr 三个辅音连读要一口气带出；spring 还有「泉水、弹簧」义"
+        },
+        {
+          "w": "summer",
+          "pos": "n.",
+          "zh": "夏天",
+          "f": "双写 m；summer holiday 是暑假的英式说法"
+        },
+        {
+          "w": "autumn",
+          "pos": "n.",
+          "zh": "秋天",
+          "f": "词尾 mn 的 n 不发音！读 /ˈɔːtəm/；美式多用 fall"
+        },
+        {
+          "w": "winter",
+          "pos": "n.",
+          "zh": "冬天",
+          "f": "win-ter 两音节；w 开头读 /w/ 不要读成 /v/"
+        },
+        {
+          "w": "leaf",
+          "pos": "n.",
+          "zh": "叶子",
+          "f": "复数 leaves：f 变 v 再加 es，和 wife→wives 同一条规则"
+        },
+        {
+          "w": "snow",
+          "pos": "v./n.",
+          "zh": "雪；下雪",
+          "f": "ow 读 /əʊ/；It snows 是下雪的固定骨架"
+        },
+        {
+          "w": "grow",
+          "pos": "v.",
+          "zh": "生长；种植",
+          "f": "过去式 grew；grow up 是长大，up 把「向上长」画出来了"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Four Seasons",
+          "text": "There are four seasons in a year. In spring, trees grow new leaves. In summer, the sun is hot and days are long. In autumn, leaves turn yellow and fall. In winter, snow makes the world white. Every season has its own beauty.",
+          "gist": "四季各有各的美：春长叶、夏日长、秋叶黄、冬雪白。"
+        },
+        {
+          "title": "My Favourite Season",
+          "text": "My favourite season is autumn. The weather is cool, and the leaves are red and gold. I walk in the park and pick up beautiful leaves. Winter is too cold, and summer is too hot. Autumn is just right for reading outside and walking with friends. Spring makes everything grow, summer is for swimming, and winter's snow is beautiful too — but autumn is mine.",
+          "gist": "我最喜欢秋天：凉爽、红叶，适合在外面读书散步。"
+        },
+        {
+          "title": "Snow Day",
+          "text": "Yesterday it snowed all day. In the morning, the garden was white. My sister and I played in the snow together. We made a small snowman with a red hat. Winter is cold, but a snow day is warm in my heart. I hope it snows again this season. In spring, flowers grow; summer is hot; autumn drops its leaves — but a snow day beats them all.",
+          "gist": "昨天下了一天雪：堆雪人，心里暖暖的。"
+        }
+      ],
+      "imitate": "仿写：照第二篇写你最喜欢的季节，必须用上 season 和两个季节词，并说清一个理由。",
+      "para": "写一段：用本组至少 6 个词写「我家乡的四季」，每个季节至少一句，说清天气和人们做什么。",
+      "apply": [
+        "换季时用英语给衣柜分类：spring clothes, winter coat. 季节词贴在真实物品上最牢。",
+        "下雪或落叶时拍张照，配一句英文发动态：The leaves turn gold in autumn."
+      ],
+      "ref": "参考讲法：这组词是「季节场景」：season 是总称，spring、summer、autumn、winter 是四位成员，leaf、snow、grow 是每个季节的标志动作和景物。注意两个发音陷阱：autumn 的 n 沉默、leaf 的复数是 leaves（f 变 v）——这类「不按常理出牌」的地方就是单词最值得记的个人特征，认人档案里要专门记这一栏。"
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "我的计划",
+      "words": [
+        {
+          "w": "plan",
+          "pos": "n./v.",
+          "zh": "计划",
+          "f": "短音 æ；make a plan 是制定计划；plan to do"
+        },
+        {
+          "w": "future",
+          "pos": "n.",
+          "zh": "未来",
+          "f": "ture 读 /tʃə/；in the future 是「将来」，in future 是「今后」英式细微差别"
+        },
+        {
+          "w": "want",
+          "pos": "v.",
+          "zh": "想要",
+          "f": "want to do：想要做某事，to 不能漏；want 后跟名词是想要某物"
+        },
+        {
+          "w": "become",
+          "pos": "v.",
+          "zh": "成为；变成",
+          "f": "系动词家族：become + 形容词/名词；过去式 became 不规则"
+        },
+        {
+          "w": "learn",
+          "pos": "v.",
+          "zh": "学习；学会",
+          "f": "learn sth from sb：跟某人学某事；learn 和 study：learn 偏学会，study 偏研读的过程"
+        },
+        {
+          "w": "practice",
+          "pos": "v./n.",
+          "zh": "练习",
+          "f": "美式动词名词同拼 practice；英式动词是 practise，考试按美式记即可"
+        },
+        {
+          "w": "dream",
+          "pos": "n./v.",
+          "zh": "梦想；做梦",
+          "f": "ea 读 /iː/；a dream job / my dream 是高频搭配"
+        },
+        {
+          "w": "hard",
+          "pos": "adj./adv.",
+          "zh": "努力的；努力地",
+          "f": "work hard 是努力工作；hardly 是「几乎不」，意思完全不同，最易混的一对"
+        }
+      ],
+      "passages": [
+        {
+          "title": "My Future Plan",
+          "text": "I have a plan for the future. I want to become a teacher. Teachers help children learn and grow. To become a good teacher, I must study hard and practice every day. My dream is big, but I can start small: learn one new thing today.",
+          "gist": "我的未来计划：想当老师，从今天学一件小事开始。"
+        },
+        {
+          "title": "A Dream Job",
+          "text": "My friend Tom has a dream. He wants to become a cook. He learns cooking from his grandma and practices every weekend. His food becomes better and better. 'A dream needs a plan,' Tom says. 'And a plan needs hard work every day.' His future is cooking, and he is already walking toward it.",
+          "gist": "朋友 Tom 的梦想是当厨师：跟奶奶学、每周练。"
+        },
+        {
+          "title": "Start Today",
+          "text": "Many people talk about the future, but plans only live in words. I want to learn English well. So my plan is simple: practice speaking for ten minutes every day. If I work hard today, my future self will thank me. Dreams become real step by step.",
+          "gist": "计划不能只停在嘴上：每天练十分钟口语，未来会感谢今天。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写你的一个计划，必须用上 want to、become、hard。",
+      "para": "写一段：用本组至少 6 个词写「我的梦想和计划」，说清梦想是什么、为什么、你打算分几步实现。",
+      "apply": [
+        "每天早上用英语说一句今日计划：My plan today is to practice English. 说出口的计划更容易做到。",
+        "把 dream 写在纸上贴在桌前，下面写第一步小行动——plan 的本质是把 dream 切成今天能做的一步。"
+      ],
+      "ref": "参考讲法：这组词是「计划场景」：dream 是远方的图，future 是时间方向，plan 是把图变成路的工具，want 和 become 标出欲望和变化，learn、practice、hard 是路上的动作。注意骨架 want to become——to 后面接动词原形，这是 A2 最重要的句型链；再分清 hard（努力）和 hardly（几乎不），一个字母之差意思反转，是考试和阅读的经典陷阱。"
+    }
+  ],
+  "B1": [
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "一次难忘的经历",
+      "words": [
+        {
+          "w": "experience",
+          "pos": "n.",
+          "zh": "经历；经验",
+          "f": "四音节 ex-pe-ri-ence，重音在第二音节；可数是「一次经历」，不可数是「经验」"
+        },
+        {
+          "w": "suddenly",
+          "pos": "adv.",
+          "zh": "突然地",
+          "f": "sudden + ly；常站在句首或谓语前，是故事转折的信号灯"
+        },
+        {
+          "w": "decide",
+          "pos": "v.",
+          "zh": "决定",
+          "f": "decide to do；c 读 /s/；名词 decision 中 c 变 /ʒ/ 音也变"
+        },
+        {
+          "w": "brave",
+          "pos": "adj.",
+          "zh": "勇敢的",
+          "f": "a 读 /eɪ/；brave 和 bravery（勇气，名词）是一家人"
+        },
+        {
+          "w": "realise",
+          "pos": "v.",
+          "zh": "意识到",
+          "f": "美式拼 realize；realise + that 从句：意识到……"
+        },
+        {
+          "w": "proud",
+          "pos": "adj.",
+          "zh": "自豪的",
+          "f": "ou 读 /aʊ/；be proud of 是为……自豪，of 不能漏"
+        },
+        {
+          "w": "memory",
+          "pos": "n.",
+          "zh": "记忆；回忆",
+          "f": "三音节 MEM-o-ry；复数 memories：y 变 ies"
+        },
+        {
+          "w": "finally",
+          "pos": "adv.",
+          "zh": "终于",
+          "f": "故事结尾信号词；final + ly；和 at last 可互换"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Night I Got Lost",
+          "text": "Last summer, I had an experience I will never forget. I was walking in a new city when suddenly I realised I was lost. It was getting dark, and I felt afraid. But I decided to be brave and ask a shopkeeper for help. She was kind and showed me the way. Finally, I found my hotel. I felt proud of myself, and this memory still teaches me: asking for help is also a kind of bravery.",
+          "gist": "去年夏天在陌生城市迷路，我鼓起勇气问路，最后找回酒店。"
+        },
+        {
+          "title": "My First Speech",
+          "text": "I still remember my first speech at school. Before it, I practised for two weeks. When I stood up, my hands shook. Suddenly, I forgot my first line! I took a deep breath and decided to look at my classmates, not my paper. Slowly, the words came back. Finally, everyone clapped. That experience made me realise that fear gets smaller when you face it. It was not a brave speech, perhaps, but it became a proud memory — proof that I could stand up and speak.",
+          "gist": "第一次演讲忘词，我深呼吸看着同学，慢慢找回了词。"
+        },
+        {
+          "title": "A Brave Decision",
+          "text": "When our class planned a trip, nobody wanted to be the leader. I suddenly stood up and said, 'I will try.' It was a brave decision, but a hard one. I had to decide everything: the bus, the food, the time. On the trip day, everything went well. My teacher said she was proud of me. The experience became one of my best memories. Only later did I realise why it mattered: finally, I had stopped waiting for someone else to lead.",
+          "gist": "班级出游没人当领队，我站了出来，最后一切顺利。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的结构写你的一次经历：开头点题、中间用 suddenly 转折、结尾用 finally 收束，必须用上 decided 和 proud。",
+      "para": "写一段：用本组至少 7 个词写「一次让我成长的经历」，说清发生了什么、你做了什么决定、最后明白了什么。",
+      "apply": [
+        "讲经历前先列三个信号词：suddenly（转折）、decided（选择）、finally（结局），故事立刻有骨架。",
+        "把一次真实经历用英语讲给朋友听，哪怕只有一分钟——experience 类词只能在讲述中变熟。"
+      ],
+      "ref": "参考讲法：这组词是「叙事场景」的骨架词：experience 和 memory 是整件事的名字，suddenly 负责转折，decide 是主角的选择，brave 和 proud 是情感弧线，realise 是结尾的领悟，finally 是关门信号。B1 讲故事的标准结构就是：背景→suddenly 出事→decide 应对→finally 结局→realise 领悟。把这组词练熟，你就有了一台讲任何经历的机器。"
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "环保从身边做起",
+      "words": [
+        {
+          "w": "environment",
+          "pos": "n.",
+          "zh": "环境",
+          "f": "五音节 en-vi-ron-ment，重音在第二音节；词尾 -ment 是名词后缀家族"
+        },
+        {
+          "w": "protect",
+          "pos": "v.",
+          "zh": "保护",
+          "f": "protect sth from sth：保护……免受……；pro- 有「向前、替」的意思"
+        },
+        {
+          "w": "waste",
+          "pos": "v./n.",
+          "zh": "浪费；垃圾",
+          "f": "waste time/money 是浪费；rubbish 是垃圾的近义，waste 更正式"
+        },
+        {
+          "w": "recycle",
+          "pos": "v.",
+          "zh": "回收利用",
+          "f": "re-（再）+ cycle（循环）：词根词缀一眼看穿——再循环"
+        },
+        {
+          "w": "energy",
+          "pos": "n.",
+          "zh": "能源；精力",
+          "f": "save energy 既是省电也是省力气，一词跨两个场景"
+        },
+        {
+          "w": "plastic",
+          "pos": "n./adj.",
+          "zh": "塑料；塑料的",
+          "f": "plastic bag 是高频搭配；重音在第一音节"
+        },
+        {
+          "w": "instead",
+          "pos": "adv.",
+          "zh": "代替；反而",
+          "f": "instead of + 名词/动名词；站在句首时后面常有转折意味"
+        },
+        {
+          "w": "habit",
+          "pos": "n.",
+          "zh": "习惯",
+          "f": "good/bad habit；habit 和 hobby 易混：习惯是日常动作，爱好是喜欢的事"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Small Habits, Big Change",
+          "text": "Protecting the environment does not start with big speeches. It starts with small habits. I recycle paper and plastic bottles at school. I turn off the lights to save energy when I leave a room. Instead of buying water in plastic bottles, I carry my own cup. These habits are small, but if everyone keeps them, the change will be big. The environment is not someone else's problem; it is our home. Above all, I waste less — less water, less food, less of everything.",
+          "gist": "保护环境从小习惯开始：回收、随手关灯、自带水杯。"
+        },
+        {
+          "title": "A Plastic-Free Week",
+          "text": "Last week, our class tried a plastic-free week. We did not use plastic bags or bottles. At first, it was not easy. I forgot my bag twice and had to carry books in my arms! But slowly, the new habit grew. We wasted less, and our classroom stayed cleaner. The experience taught us that protecting the environment is mostly about remembering — and we can train ourselves to remember. We also learned to recycle glass, save energy at home, and carry a bag instead of asking for one.",
+          "gist": "塑料免费周：忘带袋子出过糗，但新习惯慢慢长出来了。"
+        },
+        {
+          "title": "The River Near My Home",
+          "text": "There is a small river near my home. Years ago, people threw waste into it, and the water turned dark. Then the town decided to protect it. Workers cleaned the river, and families stopped wasting water at home. Now children play beside the clean water again. I realised that the environment can heal, if people change their habits and give it time. Today, children recycle plastic bottles at school, families save energy and water, and people carry their own bags instead of taking new ones.",
+          "gist": "家乡的小河曾经变脏，人们改掉习惯后，它又清了。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写你能做到的三个环保小习惯，必须用上 recycle、instead of、habit。",
+      "para": "写一段：用本组至少 7 个词写「我为环保改掉的一个习惯」，说清以前怎么做、现在怎么做、难在哪里。",
+      "apply": [
+        "出门前默念三件套：cup, bag, lights off——用英语列清单，环保词当天全用上。",
+        "看到垃圾桶分类时用英语说出 recycle 还是 waste，分类投放顺便练词。"
+      ],
+      "ref": "参考讲法：这组词是「环保场景」：environment 是大对象，protect 是总动作，waste 和 recycle 是一反一正两个具体动作，energy 和 plastic 是最常见的两个战场，instead 是替换的思维方式，habit 是落点——环保文章的底层逻辑永远是：大问题要落到小习惯上。instead of 后面跟名词或 -ing 形式，这个骨架在写作里极其实用。"
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "科技改变生活",
+      "words": [
+        {
+          "w": "technology",
+          "pos": "n.",
+          "zh": "科技；技术",
+          "f": "四音节 tech-nol-o-gy，ch 在这里读 /k/；重音在第二音节"
+        },
+        {
+          "w": "convenient",
+          "pos": "adj.",
+          "zh": "方便的",
+          "f": "be convenient for sb；名词 convenience；重音在第二音节"
+        },
+        {
+          "w": "communicate",
+          "pos": "v.",
+          "zh": "交流；沟通",
+          "f": "communicate with sb；五音节慢拆 com-mu-ni-cate"
+        },
+        {
+          "w": "information",
+          "pos": "n.",
+          "zh": "信息",
+          "f": "不可数名词！不能说 an information / informations"
+        },
+        {
+          "w": "however",
+          "pos": "adv.",
+          "zh": "然而",
+          "f": "转折信号词，正式程度高于 but；句中用时两边常有逗号"
+        },
+        {
+          "w": "depend",
+          "pos": "v.",
+          "zh": "依赖；取决于",
+          "f": "depend on：依赖于……，on 不能漏；It depends 是万能回答"
+        },
+        {
+          "w": "screen",
+          "pos": "n.",
+          "zh": "屏幕",
+          "f": "scr 三辅音连读；screen time 是「屏幕使用时间」的固定说法"
+        },
+        {
+          "w": "balance",
+          "pos": "n./v.",
+          "zh": "平衡",
+          "f": "keep a balance；既是名词也是动词，看位置"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Life in My Pocket",
+          "text": "Technology has changed our lives in my pocket — I mean, in my phone. With one small screen, I can communicate with friends far away, find information in seconds, and pay for things without cash. It is truly convenient. However, my grandmother remembers a slower world, and she says people talked more face to face. Both worlds have something good. The question is how we balance them. The truth is that I depend on this small machine more than I like to admit.",
+          "gist": "口袋里的科技：手机让沟通和信息触手可及，但奶奶怀念面对面聊天的年代。"
+        },
+        {
+          "title": "Too Much Screen Time",
+          "text": "Last month, I checked my screen time and got a shock: six hours a day! I depended on my phone for everything — news, games, even thinking. I decided to change. Now I leave my phone in another room when I study. However, I still use technology to learn English and talk with friends. The tool is not bad; the balance is the key. It is convenient, of course — I communicate with friends and find information instantly — but convenience was eating my evenings.",
+          "gist": "上个月发现自己每天看屏幕六小时，决定把手机放远一点，找平衡。"
+        },
+        {
+          "title": "Grandma Learns to Video Call",
+          "text": "My grandma used to say technology was not for her. Then she learned to video call. Now she communicates with my uncle in another city every week. 'It is so convenient,' she laughs. 'I can see his face!' Her experience shows that technology is not about age. It is about whether it helps people stay close. She still reads paper newspapers for information, however, and does not depend on the screen for everything; that balance, she says, is the real lesson.",
+          "gist": "奶奶学会视频通话后，每周和外地的叔叔见面聊天。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写科技给你带来的一个方便和一个烦恼，必须用上 however 和 convenient。",
+      "para": "写一段：用本组至少 7 个词写「我和手机的关系」，说清你依赖它做什么、想改变什么、打算怎么平衡。",
+      "apply": [
+        "查信息前用英语说出你要找什么：I need information about…先想后搜，练的是表达。",
+        "和家人视频时用英语开场一分钟：练 communicate 的真实场景就是开口。"
+      ],
+      "ref": "参考讲法：这组词是「科技场景」：technology 是总话题，convenient 和 communicate、information 是它带来的三个好处，however 是这类文章必备的转折开关，depend 和 screen 是问题的名字，balance 是结论的落点。B1 议论文的骨架就是：好处→however 转折→问题→balance 收尾。注意 information 不可数——这类「看着像可数其实不可数」的词（advice、news、furniture）要成组记进认人档案。"
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "健康的生活方式",
+      "words": [
+        {
+          "w": "exercise",
+          "pos": "n./v.",
+          "zh": "锻炼；运动",
+          "f": "do exercise / take exercise；exer-cise 三音节，重音在第一音节"
+        },
+        {
+          "w": "regular",
+          "pos": "adj.",
+          "zh": "有规律的；定期的",
+          "f": "regular exercise 是固定搭配；反义 irregular 加前缀 ir-"
+        },
+        {
+          "w": "diet",
+          "pos": "n.",
+          "zh": "日常饮食",
+          "f": "diet 不是「节食」专用词，本义是日常吃什么；balanced diet 是均衡饮食"
+        },
+        {
+          "w": "pressure",
+          "pos": "n.",
+          "zh": "压力",
+          "f": "ss 读 /ʃ/；under pressure 是在压力下"
+        },
+        {
+          "w": "relax",
+          "pos": "v.",
+          "zh": "放松",
+          "f": "x 读 /ks/；relax 和 rest 易混：relax 是身心松下来，rest 偏停下来休息"
+        },
+        {
+          "w": "sleep",
+          "pos": "v./n.",
+          "zh": "睡觉",
+          "f": "过去式 slept；go to sleep 是入睡，sleep 是状态本身"
+        },
+        {
+          "w": "avoid",
+          "pos": "v.",
+          "zh": "避免",
+          "f": "avoid + 名词/动名词：avoid staying up late，后面不用 to do"
+        },
+        {
+          "w": "mental",
+          "pos": "adj.",
+          "zh": "心理的；精神的",
+          "f": "mental health 是心理健康；tal 在词尾弱读"
+        }
+      ],
+      "passages": [
+        {
+          "title": "My Health Rules",
+          "text": "I have three health rules. First, regular exercise: I run or play ball four times a week. Second, a balanced diet: I eat more vegetables and avoid too much sugar. Third, good sleep: I go to bed before eleven, even when I feel pressure from homework. These rules are simple, but keeping them is not. A healthy life is built by small choices, repeated every day. I also protect my mental health: after dinner, I relax with music and no phone.",
+          "gist": "我的三条健康规则：规律运动、均衡饮食、十一点前睡觉。"
+        },
+        {
+          "title": "Running Changed Me",
+          "text": "Six months ago, I felt tired all the time and slept badly. My doctor advised regular exercise. So I started running in the morning. At first, ten minutes felt like an hour. Slowly, my body changed. Now I sleep well, eat better, and feel less pressure. Running taught me that mental health and body health are one thing, not two. I changed my diet, learned to relax in the evening, and now avoid my phone in the last hour before bed.",
+          "gist": "半年前总睡不好，开始晨跑后，睡眠、饮食、压力全变好了。"
+        },
+        {
+          "title": "A Letter to a Tired Friend",
+          "text": "Dear Lily, you said you feel pressure every day and cannot relax. Here is my advice. Avoid drinking coffee at night, and put your phone away before sleep. Take a short walk after dinner — gentle exercise helps your mind rest. And remember, a healthy diet is not about eating less; it is about eating right. Take care, your friend. Regular walks protect mental health more than we think.",
+          "gist": "给疲惫朋友的一封信：少喝咖啡、睡前放下手机、晚饭后散步。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写你的两条健康规则，必须用上 regular 和 avoid（注意 avoid 后面跟 -ing）。",
+      "para": "写一段：用本组至少 7 个词写「我想改掉的一个不健康习惯」，说清它怎么影响睡眠或压力、你打算怎么改。",
+      "apply": [
+        "睡前用英语复盘一句：Did I exercise today? Did I sleep early? 自问自答就是输出。",
+        "运动时用英语数数或计时，把 exercise 的场景和英文绑在一起。"
+      ],
+      "ref": "参考讲法：这组词是「健康场景」：exercise、diet、sleep 是健康的三个支柱，regular 是让支柱立住的秘诀，pressure 是敌人，relax 和 avoid 是对付敌人的两个动作，mental 提醒你健康不只在身体。注意 avoid 的脾气：后面跟 -ing 不跟 to（avoid staying up）——动词的搭配骨架就是它的个人特征，认人档案里必须记这一项。"
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "城市与乡村",
+      "words": [
+        {
+          "w": "countryside",
+          "pos": "n.",
+          "zh": "乡村；农村",
+          "f": "country + side 合成词；in the countryside 固定搭配"
+        },
+        {
+          "w": "crowded",
+          "pos": "adj.",
+          "zh": "拥挤的",
+          "f": "crowd（人群）+ ed；反义词是 quiet/empty，看语境"
+        },
+        {
+          "w": "traffic",
+          "pos": "n.",
+          "zh": "交通；车辆",
+          "f": "不可数名词；traffic jam 是堵车，heavy traffic 是车多"
+        },
+        {
+          "w": "fresh",
+          "pos": "adj.",
+          "zh": "新鲜的",
+          "f": "fresh air 是新鲜空气；fr 两个辅音连读不要加元音"
+        },
+        {
+          "w": "opportunity",
+          "pos": "n.",
+          "zh": "机会",
+          "f": "五音节 op-por-tu-ni-ty，重音在第三音节 tu；双写 p"
+        },
+        {
+          "w": "neighbour",
+          "pos": "n.",
+          "zh": "邻居",
+          "f": "英式拼法带 u（美式 neighbor）；gh 不发音"
+        },
+        {
+          "w": "peaceful",
+          "pos": "adj.",
+          "zh": "宁静的",
+          "f": "peace + ful；反义词 noisy"
+        },
+        {
+          "w": "compare",
+          "pos": "v.",
+          "zh": "比较",
+          "f": "compare A with B；compared with 是写作高频开头"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Two Homes",
+          "text": "I live in the city, but my heart has two homes. The city is crowded and full of traffic, yet it offers more opportunities for study and work. The countryside is peaceful, with fresh air and kind neighbours who know your name. When people compare the two, they often ask which is better. I think the better question is: which fits your life now?",
+          "gist": "我有两个家：城市机会多，乡村宁静、空气好、邻居亲。"
+        },
+        {
+          "title": "A Weekend in the Countryside",
+          "text": "Last weekend, I visited my uncle in the countryside. There was no traffic, no noise — only birds and wind. My uncle grows vegetables, and his neighbours share food with each other. The air was so fresh that I slept deeply. Compared with my crowded city life, those two days felt like a long, peaceful dream. For me, the countryside is an opportunity to breathe slowly and remember what quiet feels like.",
+          "gist": "上周末去乡下看叔叔：没车没噪音，睡了个好觉。"
+        },
+        {
+          "title": "Why People Move",
+          "text": "Every year, many young people leave the countryside for the city. They are looking for opportunities: better schools, hospitals, and jobs. But city life is crowded and expensive, and some miss the peaceful days and fresh air at home. Comparing is easy; choosing is hard. Every choice trades one kind of good life for another. Others miss a neighbour who knows their name more than they fear the traffic they left behind.",
+          "gist": "年轻人进城找机会，但城市拥挤又贵——选择从来都是交换。"
+        }
+      ],
+      "imitate": "仿写：照第二篇写你在城市或乡村的一天，必须用上 fresh、peaceful 或 crowded 中的两个。",
+      "para": "写一段：用本组至少 7 个词写「城市和乡村，我选哪一个」，用 compare 的句式先摆两边，再给你的选择和理由。",
+      "apply": [
+        "出门遇到堵车时用英语吐槽一句：The traffic is heavy today. 真实情绪最容易记住词。",
+        "回老家或去郊外时，用 fresh、peaceful、neighbour 三个词各造一句发给朋友。"
+      ],
+      "ref": "参考讲法：这组词是「对比场景」：countryside 和（隐含的）city 是两边，crowded、traffic 对 peaceful、fresh 是两组对照的特征，neighbour 是乡村的人情味，opportunity 是城市的王牌，compare 是把两边摆上桌的动作。这组词天生适合 B1 的看图/话题作文：先分边摆特征，再用 compare 收口——结构清楚，词就各就各位了。"
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "阅读的乐趣",
+      "words": [
+        {
+          "w": "novel",
+          "pos": "n.",
+          "zh": "长篇小说",
+          "f": "重音在第一音节 NOV-el；novel 还有「新奇的」形容词义"
+        },
+        {
+          "w": "character",
+          "pos": "n.",
+          "zh": "人物；角色",
+          "f": "ch 在这里读 /k/！和 chair 的 /tʃ/ 不同——ch 三读的典型"
+        },
+        {
+          "w": "imagine",
+          "pos": "v.",
+          "zh": "想象",
+          "f": "三音节 i-mag-ine，重音在第二音节；名词 imagination"
+        },
+        {
+          "w": "adventure",
+          "pos": "n.",
+          "zh": "冒险",
+          "f": "ture 读 /tʃə/；ad-ven-ture，重音在第二音节"
+        },
+        {
+          "w": "wisdom",
+          "pos": "n.",
+          "zh": "智慧",
+          "f": "wise（明智的）+ -dom（名词后缀）；s 在这里读 /z/"
+        },
+        {
+          "w": "borrow",
+          "pos": "v.",
+          "zh": "借入",
+          "f": "borrow from：向……借；和 lend（借出）方向相反，最易混的一对"
+        },
+        {
+          "w": "chapter",
+          "pos": "n.",
+          "zh": "章节",
+          "f": "ch 读 /tʃ/；一本书的一回/章"
+        },
+        {
+          "w": "recommend",
+          "pos": "v.",
+          "zh": "推荐",
+          "f": "recommend sth to sb；双写 m，重音在第三音节 mend"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Novel That Kept Me Up",
+          "text": "Last month, I borrowed a novel from the school library. It was about a young sailor's adventure on the sea. The main character was brave but lonely, and I imagined myself beside him on the ship. I read chapter after chapter and forgot the time. My mother finally took the book away at midnight! A good novel does not just tell a story; it gives you another life to live. I recommend it to anyone who loves the sea; its wisdom is quiet but deep.",
+          "gist": "上个月借的小说太好看，读到半夜被妈妈收走。"
+        },
+        {
+          "title": "Why I Recommend This Book",
+          "text": "If you ask me to recommend one book, I will choose The Old Man and the Sea. The story is short, but its wisdom is deep. The old fisherman never gives up, even when he catches nothing for eighty-four days. Every character in the book — the old man, the boy, even the fish — teaches us something about courage. Read it slowly, chapter by chapter, and imagine the wide sea. Borrow this novel if you can; it is a short adventure with a long echo.",
+          "gist": "我推荐《老人与海》：故事短，智慧深。"
+        },
+        {
+          "title": "Reading in the Digital Age",
+          "text": "Some people say novels are dying because phones give us faster fun. I disagree. A video shows you a character's face, but a novel makes you imagine it — and your imagination is always more powerful. Besides, books carry wisdom that short videos cannot hold. I still borrow two novels from the library every month. Reading is my quiet adventure, and it costs almost nothing. I recommend the habit to everyone: one chapter a night, every night.",
+          "gist": "有人说小说要死了，我不同意：小说让你自己想象，这比视频更强大。"
+        }
+      ],
+      "imitate": "仿写：照第二篇向朋友推荐一本书，必须用上 recommend、character、imagine。",
+      "para": "写一段：用本组至少 7 个词写「一本对我影响很大的书」，说清主角是谁、哪一段情节、你从中学到了什么智慧。",
+      "apply": [
+        "去图书馆借书时用英语对自己说：I borrow this novel for two weeks. 借书场景专用词当场用。",
+        "读完一章合上书，用英语说一句这一章讲了什么：In this chapter, the character…"
+      ],
+      "ref": "参考讲法：这组词是「阅读场景」：novel 和 chapter 是书的单位，character 是书里的人，adventure 是情节的燃料，imagine 是读者的大脑在做的事，wisdom 是读完的收获，borrow 是获得书的方式，recommend 是分享的动作。注意 borrow 和 lend 方向相反（borrow 是借入、lend 是借出）——方向类词对是认人档案里最值得成对记的特征。"
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "团队合作",
+      "words": [
+        {
+          "w": "teamwork",
+          "pos": "n.",
+          "zh": "团队合作",
+          "f": "team + work 合成词；不可数，多作总称"
+        },
+        {
+          "w": "member",
+          "pos": "n.",
+          "zh": "成员",
+          "f": "team member 是固定搭配；mem-ber 两音节"
+        },
+        {
+          "w": "responsibility",
+          "pos": "n.",
+          "zh": "责任",
+          "f": "六音节长词，重音在第四音节 bi；take responsibility for 是承担责任"
+        },
+        {
+          "w": "discuss",
+          "pos": "v.",
+          "zh": "讨论",
+          "f": "discuss sth 直接跟宾语，不用 about！discuss about 是经典错误"
+        },
+        {
+          "w": "opinion",
+          "pos": "n.",
+          "zh": "观点；意见",
+          "f": "in my opinion 是写作万能开头；三音节 o-pin-ion"
+        },
+        {
+          "w": "agree",
+          "pos": "v.",
+          "zh": "同意",
+          "f": "agree with sb / agree on sth；反义词 disagree 加前缀 dis-"
+        },
+        {
+          "w": "support",
+          "pos": "v./n.",
+          "zh": "支持",
+          "f": "既是动词也是名词；sup-port，重音在第二音节"
+        },
+        {
+          "w": "succeed",
+          "pos": "v.",
+          "zh": "成功",
+          "f": "双写 c 双写 e；名词 success，形容词 successful，一家三口要整组记"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Our Team Project",
+          "text": "Last week, our class did a team project about protecting rivers. Each member had a responsibility: I collected information, Lucy made pictures, and Tom presented our ideas. We discussed everything together and sometimes disagreed. In my opinion, those discussions made our work better. Finally, our project succeeded, and our teacher praised our teamwork. I learned that a team succeeds when every member does their part and supports the others. We did not agree on everything, but we agreed on the goal.",
+          "gist": "上周的团队项目：每人有分工，讨论中有分歧，最后成功了。"
+        },
+        {
+          "title": "When We Disagreed",
+          "text": "During our science project, Tom and I had different opinions about the design. We discussed it for a whole afternoon. At first, I only wanted to win the argument. Then I realised Tom's idea had good points too. We agreed to mix both ideas, and the result was better than either plan. Good teamwork is not about agreeing on everything; it is about discussing honestly and supporting the final decision. Every member took responsibility for a part, and that is why we succeeded in the end.",
+          "gist": "科学项目里我和 Tom 意见不同，最后把两个想法合起来，结果更好。"
+        },
+        {
+          "title": "The Captain's Lesson",
+          "text": "Our football captain taught me what responsibility means. When we lost a game, he never blamed the members. 'A team wins together and loses together,' he said. He supported the weakest player the most. Under his lead, our teamwork grew stronger every week, and finally we succeeded in the school cup. A real leader takes responsibility first and gives support always. In his opinion, a team should discuss problems early and agree on one plan — then follow it together.",
+          "gist": "足球队长教会我：输了一起担，永远先担责任、先给支持。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写一次你参加的团队活动，必须用上 member、discussed、succeeded。",
+      "para": "写一段：用本组至少 7 个词写「我眼中的好团队」，先给标准（分工、讨论、支持），再举一个例子证明。",
+      "apply": [
+        "小组讨论时用英语开场：In my opinion… / I agree with you. 观点词在真实讨论里最容易活。",
+        "分工时用英语确认一句：My responsibility is…说清责任，团队词就落地了。"
+      ],
+      "ref": "参考讲法：这组词是「合作场景」：teamwork 是总概念，member 是单位，responsibility 是每人头上的份额，discuss 和 opinion、agree 是运转方式，support 是润滑剂，succeed 是结果。最要紧的特征是 discuss 后面直接跟宾语不加 about（discuss the plan，不是 discuss about the plan）——这类「中文觉得该有、英文偏偏没有」的介词陷阱，是 B1 最常见的失分点，专门记进认人档案。"
+    }
+  ],
+  "B2": [
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "人工智能的利与弊",
+      "words": [
+        {
+          "w": "artificial",
+          "pos": "adj.",
+          "zh": "人工的；人造的",
+          "f": "四音节 ar-ti-fi-cial，重音在第三音节 fi；artificial intelligence 连读成 AI 的全名"
+        },
+        {
+          "w": "intelligence",
+          "pos": "n.",
+          "zh": "智能；智力",
+          "f": "四音节，重音在第二音节 tel；源自拉丁语「在中间挑选」——理解力"
+        },
+        {
+          "w": "replace",
+          "pos": "v.",
+          "zh": "取代；替换",
+          "f": "re-（再）+ place（放）：再放一个上去就是替换，词根一眼看穿"
+        },
+        {
+          "w": "efficient",
+          "pos": "adj.",
+          "zh": "高效的",
+          "f": "cient 读 /ʃnt/；反义词 inefficient；和 effective（有效的）易混：efficient 强调省时省力"
+        },
+        {
+          "w": "unemployment",
+          "pos": "n.",
+          "zh": "失业",
+          "f": "un-（不）+ employ（雇佣）+ -ment：前缀后缀拆开就懂"
+        },
+        {
+          "w": "creative",
+          "pos": "adj.",
+          "zh": "有创造力的",
+          "f": "create 的形容词；重音在第二音节 a"
+        },
+        {
+          "w": "risk",
+          "pos": "n./v.",
+          "zh": "风险",
+          "f": "take a risk 是冒险；at risk 是处于危险中"
+        },
+        {
+          "w": "argue",
+          "pos": "v.",
+          "zh": "争论；主张",
+          "f": "argue that… 是议论文高频骨架：主张……；gue 词尾读 /gjuː/"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Will AI Replace Us?",
+          "text": "Artificial intelligence is developing faster than most people expected. Supporters argue that AI makes work more efficient: it can translate languages, check essays, and even help doctors find diseases. However, others worry about unemployment, because machines may replace jobs in factories, shops, and offices. In my view, AI will replace tasks, not people — but only if we stay creative and keep learning skills that machines cannot copy easily. The risk is not that machines become human, but that humans stop practising being human.",
+          "gist": "AI 发展得比想象快：它让工作更高效，也带来失业担忧——取代的是任务，不是人。"
+        },
+        {
+          "title": "My AI Study Partner",
+          "text": "I use an AI tool as a study partner. When I write an English essay, it points out my grammar mistakes and suggests better words. This makes my practice more efficient. However, I am careful about one risk: if I let the tool think for me, my own creative thinking will grow weak. So I set a rule — I write first, and AI checks second. Used this way, artificial intelligence supports my learning instead of replacing it. Some argue that tools like this will grow unemployment among teachers and editors; I argue they will change those jobs instead.",
+          "gist": "我把 AI 当学习伙伴：先自己写，它再检查——支持学习而不是取代思考。"
+        },
+        {
+          "title": "A Driver's Story",
+          "text": "Mr Chen drove a taxi for twenty years. Now he worries that self-driving cars will replace drivers like him. His fear is real: unemployment is a serious risk for his generation. But his daughter argues differently. 'New technology also creates new jobs,' she says. 'Someone must build, fix, and manage these cars.' Their family argument is really the whole society's argument — and nobody knows the ending yet. Artificial intelligence may be efficient, but it is not yet creative in the way his daughter is when she tells the story back to him.",
+          "gist": "出租车司机陈师傅担心被自动驾驶取代，女儿却说新技术也创造新工作。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写一段 AI 的利弊，必须用上 argue that 和 however，并用 replace 写清谁取代谁。",
+      "para": "写一段：用本组至少 8 个词写议论文段落「AI 对学生是利大于弊吗」，先表态，再给两个理由，最后回应一个反对意见。",
+      "apply": [
+        "读到 AI 新闻时用英语提炼一句主张：Some argue that AI will…议论文骨架随手练。",
+        "用 AI 工具时给自己定一条英文规则写在屏幕上：I think first, AI checks second."
+      ],
+      "ref": "参考讲法：这组词是「议论场景」的标准装备：artificial intelligence 是话题，argue 是亮出主张的动作，efficient 和 creative 是「利」方的两张牌，unemployment 和 risk 是「弊」方的两张牌，replace 是双方争夺的焦点动词。B2 议论文的底层结构就是正反两方各出牌、最后一句表态——这组词正好一副完整的牌。注意 efficient（省资源的）和 effective（有结果的）这对易混词，特征栏里成对记。"
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "社交媒体与真实生活",
+      "words": [
+        {
+          "w": "social",
+          "pos": "adj.",
+          "zh": "社交的；社会的",
+          "f": "cial 读 /ʃl/；social media 是固定搭配，media 本身已是复数概念"
+        },
+        {
+          "w": "influence",
+          "pos": "n./v.",
+          "zh": "影响",
+          "f": "in-（进入）+ flu（流）：像水流一样流进心里——影响的画面感词源"
+        },
+        {
+          "w": "compare",
+          "pos": "v.",
+          "zh": "比较",
+          "f": "B1 的老朋友在 B2 议论文里复现：这次它带出「攀比」这个心理话题"
+        },
+        {
+          "w": "lonely",
+          "pos": "adj.",
+          "zh": "孤独的",
+          "f": "lone（独自）+ ly；lonely 是心里孤单，alone 是身边没人——情感和事实之别"
+        },
+        {
+          "w": "audience",
+          "pos": "n.",
+          "zh": "观众；受众",
+          "f": "au 读 /ɔː/；集体名词：audience 可作整体看待"
+        },
+        {
+          "w": "fake",
+          "pos": "adj.",
+          "zh": "假的",
+          "f": "fake news 是高频搭配；a 读 /eɪ/ 加哑音 e"
+        },
+        {
+          "w": "privacy",
+          "pos": "n.",
+          "zh": "隐私",
+          "f": "美式读 /ˈpraɪvəsi/，英式读 /ˈprɪvəsi/，两种都对；private 的名词"
+        },
+        {
+          "w": "addicted",
+          "pos": "adj.",
+          "zh": "上瘾的",
+          "f": "be addicted to + 名词/动名词：对……上瘾，to 是介词后面跟 -ing"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Comparison Trap",
+          "text": "Social media has a quiet influence on how we feel. When we scroll through photos of perfect holidays and perfect faces, we naturally compare our ordinary lives with their best moments. This comparison can make us feel lonely, even when we are surrounded by friends. The truth is, nobody posts their boring Tuesdays. What we see is a performance for an audience, not real life. Remembering this simple fact can set our minds free. Much of it is fake, staged for followers; we guard our privacy so carefully, yet give our attention away to strangers — some of us, addicted to the scroll, give it all day.",
+          "gist": "社交媒体的攀比陷阱：我们拿自己的日常比别人的高光时刻。"
+        },
+        {
+          "title": "Fake Smiles, Real Feelings",
+          "text": "Some influencers build their audience by showing a life that is almost fake: expensive bags they borrowed, smiles they practised. Young followers may become addicted to watching and wishing. However, a growing number of creators now share honest moments — failures, tired faces, ordinary meals. Their influence is healthier. Perhaps the audience is changing too: we are learning to ask, before we envy, 'Is this real?' On social media, we compare in silence and feel lonely in public; perhaps sharing less is also a way to protect our privacy and our peace.",
+          "gist": "有些网红的生活是借来的表演，但越来越多创作者开始分享真实时刻。"
+        },
+        {
+          "title": "Guarding My Privacy",
+          "text": "I used to post everything: where I ate, where I travelled, even when my home was empty. Then a stranger recognised me in a café from my photos, and I felt unsafe. Now I guard my privacy carefully. I share less, and I never post my location in real time. Social media should be a window I open, not a door I leave unlocked for the whole world. I no longer let its influence decide my mood; I do not compare my quiet days with the audience-pleasing, half-fake lives of people who seem never to feel lonely — and I refuse to stay addicted to checking who watched.",
+          "gist": "一个陌生人凭照片认出我之后，我开始认真守护隐私。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写社交媒体对你的一种影响，必须用上 influence、compare 和一个转折词。",
+      "para": "写一段：用本组至少 8 个词写「社交媒体让人们更近还是更远了」，正反各举一个例子，最后给你的结论。",
+      "apply": [
+        "刷手机前用英语问自己一句：Am I comparing again? 觉察本身就是练习。",
+        "发动态前用英语默念检查项：privacy, location, real time——三个词过一遍再发。"
+      ],
+      "ref": "参考讲法：这组词是「媒介议论场景」：social media 是舞台，audience 是看客，influence 是台上对台下的作用，compare 和 lonely、addicted 是台下的三种心理反应，fake 和 privacy 是两个风险点。注意 lonely（心里孤单）和 alone（身边无人）的分工——B2 写作开始讲究这种「近义词分工」，把分工记进特征栏，就是词汇从 B1 升到 B2 的关键动作。"
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "气候变化与我们",
+      "words": [
+        {
+          "w": "climate",
+          "pos": "n.",
+          "zh": "气候",
+          "f": "climate 是长期气候，weather 是短期天气——最经典的一对分工词"
+        },
+        {
+          "w": "global",
+          "pos": "adj.",
+          "zh": "全球的",
+          "f": "globe（地球）+ al；global warming 是全球变暖"
+        },
+        {
+          "w": "carbon",
+          "pos": "n.",
+          "zh": "碳",
+          "f": "carbon dioxide 是二氧化碳，dioxide 里的 di- 是「二」"
+        },
+        {
+          "w": "reduce",
+          "pos": "v.",
+          "zh": "减少",
+          "f": "re- + duce（拉丁语「引领」）：往回领就是减少；名词 reduction"
+        },
+        {
+          "w": "flood",
+          "pos": "n./v.",
+          "zh": "洪水；淹没",
+          "f": "oo 在这里读短音 /ʌ/！和 blood 同组——oo 三读之一"
+        },
+        {
+          "w": "drought",
+          "pos": "n.",
+          "zh": "干旱",
+          "f": "ought 读 /aʊt/，gh 不发音；拼写吓人读音简单"
+        },
+        {
+          "w": "government",
+          "pos": "n.",
+          "zh": "政府",
+          "f": "中间的 n 常被吞：GOV-er-ment 三音节；govern + -ment"
+        },
+        {
+          "w": "responsibility",
+          "pos": "n.",
+          "zh": "责任",
+          "f": "B1 团队合作里的老朋友，在气候话题里复现——这次是全人类的责任"
+        }
+      ],
+      "passages": [
+        {
+          "title": "A Warmer World",
+          "text": "Climate change is no longer a story about the future. Global temperatures are rising, and with them come heavier floods in some places and longer droughts in others. Scientists argue that human activity — especially burning coal and oil — adds too much carbon to the air. Governments have promised to reduce these gases, but promises are not results. The next ten years will show whether the world takes its responsibility seriously.",
+          "gist": "气候变化不再是未来的故事：洪水、干旱都在加重，承诺需要变成结果。"
+        },
+        {
+          "title": "The Village That Moved",
+          "text": "Mei's village stood beside a river for two hundred years. In the last decade, however, floods came almost every summer. Houses were damaged again and again. Finally, the whole village moved to higher ground with the government's help. 'The climate of my childhood is gone,' Mei's grandfather said. His words remind us that behind the word climate stand real homes and real lives. His village is one story in a global pattern: to reduce carbon, survive drought as well as flood, and share responsibility is now the work of every government, not only his own.",
+          "gist": "梅的村子两百年临河而居，近十年年年洪水，最后整体搬迁。"
+        },
+        {
+          "title": "What Can One Person Do?",
+          "text": "Faced with a global problem, one person may feel powerless. Yet small actions still matter. We can reduce waste, choose buses over cars, and save energy at home. More importantly, we can support leaders who treat climate responsibility seriously. No single person can cool the planet, but billions of small choices created this problem — and billions of better choices can slow it down. Our choices will not stop every flood or drought, and governments must cut carbon far faster than individuals can — but 'the government should' is no excuse for 'I need not'.",
+          "gist": "一个人改变不了气候，但几十亿个小选择造成了问题，也能减缓它。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写气候变化在你家乡的一个表现，必须用上 climate（不是 weather）、flood 或 drought。",
+      "para": "写一段：用本组至少 8 个词写「应对气候变化，个人和政府谁的责任更大」，两边都要给理由，最后表态。",
+      "apply": [
+        "看天气预报时分清今天说的是 weather，新闻里十年尺度说的才是 climate——当场用对就是掌握。",
+        "节约一度电、一瓶水时用英语记一句：I reduced waste today. 小行动配小记录。"
+      ],
+      "ref": "参考讲法：这组词是「全球议题场景」：climate 和 global 定尺度（长期、全球），carbon 是元凶的名字，flood 和 drought 是两类极端后果，reduce 是核心动作，government 和 responsibility 是追问落点。climate/weather 这对词的分工是 B2 的标志性考点：weather 管今天，climate 管三十年——时间尺度就是它们的分工线，记进特征栏。"
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "工作的意义",
+      "words": [
+        {
+          "w": "career",
+          "pos": "n.",
+          "zh": "职业；职业生涯",
+          "f": "career 是一生的职业道路，job 是眼下的一份工作——长短之别"
+        },
+        {
+          "w": "salary",
+          "pos": "n.",
+          "zh": "薪水",
+          "f": "月薪年薪用 salary，按小时算的用 wage，报酬总称是 pay"
+        },
+        {
+          "w": "colleague",
+          "pos": "n.",
+          "zh": "同事",
+          "f": "gue 词尾不发音读 /liːg/；双写 l；和 college（大学）只差两个字母，最易混"
+        },
+        {
+          "w": "challenge",
+          "pos": "n./v.",
+          "zh": "挑战",
+          "f": "ch 读 /tʃ/；face a challenge 是面对挑战"
+        },
+        {
+          "w": "achievement",
+          "pos": "n.",
+          "zh": "成就",
+          "f": "achieve + -ment；a sense of achievement 是成就感的固定说法"
+        },
+        {
+          "w": "quit",
+          "pos": "v.",
+          "zh": "辞职；放弃",
+          "f": "过去式 quit 同形或 quitted；quit 比 leave 更口语、更决绝"
+        },
+        {
+          "w": "meaningful",
+          "pos": "adj.",
+          "zh": "有意义的",
+          "f": "meaning + ful；反义词 meaningless 用 -less 后缀"
+        },
+        {
+          "w": "eventually",
+          "pos": "adv.",
+          "zh": "最终；终于",
+          "f": "五音节 e-ven-tu-al-ly，重音在第二音节；比 finally 更强调「经过一段时间之后」"
+        }
+      ],
+      "passages": [
+        {
+          "title": "More Than a Salary",
+          "text": "Why do people work? The obvious answer is the salary: we all need money for food, homes, and families. But ask anyone who loves their job, and you will hear another answer — achievement. A teacher who sees a weak student finally understand, a nurse who helps a patient recover: these moments are meaningful in a way money cannot buy. A career is not just how we earn a living; eventually, it becomes a large part of who we are. Ask a colleague who almost quit during a hard year: the challenge nearly broke them, and the achievement of staying is what they remember.",
+          "gist": "人为什么工作？除了薪水，还有金钱买不到的成就感。"
+        },
+        {
+          "title": "The Colleague Who Stayed",
+          "text": "When our company faced its hardest year, many colleagues quit for safer jobs. Only Mr Luo stayed. The work was a daily challenge: fewer people, more tasks, no pay rise. But he believed the team would recover. Eventually, the company survived, and Luo became the manager. His story shows that a career is built not only on talent, but also on the courage to stay when leaving is easier. He never got the highest salary, but he earned something rarer: the achievement of a meaningful career, built year by year.",
+          "gist": "公司最难的一年，罗先生留了下来，最后成了经理。"
+        },
+        {
+          "title": "Choosing a Career",
+          "text": "Choosing a career is one of the biggest decisions in life. Some people follow the salary; others follow their hearts. Both choices carry risks. A high-paying job you hate can empty your days of meaning, while a meaningful job with low pay can bring real pressure at home. The wisest choice, perhaps, is a balance: work that challenges you, pays you fairly, and leaves you proud of your achievements. Every colleague I know who quit a job they hated says the same thing: eventually, the money stopped being enough.",
+          "gist": "选职业是人生大决定：跟薪水走还是跟心走，都有风险，平衡最难也最 wise。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写你眼中工作的意义，必须用上 career、meaningful、eventually。",
+      "para": "写一段：用本组至少 8 个词写「选工作时，薪水和意义哪个更重要」，举一个身边人的例子支撑你的观点。",
+      "apply": [
+        "和朋友聊工作时用英语区分一句：A job pays the bills; a career builds a life. 分清 job 和 career。",
+        "完成一件难事后用英语记一句成就：This achievement took three weeks. 记录让词活起来。"
+      ],
+      "ref": "参考讲法：这组词是「职业场景」：career 和 salary 是两条评价轴（长期道路 vs 眼下报酬），colleague 是同行者，challenge 和 achievement 是工作的苦与甜，quit 是放弃的选项，meaningful 是最高标准，eventually 是时间给出的答案。job/career、salary/wage 两对分工词是这组的特征核心——B2 的词汇功力，一大半就体现在这些近义词分工上。"
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "城市交通之困",
+      "words": [
+        {
+          "w": "public",
+          "pos": "adj.",
+          "zh": "公共的",
+          "f": "public transport 是公共交通；反义 private（私人的）"
+        },
+        {
+          "w": "vehicle",
+          "pos": "n.",
+          "zh": "车辆",
+          "f": "h 不发音读 /ˈviːəkl/；正式词，口语多用 car/bus 具体说"
+        },
+        {
+          "w": "congestion",
+          "pos": "n.",
+          "zh": "拥堵",
+          "f": "tion 读 /ʃn/；traffic congestion 是交通拥堵的正式说法"
+        },
+        {
+          "w": "solution",
+          "pos": "n.",
+          "zh": "解决办法",
+          "f": "so-lu-tion，重音在第二音节；solve 是它的动词，一家要整组记"
+        },
+        {
+          "w": "encourage",
+          "pos": "v.",
+          "zh": "鼓励",
+          "f": "en-（使）+ courage（勇气）：让勇气进来就是鼓励，构词有画面"
+        },
+        {
+          "w": "charge",
+          "pos": "v./n.",
+          "zh": "收费",
+          "f": "charge for 是对……收费；charge 还有「充电、指控」义，靠语境分"
+        },
+        {
+          "w": "commute",
+          "pos": "v./n.",
+          "zh": "通勤",
+          "f": "四音节？不，两音节 com-mute，重音在第二音节；commuter 是通勤者"
+        },
+        {
+          "w": "despite",
+          "pos": "prep.",
+          "zh": "尽管",
+          "f": "despite + 名词/动名词，后面不跟句子！要跟句子用 although——经典分工"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Morning Commute",
+          "text": "Every morning, millions of people commute into the city centre. Public transport is crowded, and private vehicles fill the roads. The congestion wastes time, burns fuel, and poisons the air. Despite years of discussion, no simple solution has appeared. The problem is not a lack of ideas; it is that every solution asks someone to give up a convenience they love. Some cities now charge drivers for entering the centre, hoping the price will encourage them onto buses and trains.",
+          "gist": "每天早晨的通勤：拥堵浪费时间又污染空气，方案不缺，缺的是有人愿意让步。"
+        },
+        {
+          "title": "Charging for Congestion",
+          "text": "Some cities now charge drivers who enter the centre during busy hours. London introduced this idea years ago, and traffic fell noticeably. Supporters argue the charge encourages people to choose public transport instead. Opponents, however, say it is unfair to workers who must drive. Both sides have a point. A good solution must reduce vehicles without punishing the poor. Despite the complaints, the morning commute grew shorter, and congestion at eight o'clock is no longer the worst in Europe.",
+          "gist": "伦敦式的拥堵收费：有效，但要小心别惩罚了不得不开车的人。"
+        },
+        {
+          "title": "A Cyclist's Answer",
+          "text": "Anna gave up her car last year. Now she commutes by bicycle, twenty minutes each way. 'I arrive awake, not angry,' she laughs. Cities can encourage more Annas by building safe bike lanes and clean public transport. Despite bad weather days, she has never regretted the change. Her story suggests the best solution is not forcing people, but making the healthy choice the easy choice. One less vehicle means a little less congestion — and no charge to pay, ever.",
+          "gist": "安娜骑车通勤一年从不后悔：最好的方案是让健康的选择变成容易的选择。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写你城市的一个交通问题和你的方案，必须用上 despite（后面只跟名词）和 solution。",
+      "para": "写一段：用本组至少 8 个词写「该不该收拥堵费」，正方反方各一段理由，最后给出你的折中方案。",
+      "apply": [
+        "堵在路上时用英语命名你的处境：congestion, commute, vehicle——命名就是掌握的第一步。",
+        "坐公交时用英语算一句：Public transport carries fifty people in one vehicle. 对比小汽车写下来。"
+      ],
+      "ref": "参考讲法：这组词是「城市议题场景」：public 和 vehicle 是交通的两方，congestion 是病，solution 是药，encourage 和 charge 是两种药方（引导 vs 收费），commute 是病人的日常，despite 是写让步句的利器。despite 和 although 的分工（despite 跟名词、although 跟句子）是 B2 写作的高频考点，和 instead of、because of 这批「只跟名词」的词成组记。"
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "终身学习",
+      "words": [
+        {
+          "w": "lifelong",
+          "pos": "adj.",
+          "zh": "终身的",
+          "f": "life + long 合成词；lifelong learning 是终身学习的固定说法"
+        },
+        {
+          "w": "skill",
+          "pos": "n.",
+          "zh": "技能",
+          "f": "可数名词；a useful skill；skilled 是形容词「熟练的」"
+        },
+        {
+          "w": "curious",
+          "pos": "adj.",
+          "zh": "好奇的",
+          "f": "curiosity 是名词「好奇心」；be curious about 是对……好奇"
+        },
+        {
+          "w": "knowledge",
+          "pos": "n.",
+          "zh": "知识",
+          "f": "know 的名词，但 know 读 /nəʊ/、knowledge 读 /ˈnɒlɪdʒ/——词形亲戚读音变脸"
+        },
+        {
+          "w": "opportunity",
+          "pos": "n.",
+          "zh": "机会",
+          "f": "B1 城市乡村里的老朋友在 B2 复现：学习场景里的机会"
+        },
+        {
+          "w": "failure",
+          "pos": "n.",
+          "zh": "失败",
+          "f": "fail 的名词；failure 和 success 是天生一对反义词"
+        },
+        {
+          "w": "improve",
+          "pos": "v.",
+          "zh": "提高；改善",
+          "f": "improve oneself 是提升自己；im- 前缀在这里是「使进入更好状态」"
+        },
+        {
+          "w": "generation",
+          "pos": "n.",
+          "zh": "一代人",
+          "f": "gen-er-a-tion 四音节；the younger generation 是年轻一代"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Learning Has No Finish Line",
+          "text": "In the past, education ended when you left school. Today, that idea is dying. Technology changes so fast that the knowledge from your degree may be outdated in ten years. Lifelong learning is now a necessary skill, not a hobby. Workers who stay curious and keep improving have more opportunities; those who stop learning may find their jobs changed beyond recognition. Learning has no finish line anymore — and perhaps it never really did. Every generation has watched one skill after another expire; failure to keep learning is the one failure no career survives.",
+          "gist": "过去毕业即教育结束，如今知识十年就过时，终身学习成了必需品。"
+        },
+        {
+          "title": "Grandpa's Smartphone Class",
+          "text": "At seventy-two, my grandpa joined a smartphone class for older people. He was the most curious student there. He failed many times — passwords forgotten, buttons pressed wrongly — but he never treated failure as a full stop. 'Every generation must learn its own tools,' he says. Now he pays bills online and video calls his friends. His story proves that improving yourself has nothing to do with age. His lifelong habit of asking questions turned a small skill into real knowledge — and every new app is now an opportunity, not a threat.",
+          "gist": "72 岁的爷爷上智能手机课：失败很多次，从不把失败当句号。"
+        },
+        {
+          "title": "The Skill That Saved Her",
+          "text": "When Ms Zhou lost her office job, she felt her world had ended. But years earlier, almost as a hobby, she had learned video editing. That small skill gave her a new opportunity: she started making videos for local shops. Within a year, she earned more than before. Her experience carries a lesson for every generation: the skill you learn for fun today may be the one that saves you tomorrow. A lifelong learner herself, she stayed curious, treated failure as information, and used the year to improve her knowledge of what local shops actually needed.",
+          "gist": "周女士失业后，靠业余学的剪辑技能重新站了起来。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写终身学习对你或家人的一次帮助，必须用上 lifelong、failure、improve。",
+      "para": "写一段：用本组至少 8 个词写「学校教育结束后，学习还该继续吗」，用一个具体人物作例子收尾。",
+      "apply": [
+        "学任何新东西受挫时用英语对自己说：Failure is information, not a full stop. 心态词当场用。",
+        "每周用英语列一条新技能清单：This week I improved my…写完一周回头看进步。"
+      ],
+      "ref": "参考讲法：这组词是「成长场景」：lifelong 定时间尺度，skill 和 knowledge 是学的对象（skill 偏会做、knowledge 偏知道，又是一对分工词），curious 是发动机，failure 是必经站，improve 是方向，opportunity 是回报，generation 是尺度。know→knowledge 的读音变脸提醒你：词族成员不保证读音相同，认词族时要逐个听音——这是发音篇和单词篇在 B2 的交汇点。"
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "文化差异",
+      "words": [
+        {
+          "w": "culture",
+          "pos": "n.",
+          "zh": "文化",
+          "f": "ture 读 /tʃə/；cultural 是形容词；culture shock 是文化冲击"
+        },
+        {
+          "w": "custom",
+          "pos": "n.",
+          "zh": "习俗；风俗",
+          "f": "custom 是社会习俗，habit 是个人习惯——公私之别，又一对分工词"
+        },
+        {
+          "w": "behave",
+          "pos": "v.",
+          "zh": "表现；行为",
+          "f": "be- + have 的构词已不可考，只记骨架 behave oneself（举止得体）；名词 behaviour"
+        },
+        {
+          "w": "polite",
+          "pos": "adj.",
+          "zh": "礼貌的",
+          "f": "反义词 impolite/rude：impolite 是正式说法，rude 更重、更口语"
+        },
+        {
+          "w": "guest",
+          "pos": "n.",
+          "zh": "客人",
+          "f": "gu 读 /g/，u 不单独发音；和 host（主人）是天生一对"
+        },
+        {
+          "w": "misunderstanding",
+          "pos": "n.",
+          "zh": "误解",
+          "f": "mis-（错）+ understanding：前缀把意思一眼拆穿"
+        },
+        {
+          "w": "respect",
+          "pos": "v./n.",
+          "zh": "尊重",
+          "f": "respect for 是对……的尊重；重音在第二音节"
+        },
+        {
+          "w": "shock",
+          "pos": "n.",
+          "zh": "震惊；冲击",
+          "f": "culture shock 连用；sh 读 /ʃ/，ock 短促收尾"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Dinner at a Foreign Home",
+          "text": "When I first had dinner at a foreign friend's home, everything felt different. As a guest, I arrived exactly on time — but my host was still cooking, because in her culture, arriving a little late is more polite. During dinner, I praised every dish, yet I left food on my plate to show I was full, which confused her. None of us behaved badly; we simply followed different customs. That evening taught me that most misunderstandings are not about kindness, but about invisible rules. The shock was gentle, and it taught me respect: her rules were not worse than mine, only different.",
+          "gist": "第一次去外国朋友家吃饭：准时到反而尴尬，留食物表吃饱也让人困惑。"
+        },
+        {
+          "title": "The Silence Problem",
+          "text": "In some cultures, silence in a conversation is comfortable; in others, it feels like a problem that must be fixed. A quiet guest may be showing respect in his own custom, while the host reads the same silence as boredom. Culture shock often hides in these tiny moments, not in big events. The cure is not to judge quickly, but to ask: 'What does this mean in your culture?' One honest question can prevent a hundred misunderstandings. How we behave at the table of small talk — when to speak, when to stay silent — is simply what polite means in different places.",
+          "gist": "沉默在有的文化里是尊重，在有的文化里是无聊——文化冲击藏在小瞬间里。"
+        },
+        {
+          "title": "Festivals Travel, Customs Stay",
+          "text": "Today, festivals travel easily around the world: people everywhere celebrate Christmas, Halloween, and even the Spring Festival. But customs travel more slowly. We may copy the food and the decorations while missing the meanings underneath. Real respect for another culture means going deeper — learning why people behave as they do, not just how. When we understand the why, the how stops looking strange. A polite guest asks before assuming; the shock of difference fades, and most misunderstanding turns out to be two kindnesses wearing different clothes.",
+          "gist": "节日传得快，习俗传得慢：真正的尊重是理解行为背后的为什么。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写一次你遇到的文化小误会，必须用上 custom、misunderstanding、respect。",
+      "para": "写一段：用本组至少 8 个词写「出国时最该注意的文化差异」，选两个具体场景，分别说清怎么做才礼貌。",
+      "apply": [
+        "招待外国朋友前用英语查一句习俗：In their culture, guests usually…提前查就是尊重。",
+        "遇到看不懂的行为先用英语问：What does this custom mean? 把判断换成提问。"
+      ],
+      "ref": "参考讲法：这组词是「跨文化场景」：culture 是大背景，custom 是具体规则，behave 和 polite 是规则下的动作标准，guest 和（隐含的）host 是两个角色，misunderstanding 和 shock 是规则冲突的结果，respect 是解法。custom（社会习俗）和 habit（个人习惯）这对分工词最值得记：一个是大家的，一个是个人的——分清公私，两个词就都活了。"
+    }
+  ],
+  "C1": [
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "信息时代的注意力",
+      "words": [
+        {
+          "w": "attention",
+          "pos": "n.",
+          "zh": "注意力",
+          "f": "pay attention to 是集中注意；tion 读 /ʃn/，重音在第二音节"
+        },
+        {
+          "w": "distraction",
+          "pos": "n.",
+          "zh": "分心之物；干扰",
+          "f": "dis-（分开）+ tract（拉）：注意力被拉走就是 distraction，词根有画面"
+        },
+        {
+          "w": "fragment",
+          "pos": "n./v.",
+          "zh": "碎片；使碎片化",
+          "f": "frag- 是「碎」的词根家族：fragile（易碎的）同源"
+        },
+        {
+          "w": "consume",
+          "pos": "v.",
+          "zh": "消费；消耗；吞食",
+          "f": "consumer 是消费者；consume information 是「消费信息」的引申用法"
+        },
+        {
+          "w": "deliberate",
+          "pos": "adj.",
+          "zh": "故意的；深思熟虑的",
+          "f": "重音在第二音节；deliberately 是副词；和 careful 易混：deliberate 强调想好了再做"
+        },
+        {
+          "w": "scarce",
+          "pos": "adj.",
+          "zh": "稀缺的",
+          "f": "ce 读 /s/；scarcity 是名词；和 rare 易混：scarce 强调不够用"
+        },
+        {
+          "w": "immerse",
+          "pos": "v.",
+          "zh": "沉浸；使专心",
+          "f": "im-（进入）+ merse（沉）：沉进去就是沉浸，词根画面极强"
+        },
+        {
+          "w": "superficial",
+          "pos": "adj.",
+          "zh": "肤浅的；表面的",
+          "f": "super-（上）+ fic（面）：只停在表面——构词即定义"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Economics of Attention",
+          "text": "In an age of information abundance, attention has become the scarcest resource. Every app on your phone is engineered to compete for it, slicing your day into fragments of seconds-long distraction. We consume headlines the way we consume snacks — constantly, but without nourishment. The result is a peculiar modern exhaustion: we have seen everything and absorbed almost nothing. Psychologists warn that the ability to immerse oneself in a single task for hours, once ordinary, is becoming a rare and valuable skill. Attention, made scarce by design, now requires deliberate defence; without it, even our reading stays superficial.",
+          "gist": "信息过剩的时代，注意力成了最稀缺的资源：我们像吃零食一样消费标题，看过一切却几乎没吸收。"
+        },
+        {
+          "title": "In Defence of Boredom",
+          "text": "Boredom used to be an unavoidable part of life: waiting rooms, long journeys, quiet evenings. Today we eliminate it instantly with a screen. Yet boredom served a purpose. In those empty moments, the mind wandered, connected distant ideas, and quietly processed experience. A deliberate decision to tolerate boredom — to sit with an unfilled minute — may be essential for deep thought. What looks like wasted time is often the mind doing its least superficial work. Boredom is what attention feels like before we fragment it: with no distraction to consume, time grows scarce and strange, and the mind can finally immerse itself in its own unfinished business.",
+          "gist": "无聊曾经不可避免，如今被屏幕瞬间消灭——但走神的时刻正是大脑做深层工作的时候。"
+        },
+        {
+          "title": "Reading in Fragments",
+          "text": "Consider how reading itself has changed. A generation ago, a reader would immerse themselves in a book for an entire evening. Now the average article is abandoned within a minute, replaced by a summary, a thread, a clip. We have not become lazier; the environment has been deliberately redesigned around interruption. The question for educators is uncomfortable: if students can no longer sustain attention, is the failure theirs — or does it belong to the systems competing to fragment it? We consume distraction by deliberate choice and then wonder why deep reading feels scarce — as if superficial habits could produce anything but superficial thought.",
+          "gist": "阅读方式已经改变：一本书读一整晚变成一篇文章读不完一分钟——是学生变了，还是环境被设计成了打断？"
+        }
+      ],
+      "imitate": "仿写：照第一篇的让步结构写一段你的注意力现状，必须用上 scarce、fragment、deliberate 各一次。",
+      "para": "写一段：用本组至少 9 个词写议论文「注意力是这个时代最被低估的能力」，要求有一处让步（admittedly / yet）和一处词根拆解。",
+      "apply": [
+        "把手机调成灰度模式一天，用英语记录感受：Fewer distractions, longer attention. 实验即素材。",
+        "深度阅读前用英语写一句仪式语：For one hour, I immerse myself in this book. 然后关机照做。"
+      ],
+      "ref": "参考讲法：这组词是「注意力议题」：attention 是争夺对象，distraction 和 fragment 是两种攻击方式，consume 是我们被动接受的姿态，scarce 是经济学视角的定性，deliberate 和 immerse 是两种主动回应，superficial 是失败的状态。C1 词汇的特征是词根透明：dis-tract（拉开）、im-merse（沉入）、super-ficial（表面）——到了这一级，记词主要靠拆词根，特征栏写的应该是构词解剖。"
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "城市化与归属感",
+      "words": [
+        {
+          "w": "urban",
+          "pos": "adj.",
+          "zh": "城市的",
+          "f": "反义词 rural（乡村的）；urbanisation 是城市化"
+        },
+        {
+          "w": "migrate",
+          "pos": "v.",
+          "zh": "迁徙；移居",
+          "f": "migr- 是「移动」的词根；migrant 是移民/迁徙者"
+        },
+        {
+          "w": "anonymous",
+          "pos": "adj.",
+          "zh": "匿名的；无名的",
+          "f": "an-（无）+ onym（名字）：没有名字就是匿名，希腊词根"
+        },
+        {
+          "w": "belonging",
+          "pos": "n.",
+          "zh": "归属感",
+          "f": "a sense of belonging 是固定说法；belong 的名词化"
+        },
+        {
+          "w": "alienation",
+          "pos": "n.",
+          "zh": "疏离感",
+          "f": "alien（外星的/陌生的）+ -ation：把人变陌生就是疏离"
+        },
+        {
+          "w": "vibrant",
+          "pos": "adj.",
+          "zh": "充满活力的",
+          "f": "vibr- 是「振动」的词根，和 vibrate 同源：活力的画面是震动"
+        },
+        {
+          "w": "uproot",
+          "pos": "v.",
+          "zh": "连根拔起；使离乡",
+          "f": "up + root：把根拔起来——迁徙的痛感全在这个词根画面里"
+        },
+        {
+          "w": "nostalgia",
+          "pos": "n.",
+          "zh": "乡愁；怀旧",
+          "f": "希腊词根 nostos（回家）+ algia（痛）：回不了家的痛，就是乡愁"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Anonymous City",
+          "text": "The modern city offers a paradox. It is vibrant beyond measure — restaurants, theatres, strangers from every corner of the earth — yet many urban residents describe a profound sense of alienation. Surrounded by millions, they remain anonymous, known by no one. Sociologists argue that belonging requires repetition: the same café, the same faces, the same small talk, until strangers slowly become neighbours. The city does not lack people; what it often lacks is the time for people to become familiar. Many residents migrate within the city every few years, uprooting themselves before roots can form; their nostalgia is often for a street they lived on for a single year.",
+          "gist": "现代城市的悖论：热闹非凡，却人人匿名——归属感需要重复相遇，而城市缺的正是时间。"
+        },
+        {
+          "title": "Those Who Migrate",
+          "text": "Every year, millions migrate from villages to cities in search of work and education. The decision is usually described in economic terms, but its emotional cost is rarely counted. To migrate is to uproot oneself: to leave the dialect, the festivals, the graves of one's ancestors. Many migrants live between two worlds, no longer fully belonging to the village, not yet belonging to the city. Their nostalgia is not weakness; it is the receipt for everything they paid to move. Urban life can be vibrant and still leave a person anonymous; that is the alienation no salary quite compensates.",
+          "gist": "迁徙的代价很少被计算：连根拔起的人活在两个世界之间，乡愁是他们付出一切的收据。"
+        },
+        {
+          "title": "Designing Belonging",
+          "text": "Can belonging be designed? Urban planners increasingly believe so. Benches that face each other, markets instead of malls, libraries that welcome lingering — such details invite the repeated encounters from which familiarity grows. A vibrant neighbourhood is not one with the most shops, but one where people are recognised. The opposite of alienation, it turns out, is not company. It is being known by name in the place where you live. People who migrate need not stay anonymous or uprooted forever; nostalgia fades fastest in places designed for second beginnings.",
+          "gist": "归属感可以被设计吗？面对面的长椅、市场、图书馆——被叫出名字的地方，就是归属。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的悖论结构写一段你所在城市的归属感，必须用上 anonymous、belonging、vibrant。",
+      "para": "写一段：用本组至少 9 个词写「大城市里的人为什么容易孤独」，要求用上 uproot 的词根画面作一处修辞。",
+      "apply": [
+        "在常去的小店记住店员的招呼方式，用英语写一句观察：Belonging begins with being recognised. 观察即写作。",
+        "给远方的家人打个视频电话，聊完用英语写一句 nostalgia 的真实定义——你自己的版本。"
+      ],
+      "ref": "参考讲法：这组词是「城市议题」：urban 和 migrate 是背景，anonymous 和 alienation 是病症，belonging 是药，vibrant 是城市的辩护词，uproot 和 nostalgia 是迁徙者的两种痛。C1 写作开始用抽象名词组织论证（alienation、belonging 本身就是论点），而 uproot 这类词根画面鲜明的动词负责给抽象论证注入修辞力量——抽象名词立骨、画面动词注血，是这一级的搭配法。"
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "科学如何进步",
+      "words": [
+        {
+          "w": "hypothesis",
+          "pos": "n.",
+          "zh": "假设",
+          "f": "复数 hypotheses：sis 变 ses，希腊语词尾的固定变法；重音在第二音节"
+        },
+        {
+          "w": "evidence",
+          "pos": "n.",
+          "zh": "证据",
+          "f": "不可数名词；evi-dence，重音在第一音节；evidence-based 是循证的"
+        },
+        {
+          "w": "controversy",
+          "pos": "n.",
+          "zh": "争议",
+          "f": "英式重音在第二音节 con-TROV-ersy，美式在第一音节，两种都可"
+        },
+        {
+          "w": "consensus",
+          "pos": "n.",
+          "zh": "共识",
+          "f": "con-（共同）+ sens（感觉）：大家感觉一致就是共识"
+        },
+        {
+          "w": "peer",
+          "pos": "n.",
+          "zh": "同行；同辈",
+          "f": "peer review 是同行评审；peer 和 pear、pair 同音，靠语境分"
+        },
+        {
+          "w": "replicate",
+          "pos": "v.",
+          "zh": "复制（实验）；重现",
+          "f": "re- + plic（折叠）：再折一次就是复制；replication crisis 是复制危机"
+        },
+        {
+          "w": "paradigm",
+          "pos": "n.",
+          "zh": "范式；典范",
+          "f": "gm 不发音读 /ˈpærədaɪm/；paradigm shift 是范式转移，学术高频词"
+        },
+        {
+          "w": "rigorous",
+          "pos": "adj.",
+          "zh": "严谨的；严格的",
+          "f": "rigor（严格）+ ous；和 rigid（僵硬的）易混：rigorous 是褒义的严谨"
+        }
+      ],
+      "passages": [
+        {
+          "title": "How Science Corrects Itself",
+          "text": "Science is often presented as a march of discoveries, but its real engine is correction. A researcher proposes a hypothesis; others test it against evidence; if the results cannot be replicated, the hypothesis falls. This process is slow, quarrelsome, and frequently uncomfortable — controversies can last decades. Yet it is precisely this organised distrust that makes science reliable. A claim that has survived rigorous peer review and repeated replication has earned a kind of trust that no authority can simply declare. When enough results accumulate, the consensus itself can move — and a paradigm, however mighty, is only a consensus that has not yet met its evidence.",
+          "gist": "科学的真正引擎是纠错：假设被检验、被复制、被推翻——有组织的怀疑造就了可靠性。"
+        },
+        {
+          "title": "When Consensus Breaks",
+          "text": "Occasionally, the evidence accumulates against the consensus itself. For centuries, physicians believed stomach ulcers were caused by stress; then two Australian researchers produced evidence that a bacterium was responsible. The paradigm shifted, but not quickly — the discoverers were ridiculed for years before winning a Nobel Prize. The episode is now taught as both a triumph and a warning: consensus is the best guide we have, and it is still, sometimes, wrong. Their hypothesis survived the controversy because any peer could replicate the test under rigorous conditions — and many, hoping to refute it, did.",
+          "gist": "共识也会被打破：幽门螺杆菌的发现者被嘲笑了多年才拿到诺贝尔奖。"
+        },
+        {
+          "title": "The Replication Crisis",
+          "text": "In the past decade, psychology and medicine have faced a replication crisis: many famous findings, when retested under rigorous conditions, failed to replicate. Some saw this as a scandal. Others argue it is science working as intended — errors are supposed to surface. What the crisis has changed is method: larger samples, registered hypotheses, open data. The controversy, in other words, produced better science, which is exactly what the system promises on its good days. A hypothesis that cannot gather evidence beyond its own laboratory was never a paradigm; the consensus of a field is only as strong as its weakest peer review.",
+          "gist": "复制危机是丑闻还是系统在正常工作？争论本身让方法变得更好。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写科学自我纠错的一个环节，必须用上 hypothesis、evidence、replicate 的完整链条。",
+      "para": "写一段：用本组至少 9 个词写「我们该不该相信科学共识」，要求引用范式转移的例子，并给出有保留的结论。",
+      "apply": [
+        "读到任何「研究表明」时用英语追问一句：Was it peer-reviewed? Has it been replicated? 两问就是科学素养。",
+        "把你学过的一个「常识」写成 hypothesis，再想一条能推翻它的 evidence——练习证伪思维。"
+      ],
+      "ref": "参考讲法：这组词是「科学方法场景」：hypothesis 和 evidence 是原料，peer review 和 replicate 是质检工序，controversy 和 consensus 是系统的两种状态，paradigm 是最大的单位，rigorous 是全程的态度词。这一级的特征栏要记学术搭配：survive peer review、accumulate evidence、paradigm shift——学术写作的砖块不是单个词，而是这种动词+名词的整块搭配。"
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "语言塑造思维吗",
+      "words": [
+        {
+          "w": "linguistic",
+          "pos": "adj.",
+          "zh": "语言的；语言学的",
+          "f": "lingu- 是「舌头/语言」的拉丁词根；linguistics 是语言学"
+        },
+        {
+          "w": "perceive",
+          "pos": "v.",
+          "zh": "察觉；理解",
+          "f": "per-（彻底）+ ceive（抓）：彻底抓住就是察觉；名词 perception"
+        },
+        {
+          "w": "category",
+          "pos": "n.",
+          "zh": "类别；范畴",
+          "f": "重音在第一音节 CAT-e-go-ry；categorise 是动词"
+        },
+        {
+          "w": "subtle",
+          "pos": "adj.",
+          "zh": "微妙的",
+          "f": "b 不发音读 /ˈsʌtl/！subtle difference 是微妙差别"
+        },
+        {
+          "w": "metaphor",
+          "pos": "n.",
+          "zh": "隐喻；比喻",
+          "f": "ph 读 /f/；meta-（跨）+ phor（携带）：把意思搬过去就是隐喻"
+        },
+        {
+          "w": "determine",
+          "pos": "v.",
+          "zh": "决定；确定",
+          "f": "determinism 是决定论；de-ter-mine，重音在第二音节"
+        },
+        {
+          "w": "influence",
+          "pos": "v.",
+          "zh": "影响",
+          "f": "B2 的老朋友在 C1 复现：这次要讨论它和 determine 的强度之别"
+        },
+        {
+          "w": "frame",
+          "pos": "v./n.",
+          "zh": "框架；框定",
+          "f": "frame a question 是「框定问题的方式」；框架地图的 frame 就是这个词"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Words We Think With",
+          "text": "Does the language we speak determine how we perceive the world? The strong version of this linguistic hypothesis — that language imprisons thought — has largely been abandoned. But a subtler version survives: languages nudge attention. A language that forces speakers to mark direction in every sentence trains constant awareness of space; one rich in colour categories trains finer colour perception. Language, on this view, does not build the prison. It chooses which windows we habitually look through. The subtle influence of metaphor — war for arguments, money for time — can frame a whole culture's common sense without anyone voting for it.",
+          "gist": "语言决定思维吗？强版本已被放弃，弱版本成立：语言不建监狱，只决定我们习惯看哪扇窗。"
+        },
+        {
+          "title": "Metaphors We Live By",
+          "text": "We rarely notice how deeply metaphor frames our thinking. We speak of arguments as wars (attack a position, defend a claim), of time as money (spend it, waste it, save it), of ideas as plants (they grow, take root, bear fruit). These are not decorations on thought; they are its scaffolding. Change the metaphor and the reasoning changes with it: if arguments are dances rather than wars, the goal becomes harmony rather than victory. To perceive our metaphors is to gain a measure of freedom from them. Students of linguistic patterns are careful: metaphors may not determine which category we think in, but their subtle influence on what we notice first is beyond serious dispute.",
+          "gist": "我们活在隐喻里：争论是战争、时间是金钱、思想是植物——换一个隐喻，推理就跟着变。"
+        },
+        {
+          "title": "Learning a Second Window",
+          "text": "Whatever language does to thought, learning a second language plainly does something to the learner. Bilingual speakers report feeling subtly different in each language — funnier in one, more polite in another. Linguists explain that each language frames politeness, humour, and emotion through different categories. The practical lesson is hopeful: you are not trapped inside one frame. Every new language you learn is another window cut into the wall of the room you were born thinking in. No metaphor will determine how you perceive kindness, but linguistic habits exert a subtle influence, daily, on where your attention lands first.",
+          "gist": "学一门外语就是多凿一扇窗：双语者在两种语言里感觉自己微妙地不同。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的强弱版本结构写一段你的语言观察，必须用上 perceive、subtle、frame。",
+      "para": "写一段：用本组至少 9 个词写「中文的哪些说法塑造了中国人的思维」，每条主张都要配一个具体语言例子。",
+      "apply": [
+        "今天留意三个你脱口而出的隐喻（如「花时间」），用英语写下来并标注它把什么比作了什么。",
+        "用英语向朋友解释一个中文特有的词（如「缘分」），解释的过程就是在两扇窗之间跳。"
+      ],
+      "ref": "参考讲法：这组词是「语言哲学场景」：linguistic 是学科名，perceive 和 category 是认知机制，metaphor 和 frame 是作用方式，determine 和 influence 是强度之争的两个极点，subtle 是弱版本的标志词。determine 与 influence 的强度差别本身就是本课的论点——C1 的词不只要会用，还要能讨论词与词之间的分寸，这叫元语言能力，是这一级的分水岭。"
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "老龄化社会",
+      "words": [
+        {
+          "w": "ageing",
+          "pos": "adj./n.",
+          "zh": "老龄化的；老龄化",
+          "f": "英式 ageing，美式 aging；an ageing population 是老龄化人口"
+        },
+        {
+          "w": "pension",
+          "pos": "n.",
+          "zh": "养老金；退休金",
+          "f": "sion 读 /ʃn/；pen-sion，重音在第一音节"
+        },
+        {
+          "w": "retire",
+          "pos": "v.",
+          "zh": "退休",
+          "f": "re-（回）+ tire（拉）：退回去休息；retirement 是名词"
+        },
+        {
+          "w": "burden",
+          "pos": "n.",
+          "zh": "负担",
+          "f": "a burden on 是对……的负担；bur-den，重音在第一音节"
+        },
+        {
+          "w": "ratio",
+          "pos": "n.",
+          "zh": "比率；比例",
+          "f": "tio 读 /ʃiəʊ/；美式读 /ˈreɪʃioʊ/，两种皆可"
+        },
+        {
+          "w": "caregiver",
+          "pos": "n.",
+          "zh": "照护者",
+          "f": "care + giver 合成词；和 nurse 易混：caregiver 更广，包括家人照护"
+        },
+        {
+          "w": "dignity",
+          "pos": "n.",
+          "zh": "尊严",
+          "f": "dig-ni-ty，重音在第一音节；with dignity 是体面地"
+        },
+        {
+          "w": "policy",
+          "pos": "n.",
+          "zh": "政策",
+          "f": "pol-i-cy 三音节；和 politics（政治）、politician（政客）同族不同员"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Arithmetic of Ageing",
+          "text": "Behind the phrase ageing population lies simple arithmetic. As birth rates fall and lifespans lengthen, the ratio of workers to pensioners shrinks: fewer salaries must fund more pensions. Economists describe this as a growing burden on the young. But arithmetic is not the whole story. Older citizens also volunteer, care for grandchildren, and hold a community's memory. A policy that sees only costs will misjudge both the problem and the people. Many who retire become caregivers themselves, and a system that counts them only as costs will fail their dignity as surely as their budgets.",
+          "gist": "老龄化背后是简单的算术：供养比在缩小——但算术不是全部，老年人也在照护孙辈、守护社区记忆。"
+        },
+        {
+          "title": "Who Cares for the Carers?",
+          "text": "Much of the work of an ageing society is done by caregivers — often daughters and daughters-in-law, usually unpaid, largely invisible. They bathe, feed, accompany, and comfort. When we calculate the cost of ageing, we rarely count their hours. A humane policy would support them directly: training, respite, and recognition. A society reveals its values not by how it treats the productive, but by how it treats those who care for the unproductive. When the caregiver is herself retired, living on a small pension, the ratio of givers to receivers collapses — and the burden falls on exactly the shoulders least able to carry it, while her dignity goes uncounted.",
+          "gist": "照护者大多是女儿和儿媳，无偿而隐形——社会如何对待照护者，显露它的价值观。"
+        },
+        {
+          "title": "Retirement Reimagined",
+          "text": "Retirement was invented for an age when few lived past seventy. Now that many remain healthy into their eighties, the old script — work, stop, rest — fits badly. Some countries are raising pension ages; others are experimenting with gradual retirement, part-time roles, and second careers. The deeper question is not financial but human: how do we preserve dignity and purpose across a thirty-year retirement? The answer will define ageing societies more than any budget. Behind every ratio in the policy papers stands a retired worker, a caregiver, and a family quietly carrying a burden the spreadsheet politely calls dependency.",
+          "gist": "退休制度是为「很少活过七十岁」的时代设计的，如今需要重写：问题不只是钱，还有三十年的尊严与意义。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写老龄化的一笔账和一个账外事实，必须用上 ratio、burden、policy。",
+      "para": "写一段：用本组至少 9 个词写「延迟退休是否合理」，要求先承认一方的算术，再引入尊严维度作结。",
+      "apply": [
+        "和家里长辈聊一次退休生活，回来用英语写一句：Retirement, for my grandfather, means…真实访谈是最好的语料。",
+        "看养老新闻时用英语标出三个角色：pensioners, workers, caregivers——先分角色再读政策。"
+      ],
+      "ref": "参考讲法：这组词是「社会政策场景」：ageing 和 ratio 是问题定义，pension 和 retire 是制度零件，burden 是流行的叙事框架，caregiver 是被忽略的主体，dignity 是价值标尺，policy 是行动层面。C1 议论文的进阶动作是「质疑框架」：burden 一词本身就预设了立场——换成 contribution，整篇文章就变了。能看见词自带的立场，是这一级的核心能力。"
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "记忆与遗忘",
+      "words": [
+        {
+          "w": "recall",
+          "pos": "v.",
+          "zh": "回忆起；记起",
+          "f": "re- + call（喊）：把记忆喊回来就是回忆；和 remember 易混：recall 偏主动提取"
+        },
+        {
+          "w": "distort",
+          "pos": "v.",
+          "zh": "扭曲；歪曲",
+          "f": "dis- + tort（扭）：扭偏了就是歪曲，和 distort the truth 连用"
+        },
+        {
+          "w": "witness",
+          "pos": "n./v.",
+          "zh": "目击者；目击",
+          "f": "wit- 是「知道」的古词根；eyewitness 是目击证人"
+        },
+        {
+          "w": "vivid",
+          "pos": "adj.",
+          "zh": "生动的；鲜明的",
+          "f": "viv- 是「活」的词根家族：vivid、survive、revive 全是活"
+        },
+        {
+          "w": "fade",
+          "pos": "v.",
+          "zh": "褪色；逐渐消失",
+          "f": "memories fade 是记忆褪色的固定说法；fade out 是渐隐"
+        },
+        {
+          "w": "reconstruct",
+          "pos": "v.",
+          "zh": "重建；重构",
+          "f": "re- + construct（建造）：记忆是每次重新建造的——本课核心词"
+        },
+        {
+          "w": "confidence",
+          "pos": "n.",
+          "zh": "信心；确信",
+          "f": "con- + fid（信任）：全然相信；fid 家族：faith、confident"
+        },
+        {
+          "w": "accurate",
+          "pos": "adj.",
+          "zh": "准确的",
+          "f": "ac-cu-rate，重音在第一音节；accuracy 是名词"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Memory Is Not a Camera",
+          "text": "We speak of memory as if it were a recording, but psychologists insist it is closer to storytelling. Each time we recall an event, we reconstruct it — filling gaps with guesses, borrowing details from other occasions, and quietly editing the parts that embarrass us. This is why two witnesses of the same accident can give vivid, confident, and completely different accounts. Both may be honestly wrong. Confidence, the research shows, is a remarkably poor measure of accuracy. Details fade and emphases distort, which is why an accurate memory is less a recording than a disciplined retelling.",
+          "gist": "记忆不是摄像机而是讲故事：每次回忆都是一次重构，所以两个目击者的说法可以鲜明、自信、且互相矛盾。"
+        },
+        {
+          "title": "The Photos That Lie",
+          "text": "Family photographs feel like proof, yet they distort as much as they preserve. Studies show that people who view doctored childhood photos can develop vivid memories of events that never happened — a hot-air balloon ride, a lost day at the beach. The photograph does not merely trigger memory; it edits it. In an age when images are effortlessly altered, the lesson generalises: the more we trust a record, the more carefully we should ask who made it, and why. Ask any witness to recall the day and they will reconstruct it with total confidence — yet compare two such accounts and the accurate details fade embarrassingly fast.",
+          "gist": "照片也会撒谎：看过合成照片的人会长出从未发生过的鲜明记忆。"
+        },
+        {
+          "title": "Why Forgetting Is a Feature",
+          "text": "Forgetting is usually treated as memory's failure, but consider the alternative. A man studied by neurologists remembered almost everything — and was tormented by it, unable to generalise, lost in detail. Healthy memory fades precisely so that patterns can emerge: we keep the lesson and release the footage. Perhaps the wise response to our reconstructive memory is neither blind trust nor cynicism, but gratitude for a system designed to serve the future rather than archive the past. Every witness learns this in court: the most vivid recall can distort the most, and confidence is no guarantee that what we reconstruct is accurate.",
+          "gist": "遗忘不是故障而是功能：记住一切的人被细节淹没——记忆为未来服务，不为存档服务。"
+        }
+      ],
+      "imitate": "仿写：照第一篇写一段你对记忆的观察，必须用上 reconstruct 和一个 vivid/confidence 的对照。",
+      "para": "写一段：用本组至少 9 个词写「目击证人的证词可靠吗」，要求引用重构理论，并区分 confidence 与 accurate。",
+      "apply": [
+        "和家人各讲一遍同一件往事，对照差异，用英语记一句：We recall the same day differently. 差异本身就是证据。",
+        "翻老照片时用英语写一条说明：This photo preserves… and distorts…练 preserve/distort 的对照。"
+      ],
+      "ref": "参考讲法：这组词是「认知科学场景」：recall 是提取动作，reconstruct 是提取的真相，distort 和 fade 是两种失真方式，witness 是法律场景的检验台，vivid 和 confidence 是主观感受，accurate 是客观标准。本课的底层逻辑是一组对照：感受（vivid、confidence）≠ 事实（accurate）——C1 阅读的标志性能力，就是把作者的感受词和事实词分开标注。"
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "工作的未来",
+      "words": [
+        {
+          "w": "automation",
+          "pos": "n.",
+          "zh": "自动化",
+          "f": "auto-（自己）+ mation：机器自己动；五音节，重音在第三音节"
+        },
+        {
+          "w": "displace",
+          "pos": "v.",
+          "zh": "取代；使离开原位",
+          "f": "dis- + place（位置）：把人挪出位置——比 replace 更强调被迫离开"
+        },
+        {
+          "w": "reskill",
+          "pos": "v.",
+          "zh": "再培训；学新技能",
+          "f": "re- + skill：21 世纪新造词，构词完全透明"
+        },
+        {
+          "w": "freelance",
+          "pos": "adj./v.",
+          "zh": "自由职业的",
+          "f": "源自「自由的骑兵」： lance 是长矛——自带武器的骑士为谁打仗自己选"
+        },
+        {
+          "w": "precarious",
+          "pos": "adj.",
+          "zh": "不稳定的；岌岌可危的",
+          "f": "pre-car-i-ous，重音在第二音节；和 dangerous 易混：precarious 强调随时可能塌"
+        },
+        {
+          "w": "negotiate",
+          "pos": "v.",
+          "zh": "谈判；协商",
+          "f": "ti 读 /ʃi/；五音节 ne-go-ti-ate，重音在第二音节"
+        },
+        {
+          "w": "universal",
+          "pos": "adj.",
+          "zh": "普遍的；全体的",
+          "f": "uni-（一）+ vers（转）：转遍全体就是普遍；universal basic income 是全民基本收入"
+        },
+        {
+          "w": "dignity",
+          "pos": "n.",
+          "zh": "尊严",
+          "f": "老龄化包里的老朋友在工作话题里复现：这次问的是劳动的尊严"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Displaced, Not Replaced",
+          "text": "Headlines ask whether robots will replace human workers, but the more precise word is displace. Automation rarely eliminates an occupation overnight; instead it hollows it out task by task, displacing workers into worse-paid corners of the same industry. The distinction matters for policy. If people are merely replaced, the answer is compensation. If they are displaced, the answer must also include reskilling, time, and respect for the knowledge their hands carry. This is why freelance protections, once a niche concern, now belong in every universal settlement: precarious work cannot negotiate its own dignity.",
+          "gist": "机器人不是一夜取代整个职业，而是逐个任务地掏空它——displace 比 replace 更精确，政策含义也不同。"
+        },
+        {
+          "title": "The Freelance Bargain",
+          "text": "Freelance work sells itself as freedom: no boss, no office, no fixed hours. Millions have accepted the bargain, and many genuinely flourish. Yet the freedom is precarious. Income swings month to month; illness means no pay; old age must be self-funded. The freelance economy, critics argue, has quietly transferred risk from companies — which can bear it — to individuals, who often cannot. Whether this is liberation or abandonment depends largely on which side of a bad month you are standing. Automation will displace tasks in every office; whether displaced people can reskill, negotiate fair terms, and keep a universal floor of dignity is a political choice, not a technical fate.",
+          "gist": "自由职业卖的是自由，但风险从公司转移到了个人身上——是解放还是抛弃，取决于你站在坏月份的哪一边。"
+        },
+        {
+          "title": "Negotiating with the Future",
+          "text": "Some propose a universal basic income as the answer to automation: a floor beneath every citizen, whatever the machines do. Others argue that work provides dignity and structure that no cheque can replace, and that the state should guarantee jobs, not income. The debate is unlikely to be settled by data alone, because it is finally about what a society believes a person is for. What is certain is that the future of work will be negotiated, not simply invented. For the freelance worker whose income is precarious, the debate is not abstract: each new wave of automation can displace her clients before she can reskill.",
+          "gist": "全民基本收入还是工作保障？这场争论最终问的是：社会认为人是为了什么而存在。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的精确化结构（replace→displace）写一段你对某个流行说法的修正，必须用上 displace、precarious。",
+      "para": "写一段：用本组至少 9 个词写「全民基本收入能否应对自动化」，要求呈现双方最强论点后再表态。",
+      "apply": [
+        "把你的职业规划用英语写成三句：What automation can take, what it cannot, what I will reskill in. 规划即写作。",
+        "和做自由职业的人聊一次，用 freelance、precarious 各造一个问题去问他——用词提问是最高级的运用。"
+      ],
+      "ref": "参考讲法：这组词是「劳动议题场景」：automation 是驱动力，displace 是精确的动作，reskill 是个人回应，freelance 和 precarious 是新工作形态的光与影，negotiate 和 universal 是制度回应，dignity 是终极标尺。这一课的示范是「用词的精确性做论证」：replace 换成 displace，整段政策含义就变了——C1 写作的高分动作，往往就是把一个大词换成一个准词。"
+    }
+  ],
+  "C2": [
+    {
+      "day": 1,
+      "date": "12月1日",
+      "theme": "翻译的不可译之处",
+      "words": [
+        {
+          "w": "untranslatable",
+          "pos": "adj.",
+          "zh": "不可译的",
+          "f": "un- + translatable；这类词本身就是翻译学的话题词，如 saudade、hygge"
+        },
+        {
+          "w": "nuance",
+          "pos": "n.",
+          "zh": "细微差别",
+          "f": "法语借词，读 /ˈnjuːɑːns/；lose the nuance 是丢掉微妙处"
+        },
+        {
+          "w": "idiom",
+          "pos": "n.",
+          "zh": "习语；成语",
+          "f": "id-i-om 三音节；idiomatic 是「地道的」形容词"
+        },
+        {
+          "w": "register",
+          "pos": "n.",
+          "zh": "语域；语体",
+          "f": "同一意思在法庭、酒吧、情书里的不同说法层次，就是 register"
+        },
+        {
+          "w": "betray",
+          "pos": "v.",
+          "zh": "背叛；辜负",
+          "f": "翻译即背叛（traduttore, traditore）：意大利谚语，译者即叛者"
+        },
+        {
+          "w": "evoke",
+          "pos": "v.",
+          "zh": "唤起；引发（情感）",
+          "f": "e-（向外）+ voke（喊）：把情感喊出来；voc 词根家族：voice、vocabulary"
+        },
+        {
+          "w": "precision",
+          "pos": "n.",
+          "zh": "精确",
+          "f": "pre-ci-sion；sion 读 /ʒn/；和 accuracy 易混：precision 偏分毫不差，accuracy 偏与事实相符"
+        },
+        {
+          "w": "sacrifice",
+          "pos": "v./n.",
+          "zh": "牺牲；舍弃",
+          "f": "sacri-（神圣）+ fice（做）：献给神的就是牺牲；译者每段都在 sacrifice 一些东西"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Every Translation Is a Negotiation",
+          "text": "It is often said that poetry is what gets lost in translation, but the truth is broader: something is lost in every act of translation, and something is also gained. A translator facing an untranslatable idiom must choose what to sacrifice — the image, the rhythm, the register, or the precision. Keep the image and the joke dies; keep the joke and the image dissolves. Translation, therefore, is not a science of equivalents but an art of negotiated losses, in which the translator's loyalty is divided between two languages and two audiences, and betrayal, in some small measure, is guaranteed. To betray a nuance is still to betray; the honest translator admits that some effects simply cannot be made to evoke, in a new language, what they evoked in the old.",
+          "gist": "每一次翻译都是一场协商：保住意象就丢了笑点——译者的忠诚被两种语言撕成两半，些许背叛在所难免。"
+        },
+        {
+          "title": "The Words That Refuse to Travel",
+          "text": "Every language keeps a drawer of words that refuse to travel. Portuguese saudade names a longing for something absent, perhaps something that never existed. Danish hygge is not merely cosiness but a whole philosophy of sheltered warmth. Translators can explain such words at length, but explanation is not equivalence: to evoke in a reader of English what saudade evokes in a Portuguese grandmother would require transplanting her whole life. The nuance is not in the word. It is in the world the word grew up in. An untranslatable idiom can sometimes cross borders intact, but register almost never does; the translator must sacrifice precision somewhere, and every choice will betray one reader to serve another.",
+          "gist": "有些词拒绝旅行：saudade、hygge 的微妙处不在词里，在词生长的那个世界里。"
+        },
+        {
+          "title": "In Praise of Imperfect Translations",
+          "text": "And yet — imperfect translations have built civilisations. Buddhist scriptures carried across Asia in imperfect Chinese, Greek philosophy rescued through imperfect Arabic and Latin: again and again, what survived the journey mattered more than what was lost. A translation that sacrifices elegance for reach may carry an idea to a million readers who would otherwise never meet it. The purist mourns the nuance; the pragmatist counts the readers. Between them stands every working translator, betraying a little, delivering a lot. The untranslatable idiom, flattened into plain register, may still evoke the argument — and an argument carried to millions is worth more than precision preserved for dozens.",
+          "gist": "不完美的译本却建造了文明：佛经、希腊哲学都靠「有损」的翻译传遍世界——务实者数的是读者。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的让步结构写一段你翻译中最难的一句，必须用上 untranslatable、sacrifice、nuance。",
+      "para": "写一段：用本组至少 9 个词写「机器翻译会不会让译者消失」，要求区分 precision 与 evocation 两种不同的翻译目标。",
+      "apply": [
+        "找一个你最喜欢的中文词（如「江湖」），用英语写一段 80 词的解释，再回头标出你 sacrifice 掉了什么。",
+        "读双语对照文本时专门比对习语的处理，用英语记一句评论：The translator kept the image and lost the register."
+      ],
+      "ref": "参考讲法：这组词是「翻译议题」：untranslatable 是难题本身，idiom 和 register 是难题的两个高发区，nuance 是易碎品，precision 和 evoke 是两种常冲突的目标，sacrifice 和 betray 是译者的宿命动作。C2 的标志是能用词讨论词、用语言讨论语言——本课每个词都在谈论翻译这件事本身，这种自指性正是最高一级的词汇运用。"
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "theme": "怀疑的艺术",
+      "words": [
+        {
+          "w": "scepticism",
+          "pos": "n.",
+          "zh": "怀疑主义",
+          "f": "英式 sceptic，美式 skeptic；healthy scepticism 是健康的怀疑"
+        },
+        {
+          "w": "dogma",
+          "pos": "n.",
+          "zh": "教条",
+          "f": "希腊语「被宣示的意见」；dogmatic 是固执于教条的"
+        },
+        {
+          "w": "assumption",
+          "pos": "n.",
+          "zh": "假设；臆断",
+          "f": "as-sump-tion；question your assumptions 是质疑你的预设"
+        },
+        {
+          "w": "fallacy",
+          "pos": "n.",
+          "zh": "谬误",
+          "f": "逻辑谬误的专名：straw man、false dilemma 都是 fallacy 的种类"
+        },
+        {
+          "w": "plausible",
+          "pos": "adj.",
+          "zh": "貌似合理的",
+          "f": "听起来可信但未必为真——这个词本身就是警报器"
+        },
+        {
+          "w": "certainty",
+          "pos": "n.",
+          "zh": "确定性",
+          "f": "cer-tain-ty；和 confidence 易混：certainty 是命题的属性，confidence 是人的状态"
+        },
+        {
+          "w": "scrutinise",
+          "pos": "v.",
+          "zh": "仔细审查",
+          "f": "scru-ti-nise，重音在第一音节；scrutiny 是名词「审查」"
+        },
+        {
+          "w": "humility",
+          "pos": "n.",
+          "zh": "谦逊",
+          "f": "intellectual humility 是知识上的谦逊；hum- 词根是「土」：贴近地面即谦逊"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Doubt as a Discipline",
+          "text": "Scepticism is widely misunderstood as the habit of believing nothing. Properly understood, it is almost the opposite: the discipline of believing things in proportion to the evidence for them. The sceptic does not reject the plausible story; she simply asks what would have to be true for it to be false, and whether anyone has checked. This posture — intellectual humility armed with questions — is the immune system of a thinking society. Where it weakens, dogma does not merely survive; it multiplies. Every assumption she meets, she will scrutinise; every fallacy, however beloved, she will name; and certainty she will treat as a claim, never as a gift.",
+          "gist": "怀疑主义不是什么都不信，而是按证据的比例去信——它是思考社会的免疫系统。"
+        },
+        {
+          "title": "The Assumptions We Swallow",
+          "text": "Every argument rests on assumptions it does not state. An advertisement assumes you fear ageing; a policy assumes growth is good; a compliment assumes you wanted to be noticed. We swallow these premises whole because examining them is effortful and occasionally impolite. Yet the most consequential fallacies rarely live in the stated logic of an argument. They live underneath it, in the assumptions nobody scrutinised because everybody shared them. To think clearly is, before anything else, to dig where the argument is standing. Scepticism, practised with humility, is simply the refusal to let a plausible story harden into dogma or an unearned certainty.",
+          "gist": "最有分量的谬误很少在论证的明处——它们藏在所有人共享、从未被审查的预设下面。"
+        },
+        {
+          "title": "Against Certainty",
+          "text": "Certainty feels like strength, and in small doses it is necessary for action. But as a permanent condition it is a kind of blindness. The history of science, of medicine, of morals, is a graveyard of certainties that were, in their day, beyond question. This is not an argument for paralysis: we must act on our best current knowledge. It is an argument for holding that knowledge the way good scientists hold a theory — firmly enough to use, loosely enough to drop. The opposite of certainty is not confusion. It is curiosity with its eyes open. Scepticism is not the enemy of belief but its editor: it asks us to scrutinise each assumption, to name each fallacy, and to hold even our most plausible convictions with humility — lest they set, unnoticed, into dogma.",
+          "gist": "确定性的对立面不是混乱，而是睁着眼睛的好奇心。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的定义修正结构写一段你对某个流行词的重新定义，必须用上 scepticism、assumption、scrutinise。",
+      "para": "写一段：用本组至少 9 个词写「为什么聪明人也会相信谬误」，要求点名一种 fallacy 并剖析其 plausible 之处。",
+      "apply": [
+        "今天读到任何斩钉截铁的断言，用英语写一句审查：What assumption is this standing on? 挖地基是日常练习。",
+        "和朋友讨论时故意为自己的观点找一条最强反证，用英语写下来——这是 humility 的体操。"
+      ],
+      "ref": "参考讲法：这组词是「批判思维场景」：scepticism 是总姿态，assumption 和 fallacy 是两类敌人，plausible 是敌人的伪装，certainty 是要警惕的诱惑，scrutinise 是动作，dogma 是失败的终局，humility 是全程的德性。C2 的论证标志是定义之争：先重新定义关键词（scepticism 不是你以为的那个意思），整篇文章的地面就换了——定义即论证，是这一级的看家动作。"
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "theme": "时间的形状",
+      "words": [
+        {
+          "w": "linear",
+          "pos": "adj.",
+          "zh": "线性的",
+          "f": "lin-e-ar；linear time 是直线时间观；和 cyclical（循环的）成对"
+        },
+        {
+          "w": "cyclical",
+          "pos": "adj.",
+          "zh": "循环的",
+          "f": "cy-cli-cal，重音在第一音节；cycle 的形容词长形式"
+        },
+        {
+          "w": "fleeting",
+          "pos": "adj.",
+          "zh": "转瞬即逝的",
+          "f": "fleet 本义是舰队/快速：快得抓不住就是 fleeting；文学高频词"
+        },
+        {
+          "w": "eternal",
+          "pos": "adj.",
+          "zh": "永恒的",
+          "f": "e-ter-nal；和 permanent 易混：eternal 偏超越时间的，permanent 偏持续很久的"
+        },
+        {
+          "w": "nostalgia",
+          "pos": "n.",
+          "zh": "乡愁；怀旧",
+          "f": "C1 城市包里的老朋友在 C2 复现：这次它是时间哲学的主角"
+        },
+        {
+          "w": "anticipate",
+          "pos": "v.",
+          "zh": "预期；期待",
+          "f": "an-ti-ci-pate，四音节；名词 anticipation；anti- 在这里是「在前」"
+        },
+        {
+          "w": "regret",
+          "pos": "n./v.",
+          "zh": "遗憾；后悔",
+          "f": "re-gret；和 nostalgia 是一对：nostalgia 是美化过去，regret 是谴责过去"
+        },
+        {
+          "w": "momentous",
+          "pos": "adj.",
+          "zh": "重大的；关键的",
+          "f": "moment（瞬间）+ ous：由一个瞬间决定走向的，就是 momentous"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Two Shapes of Time",
+          "text": "Cultures disagree about the shape of time. The modern West imagines it as linear: an arrow flying from a vanished past toward an unwritten future, along which progress is measured and deadlines loom. Many older traditions imagined cyclical time instead — seasons returning, dynasties rising and falling like tides, nothing finally new under the sun. Neither picture is innocent. Linear time makes us anxious and ambitious; cyclical time made its holders patient, and perhaps fatalistic. We do not simply live in time. We live inside a drawing of it. We anticipate the future, regret or gild the past with nostalgia, and call the fleeting present real; yet the momentous question — whether anything is eternal — is precisely the one the drawing answers in advance.",
+          "gist": "文化对时间的形状看法不同：直线时间让人焦虑而进取，循环时间让人耐心而宿命——我们活在一幅时间的画里。"
+        },
+        {
+          "title": "The Commerce of Nostalgia",
+          "text": "Nostalgia was once diagnosed as a disease of soldiers; now it is an industry. Films reboot the heroes of our childhood, fashion revives the silhouettes of decades we never lived in, and entire platforms sell us curated fragments of a past that feels warmer than the present. The commerce works because nostalgia edits ruthlessly: it keeps the fleeting summers and deletes the winters. To enjoy it without being governed by it, we might remember that the golden age we long for was, for those who lived it, merely the present — with its own regrets and its own longing for an earlier gold. The industry runs on a linear promise — buy this, become your younger self — while selling a cyclical comfort and dressing both as something eternal; we anticipate the feeling, and the feeling, at the momentous unboxing, lasts a minute.",
+          "gist": "怀旧已成产业：它剪辑起来毫不留情，只留飞逝的夏天，删掉冬天。"
+        },
+        {
+          "title": "Anticipation and Its Discontents",
+          "text": "Half of pleasure, psychologists tell us, is anticipation: the holiday glows brighter in the imagining than in the event. But anticipation has a shadow. To live leaning forward is to treat the present as a waiting room, valuable only for what it precedes. The momentous occasions we await so intensely — graduations, weddings, launches — pass in hours, while the unregarded Tuesdays accumulate into a life. Perhaps wisdom lies in a double vision: savouring what we anticipate, without mortgaging the only tense we ever actually inhabit. Time is neither purely linear nor honestly cyclical for any of us: it is fleeting in the living, eternal only in nostalgia, and audited, at the end, by regret.",
+          "gist": "期待是快乐的一半，但它的影子是把现在当候车室——而人生恰恰由那些没被在意的星期二累积而成。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的文化对照结构写一段中西时间观的一个具体差异，必须用上 linear 或 cyclical、anticipate。",
+      "para": "写一段：用本组至少 9 个词写「怀旧是慰藉还是毒药」，要求用 regret 作对照词，并以一句格言式的话收尾。",
+      "apply": [
+        "把今天拍的一张照片写一句英文题注，想着十年后的自己读它：这是在给未来的 nostalgia 埋种子，也是练习。",
+        "等待一件大事时用英语写 anticipation 日记三句，事后再对照实际感受——时间词在对照中变精确。"
+      ],
+      "ref": "参考讲法：这组词是「时间哲学场景」：linear 和 cyclical 是两种宇宙观，fleeting 和 eternal 是两种时长，nostalgia 和 regret 是朝向过去的两种情感（美化 vs 谴责），anticipate 是朝向未来的姿态，momentous 是对瞬间的加权。这一课的示范是「成对词即论证」：把词排成对立轴，文章的论点就沿着轴自己长出来——C2 的词汇组织力，体现在轴上，不在量上。"
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "theme": "失败的谱系",
+      "words": [
+        {
+          "w": "failure",
+          "pos": "n.",
+          "zh": "失败",
+          "f": "B2 终身学习包的老朋友在 C2 复现：这次要给失败分类，而不是安慰"
+        },
+        {
+          "w": "catastrophe",
+          "pos": "n.",
+          "zh": "灾难；惨败",
+          "f": "ca-tas-tro-phe，四音节，重音在第二音节；ph 读 /f/"
+        },
+        {
+          "w": "blunder",
+          "pos": "n.",
+          "zh": "大错；愚蠢的错误",
+          "f": "和 mistake 的分工：mistake 是普通错误，blunder 是本可避免的蠢错"
+        },
+        {
+          "w": "negligence",
+          "pos": "n.",
+          "zh": "疏忽；玩忽职守",
+          "f": "neg-li-gence；法律高频词：本该注意而没有注意"
+        },
+        {
+          "w": "hubris",
+          "pos": "n.",
+          "zh": "傲慢；狂妄自大",
+          "f": "希腊悲剧的核心词，读 /ˈhjuːbrɪs/；傲慢招致天罚"
+        },
+        {
+          "w": "accountability",
+          "pos": "n.",
+          "zh": "问责；责任归属",
+          "f": "account（交代）+ ability：能被要求交代的状态，就是问责"
+        },
+        {
+          "w": "resilient",
+          "pos": "adj.",
+          "zh": "有韧性的；能迅速恢复的",
+          "f": "re- + sil（跳）：弹回来就是韧性；resilience 是名词"
+        },
+        {
+          "w": "scapegoat",
+          "pos": "n.",
+          "zh": "替罪羊",
+          "f": "《圣经》典故词：把全族的罪放在一只羊身上赶走——问责的反面"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Not All Failures Are Equal",
+          "text": "We speak of failure as if it were one thing, but a catastrophe caused by hubris, a blunder caused by haste, and a loss caused by negligence are moral opposites wearing the same result. The failed experiment that tested a bold hypothesis deserves honour; the collapsed bridge whose warnings were ignored deserves prosecution. Any organisation that punishes all failure alike will soon have no experiments — and no warnings either, since bearers of bad news learn to keep them. To judge failure well is to ask not what it cost, but what produced it. Accountability begins where the search for a scapegoat ends; and the resilient organisation is simply the one that has learned to tell its failures apart.",
+          "gist": "失败不是一回事：傲慢的灾难、匆忙的大错、疏忽的损失，道德上截然相反——评判失败要问它由什么产生。"
+        },
+        {
+          "title": "The Scapegoat Mechanism",
+          "text": "When failure becomes public, institutions reach instinctively for a scapegoat: one name to blame, one resignation to demand, one ritual cleansing after which nothing structural need change. The mechanism is ancient and emotionally satisfying, which is precisely why it should be distrusted. Genuine accountability is slower and less theatrical. It traces decisions upward, examines incentives, and asks who designed the system in which the blunder was the path of least resistance. Scapegoats protect systems; accountability repairs them. A catastrophe born of hubris and compounded by negligence will always find its single name to blame; a resilient institution is the one that refuses the comfort.",
+          "gist": "机构出事就本能地找替罪羊：献祭一个人，系统就不用改——真正的问责慢得多，也无聊得多。"
+        },
+        {
+          "title": "What the Resilient Do Differently",
+          "text": "Resilient people and institutions are often misdescribed as those who fail less. In fact they frequently fail more, because they attempt more — but they metabolise failure differently. The resilient treat a blunder as tuition: expensive, specific, and non-refundable, but purchasing real knowledge. They keep reserves for catastrophe, rehearse their response to it, and refuse both denial and despair. Above all, they distinguish the failure of an attempt from the failure of a self. The attempt can be buried. The self gets up and revises the plan. They know negligence from hubris, and they practise accountability without ever reaching for a scapegoat.",
+          "gist": "有韧性的人不是失败得少，而是失败得多、消化得好：把大错当学费，把尝试的失败和自我的失败分开。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的分类结构给一种失败定性，必须用上 blunder 或 negligence，并说明问责应落在哪一层。",
+      "para": "写一段：用本组至少 9 个词写「一个组织该如何对待失败」，要求区分 scapegoat 与 accountability 两种处理方式。",
+      "apply": [
+        "复盘一次自己的失误时用英语先分类：Was it a blunder, negligence, or an honest experiment? 分类准确，安慰才有用。",
+        "读到问责新闻时用英语追问一句：Is this accountability, or a scapegoat? 一问就看清大半。"
+      ],
+      "ref": "参考讲法：这组词是「失败谱系场景」：failure 是总名，catastrophe、blunder、negligence 按成因和责任分级，hubris 是最古老的病因，accountability 和 scapegoat 是两种对立的处理机制，resilient 是健康的终点。这组词示范 C2 的核心动作——谱系化：把一个大词拆成有道德刻度的家族，论证的精确度直接来自分类的精确度。"
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "theme": "说服的修辞",
+      "words": [
+        {
+          "w": "rhetoric",
+          "pos": "n.",
+          "zh": "修辞；说服术",
+          "f": "rhe-to-ric，重音在第一音节；古代五艺之一，亚里士多德专著论之"
+        },
+        {
+          "w": "eloquence",
+          "pos": "n.",
+          "zh": "口才；雄辩",
+          "f": "e-（向外）+ loqu（说）：说得出来且说得动人；loqu 家族：eloquent、loquacious"
+        },
+        {
+          "w": "persuade",
+          "pos": "v.",
+          "zh": "说服",
+          "f": "per- + suade（劝）：和 convince 易混：persuade 偏使人行动，convince 偏使人相信"
+        },
+        {
+          "w": "manipulate",
+          "pos": "v.",
+          "zh": "操纵；摆布",
+          "f": "manu-（手）+ pulate：用手暗中拨弄——词源自带贬义画面"
+        },
+        {
+          "w": "credibility",
+          "pos": "n.",
+          "zh": "可信度",
+          "f": "cred-（信）家族：credit、credible、credentials 全是「信」"
+        },
+        {
+          "w": "resonate",
+          "pos": "v.",
+          "zh": "共鸣；产生共振",
+          "f": "re- + son（声音）：声音的回响引申为情感的共振"
+        },
+        {
+          "w": "framing",
+          "pos": "n.",
+          "zh": "框架设定；话术框架",
+          "f": "同一事实换一框：tax relief 与 tax burden 指同一件事——框架即立场"
+        },
+        {
+          "w": "demagogue",
+          "pos": "n.",
+          "zh": "煽动家；蛊惑民心的政客",
+          "f": "希腊语 demos（民众）+ agogos（领袖）：靠煽动上位的领袖"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Ethos, Pathos, Logos",
+          "text": "Aristotle's division of rhetoric remains the most useful map of persuasion ever drawn. A speaker persuades through ethos, the credibility of the speaker; through pathos, the emotions awakened in the audience; and through logos, the apparent logic of the case. Weak persuaders lean on one leg: the demagogue is all pathos, the pedant all logos, the celebrity all ethos. Durable eloquence balances the three — and honest rhetoric, we might add, is the kind that would survive its audience learning exactly how it was achieved. The same three levers, handled without scruple, manipulate rather than persuade: ethos borrowed, pathos inflamed, and framing so quiet the audience never notices it was moved — yet the words still resonate, which is what makes the shadow worth studying.",
+          "gist": "亚里士多德的修辞三角：人格、情感、逻辑——诚实的修辞，是经得起听众知道它如何运作的那种。"
+        },
+        {
+          "title": "The Power of Framing",
+          "text": "No technique of modern persuasion is quieter, or more effective, than framing. Describe a policy as tax relief and the taxpayer becomes a victim rescued; describe the same policy as a revenue shortfall and the citizen becomes a contributor defaulting. The facts have not moved; the frame has, and with it the conclusion the audience reaches while believing it reasoned freely. To scrutinise framing is therefore a civic duty: before asking whether an argument is true, ask what it has chosen to make visible, and what it has carefully left outside the frame. Every demagogue knows what the student of rhetoric must learn: eloquence can persuade honestly or manipulate silently, and credibility — the feeling that words resonate with what we already believe — is the currency both spend.",
+          "gist": "框架是最安静也最有效的说服术：事实没动，框一换，结论就变了——审查框架是公民责任。"
+        },
+        {
+          "title": "Persuasion and Its Shadow",
+          "text": "Between persuading and manipulating there is a line, and it is worth drawing precisely. Persuasion addresses the audience's judgement and accepts the risk of refusal; manipulation bypasses judgement altogether, engineering consent through fear, flattery, or fatigue. The distinction explains why some eloquence leaves us grateful and some leaves us vaguely soiled, even when we agreed with the conclusion. We resonate with the persuader. We were merely used by the manipulator — and some part of us knows the difference before we can name it. The demagogue's rhetoric is framing all the way down, and its credibility lasts exactly as long as nobody names the frame.",
+          "gist": "说服与操纵的分界：说服诉诸判断并接受被拒绝的风险，操纵绕过判断——我们被操纵后那种隐隐的不适，早于语言就到了。"
+        }
+      ],
+      "imitate": "仿写：照第三篇的划界结构区分 persuade 与 manipulate 在一个真实场景中的差别，必须用上 credibility、framing。",
+      "para": "写一段：用本组至少 9 个词写「短视频时代的说服术变了什么」，要求用 ethos/pathos/logos 三角逐项分析。",
+      "apply": [
+        "看到一则广告或演讲时用英语做三角标注：ethos? pathos? logos? 三栏各写一句，修辞立刻显形。",
+        "自己写说服性文字后用英语自检一句：Would this survive my audience knowing how it works? 过不了就改。"
+      ],
+      "ref": "参考讲法：这组词是「修辞场景」：rhetoric 是总学科，eloquence 是其美德形态，persuade 与 manipulate 是其光明与阴影，credibility 是货币，resonate 是效果，framing 是暗器，demagogue 是堕落形态。cred-（信）一个词根串起 credibility、credit、credentials——C2 记词的单位是词根家族，一族通吃比逐个背省力十倍，特征栏从这一级起主要写词族谱系。"
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "theme": "独处与孤独",
+      "words": [
+        {
+          "w": "solitude",
+          "pos": "n.",
+          "zh": "独处（自愿的）",
+          "f": "sol-（独自）家族：solo、sole、solitude；和 loneliness 是本课的轴心对照"
+        },
+        {
+          "w": "loneliness",
+          "pos": "n.",
+          "zh": "孤独（被迫的）",
+          "f": "lonely 的名词；alone→lonely→loneliness 一家三代"
+        },
+        {
+          "w": "contemplate",
+          "pos": "v.",
+          "zh": "沉思；凝视",
+          "f": "con- + templ（神庙的空地）：在空地上静观——沉思的词源画面"
+        },
+        {
+          "w": "introspection",
+          "pos": "n.",
+          "zh": "内省；自省",
+          "f": "intro-（向内）+ spect（看）：向内看就是内省"
+        },
+        {
+          "w": "companionship",
+          "pos": "n.",
+          "zh": "陪伴；友谊",
+          "f": "com-（共同）+ pan（面包）：一起分面包的人就是伙伴——最温暖的词源之一"
+        },
+        {
+          "w": "withdraw",
+          "pos": "v.",
+          "zh": "撤退；退出；隐退",
+          "f": "with-（向后）+ draw（拉）：往后拉就是退出；过去式 withdrew"
+        },
+        {
+          "w": "replenish",
+          "pos": "v.",
+          "zh": "补充；重新装满",
+          "f": "re- + plen（满）：重新变满；plen 家族：plenty、plentiful"
+        },
+        {
+          "w": "impose",
+          "pos": "v.",
+          "zh": "强加；把……加于",
+          "f": "im- + pose（放）：把东西放到别人身上就是强加；impose on 是打扰的礼貌说法"
+        }
+      ],
+      "passages": [
+        {
+          "title": "Two Kinds of Being Alone",
+          "text": "English is fortunate in possessing two words where many languages make do with one. Loneliness is aloneness suffered: the unwanted silence, the unshared evening, the sense that one's absence would go unnoticed. Solitude is aloneness chosen: the closed door that protects rather than excludes, the walk taken precisely because no one will interrupt it. The physical state is identical; everything else is opposite. Much of modern misery, and much of modern therapy, consists in converting the first into the second — not by adding people, but by restoring choice. To contemplate is not to withdraw from companionship but to replenish the self that companionship draws on; introspection imposes nothing on anyone — which is precisely its courtesy.",
+          "gist": "英语幸运地有两个词：loneliness 是被迫的孤单，solitude 是选择的独处——物理状态相同，一切其他都相反。"
+        },
+        {
+          "title": "What Solitude Is For",
+          "text": "Solitude, defended by nearly every tradition of thought, is not an escape from life but one of its workshops. It is where introspection happens — where the day's noise settles and the self can be contemplated without an audience. Writers, monks, and scientists have all reported the same paradox: they return from solitude more capable of companionship, not less. Like sleep, solitude replenishes what company consumes. A culture that pathologises every moment alone may be training its citizens out of the very state in which they become worth being with. Loneliness is not cured by forbidding people to withdraw; nor should we impose company on a mind doing its quiet repairs.",
+          "gist": "独处是人生的工坊之一：像睡眠一样，它补充着陪伴所消耗的东西。"
+        },
+        {
+          "title": "The Right to Withdraw",
+          "text": "Modern connectivity has quietly abolished the right to withdraw. The message unanswered for an hour is treated as an offence; availability has become the default, and absence requires apology. Yet every deep relationship in history was built under conditions of intermittent presence — letters took weeks, friends took ships. To impose constant availability on one another is not intimacy but surveillance wearing intimacy's clothes. Perhaps the health of our connections should be measured not by how continuously we are in contact, but by how safely we can be apart. Solitude, chosen, is where we contemplate and practise introspection; loneliness is its counterfeit. The test of companionship is whether it replenishes both people — or merely fills the silence for one.",
+          "gist": "现代连接悄悄废除了退出的权利：一个小时不回消息成了冒犯——而历史上每段深厚关系都建立在间歇性的在场之上。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的对照结构写你对 solitude 与 loneliness 的一次亲身体会，必须用上 withdraw、replenish。",
+      "para": "写一段：用本组至少 9 个词写「人为什么需要独处」，要求引用 companionship 的词源作一处论证支点。",
+      "apply": [
+        "给自己留一小时不看手机的独处，出门前用英语命名它：This is solitude, not loneliness. 命名改变体验。",
+        "想联系朋友时先用英语分清动机：Do I seek companionship, or am I fleeing solitude? 分清了再决定。"
+      ],
+      "ref": "参考讲法：这组词是「独处场景」：solitude 与 loneliness 是轴心对照（自愿 vs 被迫），contemplate 和 introspection 是独处时的内部活动，companionship 是独处的反面需求，withdraw 是进入独处的动作，replenish 是独处的功能，impose 是现代连接的病灶。本课示范 C2 最优雅的论证法：从词与词的差别出发，让词汇的对照本身长成哲学论点。"
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "theme": "何为进步",
+      "words": [
+        {
+          "w": "progress",
+          "pos": "n./v.",
+          "zh": "进步；进展",
+          "f": "pro-（向前）+ gress（走）：向前走就是进步——但方向由谁定，是本课的问题"
+        },
+        {
+          "w": "prosperity",
+          "pos": "n.",
+          "zh": "繁荣",
+          "f": "pro- + sper（希望）：朝着希望走就是繁荣的词源；prosper 是动词"
+        },
+        {
+          "w": "decline",
+          "pos": "n./v.",
+          "zh": "衰退；下降",
+          "f": "de- + cline（倾斜）：向下倾斜；和 progress 是天生一对反义词"
+        },
+        {
+          "w": "metric",
+          "pos": "n.",
+          "zh": "指标；衡量标准",
+          "f": "metr-（测量）家族：metre、diameter；what gets measured gets managed"
+        },
+        {
+          "w": "flourish",
+          "pos": "v.",
+          "zh": "繁荣；兴旺；茁壮成长",
+          "f": "flour- 是「花」的词根（同 flower）：像花一样打开，就是 flourish——人的繁荣的植物隐喻"
+        },
+        {
+          "w": "stagnation",
+          "pos": "n.",
+          "zh": "停滞",
+          "f": "stagn- 是「死水」的词根：水不动则臭，经济与人生同理"
+        },
+        {
+          "w": "ambivalent",
+          "pos": "adj.",
+          "zh": "矛盾的； ambivalence 是名词",
+          "f": "ambi-（两边）+ val（有力）：两边都拉扯就是矛盾心情"
+        },
+        {
+          "w": "legacy",
+          "pos": "n.",
+          "zh": "遗产；遗留影响",
+          "f": "leg-（法律/委派）家族：legal、delegate；legacy 是留给后人的总账"
+        }
+      ],
+      "passages": [
+        {
+          "title": "The Word That Rules Us",
+          "text": "No word rules modern life more quietly than progress. We assume its direction the way we assume gravity: forward is where the new models, the higher towers, and the longer lives are. Yet the word conceals a question it forbids us to ask — progress toward what? A city can progress in traffic and decline in air; an economy can progress in output while its people stagnate in everything that makes output worth having. Until a society specifies its destination, progress is not a direction. It is merely a speed. By the metric of prosperity we may be advancing; by the metric of whether people flourish, we may be in stagnation — and our ambivalent legacy will be judged by whichever metric our grandchildren choose.",
+          "gist": "没有哪个词比进步更安静地统治着现代生活——但它藏起了一个问题：向何处进步？只有速度，没有方向。"
+        },
+        {
+          "title": "Measuring What Matters",
+          "text": "What gets measured gets managed, the saying goes — and what cannot be measured gets quietly abandoned. Gross domestic product is a magnificent metric for production and a hopeless one for almost everything else: it counts the oil spill and the cleanup as equal blessings, and cannot see an unpaid grandmother at all. Nations experimenting with broader measures — health, trust, time, ecological stability — are not rejecting prosperity. They are disputing its definition, insisting that a country whose people do not flourish has not prospered, whatever the curve says. A country can progress in income and decline in trust at the same time; to feel ambivalent about that is not indecision but accuracy, and the legacy we leave will be read in both columns. Stagnation in a third column — of health, of trust, of time — completes the picture.",
+          "gist": "被测量的才被管理：GDP 数得清石油泄漏和清理，却看不见一位无偿照护的祖母。"
+        },
+        {
+          "title": "An Ambivalent Inheritance",
+          "text": "Every generation receives the previous one's progress as its legacy, and every generation is ambivalent about the gift. We inherit antibiotics and resistance, connectivity and distraction, longevity and the long retirements we cannot fund. The mature response is neither worship nor rejection but audit: to go through the inheritance item by item, keeping what helps human beings flourish and honestly naming what merely helps systems grow. Progress, audited this way, stops being a slogan. It becomes a practice — slower, less stirring, and considerably more real. Prosperity in one column, decline in another, stagnation in a third: no single metric survives the audit, which is the audit's point.",
+          "gist": "每一代都矛盾地继承上一代的进步：成熟的回应不是崇拜也不是拒绝，而是逐项审计。"
+        }
+      ],
+      "imitate": "仿写：照第一篇的设问结构写一段你对某个「进步」的质疑，必须用上 metric、flourish、decline 中的两个。",
+      "para": "写一段：用本组至少 9 个词写「如何衡量一个社会的进步」，要求提出至少两个 GDP 之外的 metric 并说明理由。",
+      "apply": [
+        "看到任何「增长」新闻时用英语补问一句：Growth in what, and decline in what? 一问就把速度变回方向。",
+        "年底用英语写三行年度审计：What flourished, what stagnated, what legacy am I leaving? 用本课的词盘点人生。"
+      ],
+      "ref": "参考讲法：这组词是「进步之问场景」：progress 是被审问的主词，prosperity 和 decline 是它的同盟与反面，metric 是审问工具，flourish 是提出的替代标准，stagnation 是停滞的病名，ambivalent 是诚实的态度，legacy 是时间维度。一周的最后一课回到方法论本身：C2 的终极能力不是用词，而是审词——看见每个大词藏起的问题，这正是从 A1 的认词到 C2 的审词、这条一周之路的终点。"
+    }
+  ]
+}

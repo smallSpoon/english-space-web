@@ -1,5 +1,10 @@
 -- English Space Web — Supabase schema (Postgres)
 -- Run in Supabase Dashboard > SQL Editor. Enable Auth (email) first.
+-- IMPORTANT (manual step, NOT verified by this repo's authors): go to
+-- Supabase Dashboard → Authentication → Providers and confirm Email is
+-- enabled. If it is not enabled, sign-up / sign-in will fail. This repo
+-- has no Dashboard access, so Email-enabled status is unverified — see
+-- README "Auth / Email 未核实项".
 -- RLS draft: users can only read/write their own rows (auth.uid() = user_id).
 -- Public content tables (words, passages) are read-only for anon users;
 -- add them in the content-migration step.
@@ -89,3 +94,66 @@ create table if not exists public.outputs (
 alter table public.outputs enable row level security;
 create policy "own outputs" on public.outputs
   for all using (auth.uid() = user_id);
+
+-- 7. progress: per-user lesson checkmarks (课程打卡: g-*/p-*/e-* lesson keys)
+create table if not exists public.progress (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  key text not null,
+  pillar text,
+  done boolean not null default true,
+  updated_at timestamptz not null default now(),
+  unique (user_id, key)
+);
+alter table public.progress enable row level security;
+create policy "own progress" on public.progress
+  for all using (auth.uid() = user_id);
+
+-- 8. daily_content: one row per generated item per day (daily 07:30 pipeline).
+-- Written only by the cron route with the service-role key (RLS bypass);
+-- anon/authenticated users may read published rows.
+create table if not exists public.daily_content (
+  id uuid primary key default gen_random_uuid(),
+  date date not null,
+  kind text not null check (kind in ('ramp','daily3','long','writing')),
+  level text,
+  title text,
+  payload jsonb not null,
+  audio jsonb not null default '{}'::jsonb,
+  used_topics text[] not null default '{}',
+  used_words text[] not null default '{}',
+  status text not null default 'published' check (status in ('published','failed')),
+  created_at timestamptz not null default now(),
+  unique (date, kind)
+);
+alter table public.daily_content enable row level security;
+create policy "public read published daily_content" on public.daily_content
+  for select using (status = 'published');
+
+-- 9. content_history: dedup ledger — one row per published item, keyed by
+-- sentence fingerprint (SHA-256 of normalised text). The cron route checks
+-- this table (plus daily_content used_topics/used_words) before publishing.
+create table if not exists public.content_history (
+  id uuid primary key default gen_random_uuid(),
+  kind text not null,
+  fingerprint text not null unique,
+  theme text,
+  words text[] not null default '{}',
+  date date not null,
+  created_at timestamptz not null default now()
+);
+alter table public.content_history enable row level security;
+-- No public policy: only the service-role cron route reads/writes this table.
+
+-- 10. daily_jobs: cron run log (one row per day). Success is silent (no
+-- notification); failures/partials are listed on /daily via
+-- /api/daily/jobs. Only the service-role cron route writes this table.
+create table if not exists public.daily_jobs (
+  id uuid primary key default gen_random_uuid(),
+  date date not null,
+  status text not null check (status in ('ok','partial','failed')),
+  detail jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+alter table public.daily_jobs enable row level security;
+-- No public policy: only the service-role cron route reads/writes this table.

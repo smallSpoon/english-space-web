@@ -1,0 +1,558 @@
+{
+  "the": {
+    "pos": "art.",
+    "zh": "这/那（定冠词，指已知的或独一无二的人或物）"
+  },
+  "a": {
+    "pos": "art.",
+    "zh": "一（个/只/件……）（不定冠词）"
+  },
+  "an": {
+    "pos": "art.",
+    "zh": "一（个……）（用在元音音素前的不定冠词）"
+  },
+  "and": {
+    "pos": "conj.",
+    "zh": "和；然后"
+  },
+  "or": {
+    "pos": "conj.",
+    "zh": "或者；还是"
+  },
+  "but": {
+    "pos": "conj.",
+    "zh": "但是；可是"
+  },
+  "so": {
+    "pos": "conj./adv.",
+    "zh": "所以；如此、这么"
+  },
+  "of": {
+    "pos": "prep.",
+    "zh": "……的；属于（核心画面：连着、从属）"
+  },
+  "to": {
+    "pos": "prep.",
+    "zh": "到；向；去（核心画面：朝向一个终点）"
+  },
+  "in": {
+    "pos": "prep.",
+    "zh": "在……里面；在（某段时间）"
+  },
+  "on": {
+    "pos": "prep.",
+    "zh": "在……上面；在（某一天）"
+  },
+  "at": {
+    "pos": "prep.",
+    "zh": "在（某个地点/时刻）"
+  },
+  "for": {
+    "pos": "prep.",
+    "zh": "为了；给；持续（一段时间）（核心画面：为了受益者）"
+  },
+  "with": {
+    "pos": "prep.",
+    "zh": "和……一起；带着；用"
+  },
+  "from": {
+    "pos": "prep.",
+    "zh": "从……来；来自（核心画面：从某处分离出来）"
+  },
+  "by": {
+    "pos": "prep.",
+    "zh": "被；由；乘（交通工具）；在……旁边"
+  },
+  "as": {
+    "pos": "prep./conj.",
+    "zh": "作为；像；当……时"
+  },
+  "it": {
+    "pos": "pron.",
+    "zh": "它"
+  },
+  "its": {
+    "pos": "pron.",
+    "zh": "它的"
+  },
+  "this": {
+    "pos": "pron./det.",
+    "zh": "这（个）"
+  },
+  "that": {
+    "pos": "pron./conj.",
+    "zh": "那（个）；（引导从句）"
+  },
+  "these": {
+    "pos": "pron./det.",
+    "zh": "这些"
+  },
+  "those": {
+    "pos": "pron./det.",
+    "zh": "那些"
+  },
+  "there": {
+    "pos": "adv.",
+    "zh": "那里；（there is/are：有）"
+  },
+  "here": {
+    "pos": "adv.",
+    "zh": "这里"
+  },
+  "is": {
+    "pos": "v.",
+    "zh": "是（be 动词，第三人称单数现在时）"
+  },
+  "are": {
+    "pos": "v.",
+    "zh": "是（be 动词，复数/you 的现在时）"
+  },
+  "was": {
+    "pos": "v.",
+    "zh": "是（be 动词，单数过去时）"
+  },
+  "were": {
+    "pos": "v.",
+    "zh": "是（be 动词，复数过去时）"
+  },
+  "be": {
+    "pos": "v.",
+    "zh": "是；成为（be 动词原形）"
+  },
+  "been": {
+    "pos": "v.",
+    "zh": "be 的过去分词（去过；一直是）"
+  },
+  "has": {
+    "pos": "v.",
+    "zh": "有；已经（have 的第三人称单数）"
+  },
+  "have": {
+    "pos": "v.",
+    "zh": "有；已经（助动词）"
+  },
+  "had": {
+    "pos": "v.",
+    "zh": "有；已经（have 的过去式/过去分词）"
+  },
+  "do": {
+    "pos": "v.",
+    "zh": "做；（助动词，构成提问与否定）"
+  },
+  "does": {
+    "pos": "v.",
+    "zh": "做；（助动词，第三人称单数）"
+  },
+  "did": {
+    "pos": "v.",
+    "zh": "做；（助动词，过去时）"
+  },
+  "will": {
+    "pos": "aux.",
+    "zh": "将要；会（将来时助动词）"
+  },
+  "would": {
+    "pos": "aux.",
+    "zh": "会；愿意（will 的过去式，更委婉）"
+  },
+  "can": {
+    "pos": "aux.",
+    "zh": "能；可以"
+  },
+  "could": {
+    "pos": "aux.",
+    "zh": "能；可能（can 的过去式/更委婉）"
+  },
+  "may": {
+    "pos": "aux.",
+    "zh": "可能；也许（留有余地的说法）"
+  },
+  "might": {
+    "pos": "aux.",
+    "zh": "可能（比 may 更没把握）"
+  },
+  "not": {
+    "pos": "adv.",
+    "zh": "不；没有（否定词，挂在助动词上）"
+  },
+  "no": {
+    "pos": "det./adv.",
+    "zh": "没有；不"
+  },
+  "he": {
+    "pos": "pron.",
+    "zh": "他"
+  },
+  "she": {
+    "pos": "pron.",
+    "zh": "她"
+  },
+  "they": {
+    "pos": "pron.",
+    "zh": "他们；它们"
+  },
+  "we": {
+    "pos": "pron.",
+    "zh": "我们"
+  },
+  "you": {
+    "pos": "pron.",
+    "zh": "你；你们"
+  },
+  "i": {
+    "pos": "pron.",
+    "zh": "我"
+  },
+  "his": {
+    "pos": "pron.",
+    "zh": "他的"
+  },
+  "her": {
+    "pos": "pron.",
+    "zh": "她的；她（宾格）"
+  },
+  "their": {
+    "pos": "pron.",
+    "zh": "他们的；它们的"
+  },
+  "our": {
+    "pos": "pron.",
+    "zh": "我们的"
+  },
+  "your": {
+    "pos": "pron.",
+    "zh": "你的；你们的"
+  },
+  "my": {
+    "pos": "pron.",
+    "zh": "我的"
+  },
+  "him": {
+    "pos": "pron.",
+    "zh": "他（宾格）"
+  },
+  "them": {
+    "pos": "pron.",
+    "zh": "他们；它们（宾格）"
+  },
+  "us": {
+    "pos": "pron.",
+    "zh": "我们（宾格）"
+  },
+  "who": {
+    "pos": "pron.",
+    "zh": "谁；……的人（引导从句）"
+  },
+  "whom": {
+    "pos": "pron.",
+    "zh": "谁（宾格，正式）"
+  },
+  "which": {
+    "pos": "pron.",
+    "zh": "哪一个；……的那个（引导从句）"
+  },
+  "when": {
+    "pos": "adv./conj.",
+    "zh": "什么时候；当……时"
+  },
+  "where": {
+    "pos": "adv./conj.",
+    "zh": "在哪里；在那里"
+  },
+  "what": {
+    "pos": "pron.",
+    "zh": "什么"
+  },
+  "why": {
+    "pos": "adv.",
+    "zh": "为什么"
+  },
+  "how": {
+    "pos": "adv.",
+    "zh": "怎样；多么"
+  },
+  "than": {
+    "pos": "conj./prep.",
+    "zh": "比（比较级后面）"
+  },
+  "then": {
+    "pos": "adv.",
+    "zh": "然后；那时"
+  },
+  "if": {
+    "pos": "conj.",
+    "zh": "如果；是否"
+  },
+  "about": {
+    "pos": "prep.",
+    "zh": "关于；大约"
+  },
+  "after": {
+    "pos": "prep./conj.",
+    "zh": "在……之后"
+  },
+  "before": {
+    "pos": "prep./conj.",
+    "zh": "在……之前"
+  },
+  "over": {
+    "pos": "prep.",
+    "zh": "超过；在……上方"
+  },
+  "under": {
+    "pos": "prep.",
+    "zh": "在……下面；少于"
+  },
+  "into": {
+    "pos": "prep.",
+    "zh": "进入……里面"
+  },
+  "out": {
+    "pos": "adv.",
+    "zh": "出来；出去"
+  },
+  "up": {
+    "pos": "adv./prep.",
+    "zh": "向上"
+  },
+  "down": {
+    "pos": "adv./prep.",
+    "zh": "向下"
+  },
+  "more": {
+    "pos": "det./adv.",
+    "zh": "更多；更"
+  },
+  "most": {
+    "pos": "det./adv.",
+    "zh": "最多；最"
+  },
+  "many": {
+    "pos": "det.",
+    "zh": "许多（可数）"
+  },
+  "much": {
+    "pos": "det./adv.",
+    "zh": "许多（不可数）；非常"
+  },
+  "one": {
+    "pos": "num./pron.",
+    "zh": "一；一个"
+  },
+  "two": {
+    "pos": "num.",
+    "zh": "二；两个"
+  },
+  "three": {
+    "pos": "num.",
+    "zh": "三"
+  },
+  "four": {
+    "pos": "num.",
+    "zh": "四"
+  },
+  "five": {
+    "pos": "num.",
+    "zh": "五"
+  },
+  "six": {
+    "pos": "num.",
+    "zh": "六"
+  },
+  "seven": {
+    "pos": "num.",
+    "zh": "七"
+  },
+  "eight": {
+    "pos": "num.",
+    "zh": "八"
+  },
+  "ten": {
+    "pos": "num.",
+    "zh": "十"
+  },
+  "twenty": {
+    "pos": "num.",
+    "zh": "二十"
+  },
+  "thirty": {
+    "pos": "num.",
+    "zh": "三十"
+  },
+  "eighty": {
+    "pos": "num.",
+    "zh": "八十"
+  },
+  "half": {
+    "pos": "n./det.",
+    "zh": "一半"
+  },
+  "all": {
+    "pos": "det.",
+    "zh": "全部；所有"
+  },
+  "each": {
+    "pos": "det.",
+    "zh": "每一个"
+  },
+  "every": {
+    "pos": "det.",
+    "zh": "每一个；每（强调全部）"
+  },
+  "both": {
+    "pos": "det.",
+    "zh": "两者都"
+  },
+  "other": {
+    "pos": "det./pron.",
+    "zh": "其他的；另一个"
+  },
+  "another": {
+    "pos": "det./pron.",
+    "zh": "另一个；再一个"
+  },
+  "also": {
+    "pos": "adv.",
+    "zh": "也；还"
+  },
+  "just": {
+    "pos": "adv.",
+    "zh": "只是；刚刚"
+  },
+  "only": {
+    "pos": "adv.",
+    "zh": "只；仅仅"
+  },
+  "even": {
+    "pos": "adv.",
+    "zh": "甚至"
+  },
+  "still": {
+    "pos": "adv.",
+    "zh": "仍然；还"
+  },
+  "very": {
+    "pos": "adv.",
+    "zh": "非常；很"
+  },
+  "too": {
+    "pos": "adv.",
+    "zh": "也；太"
+  },
+  "now": {
+    "pos": "adv.",
+    "zh": "现在"
+  },
+  "once": {
+    "pos": "adv.",
+    "zh": "一次；曾经"
+  },
+  "again": {
+    "pos": "adv.",
+    "zh": "再一次；又"
+  },
+  "first": {
+    "pos": "adj./adv.",
+    "zh": "第一（的）；首先"
+  },
+  "say": {
+    "pos": "v.",
+    "zh": "说"
+  },
+  "says": {
+    "pos": "v.",
+    "zh": "说（第三人称单数）"
+  },
+  "said": {
+    "pos": "v.",
+    "zh": "说（say 的过去式）"
+  },
+  "while": {
+    "pos": "conj.",
+    "zh": "当……时；然而（表对比）"
+  },
+  "because": {
+    "pos": "conj.",
+    "zh": "因为"
+  },
+  "although": {
+    "pos": "conj.",
+    "zh": "虽然；尽管"
+  },
+  "however": {
+    "pos": "adv.",
+    "zh": "然而；不过"
+  },
+  "yet": {
+    "pos": "adv.",
+    "zh": "还（没）；已经（疑问）"
+  },
+  "among": {
+    "pos": "prep.",
+    "zh": "在……之中（三者以上）"
+  },
+  "between": {
+    "pos": "prep.",
+    "zh": "在……之间（两者）"
+  },
+  "new": {
+    "pos": "adj.",
+    "zh": "新的"
+  },
+  "big": {
+    "pos": "adj.",
+    "zh": "大的"
+  },
+  "study": {
+    "pos": "n. / v.",
+    "zh": "研究；学习"
+  },
+  "cannot": {
+    "pos": "aux.",
+    "zh": "不能；无法（can not 的合写）"
+  },
+  "should": {
+    "pos": "aux.",
+    "zh": "应该；应当"
+  },
+  "day": {
+    "pos": "n.",
+    "zh": "天；日子；白天"
+  },
+  "year": {
+    "pos": "n.",
+    "zh": "年"
+  },
+  "years": {
+    "pos": "n.",
+    "zh": "年（year 的复数）；岁"
+  },
+  "people": {
+    "pos": "n.",
+    "zh": "人们；人（person 的复数）"
+  },
+  "exercise": {
+    "pos": "n. / v.",
+    "zh": "运动；锻炼"
+  },
+  "sleep": {
+    "pos": "n. / v.",
+    "zh": "睡眠；睡觉"
+  },
+  "hours": {
+    "pos": "n.",
+    "zh": "小时（hour 的复数）"
+  },
+  "well": {
+    "pos": "adv.",
+    "zh": "好；充分（as well as = 和……一样）"
+  },
+  "found": {
+    "pos": "v.",
+    "zh": "发现（find 的过去式/过去分词）"
+  },
+  "itself": {
+    "pos": "pron.",
+    "zh": "它本身"
+  }
+}

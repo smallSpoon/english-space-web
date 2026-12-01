@@ -1,0 +1,960 @@
+{
+  "meta": {
+    "source": "Muse 原空间 ying-yu-xue-xi-kong-jian（~/workspace/ts-spaces/ying-yu-xue-xi-kong-jian）",
+    "source_files": [
+      "client/src/writing-data.ts (WRITING_DAYS, SAMPLE_ZH)",
+      "app.db review_items (kind=writing, 与 listreview 返回一致)"
+    ],
+    "extracted_at": "2026-12-01",
+    "target_checkins": 7,
+    "actual_checkins": 7,
+    "sample_sentence_count_quote_aware_split": 39,
+    "sample_sentence_count_per_day": {
+      "1": 5,
+      "2": 6,
+      "3": 6,
+      "4": 5,
+      "5": 5,
+      "6": 5,
+      "7": 7
+    },
+    "sample_sentence_count_note": "任务目标称“范文38句”；按引号内句号亦算句界的切分法统计 7 篇范文共 39 句（A1:5 A2:6 B1:6 B2:5 B1:5 C1:5 C2:7）。1 句之差为切分口径差异（Day 3 书信体 'Dear Mia:' 等），正文已原样保存，未做增删。",
+    "complete": true
+  },
+  "checkins": [
+    {
+      "day": 1,
+      "date": "12月1日",
+      "level": "A1",
+      "mapLayer": "框架地图第 0–1 层",
+      "title": "我的一天",
+      "task": "写 5 句英文，介绍你的一天：几点起床、吃什么、去哪儿、和谁在一起、心情怎么样。一句只说一件事，主干写对就是满分。",
+      "requirement": "5 个词全部用上，每个词至少出现 1 次；写完把它们圈出来数一遍。",
+      "words": [
+        {
+          "w": "morning",
+          "phonetic": "/ˈmɔːnɪŋ/",
+          "pos": "n.",
+          "zh": "早晨"
+        },
+        {
+          "w": "breakfast",
+          "phonetic": "/ˈbrekfəst/",
+          "pos": "n.",
+          "zh": "早餐"
+        },
+        {
+          "w": "school",
+          "phonetic": "/skuːl/",
+          "pos": "n.",
+          "zh": "学校"
+        },
+        {
+          "w": "friend",
+          "phonetic": "/frend/",
+          "pos": "n.",
+          "zh": "朋友"
+        },
+        {
+          "w": "happy",
+          "phonetic": "/ˈhæpi/",
+          "pos": "adj.",
+          "zh": "开心的"
+        }
+      ],
+      "socratic": [
+        "介绍一天，是按时间顺序排句子，还是想到哪写到哪？顺序对读者意味着什么？",
+        "每句只说一件事时，谓语为什么不会打架？"
+      ],
+      "steps": [
+        "立主干：先只写 5 个最短句的主干（I get up. I eat…），别急着加细节。",
+        "挂修饰：给第一句加上时间（in the morning），给早餐那句加上和谁一起吃。",
+        "用从句：今天先不上从句——A1 的任务是把主干写对，从句是后面的升级。",
+        "同义替换：把 school 换成 work 或 home 读一遍，看句子是否还成立，体会主干的稳定性。",
+        "数谓语：逐句数谓语，每句恰好一个；再圈出 5 个必用词，缺哪个补哪句。"
+      ],
+      "sample": "In the morning, I get up at seven. I eat breakfast with my mother. Then I go to school by bus. At school, I meet my friend Tom. I am happy every day.",
+      "points": [
+        "谓语检查：get up / eat / go / meet / am——每句一个，没有多也没有丢。",
+        "必用词：morning、breakfast、school、friend、happy 五个全到，morning 放在句首作时间状语是对的。",
+        "易错点：go to school 不加 the；eat breakfast 不加 a（breakfast 作一日三餐名称时前面一般不加冠词）。",
+        "升级方向：明天试着把第一句换成过去时，讲昨天的你。"
+      ],
+      "sampleZh": "早上，我七点起床。我和妈妈一起吃早餐。然后我坐公交车去上学。在学校，我见到我的朋友汤姆。我每天都很开心。"
+    },
+    {
+      "day": 2,
+      "date": "12月2日",
+      "level": "A2",
+      "mapLayer": "框架地图第 2 层",
+      "title": "昨天的一件小事",
+      "task": "用过去时写 6–8 句，讲昨天发生的一件小事：从「一切都正常」开始，中间出一个小意外，最后落到结果。事情越小越好，小才写得细。",
+      "requirement": "4 个词全部用上；全文动词统一用过去时，写完逐个检查谓语的过去式有没有漏改。",
+      "words": [
+        {
+          "w": "yesterday",
+          "phonetic": "/ˈjestədeɪ/",
+          "pos": "adv.",
+          "zh": "昨天"
+        },
+        {
+          "w": "suddenly",
+          "phonetic": "/ˈsʌdənli/",
+          "pos": "adv.",
+          "zh": "突然地"
+        },
+        {
+          "w": "remember",
+          "phonetic": "/rɪˈmembə/",
+          "pos": "v.",
+          "zh": "记起；记得"
+        },
+        {
+          "w": "finally",
+          "phonetic": "/ˈfaɪnəli/",
+          "pos": "adv.",
+          "zh": "终于，最后"
+        }
+      ],
+      "socratic": [
+        "讲昨天的事，为什么谓语要整体搬家到过去式？只改第一个动词行不行？",
+        "suddenly 放在哪一句最有效果？意外出现之前，读者需要先知道什么？"
+      ],
+      "steps": [
+        "立主干：先列时间线主干（Yesterday I went… Suddenly… Finally…），每步一句。",
+        "挂修饰：给意外那句挂一个地点或原因修饰（如 in the rain / because…）。",
+        "用从句：用 because 或 when 把意外和原因连成一句（When I got home, I remembered…）。",
+        "同义替换：把第一句的 went 换成 walked / took the bus，比较哪个更具体。",
+        "数谓语：每个小句一个谓语，且全部过去式；圈出 4 个必用词。"
+      ],
+      "sample": "Yesterday I went to the market in the morning. Suddenly, it began to rain. I had no umbrella. Then I remembered: my friend Anna lived near the market. I ran to her home, and she gave me an umbrella. Finally, I got home, wet but happy.",
+      "points": [
+        "时态检查：went / began / had / remembered / lived / ran / gave / got——过去式一贯到底，这是 A2 叙事的第一关。",
+        "结构检查：正常（went）→ 意外（suddenly + rain）→ 解决（remembered → umbrella）→ 收尾（finally），四段齐全。",
+        "易错点：suddenly 后面常用逗号；remember 后面接的是想起的内容，别丢宾语。",
+        "升级方向：把 I remembered 的内容改成宾语从句（I remembered that…），向 B1 靠一步。"
+      ],
+      "sampleZh": "昨天早上我去了市场。突然，天开始下雨。我没有带伞。然后我想起来：我的朋友安娜就住在市场附近。我跑到她家，她给了我一把伞。最后，我回到家，浑身湿透，却很开心。"
+    },
+    {
+      "day": 3,
+      "date": "12月3日",
+      "level": "B1",
+      "mapLayer": "框架地图第 3 层",
+      "title": "一封邀请信",
+      "task": "给一位朋友写一封 80 词左右的英文邀请信：邀请他/她周末来你家吃饭或参加一个小活动。说清时间、地点、做什么，并给一个他很难拒绝的理由。",
+      "requirement": "5 个词全部用上；至少用上一个从句（because / when / if 任选）；写完数一遍每个小句的谓语。",
+      "words": [
+        {
+          "w": "invite",
+          "phonetic": "/ɪnˈvaɪt/",
+          "pos": "v.",
+          "zh": "邀请"
+        },
+        {
+          "w": "hope",
+          "phonetic": "/həʊp/",
+          "pos": "v.",
+          "zh": "希望"
+        },
+        {
+          "w": "bring",
+          "phonetic": "/brɪŋ/",
+          "pos": "v.",
+          "zh": "带来"
+        },
+        {
+          "w": "decide",
+          "phonetic": "/dɪˈsaɪd/",
+          "pos": "v.",
+          "zh": "决定"
+        },
+        {
+          "w": "plan",
+          "phonetic": "/plæn/",
+          "pos": "n./v.",
+          "zh": "计划"
+        }
+      ],
+      "socratic": [
+        "邀请信里哪一句是「主干信息」（谁、何时、何地、做什么）？哪几句是让它变暖的修饰？",
+        "hope 后面跟从句时，为什么常用一般现在时替将来（I hope you can come）？"
+      ],
+      "steps": [
+        "立主干：第一句就写清 I invite you to… + 时间地点，别绕弯子。",
+        "挂修饰：给活动挂一层修饰（a small dinner / the cake you liked last time）。",
+        "用从句：用 because 给出难拒绝的理由，或用 if 给出备选（If it rains, we will…）。",
+        "同义替换：把 I hope you can come 换成 I would love it if you could come，比较语气差别。",
+        "数谓语：信里每个小句数一遍；圈出 5 个必用词，decide 和 plan 有没有都安排进合适的位置。"
+      ],
+      "sample": "Dear Mia, I am writing to invite you to a small dinner at my home this Saturday evening. I plan to cook the noodles you liked last time. If the weather is fine, we can eat on the balcony. You do not need to bring anything, but please decide soon so I can buy the food. I hope you can come — it has been too long since we last talked. Yours, Lin",
+      "points": [
+        "结构检查：邀请主干（invite + 时间地点）→ 安排（plan）→ 备选（if 从句）→ 请求回复（decide）→ 情感收尾（hope），信的骨架完整。",
+        "必用词：invite、plan、bring、decide、hope 五个全到，且各自站在自然的位置上，没有硬塞。",
+        "易错点：invite sb to + 地点/活动；hope 后接从句时从句用 can/could，不要写 hope you will can。",
+        "升级方向：把「很难拒绝的理由」写成定语从句修饰活动（a dinner that…），信会立刻显得正式一档。"
+      ],
+      "sampleZh": "亲爱的 Mia：我写信是想邀请你这周六晚上来我家吃一顿简单的晚饭。我打算做你上次喜欢的面条。如果天气好，我们可以在阳台上吃。你什么都不用带，不过请早点定下来，这样我好去买食材。希望你能来——我们太久没好好聊过了。你的 Lin"
+    },
+    {
+      "day": 4,
+      "date": "12月4日",
+      "level": "B2",
+      "mapLayer": "框架地图第 4 层",
+      "title": "观点短文：城市还是乡村",
+      "task": "写 120 词左右的观点短文：住在大城市还是乡村更好？先公平写出两面的好处，再明确表态并给理由——只写一面不算观点，算偏见。",
+      "requirement": "5 个词全部用上；however 必须出现在转折处；至少用一个非谓语结构（doing / done / to do）压缩一句话。",
+      "words": [
+        {
+          "w": "however",
+          "phonetic": "/haʊˈevə/",
+          "pos": "adv.",
+          "zh": "然而（转折）"
+        },
+        {
+          "w": "advantage",
+          "phonetic": "/ədˈvɑːntɪdʒ/",
+          "pos": "n.",
+          "zh": "优势，好处"
+        },
+        {
+          "w": "convenient",
+          "phonetic": "/kənˈviːniənt/",
+          "pos": "adj.",
+          "zh": "方便的"
+        },
+        {
+          "w": "peaceful",
+          "phonetic": "/ˈpiːsfəl/",
+          "pos": "adj.",
+          "zh": "宁静的"
+        },
+        {
+          "w": "prefer",
+          "phonetic": "/prɪˈfɜː/",
+          "pos": "v.",
+          "zh": "更喜欢（prefer A to B）"
+        }
+      ],
+      "socratic": [
+        "先写对方的好处再表态，读者的信任为什么反而更高？这和先立主干再挂修饰是同一种顺序感吗？",
+        "however 放在句首和句中，语气有什么差别？你这次想放哪儿？"
+      ],
+      "steps": [
+        "立主干：先写两句裸主干——城市的好处一句、乡村的好处一句、我的表态一句，共三句骨架。",
+        "挂修饰：给每面各挂一层具体例子（非谓语压缩：Working in the city, … / Surrounded by fields, …）。",
+        "用从句：用 although 把让步写进表态句（Although the city is convenient, I prefer…）。",
+        "同义替换：把 I like the village more 改写成 I prefer the village to the city，检查 to 有没有写对。",
+        "数谓语：逐句数；圈出 5 个必用词，确认 however 站在真正的转折点上。"
+      ],
+      "sample": "Living in a big city has clear advantages. Transport is convenient, hospitals and schools are close, and young people can find more chances to grow. However, the countryside offers something the city cannot buy: a peaceful life. Surrounded by fields and rivers, people there live slowly and know their neighbours well. Although the city is more convenient, I prefer the countryside to the city, because a quiet mind, once lost, is hard to find again.",
+      "points": [
+        "论证检查：城市面（advantages / convenient）→ 转折（however）→ 乡村面（peaceful）→ 表态（prefer…to…），正反与立场齐全。",
+        "非谓语：Living in a big city（句首状语）、Surrounded by fields and rivers（被动分词状语）两处降级，主干谓语没有超标。",
+        "易错点：however 后要加逗号；prefer A to B 的 to 是介词不是不定式，后面跟名词。",
+        "升级方向：给表态句再补一个数据或亲身例子，观点就从「感觉」变成「论证」。"
+      ],
+      "sampleZh": "住在大城市有明显的好处。交通便利，医院和学校都很近，年轻人也能找到更多成长的机会。然而，乡村能提供一样城市买不到的东西：宁静的生活。被田野和河流环绕，那里的人生活节奏缓慢，邻里之间都很熟悉。虽然城市更方便，但我更喜欢乡村而不是城市，因为一颗安静的心一旦丢了，就很难再找回。"
+    },
+    {
+      "day": 5,
+      "date": "12月5日",
+      "level": "B1",
+      "mapLayer": "框架地图第 3 层",
+      "title": "一个对我重要的人",
+      "task": "写 90 词左右，介绍一个对你重要的人：他是谁、他做过的一件具体小事、这件事让你明白了什么。不要堆形容词，用一件小事把人写活。",
+      "requirement": "4 个词全部用上；whenever 引导的句子必须出现一次；至少有一个定语从句修饰这个人。",
+      "words": [
+        {
+          "w": "patient",
+          "phonetic": "/ˈpeɪʃənt/",
+          "pos": "adj.",
+          "zh": "耐心的"
+        },
+        {
+          "w": "encourage",
+          "phonetic": "/ɪnˈkʌrɪdʒ/",
+          "pos": "v.",
+          "zh": "鼓励"
+        },
+        {
+          "w": "proud",
+          "phonetic": "/praʊd/",
+          "pos": "adj.",
+          "zh": "自豪的（be proud of）"
+        },
+        {
+          "w": "whenever",
+          "phonetic": "/wenˈevə/",
+          "pos": "conj.",
+          "zh": "每当，无论何时"
+        }
+      ],
+      "socratic": [
+        "写人时先给形容词清单，还是先讲一件小事？哪种写法让读者自己得出「他很耐心」的结论？",
+        "whenever 引导的是时间还是让步？它和 when 的语气差在哪？"
+      ],
+      "steps": [
+        "立主干：第一句只写清他是谁（My grandfather is a farmer.），主干越短越稳。",
+        "挂修饰：用定语从句给他挂一个身份细节（who taught me to read）。",
+        "用从句：用 whenever 写他反复做的一件事（Whenever I failed, he encouraged me.）。",
+        "同义替换：把 patient 的那句改用一件小事重写——删掉形容词，只留动作。",
+        "数谓语：逐句数；圈出 4 个必用词，检查 proud of 的 of 有没有丢。"
+      ],
+      "sample": "My grandfather, who taught me to read before I went to school, is the most important person in my life. He was a patient teacher. Whenever I read a word wrong, he never laughed at me; he just encouraged me to try again, slowly. Last year, when I won a prize for writing, he said nothing in front of others, but I knew he was proud of me. From him I learned that love is often quiet.",
+      "points": [
+        "写法检查：形容词只用了 patient 一个，其余全靠小事（教认字、不嘲笑、默默自豪）撑起人物——这就是「用事写人」。",
+        "必用词：patient、encouraged、whenever、proud of 四个全到；whenever 从句的时态和主句保持了过去时的一致。",
+        "易错点：encourage sb to do（鼓励某人做某事）的不定式别丢；be proud of 后接名词或动名词。",
+        "升级方向：把最后一句的感悟改成非谓语开头（From him, I learned… 已是介词短语开头，可再试 Knowing him, I…）。"
+      ],
+      "sampleZh": "我的祖父是我生命中最重要的人——在我上学之前，是他教会了我读书。他是一位耐心的老师。每当我读错一个词，他从不笑我，只是鼓励我慢慢地再试一次。去年我得了写作奖时，他在别人面前什么也没说，但我知道他为我感到骄傲。从他身上我学到：爱常常是安静的。"
+    },
+    {
+      "day": 6,
+      "date": "12月6日",
+      "level": "C1",
+      "mapLayer": "框架地图第 5 层 · 下",
+      "title": "科技改变了我们交朋友的方式吗",
+      "task": "写 150 词左右的议论文：科技让朋友更多了，还是更远了？要求给出一个你自己的观察或小数据支撑观点，并回应一个可能的反方意见再收束。",
+      "requirement": "4 个词全部用上；至少用一个同位语或插入结构；结尾一句要能独立成为金句（删掉上下文还站得住）。",
+      "words": [
+        {
+          "w": "connect",
+          "phonetic": "/kəˈnekt/",
+          "pos": "v.",
+          "zh": "连接；联系"
+        },
+        {
+          "w": "distant",
+          "phonetic": "/ˈdɪstənt/",
+          "pos": "adj.",
+          "zh": "遥远的；疏远的"
+        },
+        {
+          "w": "replace",
+          "phonetic": "/rɪˈpleɪs/",
+          "pos": "v.",
+          "zh": "取代"
+        },
+        {
+          "w": "genuine",
+          "phonetic": "/ˈdʒenjuɪn/",
+          "pos": "adj.",
+          "zh": "真诚的，真正的"
+        }
+      ],
+      "socratic": [
+        "回应反方意见时，先复述对方最强的版本，还是最弱的版本？哪种回应更显诚实？",
+        "结尾金句和第一句观点句是什么关系——重复、升华，还是反转？"
+      ],
+      "steps": [
+        "立主干：用一句话写下你的立场主干（Technology connects more people but replaces few friendships.），全文只为它服务。",
+        "挂修饰：给每个论点挂一个观察或小数据作修饰，数字不用大，真就行。",
+        "用从句：用 while 或 whereas 写正反对照长句，练一句顶两句的密度。",
+        "同义替换：把 important 换成 genuine / lasting 等更精确的词，体会 C1 的用词分寸。",
+        "数谓语：逐句数，插入结构两边的逗号要成对；圈出 4 个必用词。"
+      ],
+      "sample": "Technology has made it easier than ever to connect with people, yet easier connection has not meant closer friendship. We can send a message across the world in a second, but a friend who lives in the same city may still feel distant if every meeting is replaced by a screen. It is true that online groups help shy people find genuine companions; a shared interest, honestly pursued, can grow into real trust. But trust still needs time, and time is the one thing our tools keep asking us to save. In the end, technology gives us more doors — friendship still depends on whether we walk through them.",
+      "points": [
+        "论证检查：立场（连接≠亲近）→ 例证（同城却 distant）→ 回应反方（online groups 确有 genuine companions）→ 收束金句（doors 一句独立成立），C1 议论文的四段骨架完整。",
+        "必用词：connect、distant、replaced、genuine 四个全到，且 distant 一词双关了物理与心理距离，是全篇的题眼。",
+        "易错点：replace 是及物动词，直接跟宾语（be replaced by…）；genuine 的重音在第一音节，别读成「杰纽因」的尾重音。",
+        "升级方向：把反方段落再补一个让步从句（Even though…），回应会更显从容。"
+      ],
+      "sampleZh": "科技让与人建立联系变得前所未有地容易，然而联系更容易并不意味着友谊更亲近。我们能在一秒钟内把消息发到世界另一端，但如果每一次见面都被屏幕取代，一位住在同一座城市的朋友仍可能让人感觉遥远。诚然，线上社群能帮助害羞的人找到真正的伙伴；一份真诚投入的共同兴趣，能生长为真正的信任。但信任仍然需要时间，而时间恰恰是我们的工具不断要求我们去节省的那一样东西。归根结底，科技给了我们更多的门——友谊仍然取决于我们是否走过那些门。"
+    },
+    {
+      "day": 7,
+      "date": "12月7日",
+      "level": "C2",
+      "mapLayer": "框架地图第 5 层 · 上",
+      "title": "论「慢」的价值",
+      "task": "写 180 词左右的随笔：为「慢」辩护。可以从一件小事写起（如一封手写信、一次步行），再升到普遍的道理；语气可以带一点反讽，但立场要始终清楚。",
+      "requirement": "4 个词全部用上；deliberate 必须用它的动词或形容词义中的一个并站对位置；至少写出一句你愿意划线收藏的句子。",
+      "words": [
+        {
+          "w": "deliberate",
+          "phonetic": "/dɪˈlɪbərət/",
+          "pos": "adj.",
+          "zh": "故意的；从容不迫的"
+        },
+        {
+          "w": "haste",
+          "phonetic": "/heɪst/",
+          "pos": "n.",
+          "zh": "匆忙，仓促"
+        },
+        {
+          "w": "reflect",
+          "phonetic": "/rɪˈflekt/",
+          "pos": "v.",
+          "zh": "反思；映照"
+        },
+        {
+          "w": "profound",
+          "phonetic": "/prəˈfaʊnd/",
+          "pos": "adj.",
+          "zh": "深刻的"
+        }
+      ],
+      "socratic": [
+        "为「慢」辩护时，最强的反对意见是什么（效率即正义）？你打算在哪一段正面接它？",
+        "反讽的语气和认真的立场怎么共存——哪一句负责好笑，哪一句负责认真？"
+      ],
+      "steps": [
+        "立主干：先写一句最朴素的立场（Slowness is not the enemy of a good life.），后面全部段落都为它添证据。",
+        "挂修饰：开头的小事只写三个细节，多了就删——细节密度代替形容词密度。",
+        "用从句：用一个 the more… the more… 或让步长句承载全文的转折，把道理压进一句里。",
+        "同义替换：把 slow 的近义词（unhurried / deliberate / gradual）各试一次，选出语气最准的一个留下。",
+        "数谓语：逐句数；圈出 4 个必用词；把你最满意的那句单独读一遍，确认删掉上下文还站得住。"
+      ],
+      "sample": "My grandmother writes letters by hand. In an age when a message crosses the world before we have finished typing it, her letters travel for a week, and arrive smelling faintly of tea. She would call this deliberate; her grandchildren, kindly, call it slow. Yet there is a kind of knowledge that only slowness can carry. In haste we collect facts; at leisure we reflect on them, and reflection — not speed — is where facts become understanding. The most profound changes in a life rarely announce themselves with noise. They arrive the way her letters do: late by every modern measure, and exactly on time.",
+      "points": [
+        "立意检查：小事（祖母的手写信）→ 对照（haste 与 reflect）→ 升华（profound changes…exactly on time），随笔的弧线完整，反讽只用在 kindly 一词上，立场始终清楚。",
+        "必用词：deliberate（形容词，从容而有意）、haste、reflect、profound 四个全到；deliberate 和 slow 的语义差（有意为之 vs 单纯不快）正是全篇题眼。",
+        "易错点：in haste 是固定搭配（匆忙中）；reflect on 后接反思对象，reflect 单独用还有「映照」义，别混。",
+        "升级方向：试着把结尾句改成你自己的生活版本——金句只有写成自己的，才真正归你。"
+      ],
+      "sampleZh": "我的祖母手写信件。在一个消息还没打完就已跨越世界的时代，她的信要在路上走一个星期，抵达时带着淡淡的茶香。她会把这叫做从容郑重；她的孙辈们则善意地称之为慢。然而，有一种知识只有缓慢才能承载。匆忙中我们收集事实；从容时我们反思事实，而反思——不是速度——才是事实变成理解的地方。人生中最深刻的变化很少喧闹地宣告自己的到来。它们像她的信一样抵达：按现代的每一种标准都算迟到，却恰好准时。"
+    }
+  ],
+  "sample_zh": {
+    "1": "早上，我七点起床。我和妈妈一起吃早餐。然后我坐公交车去上学。在学校，我见到我的朋友汤姆。我每天都很开心。",
+    "2": "昨天早上我去了市场。突然，天开始下雨。我没有带伞。然后我想起来：我的朋友安娜就住在市场附近。我跑到她家，她给了我一把伞。最后，我回到家，浑身湿透，却很开心。",
+    "3": "亲爱的 Mia：我写信是想邀请你这周六晚上来我家吃一顿简单的晚饭。我打算做你上次喜欢的面条。如果天气好，我们可以在阳台上吃。你什么都不用带，不过请早点定下来，这样我好去买食材。希望你能来——我们太久没好好聊过了。你的 Lin",
+    "4": "住在大城市有明显的好处。交通便利，医院和学校都很近，年轻人也能找到更多成长的机会。然而，乡村能提供一样城市买不到的东西：宁静的生活。被田野和河流环绕，那里的人生活节奏缓慢，邻里之间都很熟悉。虽然城市更方便，但我更喜欢乡村而不是城市，因为一颗安静的心一旦丢了，就很难再找回。",
+    "5": "我的祖父是我生命中最重要的人——在我上学之前，是他教会了我读书。他是一位耐心的老师。每当我读错一个词，他从不笑我，只是鼓励我慢慢地再试一次。去年我得了写作奖时，他在别人面前什么也没说，但我知道他为我感到骄傲。从他身上我学到：爱常常是安静的。",
+    "6": "科技让与人建立联系变得前所未有地容易，然而联系更容易并不意味着友谊更亲近。我们能在一秒钟内把消息发到世界另一端，但如果每一次见面都被屏幕取代，一位住在同一座城市的朋友仍可能让人感觉遥远。诚然，线上社群能帮助害羞的人找到真正的伙伴；一份真诚投入的共同兴趣，能生长为真正的信任。但信任仍然需要时间，而时间恰恰是我们的工具不断要求我们去节省的那一样东西。归根结底，科技给了我们更多的门——友谊仍然取决于我们是否走过那些门。",
+    "7": "我的祖母手写信件。在一个消息还没打完就已跨越世界的时代，她的信要在路上走一个星期，抵达时带着淡淡的茶香。她会把这叫做从容郑重；她的孙辈们则善意地称之为慢。然而，有一种知识只有缓慢才能承载。匆忙中我们收集事实；从容时我们反思事实，而反思——不是速度——才是事实变成理解的地方。人生中最深刻的变化很少喧闹地宣告自己的到来。它们像她的信一样抵达：按现代的每一种标准都算迟到，却恰好准时。"
+  },
+  "review_items_writing": [
+    {
+      "id": 45,
+      "item_key": "wc-d1-morning",
+      "kind": "writing",
+      "title": "写作必用词：morning",
+      "prompt": "先别看答案：morning /ˈmɔːnɪŋ/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "morning /ˈmɔːnɪŋ/ · n. 早晨\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：In the morning, I get up at seven.",
+      "source_label": "每日写作打卡 · Day 1《我的一天》",
+      "source_json": "{\"source\":\"writing\",\"day\":1}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 46,
+      "item_key": "wc-d1-breakfast",
+      "kind": "writing",
+      "title": "写作必用词：breakfast",
+      "prompt": "先别看答案：breakfast /ˈbrekfəst/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "breakfast /ˈbrekfəst/ · n. 早餐\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：I eat breakfast with my mother.",
+      "source_label": "每日写作打卡 · Day 1《我的一天》",
+      "source_json": "{\"source\":\"writing\",\"day\":1}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 47,
+      "item_key": "wc-d1-school",
+      "kind": "writing",
+      "title": "写作必用词：school",
+      "prompt": "先别看答案：school /skuːl/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "school /skuːl/ · n. 学校\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：Then I go to school by bus.",
+      "source_label": "每日写作打卡 · Day 1《我的一天》",
+      "source_json": "{\"source\":\"writing\",\"day\":1}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 48,
+      "item_key": "wc-d1-friend",
+      "kind": "writing",
+      "title": "写作必用词：friend",
+      "prompt": "先别看答案：friend /frend/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "friend /frend/ · n. 朋友\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：At school, I meet my friend Tom.",
+      "source_label": "每日写作打卡 · Day 1《我的一天》",
+      "source_json": "{\"source\":\"writing\",\"day\":1}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 49,
+      "item_key": "wc-d1-happy",
+      "kind": "writing",
+      "title": "写作必用词：happy",
+      "prompt": "先别看答案：happy /ˈhæpi/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "happy /ˈhæpi/ · adj. 开心的\n出自写作打卡 Day 1《我的一天》（A1），要求写进正文至少 1 次。范文里的用法：I am happy every day.",
+      "source_label": "每日写作打卡 · Day 1《我的一天》",
+      "source_json": "{\"source\":\"writing\",\"day\":1}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 50,
+      "item_key": "wc-d2-yesterday",
+      "kind": "writing",
+      "title": "写作必用词：yesterday",
+      "prompt": "先别看答案：yesterday /ˈjestədeɪ/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "yesterday /ˈjestədeɪ/ · adv. 昨天\n出自写作打卡 Day 2《昨天的一件小事》（A2），要求写进正文至少 1 次。范文里的用法：Yesterday I went to the market in the morning.",
+      "source_label": "每日写作打卡 · Day 2《昨天的一件小事》",
+      "source_json": "{\"source\":\"writing\",\"day\":2}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 51,
+      "item_key": "wc-d2-suddenly",
+      "kind": "writing",
+      "title": "写作必用词：suddenly",
+      "prompt": "先别看答案：suddenly /ˈsʌdənli/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "suddenly /ˈsʌdənli/ · adv. 突然地\n出自写作打卡 Day 2《昨天的一件小事》（A2），要求写进正文至少 1 次。范文里的用法：Suddenly, it began to rain.",
+      "source_label": "每日写作打卡 · Day 2《昨天的一件小事》",
+      "source_json": "{\"source\":\"writing\",\"day\":2}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 52,
+      "item_key": "wc-d2-remember",
+      "kind": "writing",
+      "title": "写作必用词：remember",
+      "prompt": "先别看答案：remember /rɪˈmembə/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "remember /rɪˈmembə/ · v. 记起；记得\n出自写作打卡 Day 2《昨天的一件小事》（A2），要求写进正文至少 1 次。范文里的用法：Then I remembered: my friend Anna lived near the market.",
+      "source_label": "每日写作打卡 · Day 2《昨天的一件小事》",
+      "source_json": "{\"source\":\"writing\",\"day\":2}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 53,
+      "item_key": "wc-d2-finally",
+      "kind": "writing",
+      "title": "写作必用词：finally",
+      "prompt": "先别看答案：finally /ˈfaɪnəli/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "finally /ˈfaɪnəli/ · adv. 终于，最后\n出自写作打卡 Day 2《昨天的一件小事》（A2），要求写进正文至少 1 次。范文里的用法：Finally, I got home, wet but happy.",
+      "source_label": "每日写作打卡 · Day 2《昨天的一件小事》",
+      "source_json": "{\"source\":\"writing\",\"day\":2}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 54,
+      "item_key": "wc-d3-invite",
+      "kind": "writing",
+      "title": "写作必用词：invite",
+      "prompt": "先别看答案：invite /ɪnˈvaɪt/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "invite /ɪnˈvaɪt/ · v. 邀请\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：Dear Mia, I am writing to invite you to a small dinner at my home this Saturday evening.",
+      "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+      "source_json": "{\"source\":\"writing\",\"day\":3}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 55,
+      "item_key": "wc-d3-hope",
+      "kind": "writing",
+      "title": "写作必用词：hope",
+      "prompt": "先别看答案：hope /həʊp/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "hope /həʊp/ · v. 希望\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：I hope you can come — it has been too long since we last talked.",
+      "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+      "source_json": "{\"source\":\"writing\",\"day\":3}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 56,
+      "item_key": "wc-d3-bring",
+      "kind": "writing",
+      "title": "写作必用词：bring",
+      "prompt": "先别看答案：bring /brɪŋ/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "bring /brɪŋ/ · v. 带来\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：You do not need to bring anything, but please decide soon so I can buy the food.",
+      "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+      "source_json": "{\"source\":\"writing\",\"day\":3}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 57,
+      "item_key": "wc-d3-decide",
+      "kind": "writing",
+      "title": "写作必用词：decide",
+      "prompt": "先别看答案：decide /dɪˈsaɪd/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "decide /dɪˈsaɪd/ · v. 决定\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：You do not need to bring anything, but please decide soon so I can buy the food.",
+      "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+      "source_json": "{\"source\":\"writing\",\"day\":3}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 58,
+      "item_key": "wc-d3-plan",
+      "kind": "writing",
+      "title": "写作必用词：plan",
+      "prompt": "先别看答案：plan /plæn/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "plan /plæn/ · n./v. 计划\n出自写作打卡 Day 3《一封邀请信》（B1），要求写进正文至少 1 次。范文里的用法：I plan to cook the noodles you liked last time.",
+      "source_label": "每日写作打卡 · Day 3《一封邀请信》",
+      "source_json": "{\"source\":\"writing\",\"day\":3}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 59,
+      "item_key": "wc-d4-however",
+      "kind": "writing",
+      "title": "写作必用词：however",
+      "prompt": "先别看答案：however /haʊˈevə/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "however /haʊˈevə/ · adv. 然而（转折）\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：However, the countryside offers something the city cannot buy: a peaceful life.",
+      "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+      "source_json": "{\"source\":\"writing\",\"day\":4}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 60,
+      "item_key": "wc-d4-advantage",
+      "kind": "writing",
+      "title": "写作必用词：advantage",
+      "prompt": "先别看答案：advantage /ədˈvɑːntɪdʒ/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "advantage /ədˈvɑːntɪdʒ/ · n. 优势，好处\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：Living in a big city has clear advantages.",
+      "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+      "source_json": "{\"source\":\"writing\",\"day\":4}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 61,
+      "item_key": "wc-d4-convenient",
+      "kind": "writing",
+      "title": "写作必用词：convenient",
+      "prompt": "先别看答案：convenient /kənˈviːniənt/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "convenient /kənˈviːniənt/ · adj. 方便的\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：Transport is convenient, hospitals and schools are close, and young people can find more chances to grow.",
+      "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+      "source_json": "{\"source\":\"writing\",\"day\":4}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 62,
+      "item_key": "wc-d4-peaceful",
+      "kind": "writing",
+      "title": "写作必用词：peaceful",
+      "prompt": "先别看答案：peaceful /ˈpiːsfəl/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "peaceful /ˈpiːsfəl/ · adj. 宁静的\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：However, the countryside offers something the city cannot buy: a peaceful life.",
+      "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+      "source_json": "{\"source\":\"writing\",\"day\":4}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 63,
+      "item_key": "wc-d4-prefer",
+      "kind": "writing",
+      "title": "写作必用词：prefer",
+      "prompt": "先别看答案：prefer /prɪˈfɜː/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "prefer /prɪˈfɜː/ · v. 更喜欢（prefer A to B）\n出自写作打卡 Day 4《观点短文：城市还是乡村》（B2），要求写进正文至少 1 次。范文里的用法：Although the city is more convenient, I prefer the countryside to the city, because a quiet mind, once lost, is hard to find again.",
+      "source_label": "每日写作打卡 · Day 4《观点短文：城市还是乡村》",
+      "source_json": "{\"source\":\"writing\",\"day\":4}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 64,
+      "item_key": "wc-d5-patient",
+      "kind": "writing",
+      "title": "写作必用词：patient",
+      "prompt": "先别看答案：patient /ˈpeɪʃənt/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "patient /ˈpeɪʃənt/ · adj. 耐心的\n出自写作打卡 Day 5《一个对我重要的人》（B1），要求写进正文至少 1 次。范文里的用法：He was a patient teacher.",
+      "source_label": "每日写作打卡 · Day 5《一个对我重要的人》",
+      "source_json": "{\"source\":\"writing\",\"day\":5}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 65,
+      "item_key": "wc-d5-encourage",
+      "kind": "writing",
+      "title": "写作必用词：encourage",
+      "prompt": "先别看答案：encourage /ɪnˈkʌrɪdʒ/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "encourage /ɪnˈkʌrɪdʒ/ · v. 鼓励\n出自写作打卡 Day 5《一个对我重要的人》（B1），要求写进正文至少 1 次。范文里的用法：Whenever I read a word wrong, he never laughed at me; he just encouraged me to try again, slowly.",
+      "source_label": "每日写作打卡 · Day 5《一个对我重要的人》",
+      "source_json": "{\"source\":\"writing\",\"day\":5}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 66,
+      "item_key": "wc-d5-proud",
+      "kind": "writing",
+      "title": "写作必用词：proud",
+      "prompt": "先别看答案：proud /praʊd/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "proud /praʊd/ · adj. 自豪的（be proud of）\n出自写作打卡 Day 5《一个对我重要的人》（B1），要求写进正文至少 1 次。范文里的用法：Last year, when I won a prize for writing, he said nothing in front of others, but I knew he was proud of me.",
+      "source_label": "每日写作打卡 · Day 5《一个对我重要的人》",
+      "source_json": "{\"source\":\"writing\",\"day\":5}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 67,
+      "item_key": "wc-d5-whenever",
+      "kind": "writing",
+      "title": "写作必用词：whenever",
+      "prompt": "先别看答案：whenever /wenˈevə/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "whenever /wenˈevə/ · conj. 每当，无论何时\n出自写作打卡 Day 5《一个对我重要的人》（B1），要求写进正文至少 1 次。范文里的用法：Whenever I read a word wrong, he never laughed at me; he just encouraged me to try again, slowly.",
+      "source_label": "每日写作打卡 · Day 5《一个对我重要的人》",
+      "source_json": "{\"source\":\"writing\",\"day\":5}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 68,
+      "item_key": "wc-d6-connect",
+      "kind": "writing",
+      "title": "写作必用词：connect",
+      "prompt": "先别看答案：connect /kəˈnekt/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "connect /kəˈnekt/ · v. 连接；联系\n出自写作打卡 Day 6《科技改变了我们交朋友的方式吗》（C1），要求写进正文至少 1 次。范文里的用法：Technology has made it easier than ever to connect with people, yet easier connection has not meant closer friendship.",
+      "source_label": "每日写作打卡 · Day 6《科技改变了我们交朋友的方式吗》",
+      "source_json": "{\"source\":\"writing\",\"day\":6}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 69,
+      "item_key": "wc-d6-distant",
+      "kind": "writing",
+      "title": "写作必用词：distant",
+      "prompt": "先别看答案：distant /ˈdɪstənt/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "distant /ˈdɪstənt/ · adj. 遥远的；疏远的\n出自写作打卡 Day 6《科技改变了我们交朋友的方式吗》（C1），要求写进正文至少 1 次。范文里的用法：We can send a message across the world in a second, but a friend who lives in the same city may still feel distant if every meeting is replaced by a screen.",
+      "source_label": "每日写作打卡 · Day 6《科技改变了我们交朋友的方式吗》",
+      "source_json": "{\"source\":\"writing\",\"day\":6}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 70,
+      "item_key": "wc-d6-replace",
+      "kind": "writing",
+      "title": "写作必用词：replace",
+      "prompt": "先别看答案：replace /rɪˈpleɪs/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "replace /rɪˈpleɪs/ · v. 取代\n出自写作打卡 Day 6《科技改变了我们交朋友的方式吗》（C1），要求写进正文至少 1 次。范文里的用法：We can send a message across the world in a second, but a friend who lives in the same city may still feel distant if every meeting is replaced by a screen.",
+      "source_label": "每日写作打卡 · Day 6《科技改变了我们交朋友的方式吗》",
+      "source_json": "{\"source\":\"writing\",\"day\":6}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 71,
+      "item_key": "wc-d6-genuine",
+      "kind": "writing",
+      "title": "写作必用词：genuine",
+      "prompt": "先别看答案：genuine /ˈdʒenjuɪn/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "genuine /ˈdʒenjuɪn/ · adj. 真诚的，真正的\n出自写作打卡 Day 6《科技改变了我们交朋友的方式吗》（C1），要求写进正文至少 1 次。范文里的用法：It is true that online groups help shy people find genuine companions; a shared interest, honestly pursued, can grow into real trust.",
+      "source_label": "每日写作打卡 · Day 6《科技改变了我们交朋友的方式吗》",
+      "source_json": "{\"source\":\"writing\",\"day\":6}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 72,
+      "item_key": "wc-d7-deliberate",
+      "kind": "writing",
+      "title": "写作必用词：deliberate",
+      "prompt": "先别看答案：deliberate /dɪˈlɪbərət/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "deliberate /dɪˈlɪbərət/ · adj. 故意的；从容不迫的\n出自写作打卡 Day 7《论「慢」的价值》（C2），要求写进正文至少 1 次。范文里的用法：She would call this deliberate; her grandchildren, kindly, call it slow.",
+      "source_label": "每日写作打卡 · Day 7《论「慢」的价值》",
+      "source_json": "{\"source\":\"writing\",\"day\":7}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 73,
+      "item_key": "wc-d7-haste",
+      "kind": "writing",
+      "title": "写作必用词：haste",
+      "prompt": "先别看答案：haste /heɪst/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "haste /heɪst/ · n. 匆忙，仓促\n出自写作打卡 Day 7《论「慢」的价值》（C2），要求写进正文至少 1 次。范文里的用法：In haste we collect facts; at leisure we reflect on them, and reflection — not speed — is where facts become understanding.",
+      "source_label": "每日写作打卡 · Day 7《论「慢」的价值》",
+      "source_json": "{\"source\":\"writing\",\"day\":7}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 74,
+      "item_key": "wc-d7-reflect",
+      "kind": "writing",
+      "title": "写作必用词：reflect",
+      "prompt": "先别看答案：reflect /rɪˈflekt/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "reflect /rɪˈflekt/ · v. 反思；映照\n出自写作打卡 Day 7《论「慢」的价值》（C2），要求写进正文至少 1 次。范文里的用法：In haste we collect facts; at leisure we reflect on them, and reflection — not speed — is where facts become understanding.",
+      "source_label": "每日写作打卡 · Day 7《论「慢」的价值》",
+      "source_json": "{\"source\":\"writing\",\"day\":7}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    },
+    {
+      "id": 75,
+      "item_key": "wc-d7-profound",
+      "kind": "writing",
+      "title": "写作必用词：profound",
+      "prompt": "先别看答案：profound /prəˈfaʊnd/ 是什么意思？在写作里怎么用它造句？",
+      "answer": "profound /prəˈfaʊnd/ · adj. 深刻的\n出自写作打卡 Day 7《论「慢」的价值》（C2），要求写进正文至少 1 次。范文里的用法：The most profound changes in a life rarely announce themselves with noise.",
+      "source_label": "每日写作打卡 · Day 7《论「慢」的价值》",
+      "source_json": "{\"source\":\"writing\",\"day\":7}",
+      "stage": 0,
+      "familiarity": 0,
+      "due_at": 1796199696267,
+      "last_result": "",
+      "review_count": 0,
+      "created_at": 1796113296267,
+      "updated_at": 1796136058091
+    }
+  ]
+}

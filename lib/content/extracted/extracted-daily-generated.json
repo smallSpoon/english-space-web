@@ -1,0 +1,2242 @@
+{
+  "meta": {
+    "source": "Muse 原空间 ying-yu-xue-xi-kong-jian（~/workspace/ts-spaces/ying-yu-xue-xi-kong-jian）",
+    "source_files": [
+      "app.db daily_content 表（getdailycontent 的直接数据源）",
+      "server/src/actions.ts getDailyContent（返回语义：取请求日期当天或此前最近一期；无内容则 items 为空）"
+    ],
+    "extracted_at": "2026-12-01",
+    "dates_with_generated_content": [
+      "2026-12-01"
+    ],
+    "note": "库里只有 2026-12-01 一期（ramp / daily3-C2 / long / writing-A2，共 4 条）。请求 2026-12-02 至 2026-12-07 时 action 会回落返回 2026-12-01 的同一期内容（returned_date=2026-12-01，见各日期 fallback 标记），并非这些日期新生成的内容。2026-12-01 之前请求则返回空。"
+  },
+  "by_date": {
+    "2026-12-01": {
+      "requested_date": "2026-12-01",
+      "returned_date": "2026-12-01",
+      "fallback_to_earlier_date": false,
+      "items": [
+        {
+          "kind": "ramp",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "title": "Before Memory Fails: When Change Becomes Hard",
+            "titleZh": "在记忆衰退之前：当“变通”开始变难",
+            "levelLabel": "B2–C1 · 坡道3",
+            "ramp": 3,
+            "intro": "记忆力下降之前，大脑可能先失去“随机应变”的能力——一项12月1日发表的新研究在小鼠身上发现了这个早期信号。",
+            "paragraphs": [
+              "Memory loss is often seen as the first sign of Alzheimer's disease. New research, however, suggests that an earlier warning may be much quieter: difficulty in adapting when rules change. Scientists at Texas A&M Health studied this ability, known as cognitive flexibility, in mice that develop Alzheimer's-like changes in the brain.",
+              "The mice carried genes that cause amyloid-beta proteins to build up, a hallmark of the disease. When the rules of a task changed, the affected mice struggled to adjust, while healthy mice learned the new pattern more quickly. The researchers linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system, which helps control attention and learning.",
+              "The authors are careful about the limits of their work. The experiments were done in mice, not in people, and the findings do not prove that a flexibility test can diagnose Alzheimer's. Still, the study raises an important question: if trouble with change appears before memory fails, future tests might catch the disease sooner — and give families and doctors more time to prepare."
+            ],
+            "words": [
+              {
+                "w": "flexibility",
+                "pos": "n.",
+                "zh": "灵活性；随机应变的能力",
+                "f": "词根 flex（弯曲）+ -ibility（能力）；flexible 是形容词，inflexible 是反义词；常与 cognitive 连用"
+              },
+              {
+                "w": "hallmark",
+                "pos": "n.",
+                "zh": "标志；特征",
+                "f": "hall（大厅）+ mark（标记），原指金银器上的官方印记；a hallmark of sth. 是固定搭配"
+              },
+              {
+                "w": "excessive",
+                "pos": "adj.",
+                "zh": "过度的；过多的",
+                "f": "excess（过量，名词）+ -ive；excess 作名词重音在前，excessive 作形容词重音在中"
+              },
+              {
+                "w": "struggle",
+                "pos": "v.",
+                "zh": "挣扎；努力应对",
+                "f": "struggle to do sth.（努力做某事）/ struggle with sth.（与某事作斗争）；名词也是 struggle"
+              },
+              {
+                "w": "diagnose",
+                "pos": "v.",
+                "zh": "诊断",
+                "f": "dia-（穿过、彻底）+ -gnose（知道）；名词是 diagnosis，医生是 doctor，诊断书是 diagnosis"
+              },
+              {
+                "w": "pattern",
+                "pos": "n.",
+                "zh": "模式；规律",
+                "f": "-tern 结尾，读音 /ˈpætən/；pattern 可指行为模式、图案或规律，常与 learn / follow / break 搭配"
+              }
+            ],
+            "grammar": [
+              "一词一谓：每句先找唯一的谓语动词再拆结构，如第一句 Memory loss is seen 中 is seen 是谓语，often seen 是被动语态。",
+              "定语从句：which helps control attention and learning 修饰 system，which 指代 the brain's cholinergic system；that develop Alzheimer's-like changes 修饰 mice。",
+              "条件状语从句：if trouble with change appears before memory fails 中，if 引导条件，appears 是从句谓语，主句是 future tests might catch the disease sooner。",
+              "被动语态：The experiments were done in mice 中 were done 是谓语，动作发出者（研究者）被省略，强调实验本身。"
+            ],
+            "sentenceZh": [
+              "记忆力下降常常被看作阿尔茨海默病的第一个信号。",
+              "不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。",
+              "德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。",
+              "这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。",
+              "当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。",
+              "研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。",
+              "作者对这项工作的局限很谨慎。",
+              "实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。",
+              "不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。"
+            ],
+            "fullZh": "记忆力下降常常被看作阿尔茨海默病的第一个信号。不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。作者对这项工作的局限很谨慎。实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。",
+            "quiz": [
+              {
+                "q": "According to the research, what may appear before memory loss in Alzheimer's disease?",
+                "options": [
+                  "Difficulty in adapting when rules change",
+                  "A complete loss of attention",
+                  "A sudden improvement in learning"
+                ],
+                "answer": 0,
+                "explain": "正文第一段说，更早的警示可能是 difficulty in adapting when rules change（规则变了却很难变通）。"
+              },
+              {
+                "q": "What did the researchers link the mice's struggle to?",
+                "options": [
+                  "Too little sleep and too much food",
+                  "Excessive activity in certain brain circuits and problems in the cholinergic system",
+                  "A lack of amyloid-beta proteins in the brain"
+                ],
+                "answer": 1,
+                "explain": "第二段明确写 linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system。"
+              },
+              {
+                "q": "What is an important limit of this study?",
+                "options": [
+                  "It was done in mice, not in people, and it does not prove a flexibility test can diagnose Alzheimer's",
+                  "It studied only healthy mice",
+                  "It proved that memory loss can be cured"
+                ],
+                "answer": 0,
+                "explain": "第三段说实验是在小鼠身上做的，不是在人身上，而且发现并不能证明灵活性测试可以诊断阿尔茨海默病。"
+              }
+            ],
+            "sourceName": "Medical Dialogues",
+            "sourceDate": "2026-12-01",
+            "sourceUrl": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331",
+            "sourceNote": "按 Medical Dialogues 2026-12-01 对 Nature Communications 研究（Texas A&M Health，Huang 等）的报道改写：小鼠实验、淀粉样β蛋白、脑回路过度活跃、胆碱能系统、非人类实验、不能作为诊断依据等事实均与报道一致；英文正文为本空间按 B2–C1 级别原创改写，未整段复制原文。"
+          },
+          "source_label": "Medical Dialogues, 2026-12-01（报道 Nature Communications 研究）",
+          "source_url": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331"
+        },
+        {
+          "kind": "daily3",
+          "date": "2026-12-01",
+          "level": "C2",
+          "payload": {
+            "level": "C2",
+            "theme": "When Plans Break: Disruption, Adaptation and Recovery",
+            "words": [
+              {
+                "w": "disruption",
+                "pos": "n.",
+                "zh": "中断；打乱；扰乱",
+                "f": "dis-（分开、否定）+ rupt（断裂，rupture 同根）+ -ion；动词是 disrupt，形容词是 disruptive"
+              },
+              {
+                "w": "resilience",
+                "pos": "n.",
+                "zh": "复原力；韧性",
+                "f": "re-（回）+ salire（跳），原义“弹回”；形容词是 resilient，resilience 常与 build / show 搭配"
+              },
+              {
+                "w": "adapt",
+                "pos": "v.",
+                "zh": "适应；调整",
+                "f": "ad-（朝向）+ apt（适合的）；名词是 adaptation，形容词是 adaptive / adaptable；adapt to sth. 是固定搭配"
+              },
+              {
+                "w": "uncertainty",
+                "pos": "n.",
+                "zh": "不确定性",
+                "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain"
+              },
+              {
+                "w": "coordinate",
+                "pos": "v.",
+                "zh": "协调；统筹",
+                "f": "co-（共同）+ ordinate（排列）；名词是 coordination，形容词是 coordinated；coordinate sth. / coordinate with sb."
+              },
+              {
+                "w": "vulnerable",
+                "pos": "adj.",
+                "zh": "脆弱的；易受伤害的",
+                "f": "词根 vulner（伤口）+ -able；vulnerable to sth. 是固定搭配；名词是 vulnerability"
+              },
+              {
+                "w": "response",
+                "pos": "n.",
+                "zh": "回应；应对；响应",
+                "f": "re-（回）+ spond（承诺、回答）；动词是 respond，respond to sth.；in response to sth. 是固定搭配"
+              },
+              {
+                "w": "recover",
+                "pos": "v.",
+                "zh": "恢复；复原；找回",
+                "f": "re-（重新）+ cover（覆盖），原义“重新盖好、收回”；名词是 recovery；recover from sth. 是固定搭配"
+              }
+            ],
+            "passages": [
+              {
+                "text": "A sudden disruption can test a whole city. When the power fails, people must adapt fast. Uncertainty grows, and the most vulnerable residents need help first. Good leaders coordinate the response, share clear facts, and ask neighbours to check on each other. Resilience is not luck; it grows when people practise, plan, and recover together after every shock.",
+                "zh": "一场突如其来的中断可以考验整座城市。停电时，人们必须迅速适应。不确定性增加，最脆弱的居民最先需要帮助。好的领导者统筹应对、分享清楚的信息，并请邻里互相照应。复原力不是运气；它在人们一次次练习、计划、共同复原中生长。"
+              },
+              {
+                "text": "Last winter, a storm caused a major disruption across our town. Roads closed, and many families had to adapt to cold rooms and cancelled trains. Uncertainty spread quickly because news arrived late, and the vulnerable — older people living alone — waited longest for help. Volunteers helped coordinate the response, delivered food, and shared updates by phone. The town has shown real resilience since then: it has learned from the crisis, and most households have begun to recover, although some still need support.",
+                "zh": "去年冬天，一场风暴给我们镇子造成了严重中断。道路关闭，许多家庭不得不适应寒冷的房间和取消的列车。消息来得晚，不确定性迅速蔓延，脆弱人群——独居老人——等帮助等得最久。志愿者帮忙统筹应对、送食物、打电话通报最新情况。从那以后，镇子展现了真正的复原力：它从危机中学到了东西，大多数家庭已开始复原，尽管有些仍需要支持。"
+              },
+              {
+                "text": "What disruption reveals, more than damage itself, is whether a society can adapt under uncertainty without leaving the vulnerable behind. When agencies coordinate the response and share data openly — rather than working in isolation — help reaches people faster, and trust, once broken, is easier to rebuild. Resilience, in this deeper sense, is not the absence of fear but the capacity to recover, to learn from failure, and to redesign systems before the next shock arrives.",
+                "zh": "中断所揭示的，比损失本身更重要的，是一个社会能否在不确定性中适应、而不抛下脆弱人群。当各机构统筹应对、公开分享数据——而不是各自为政——帮助就能更快到达人们手中，而信任一旦破裂，也更容易重建。更深意义上的复原力，不是没有恐惧，而是有复原的能力、从失败中学习的能力，以及在下一次冲击到来之前重新设计系统的能力。"
+              }
+            ]
+          },
+          "source_label": "8to5 Morning Briefing, 2026-12-01（今日新闻启发：加拿大政府网络攻击、爱沙尼亚关闭对俄边境等突发事件）",
+          "source_url": "https://8to5.eu/morning-briefing-1-december-2026/"
+        },
+        {
+          "kind": "long",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "theme": "Living with Uncertainty",
+            "word": {
+              "w": "uncertainty",
+              "phonetic": "/ʌnˈsɜːtənti/",
+              "pos": "n.",
+              "zh": "不确定性",
+              "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain，副词是 uncertainly"
+            },
+            "sentences": [
+              {
+                "en": "Uncertainty, which often grows when official information arrives late and rumours spread faster than facts, forces leaders to make decisions before they know the full picture.",
+                "backbone": "一词一谓：主语 Uncertainty，谓语 forces，宾语 leaders；主干是 Uncertainty forces leaders（不确定性迫使领导者……）。",
+                "parts": [
+                  "which often grows when official information arrives late and rumours spread faster than facts：定语从句修饰 Uncertainty，其中 when 引导时间状语从句",
+                  "to make decisions：不定式作宾语补足语，说明 force leaders 去做什么",
+                  "before they know the full picture：before 引导时间状语从句，they know 是从句谓语"
+                ],
+                "translation": "不确定性常常在官方信息来得晚、谣言比事实传得快的时候滋长，它迫使领导者在还没掌握全貌时就得做决定。"
+              },
+              {
+                "en": "Although uncertainty can paralyse a community that waits for perfect answers, it can also push people to prepare, to share what they know, and to build systems that work even when the next shock is unknown.",
+                "backbone": "一词一谓：让步状语从句 Although uncertainty can paralyse a community… 之后，主句主语是 it，谓语是 can push，宾语是 people；主干是 it can push people（它也能推动人们……）。",
+                "parts": [
+                  "Although uncertainty can paralyse a community：Although 引导让步状语从句，can paralyse 是从句谓语",
+                  "that waits for perfect answers：定语从句修饰 community",
+                  "to prepare, to share what they know, and to build systems：三个并列不定式作宾语补足语，what they know 是 share 的宾语从句",
+                  "that work even when the next shock is unknown：定语从句修饰 systems，其中 when 引导时间状语从句"
+                ],
+                "translation": "虽然不确定性会让一个等着完美答案的社群动弹不得，但它也能推动人们去准备、去分享自己知道的、去建立一套即使下一次冲击未知也能运转的系统。"
+              },
+              {
+                "en": "The lesson of recent crises is not that uncertainty can be removed, but that societies which accept it, plan for several outcomes, and protect their most vulnerable members recover faster than those which pretend that the future is already certain.",
+                "backbone": "一词一谓：主语 The lesson，谓语 is，表语是两个并列的 that 从句；主干是 The lesson is not that…, but that…（教训不是……，而是……）。",
+                "parts": [
+                  "of recent crises：介词短语作定语，修饰 lesson",
+                  "that uncertainty can be removed：第一个表语从句，被动语态 can be removed",
+                  "that societies … recover faster than those…：第二个表语从句，其中 societies 是从句主语，recover 是从句谓语",
+                  "which accept it, plan for several outcomes, and protect their most vulnerable members：定语从句修饰 societies，三个并列谓语 accept / plan / protect",
+                  "which pretend that the future is already certain：定语从句修饰 those，that 引导宾语从句"
+                ],
+                "translation": "最近几次危机的教训不是“不确定性可以被消除”，而是：那些接受它、为多种结果做准备、保护最脆弱成员的社会，比那些假装未来已经确定无疑的社会恢复得更快。"
+              }
+            ]
+          },
+          "source_label": "原创长难句（英语学习空间，2026-12-01）",
+          "source_url": ""
+        },
+        {
+          "kind": "writing",
+          "date": "2026-12-01",
+          "level": "A2",
+          "payload": {
+            "level": "A2",
+            "title": "A Day When My Plan Changed",
+            "task": "Write 80–100 words about a day when your plan changed. What was your first plan? What happened? What did you do next? How did you feel at the end of the day?",
+            "requirement": "Use all 5 must-use words below at least once. Use the past simple for things that happened (e.g. I planned, it rained, we stayed). Write in short, clear sentences.",
+            "words": [
+              {
+                "w": "change",
+                "phonetic": "/tʃeɪndʒ/",
+                "pos": "v.",
+                "zh": "改变"
+              },
+              {
+                "w": "plan",
+                "phonetic": "/plæn/",
+                "pos": "n.",
+                "zh": "计划"
+              },
+              {
+                "w": "help",
+                "phonetic": "/help/",
+                "pos": "v.",
+                "zh": "帮助"
+              },
+              {
+                "w": "together",
+                "phonetic": "/təˈɡeðər/",
+                "pos": "adv.",
+                "zh": "一起；共同"
+              },
+              {
+                "w": "friend",
+                "phonetic": "/frend/",
+                "pos": "n.",
+                "zh": "朋友"
+              }
+            ],
+            "socratic": [
+              "你原来的计划是什么？用一句话说出来。",
+              "是什么让计划变了？是一件小事，还是一个大变化？",
+              "计划变了之后，你是生气、难过，还是觉得有意思？为什么？",
+              "最后你做了什么不一样的事？这件事里有没有别人帮你，或你帮了别人？",
+              "如果再来一次，你还会做同样的选择吗？"
+            ],
+            "steps": [
+              "第1步：先写第一句，定下时间和原计划，例如：On Sunday morning, I planned to go to the park with my friend.",
+              "第2步：用一句话写“变化”：It started to rain, so our plan had to change.（用上 change 和 plan）",
+              "第3步：写你接下来做了什么，至少写两件小事，都用过去时。",
+              "第4步：写进一个人：朋友帮了你，或你们一起做了什么（用上 help 和 together）。",
+              "第5步：最后一句写心情和收获，例如：It was not the day I planned, but it was a good day. 然后数一数 5 个必用词是不是都用上了。"
+            ],
+            "sample": "On Sunday morning, I planned to go to the park with my friend Anna. We wanted to play badminton and have lunch outside. But at nine o'clock, it started to rain. Our plan had to change. Anna called me and said, \"Come to my home. We can cook together.\" I took the bus to her home. She helped me make noodles, and I helped her clean the kitchen. We ate together and watched a funny film. It was not the day I planned, but it was a happy day. Sometimes a change can bring a good surprise.",
+            "points": [
+              "必用词检查：change、plan、help、together、friend 是否各至少出现一次（注意 change 在范文中作动词，plan 作名词）。",
+              "过去时检查：planned、started、called、took、helped、ate、was 等过去式是否用对，不要写成现在时。",
+              "逻辑检查：原计划 → 变化 → 新安排 → 结尾心情，四段意思是否都写到了，顺序是否清楚。",
+              "句子检查：每句是否只有一个谓语（先找动词），有没有两个动词挤在一句里、或一句话没有动词。",
+              "升级建议：把 and 连接的短句改成 because / so / but 连接的句子，例如：It rained, so we stayed at home.（注意不要为了用难句而写错。）"
+            ]
+          },
+          "source_label": "原创写作打卡（英语学习空间，2026-12-01）",
+          "source_url": ""
+        }
+      ]
+    },
+    "2026-12-02": {
+      "requested_date": "2026-12-02",
+      "returned_date": "2026-12-01",
+      "fallback_to_earlier_date": true,
+      "items": [
+        {
+          "kind": "ramp",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "title": "Before Memory Fails: When Change Becomes Hard",
+            "titleZh": "在记忆衰退之前：当“变通”开始变难",
+            "levelLabel": "B2–C1 · 坡道3",
+            "ramp": 3,
+            "intro": "记忆力下降之前，大脑可能先失去“随机应变”的能力——一项12月1日发表的新研究在小鼠身上发现了这个早期信号。",
+            "paragraphs": [
+              "Memory loss is often seen as the first sign of Alzheimer's disease. New research, however, suggests that an earlier warning may be much quieter: difficulty in adapting when rules change. Scientists at Texas A&M Health studied this ability, known as cognitive flexibility, in mice that develop Alzheimer's-like changes in the brain.",
+              "The mice carried genes that cause amyloid-beta proteins to build up, a hallmark of the disease. When the rules of a task changed, the affected mice struggled to adjust, while healthy mice learned the new pattern more quickly. The researchers linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system, which helps control attention and learning.",
+              "The authors are careful about the limits of their work. The experiments were done in mice, not in people, and the findings do not prove that a flexibility test can diagnose Alzheimer's. Still, the study raises an important question: if trouble with change appears before memory fails, future tests might catch the disease sooner — and give families and doctors more time to prepare."
+            ],
+            "words": [
+              {
+                "w": "flexibility",
+                "pos": "n.",
+                "zh": "灵活性；随机应变的能力",
+                "f": "词根 flex（弯曲）+ -ibility（能力）；flexible 是形容词，inflexible 是反义词；常与 cognitive 连用"
+              },
+              {
+                "w": "hallmark",
+                "pos": "n.",
+                "zh": "标志；特征",
+                "f": "hall（大厅）+ mark（标记），原指金银器上的官方印记；a hallmark of sth. 是固定搭配"
+              },
+              {
+                "w": "excessive",
+                "pos": "adj.",
+                "zh": "过度的；过多的",
+                "f": "excess（过量，名词）+ -ive；excess 作名词重音在前，excessive 作形容词重音在中"
+              },
+              {
+                "w": "struggle",
+                "pos": "v.",
+                "zh": "挣扎；努力应对",
+                "f": "struggle to do sth.（努力做某事）/ struggle with sth.（与某事作斗争）；名词也是 struggle"
+              },
+              {
+                "w": "diagnose",
+                "pos": "v.",
+                "zh": "诊断",
+                "f": "dia-（穿过、彻底）+ -gnose（知道）；名词是 diagnosis，医生是 doctor，诊断书是 diagnosis"
+              },
+              {
+                "w": "pattern",
+                "pos": "n.",
+                "zh": "模式；规律",
+                "f": "-tern 结尾，读音 /ˈpætən/；pattern 可指行为模式、图案或规律，常与 learn / follow / break 搭配"
+              }
+            ],
+            "grammar": [
+              "一词一谓：每句先找唯一的谓语动词再拆结构，如第一句 Memory loss is seen 中 is seen 是谓语，often seen 是被动语态。",
+              "定语从句：which helps control attention and learning 修饰 system，which 指代 the brain's cholinergic system；that develop Alzheimer's-like changes 修饰 mice。",
+              "条件状语从句：if trouble with change appears before memory fails 中，if 引导条件，appears 是从句谓语，主句是 future tests might catch the disease sooner。",
+              "被动语态：The experiments were done in mice 中 were done 是谓语，动作发出者（研究者）被省略，强调实验本身。"
+            ],
+            "sentenceZh": [
+              "记忆力下降常常被看作阿尔茨海默病的第一个信号。",
+              "不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。",
+              "德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。",
+              "这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。",
+              "当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。",
+              "研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。",
+              "作者对这项工作的局限很谨慎。",
+              "实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。",
+              "不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。"
+            ],
+            "fullZh": "记忆力下降常常被看作阿尔茨海默病的第一个信号。不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。作者对这项工作的局限很谨慎。实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。",
+            "quiz": [
+              {
+                "q": "According to the research, what may appear before memory loss in Alzheimer's disease?",
+                "options": [
+                  "Difficulty in adapting when rules change",
+                  "A complete loss of attention",
+                  "A sudden improvement in learning"
+                ],
+                "answer": 0,
+                "explain": "正文第一段说，更早的警示可能是 difficulty in adapting when rules change（规则变了却很难变通）。"
+              },
+              {
+                "q": "What did the researchers link the mice's struggle to?",
+                "options": [
+                  "Too little sleep and too much food",
+                  "Excessive activity in certain brain circuits and problems in the cholinergic system",
+                  "A lack of amyloid-beta proteins in the brain"
+                ],
+                "answer": 1,
+                "explain": "第二段明确写 linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system。"
+              },
+              {
+                "q": "What is an important limit of this study?",
+                "options": [
+                  "It was done in mice, not in people, and it does not prove a flexibility test can diagnose Alzheimer's",
+                  "It studied only healthy mice",
+                  "It proved that memory loss can be cured"
+                ],
+                "answer": 0,
+                "explain": "第三段说实验是在小鼠身上做的，不是在人身上，而且发现并不能证明灵活性测试可以诊断阿尔茨海默病。"
+              }
+            ],
+            "sourceName": "Medical Dialogues",
+            "sourceDate": "2026-12-01",
+            "sourceUrl": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331",
+            "sourceNote": "按 Medical Dialogues 2026-12-01 对 Nature Communications 研究（Texas A&M Health，Huang 等）的报道改写：小鼠实验、淀粉样β蛋白、脑回路过度活跃、胆碱能系统、非人类实验、不能作为诊断依据等事实均与报道一致；英文正文为本空间按 B2–C1 级别原创改写，未整段复制原文。"
+          },
+          "source_label": "Medical Dialogues, 2026-12-01（报道 Nature Communications 研究）",
+          "source_url": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331"
+        },
+        {
+          "kind": "daily3",
+          "date": "2026-12-01",
+          "level": "C2",
+          "payload": {
+            "level": "C2",
+            "theme": "When Plans Break: Disruption, Adaptation and Recovery",
+            "words": [
+              {
+                "w": "disruption",
+                "pos": "n.",
+                "zh": "中断；打乱；扰乱",
+                "f": "dis-（分开、否定）+ rupt（断裂，rupture 同根）+ -ion；动词是 disrupt，形容词是 disruptive"
+              },
+              {
+                "w": "resilience",
+                "pos": "n.",
+                "zh": "复原力；韧性",
+                "f": "re-（回）+ salire（跳），原义“弹回”；形容词是 resilient，resilience 常与 build / show 搭配"
+              },
+              {
+                "w": "adapt",
+                "pos": "v.",
+                "zh": "适应；调整",
+                "f": "ad-（朝向）+ apt（适合的）；名词是 adaptation，形容词是 adaptive / adaptable；adapt to sth. 是固定搭配"
+              },
+              {
+                "w": "uncertainty",
+                "pos": "n.",
+                "zh": "不确定性",
+                "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain"
+              },
+              {
+                "w": "coordinate",
+                "pos": "v.",
+                "zh": "协调；统筹",
+                "f": "co-（共同）+ ordinate（排列）；名词是 coordination，形容词是 coordinated；coordinate sth. / coordinate with sb."
+              },
+              {
+                "w": "vulnerable",
+                "pos": "adj.",
+                "zh": "脆弱的；易受伤害的",
+                "f": "词根 vulner（伤口）+ -able；vulnerable to sth. 是固定搭配；名词是 vulnerability"
+              },
+              {
+                "w": "response",
+                "pos": "n.",
+                "zh": "回应；应对；响应",
+                "f": "re-（回）+ spond（承诺、回答）；动词是 respond，respond to sth.；in response to sth. 是固定搭配"
+              },
+              {
+                "w": "recover",
+                "pos": "v.",
+                "zh": "恢复；复原；找回",
+                "f": "re-（重新）+ cover（覆盖），原义“重新盖好、收回”；名词是 recovery；recover from sth. 是固定搭配"
+              }
+            ],
+            "passages": [
+              {
+                "text": "A sudden disruption can test a whole city. When the power fails, people must adapt fast. Uncertainty grows, and the most vulnerable residents need help first. Good leaders coordinate the response, share clear facts, and ask neighbours to check on each other. Resilience is not luck; it grows when people practise, plan, and recover together after every shock.",
+                "zh": "一场突如其来的中断可以考验整座城市。停电时，人们必须迅速适应。不确定性增加，最脆弱的居民最先需要帮助。好的领导者统筹应对、分享清楚的信息，并请邻里互相照应。复原力不是运气；它在人们一次次练习、计划、共同复原中生长。"
+              },
+              {
+                "text": "Last winter, a storm caused a major disruption across our town. Roads closed, and many families had to adapt to cold rooms and cancelled trains. Uncertainty spread quickly because news arrived late, and the vulnerable — older people living alone — waited longest for help. Volunteers helped coordinate the response, delivered food, and shared updates by phone. The town has shown real resilience since then: it has learned from the crisis, and most households have begun to recover, although some still need support.",
+                "zh": "去年冬天，一场风暴给我们镇子造成了严重中断。道路关闭，许多家庭不得不适应寒冷的房间和取消的列车。消息来得晚，不确定性迅速蔓延，脆弱人群——独居老人——等帮助等得最久。志愿者帮忙统筹应对、送食物、打电话通报最新情况。从那以后，镇子展现了真正的复原力：它从危机中学到了东西，大多数家庭已开始复原，尽管有些仍需要支持。"
+              },
+              {
+                "text": "What disruption reveals, more than damage itself, is whether a society can adapt under uncertainty without leaving the vulnerable behind. When agencies coordinate the response and share data openly — rather than working in isolation — help reaches people faster, and trust, once broken, is easier to rebuild. Resilience, in this deeper sense, is not the absence of fear but the capacity to recover, to learn from failure, and to redesign systems before the next shock arrives.",
+                "zh": "中断所揭示的，比损失本身更重要的，是一个社会能否在不确定性中适应、而不抛下脆弱人群。当各机构统筹应对、公开分享数据——而不是各自为政——帮助就能更快到达人们手中，而信任一旦破裂，也更容易重建。更深意义上的复原力，不是没有恐惧，而是有复原的能力、从失败中学习的能力，以及在下一次冲击到来之前重新设计系统的能力。"
+              }
+            ]
+          },
+          "source_label": "8to5 Morning Briefing, 2026-12-01（今日新闻启发：加拿大政府网络攻击、爱沙尼亚关闭对俄边境等突发事件）",
+          "source_url": "https://8to5.eu/morning-briefing-1-december-2026/"
+        },
+        {
+          "kind": "long",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "theme": "Living with Uncertainty",
+            "word": {
+              "w": "uncertainty",
+              "phonetic": "/ʌnˈsɜːtənti/",
+              "pos": "n.",
+              "zh": "不确定性",
+              "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain，副词是 uncertainly"
+            },
+            "sentences": [
+              {
+                "en": "Uncertainty, which often grows when official information arrives late and rumours spread faster than facts, forces leaders to make decisions before they know the full picture.",
+                "backbone": "一词一谓：主语 Uncertainty，谓语 forces，宾语 leaders；主干是 Uncertainty forces leaders（不确定性迫使领导者……）。",
+                "parts": [
+                  "which often grows when official information arrives late and rumours spread faster than facts：定语从句修饰 Uncertainty，其中 when 引导时间状语从句",
+                  "to make decisions：不定式作宾语补足语，说明 force leaders 去做什么",
+                  "before they know the full picture：before 引导时间状语从句，they know 是从句谓语"
+                ],
+                "translation": "不确定性常常在官方信息来得晚、谣言比事实传得快的时候滋长，它迫使领导者在还没掌握全貌时就得做决定。"
+              },
+              {
+                "en": "Although uncertainty can paralyse a community that waits for perfect answers, it can also push people to prepare, to share what they know, and to build systems that work even when the next shock is unknown.",
+                "backbone": "一词一谓：让步状语从句 Although uncertainty can paralyse a community… 之后，主句主语是 it，谓语是 can push，宾语是 people；主干是 it can push people（它也能推动人们……）。",
+                "parts": [
+                  "Although uncertainty can paralyse a community：Although 引导让步状语从句，can paralyse 是从句谓语",
+                  "that waits for perfect answers：定语从句修饰 community",
+                  "to prepare, to share what they know, and to build systems：三个并列不定式作宾语补足语，what they know 是 share 的宾语从句",
+                  "that work even when the next shock is unknown：定语从句修饰 systems，其中 when 引导时间状语从句"
+                ],
+                "translation": "虽然不确定性会让一个等着完美答案的社群动弹不得，但它也能推动人们去准备、去分享自己知道的、去建立一套即使下一次冲击未知也能运转的系统。"
+              },
+              {
+                "en": "The lesson of recent crises is not that uncertainty can be removed, but that societies which accept it, plan for several outcomes, and protect their most vulnerable members recover faster than those which pretend that the future is already certain.",
+                "backbone": "一词一谓：主语 The lesson，谓语 is，表语是两个并列的 that 从句；主干是 The lesson is not that…, but that…（教训不是……，而是……）。",
+                "parts": [
+                  "of recent crises：介词短语作定语，修饰 lesson",
+                  "that uncertainty can be removed：第一个表语从句，被动语态 can be removed",
+                  "that societies … recover faster than those…：第二个表语从句，其中 societies 是从句主语，recover 是从句谓语",
+                  "which accept it, plan for several outcomes, and protect their most vulnerable members：定语从句修饰 societies，三个并列谓语 accept / plan / protect",
+                  "which pretend that the future is already certain：定语从句修饰 those，that 引导宾语从句"
+                ],
+                "translation": "最近几次危机的教训不是“不确定性可以被消除”，而是：那些接受它、为多种结果做准备、保护最脆弱成员的社会，比那些假装未来已经确定无疑的社会恢复得更快。"
+              }
+            ]
+          },
+          "source_label": "原创长难句（英语学习空间，2026-12-01）",
+          "source_url": ""
+        },
+        {
+          "kind": "writing",
+          "date": "2026-12-01",
+          "level": "A2",
+          "payload": {
+            "level": "A2",
+            "title": "A Day When My Plan Changed",
+            "task": "Write 80–100 words about a day when your plan changed. What was your first plan? What happened? What did you do next? How did you feel at the end of the day?",
+            "requirement": "Use all 5 must-use words below at least once. Use the past simple for things that happened (e.g. I planned, it rained, we stayed). Write in short, clear sentences.",
+            "words": [
+              {
+                "w": "change",
+                "phonetic": "/tʃeɪndʒ/",
+                "pos": "v.",
+                "zh": "改变"
+              },
+              {
+                "w": "plan",
+                "phonetic": "/plæn/",
+                "pos": "n.",
+                "zh": "计划"
+              },
+              {
+                "w": "help",
+                "phonetic": "/help/",
+                "pos": "v.",
+                "zh": "帮助"
+              },
+              {
+                "w": "together",
+                "phonetic": "/təˈɡeðər/",
+                "pos": "adv.",
+                "zh": "一起；共同"
+              },
+              {
+                "w": "friend",
+                "phonetic": "/frend/",
+                "pos": "n.",
+                "zh": "朋友"
+              }
+            ],
+            "socratic": [
+              "你原来的计划是什么？用一句话说出来。",
+              "是什么让计划变了？是一件小事，还是一个大变化？",
+              "计划变了之后，你是生气、难过，还是觉得有意思？为什么？",
+              "最后你做了什么不一样的事？这件事里有没有别人帮你，或你帮了别人？",
+              "如果再来一次，你还会做同样的选择吗？"
+            ],
+            "steps": [
+              "第1步：先写第一句，定下时间和原计划，例如：On Sunday morning, I planned to go to the park with my friend.",
+              "第2步：用一句话写“变化”：It started to rain, so our plan had to change.（用上 change 和 plan）",
+              "第3步：写你接下来做了什么，至少写两件小事，都用过去时。",
+              "第4步：写进一个人：朋友帮了你，或你们一起做了什么（用上 help 和 together）。",
+              "第5步：最后一句写心情和收获，例如：It was not the day I planned, but it was a good day. 然后数一数 5 个必用词是不是都用上了。"
+            ],
+            "sample": "On Sunday morning, I planned to go to the park with my friend Anna. We wanted to play badminton and have lunch outside. But at nine o'clock, it started to rain. Our plan had to change. Anna called me and said, \"Come to my home. We can cook together.\" I took the bus to her home. She helped me make noodles, and I helped her clean the kitchen. We ate together and watched a funny film. It was not the day I planned, but it was a happy day. Sometimes a change can bring a good surprise.",
+            "points": [
+              "必用词检查：change、plan、help、together、friend 是否各至少出现一次（注意 change 在范文中作动词，plan 作名词）。",
+              "过去时检查：planned、started、called、took、helped、ate、was 等过去式是否用对，不要写成现在时。",
+              "逻辑检查：原计划 → 变化 → 新安排 → 结尾心情，四段意思是否都写到了，顺序是否清楚。",
+              "句子检查：每句是否只有一个谓语（先找动词），有没有两个动词挤在一句里、或一句话没有动词。",
+              "升级建议：把 and 连接的短句改成 because / so / but 连接的句子，例如：It rained, so we stayed at home.（注意不要为了用难句而写错。）"
+            ]
+          },
+          "source_label": "原创写作打卡（英语学习空间，2026-12-01）",
+          "source_url": ""
+        }
+      ]
+    },
+    "2026-12-03": {
+      "requested_date": "2026-12-03",
+      "returned_date": "2026-12-01",
+      "fallback_to_earlier_date": true,
+      "items": [
+        {
+          "kind": "ramp",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "title": "Before Memory Fails: When Change Becomes Hard",
+            "titleZh": "在记忆衰退之前：当“变通”开始变难",
+            "levelLabel": "B2–C1 · 坡道3",
+            "ramp": 3,
+            "intro": "记忆力下降之前，大脑可能先失去“随机应变”的能力——一项12月1日发表的新研究在小鼠身上发现了这个早期信号。",
+            "paragraphs": [
+              "Memory loss is often seen as the first sign of Alzheimer's disease. New research, however, suggests that an earlier warning may be much quieter: difficulty in adapting when rules change. Scientists at Texas A&M Health studied this ability, known as cognitive flexibility, in mice that develop Alzheimer's-like changes in the brain.",
+              "The mice carried genes that cause amyloid-beta proteins to build up, a hallmark of the disease. When the rules of a task changed, the affected mice struggled to adjust, while healthy mice learned the new pattern more quickly. The researchers linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system, which helps control attention and learning.",
+              "The authors are careful about the limits of their work. The experiments were done in mice, not in people, and the findings do not prove that a flexibility test can diagnose Alzheimer's. Still, the study raises an important question: if trouble with change appears before memory fails, future tests might catch the disease sooner — and give families and doctors more time to prepare."
+            ],
+            "words": [
+              {
+                "w": "flexibility",
+                "pos": "n.",
+                "zh": "灵活性；随机应变的能力",
+                "f": "词根 flex（弯曲）+ -ibility（能力）；flexible 是形容词，inflexible 是反义词；常与 cognitive 连用"
+              },
+              {
+                "w": "hallmark",
+                "pos": "n.",
+                "zh": "标志；特征",
+                "f": "hall（大厅）+ mark（标记），原指金银器上的官方印记；a hallmark of sth. 是固定搭配"
+              },
+              {
+                "w": "excessive",
+                "pos": "adj.",
+                "zh": "过度的；过多的",
+                "f": "excess（过量，名词）+ -ive；excess 作名词重音在前，excessive 作形容词重音在中"
+              },
+              {
+                "w": "struggle",
+                "pos": "v.",
+                "zh": "挣扎；努力应对",
+                "f": "struggle to do sth.（努力做某事）/ struggle with sth.（与某事作斗争）；名词也是 struggle"
+              },
+              {
+                "w": "diagnose",
+                "pos": "v.",
+                "zh": "诊断",
+                "f": "dia-（穿过、彻底）+ -gnose（知道）；名词是 diagnosis，医生是 doctor，诊断书是 diagnosis"
+              },
+              {
+                "w": "pattern",
+                "pos": "n.",
+                "zh": "模式；规律",
+                "f": "-tern 结尾，读音 /ˈpætən/；pattern 可指行为模式、图案或规律，常与 learn / follow / break 搭配"
+              }
+            ],
+            "grammar": [
+              "一词一谓：每句先找唯一的谓语动词再拆结构，如第一句 Memory loss is seen 中 is seen 是谓语，often seen 是被动语态。",
+              "定语从句：which helps control attention and learning 修饰 system，which 指代 the brain's cholinergic system；that develop Alzheimer's-like changes 修饰 mice。",
+              "条件状语从句：if trouble with change appears before memory fails 中，if 引导条件，appears 是从句谓语，主句是 future tests might catch the disease sooner。",
+              "被动语态：The experiments were done in mice 中 were done 是谓语，动作发出者（研究者）被省略，强调实验本身。"
+            ],
+            "sentenceZh": [
+              "记忆力下降常常被看作阿尔茨海默病的第一个信号。",
+              "不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。",
+              "德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。",
+              "这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。",
+              "当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。",
+              "研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。",
+              "作者对这项工作的局限很谨慎。",
+              "实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。",
+              "不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。"
+            ],
+            "fullZh": "记忆力下降常常被看作阿尔茨海默病的第一个信号。不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。作者对这项工作的局限很谨慎。实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。",
+            "quiz": [
+              {
+                "q": "According to the research, what may appear before memory loss in Alzheimer's disease?",
+                "options": [
+                  "Difficulty in adapting when rules change",
+                  "A complete loss of attention",
+                  "A sudden improvement in learning"
+                ],
+                "answer": 0,
+                "explain": "正文第一段说，更早的警示可能是 difficulty in adapting when rules change（规则变了却很难变通）。"
+              },
+              {
+                "q": "What did the researchers link the mice's struggle to?",
+                "options": [
+                  "Too little sleep and too much food",
+                  "Excessive activity in certain brain circuits and problems in the cholinergic system",
+                  "A lack of amyloid-beta proteins in the brain"
+                ],
+                "answer": 1,
+                "explain": "第二段明确写 linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system。"
+              },
+              {
+                "q": "What is an important limit of this study?",
+                "options": [
+                  "It was done in mice, not in people, and it does not prove a flexibility test can diagnose Alzheimer's",
+                  "It studied only healthy mice",
+                  "It proved that memory loss can be cured"
+                ],
+                "answer": 0,
+                "explain": "第三段说实验是在小鼠身上做的，不是在人身上，而且发现并不能证明灵活性测试可以诊断阿尔茨海默病。"
+              }
+            ],
+            "sourceName": "Medical Dialogues",
+            "sourceDate": "2026-12-01",
+            "sourceUrl": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331",
+            "sourceNote": "按 Medical Dialogues 2026-12-01 对 Nature Communications 研究（Texas A&M Health，Huang 等）的报道改写：小鼠实验、淀粉样β蛋白、脑回路过度活跃、胆碱能系统、非人类实验、不能作为诊断依据等事实均与报道一致；英文正文为本空间按 B2–C1 级别原创改写，未整段复制原文。"
+          },
+          "source_label": "Medical Dialogues, 2026-12-01（报道 Nature Communications 研究）",
+          "source_url": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331"
+        },
+        {
+          "kind": "daily3",
+          "date": "2026-12-01",
+          "level": "C2",
+          "payload": {
+            "level": "C2",
+            "theme": "When Plans Break: Disruption, Adaptation and Recovery",
+            "words": [
+              {
+                "w": "disruption",
+                "pos": "n.",
+                "zh": "中断；打乱；扰乱",
+                "f": "dis-（分开、否定）+ rupt（断裂，rupture 同根）+ -ion；动词是 disrupt，形容词是 disruptive"
+              },
+              {
+                "w": "resilience",
+                "pos": "n.",
+                "zh": "复原力；韧性",
+                "f": "re-（回）+ salire（跳），原义“弹回”；形容词是 resilient，resilience 常与 build / show 搭配"
+              },
+              {
+                "w": "adapt",
+                "pos": "v.",
+                "zh": "适应；调整",
+                "f": "ad-（朝向）+ apt（适合的）；名词是 adaptation，形容词是 adaptive / adaptable；adapt to sth. 是固定搭配"
+              },
+              {
+                "w": "uncertainty",
+                "pos": "n.",
+                "zh": "不确定性",
+                "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain"
+              },
+              {
+                "w": "coordinate",
+                "pos": "v.",
+                "zh": "协调；统筹",
+                "f": "co-（共同）+ ordinate（排列）；名词是 coordination，形容词是 coordinated；coordinate sth. / coordinate with sb."
+              },
+              {
+                "w": "vulnerable",
+                "pos": "adj.",
+                "zh": "脆弱的；易受伤害的",
+                "f": "词根 vulner（伤口）+ -able；vulnerable to sth. 是固定搭配；名词是 vulnerability"
+              },
+              {
+                "w": "response",
+                "pos": "n.",
+                "zh": "回应；应对；响应",
+                "f": "re-（回）+ spond（承诺、回答）；动词是 respond，respond to sth.；in response to sth. 是固定搭配"
+              },
+              {
+                "w": "recover",
+                "pos": "v.",
+                "zh": "恢复；复原；找回",
+                "f": "re-（重新）+ cover（覆盖），原义“重新盖好、收回”；名词是 recovery；recover from sth. 是固定搭配"
+              }
+            ],
+            "passages": [
+              {
+                "text": "A sudden disruption can test a whole city. When the power fails, people must adapt fast. Uncertainty grows, and the most vulnerable residents need help first. Good leaders coordinate the response, share clear facts, and ask neighbours to check on each other. Resilience is not luck; it grows when people practise, plan, and recover together after every shock.",
+                "zh": "一场突如其来的中断可以考验整座城市。停电时，人们必须迅速适应。不确定性增加，最脆弱的居民最先需要帮助。好的领导者统筹应对、分享清楚的信息，并请邻里互相照应。复原力不是运气；它在人们一次次练习、计划、共同复原中生长。"
+              },
+              {
+                "text": "Last winter, a storm caused a major disruption across our town. Roads closed, and many families had to adapt to cold rooms and cancelled trains. Uncertainty spread quickly because news arrived late, and the vulnerable — older people living alone — waited longest for help. Volunteers helped coordinate the response, delivered food, and shared updates by phone. The town has shown real resilience since then: it has learned from the crisis, and most households have begun to recover, although some still need support.",
+                "zh": "去年冬天，一场风暴给我们镇子造成了严重中断。道路关闭，许多家庭不得不适应寒冷的房间和取消的列车。消息来得晚，不确定性迅速蔓延，脆弱人群——独居老人——等帮助等得最久。志愿者帮忙统筹应对、送食物、打电话通报最新情况。从那以后，镇子展现了真正的复原力：它从危机中学到了东西，大多数家庭已开始复原，尽管有些仍需要支持。"
+              },
+              {
+                "text": "What disruption reveals, more than damage itself, is whether a society can adapt under uncertainty without leaving the vulnerable behind. When agencies coordinate the response and share data openly — rather than working in isolation — help reaches people faster, and trust, once broken, is easier to rebuild. Resilience, in this deeper sense, is not the absence of fear but the capacity to recover, to learn from failure, and to redesign systems before the next shock arrives.",
+                "zh": "中断所揭示的，比损失本身更重要的，是一个社会能否在不确定性中适应、而不抛下脆弱人群。当各机构统筹应对、公开分享数据——而不是各自为政——帮助就能更快到达人们手中，而信任一旦破裂，也更容易重建。更深意义上的复原力，不是没有恐惧，而是有复原的能力、从失败中学习的能力，以及在下一次冲击到来之前重新设计系统的能力。"
+              }
+            ]
+          },
+          "source_label": "8to5 Morning Briefing, 2026-12-01（今日新闻启发：加拿大政府网络攻击、爱沙尼亚关闭对俄边境等突发事件）",
+          "source_url": "https://8to5.eu/morning-briefing-1-december-2026/"
+        },
+        {
+          "kind": "long",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "theme": "Living with Uncertainty",
+            "word": {
+              "w": "uncertainty",
+              "phonetic": "/ʌnˈsɜːtənti/",
+              "pos": "n.",
+              "zh": "不确定性",
+              "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain，副词是 uncertainly"
+            },
+            "sentences": [
+              {
+                "en": "Uncertainty, which often grows when official information arrives late and rumours spread faster than facts, forces leaders to make decisions before they know the full picture.",
+                "backbone": "一词一谓：主语 Uncertainty，谓语 forces，宾语 leaders；主干是 Uncertainty forces leaders（不确定性迫使领导者……）。",
+                "parts": [
+                  "which often grows when official information arrives late and rumours spread faster than facts：定语从句修饰 Uncertainty，其中 when 引导时间状语从句",
+                  "to make decisions：不定式作宾语补足语，说明 force leaders 去做什么",
+                  "before they know the full picture：before 引导时间状语从句，they know 是从句谓语"
+                ],
+                "translation": "不确定性常常在官方信息来得晚、谣言比事实传得快的时候滋长，它迫使领导者在还没掌握全貌时就得做决定。"
+              },
+              {
+                "en": "Although uncertainty can paralyse a community that waits for perfect answers, it can also push people to prepare, to share what they know, and to build systems that work even when the next shock is unknown.",
+                "backbone": "一词一谓：让步状语从句 Although uncertainty can paralyse a community… 之后，主句主语是 it，谓语是 can push，宾语是 people；主干是 it can push people（它也能推动人们……）。",
+                "parts": [
+                  "Although uncertainty can paralyse a community：Although 引导让步状语从句，can paralyse 是从句谓语",
+                  "that waits for perfect answers：定语从句修饰 community",
+                  "to prepare, to share what they know, and to build systems：三个并列不定式作宾语补足语，what they know 是 share 的宾语从句",
+                  "that work even when the next shock is unknown：定语从句修饰 systems，其中 when 引导时间状语从句"
+                ],
+                "translation": "虽然不确定性会让一个等着完美答案的社群动弹不得，但它也能推动人们去准备、去分享自己知道的、去建立一套即使下一次冲击未知也能运转的系统。"
+              },
+              {
+                "en": "The lesson of recent crises is not that uncertainty can be removed, but that societies which accept it, plan for several outcomes, and protect their most vulnerable members recover faster than those which pretend that the future is already certain.",
+                "backbone": "一词一谓：主语 The lesson，谓语 is，表语是两个并列的 that 从句；主干是 The lesson is not that…, but that…（教训不是……，而是……）。",
+                "parts": [
+                  "of recent crises：介词短语作定语，修饰 lesson",
+                  "that uncertainty can be removed：第一个表语从句，被动语态 can be removed",
+                  "that societies … recover faster than those…：第二个表语从句，其中 societies 是从句主语，recover 是从句谓语",
+                  "which accept it, plan for several outcomes, and protect their most vulnerable members：定语从句修饰 societies，三个并列谓语 accept / plan / protect",
+                  "which pretend that the future is already certain：定语从句修饰 those，that 引导宾语从句"
+                ],
+                "translation": "最近几次危机的教训不是“不确定性可以被消除”，而是：那些接受它、为多种结果做准备、保护最脆弱成员的社会，比那些假装未来已经确定无疑的社会恢复得更快。"
+              }
+            ]
+          },
+          "source_label": "原创长难句（英语学习空间，2026-12-01）",
+          "source_url": ""
+        },
+        {
+          "kind": "writing",
+          "date": "2026-12-01",
+          "level": "A2",
+          "payload": {
+            "level": "A2",
+            "title": "A Day When My Plan Changed",
+            "task": "Write 80–100 words about a day when your plan changed. What was your first plan? What happened? What did you do next? How did you feel at the end of the day?",
+            "requirement": "Use all 5 must-use words below at least once. Use the past simple for things that happened (e.g. I planned, it rained, we stayed). Write in short, clear sentences.",
+            "words": [
+              {
+                "w": "change",
+                "phonetic": "/tʃeɪndʒ/",
+                "pos": "v.",
+                "zh": "改变"
+              },
+              {
+                "w": "plan",
+                "phonetic": "/plæn/",
+                "pos": "n.",
+                "zh": "计划"
+              },
+              {
+                "w": "help",
+                "phonetic": "/help/",
+                "pos": "v.",
+                "zh": "帮助"
+              },
+              {
+                "w": "together",
+                "phonetic": "/təˈɡeðər/",
+                "pos": "adv.",
+                "zh": "一起；共同"
+              },
+              {
+                "w": "friend",
+                "phonetic": "/frend/",
+                "pos": "n.",
+                "zh": "朋友"
+              }
+            ],
+            "socratic": [
+              "你原来的计划是什么？用一句话说出来。",
+              "是什么让计划变了？是一件小事，还是一个大变化？",
+              "计划变了之后，你是生气、难过，还是觉得有意思？为什么？",
+              "最后你做了什么不一样的事？这件事里有没有别人帮你，或你帮了别人？",
+              "如果再来一次，你还会做同样的选择吗？"
+            ],
+            "steps": [
+              "第1步：先写第一句，定下时间和原计划，例如：On Sunday morning, I planned to go to the park with my friend.",
+              "第2步：用一句话写“变化”：It started to rain, so our plan had to change.（用上 change 和 plan）",
+              "第3步：写你接下来做了什么，至少写两件小事，都用过去时。",
+              "第4步：写进一个人：朋友帮了你，或你们一起做了什么（用上 help 和 together）。",
+              "第5步：最后一句写心情和收获，例如：It was not the day I planned, but it was a good day. 然后数一数 5 个必用词是不是都用上了。"
+            ],
+            "sample": "On Sunday morning, I planned to go to the park with my friend Anna. We wanted to play badminton and have lunch outside. But at nine o'clock, it started to rain. Our plan had to change. Anna called me and said, \"Come to my home. We can cook together.\" I took the bus to her home. She helped me make noodles, and I helped her clean the kitchen. We ate together and watched a funny film. It was not the day I planned, but it was a happy day. Sometimes a change can bring a good surprise.",
+            "points": [
+              "必用词检查：change、plan、help、together、friend 是否各至少出现一次（注意 change 在范文中作动词，plan 作名词）。",
+              "过去时检查：planned、started、called、took、helped、ate、was 等过去式是否用对，不要写成现在时。",
+              "逻辑检查：原计划 → 变化 → 新安排 → 结尾心情，四段意思是否都写到了，顺序是否清楚。",
+              "句子检查：每句是否只有一个谓语（先找动词），有没有两个动词挤在一句里、或一句话没有动词。",
+              "升级建议：把 and 连接的短句改成 because / so / but 连接的句子，例如：It rained, so we stayed at home.（注意不要为了用难句而写错。）"
+            ]
+          },
+          "source_label": "原创写作打卡（英语学习空间，2026-12-01）",
+          "source_url": ""
+        }
+      ]
+    },
+    "2026-12-04": {
+      "requested_date": "2026-12-04",
+      "returned_date": "2026-12-01",
+      "fallback_to_earlier_date": true,
+      "items": [
+        {
+          "kind": "ramp",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "title": "Before Memory Fails: When Change Becomes Hard",
+            "titleZh": "在记忆衰退之前：当“变通”开始变难",
+            "levelLabel": "B2–C1 · 坡道3",
+            "ramp": 3,
+            "intro": "记忆力下降之前，大脑可能先失去“随机应变”的能力——一项12月1日发表的新研究在小鼠身上发现了这个早期信号。",
+            "paragraphs": [
+              "Memory loss is often seen as the first sign of Alzheimer's disease. New research, however, suggests that an earlier warning may be much quieter: difficulty in adapting when rules change. Scientists at Texas A&M Health studied this ability, known as cognitive flexibility, in mice that develop Alzheimer's-like changes in the brain.",
+              "The mice carried genes that cause amyloid-beta proteins to build up, a hallmark of the disease. When the rules of a task changed, the affected mice struggled to adjust, while healthy mice learned the new pattern more quickly. The researchers linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system, which helps control attention and learning.",
+              "The authors are careful about the limits of their work. The experiments were done in mice, not in people, and the findings do not prove that a flexibility test can diagnose Alzheimer's. Still, the study raises an important question: if trouble with change appears before memory fails, future tests might catch the disease sooner — and give families and doctors more time to prepare."
+            ],
+            "words": [
+              {
+                "w": "flexibility",
+                "pos": "n.",
+                "zh": "灵活性；随机应变的能力",
+                "f": "词根 flex（弯曲）+ -ibility（能力）；flexible 是形容词，inflexible 是反义词；常与 cognitive 连用"
+              },
+              {
+                "w": "hallmark",
+                "pos": "n.",
+                "zh": "标志；特征",
+                "f": "hall（大厅）+ mark（标记），原指金银器上的官方印记；a hallmark of sth. 是固定搭配"
+              },
+              {
+                "w": "excessive",
+                "pos": "adj.",
+                "zh": "过度的；过多的",
+                "f": "excess（过量，名词）+ -ive；excess 作名词重音在前，excessive 作形容词重音在中"
+              },
+              {
+                "w": "struggle",
+                "pos": "v.",
+                "zh": "挣扎；努力应对",
+                "f": "struggle to do sth.（努力做某事）/ struggle with sth.（与某事作斗争）；名词也是 struggle"
+              },
+              {
+                "w": "diagnose",
+                "pos": "v.",
+                "zh": "诊断",
+                "f": "dia-（穿过、彻底）+ -gnose（知道）；名词是 diagnosis，医生是 doctor，诊断书是 diagnosis"
+              },
+              {
+                "w": "pattern",
+                "pos": "n.",
+                "zh": "模式；规律",
+                "f": "-tern 结尾，读音 /ˈpætən/；pattern 可指行为模式、图案或规律，常与 learn / follow / break 搭配"
+              }
+            ],
+            "grammar": [
+              "一词一谓：每句先找唯一的谓语动词再拆结构，如第一句 Memory loss is seen 中 is seen 是谓语，often seen 是被动语态。",
+              "定语从句：which helps control attention and learning 修饰 system，which 指代 the brain's cholinergic system；that develop Alzheimer's-like changes 修饰 mice。",
+              "条件状语从句：if trouble with change appears before memory fails 中，if 引导条件，appears 是从句谓语，主句是 future tests might catch the disease sooner。",
+              "被动语态：The experiments were done in mice 中 were done 是谓语，动作发出者（研究者）被省略，强调实验本身。"
+            ],
+            "sentenceZh": [
+              "记忆力下降常常被看作阿尔茨海默病的第一个信号。",
+              "不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。",
+              "德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。",
+              "这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。",
+              "当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。",
+              "研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。",
+              "作者对这项工作的局限很谨慎。",
+              "实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。",
+              "不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。"
+            ],
+            "fullZh": "记忆力下降常常被看作阿尔茨海默病的第一个信号。不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。作者对这项工作的局限很谨慎。实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。",
+            "quiz": [
+              {
+                "q": "According to the research, what may appear before memory loss in Alzheimer's disease?",
+                "options": [
+                  "Difficulty in adapting when rules change",
+                  "A complete loss of attention",
+                  "A sudden improvement in learning"
+                ],
+                "answer": 0,
+                "explain": "正文第一段说，更早的警示可能是 difficulty in adapting when rules change（规则变了却很难变通）。"
+              },
+              {
+                "q": "What did the researchers link the mice's struggle to?",
+                "options": [
+                  "Too little sleep and too much food",
+                  "Excessive activity in certain brain circuits and problems in the cholinergic system",
+                  "A lack of amyloid-beta proteins in the brain"
+                ],
+                "answer": 1,
+                "explain": "第二段明确写 linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system。"
+              },
+              {
+                "q": "What is an important limit of this study?",
+                "options": [
+                  "It was done in mice, not in people, and it does not prove a flexibility test can diagnose Alzheimer's",
+                  "It studied only healthy mice",
+                  "It proved that memory loss can be cured"
+                ],
+                "answer": 0,
+                "explain": "第三段说实验是在小鼠身上做的，不是在人身上，而且发现并不能证明灵活性测试可以诊断阿尔茨海默病。"
+              }
+            ],
+            "sourceName": "Medical Dialogues",
+            "sourceDate": "2026-12-01",
+            "sourceUrl": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331",
+            "sourceNote": "按 Medical Dialogues 2026-12-01 对 Nature Communications 研究（Texas A&M Health，Huang 等）的报道改写：小鼠实验、淀粉样β蛋白、脑回路过度活跃、胆碱能系统、非人类实验、不能作为诊断依据等事实均与报道一致；英文正文为本空间按 B2–C1 级别原创改写，未整段复制原文。"
+          },
+          "source_label": "Medical Dialogues, 2026-12-01（报道 Nature Communications 研究）",
+          "source_url": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331"
+        },
+        {
+          "kind": "daily3",
+          "date": "2026-12-01",
+          "level": "C2",
+          "payload": {
+            "level": "C2",
+            "theme": "When Plans Break: Disruption, Adaptation and Recovery",
+            "words": [
+              {
+                "w": "disruption",
+                "pos": "n.",
+                "zh": "中断；打乱；扰乱",
+                "f": "dis-（分开、否定）+ rupt（断裂，rupture 同根）+ -ion；动词是 disrupt，形容词是 disruptive"
+              },
+              {
+                "w": "resilience",
+                "pos": "n.",
+                "zh": "复原力；韧性",
+                "f": "re-（回）+ salire（跳），原义“弹回”；形容词是 resilient，resilience 常与 build / show 搭配"
+              },
+              {
+                "w": "adapt",
+                "pos": "v.",
+                "zh": "适应；调整",
+                "f": "ad-（朝向）+ apt（适合的）；名词是 adaptation，形容词是 adaptive / adaptable；adapt to sth. 是固定搭配"
+              },
+              {
+                "w": "uncertainty",
+                "pos": "n.",
+                "zh": "不确定性",
+                "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain"
+              },
+              {
+                "w": "coordinate",
+                "pos": "v.",
+                "zh": "协调；统筹",
+                "f": "co-（共同）+ ordinate（排列）；名词是 coordination，形容词是 coordinated；coordinate sth. / coordinate with sb."
+              },
+              {
+                "w": "vulnerable",
+                "pos": "adj.",
+                "zh": "脆弱的；易受伤害的",
+                "f": "词根 vulner（伤口）+ -able；vulnerable to sth. 是固定搭配；名词是 vulnerability"
+              },
+              {
+                "w": "response",
+                "pos": "n.",
+                "zh": "回应；应对；响应",
+                "f": "re-（回）+ spond（承诺、回答）；动词是 respond，respond to sth.；in response to sth. 是固定搭配"
+              },
+              {
+                "w": "recover",
+                "pos": "v.",
+                "zh": "恢复；复原；找回",
+                "f": "re-（重新）+ cover（覆盖），原义“重新盖好、收回”；名词是 recovery；recover from sth. 是固定搭配"
+              }
+            ],
+            "passages": [
+              {
+                "text": "A sudden disruption can test a whole city. When the power fails, people must adapt fast. Uncertainty grows, and the most vulnerable residents need help first. Good leaders coordinate the response, share clear facts, and ask neighbours to check on each other. Resilience is not luck; it grows when people practise, plan, and recover together after every shock.",
+                "zh": "一场突如其来的中断可以考验整座城市。停电时，人们必须迅速适应。不确定性增加，最脆弱的居民最先需要帮助。好的领导者统筹应对、分享清楚的信息，并请邻里互相照应。复原力不是运气；它在人们一次次练习、计划、共同复原中生长。"
+              },
+              {
+                "text": "Last winter, a storm caused a major disruption across our town. Roads closed, and many families had to adapt to cold rooms and cancelled trains. Uncertainty spread quickly because news arrived late, and the vulnerable — older people living alone — waited longest for help. Volunteers helped coordinate the response, delivered food, and shared updates by phone. The town has shown real resilience since then: it has learned from the crisis, and most households have begun to recover, although some still need support.",
+                "zh": "去年冬天，一场风暴给我们镇子造成了严重中断。道路关闭，许多家庭不得不适应寒冷的房间和取消的列车。消息来得晚，不确定性迅速蔓延，脆弱人群——独居老人——等帮助等得最久。志愿者帮忙统筹应对、送食物、打电话通报最新情况。从那以后，镇子展现了真正的复原力：它从危机中学到了东西，大多数家庭已开始复原，尽管有些仍需要支持。"
+              },
+              {
+                "text": "What disruption reveals, more than damage itself, is whether a society can adapt under uncertainty without leaving the vulnerable behind. When agencies coordinate the response and share data openly — rather than working in isolation — help reaches people faster, and trust, once broken, is easier to rebuild. Resilience, in this deeper sense, is not the absence of fear but the capacity to recover, to learn from failure, and to redesign systems before the next shock arrives.",
+                "zh": "中断所揭示的，比损失本身更重要的，是一个社会能否在不确定性中适应、而不抛下脆弱人群。当各机构统筹应对、公开分享数据——而不是各自为政——帮助就能更快到达人们手中，而信任一旦破裂，也更容易重建。更深意义上的复原力，不是没有恐惧，而是有复原的能力、从失败中学习的能力，以及在下一次冲击到来之前重新设计系统的能力。"
+              }
+            ]
+          },
+          "source_label": "8to5 Morning Briefing, 2026-12-01（今日新闻启发：加拿大政府网络攻击、爱沙尼亚关闭对俄边境等突发事件）",
+          "source_url": "https://8to5.eu/morning-briefing-1-december-2026/"
+        },
+        {
+          "kind": "long",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "theme": "Living with Uncertainty",
+            "word": {
+              "w": "uncertainty",
+              "phonetic": "/ʌnˈsɜːtənti/",
+              "pos": "n.",
+              "zh": "不确定性",
+              "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain，副词是 uncertainly"
+            },
+            "sentences": [
+              {
+                "en": "Uncertainty, which often grows when official information arrives late and rumours spread faster than facts, forces leaders to make decisions before they know the full picture.",
+                "backbone": "一词一谓：主语 Uncertainty，谓语 forces，宾语 leaders；主干是 Uncertainty forces leaders（不确定性迫使领导者……）。",
+                "parts": [
+                  "which often grows when official information arrives late and rumours spread faster than facts：定语从句修饰 Uncertainty，其中 when 引导时间状语从句",
+                  "to make decisions：不定式作宾语补足语，说明 force leaders 去做什么",
+                  "before they know the full picture：before 引导时间状语从句，they know 是从句谓语"
+                ],
+                "translation": "不确定性常常在官方信息来得晚、谣言比事实传得快的时候滋长，它迫使领导者在还没掌握全貌时就得做决定。"
+              },
+              {
+                "en": "Although uncertainty can paralyse a community that waits for perfect answers, it can also push people to prepare, to share what they know, and to build systems that work even when the next shock is unknown.",
+                "backbone": "一词一谓：让步状语从句 Although uncertainty can paralyse a community… 之后，主句主语是 it，谓语是 can push，宾语是 people；主干是 it can push people（它也能推动人们……）。",
+                "parts": [
+                  "Although uncertainty can paralyse a community：Although 引导让步状语从句，can paralyse 是从句谓语",
+                  "that waits for perfect answers：定语从句修饰 community",
+                  "to prepare, to share what they know, and to build systems：三个并列不定式作宾语补足语，what they know 是 share 的宾语从句",
+                  "that work even when the next shock is unknown：定语从句修饰 systems，其中 when 引导时间状语从句"
+                ],
+                "translation": "虽然不确定性会让一个等着完美答案的社群动弹不得，但它也能推动人们去准备、去分享自己知道的、去建立一套即使下一次冲击未知也能运转的系统。"
+              },
+              {
+                "en": "The lesson of recent crises is not that uncertainty can be removed, but that societies which accept it, plan for several outcomes, and protect their most vulnerable members recover faster than those which pretend that the future is already certain.",
+                "backbone": "一词一谓：主语 The lesson，谓语 is，表语是两个并列的 that 从句；主干是 The lesson is not that…, but that…（教训不是……，而是……）。",
+                "parts": [
+                  "of recent crises：介词短语作定语，修饰 lesson",
+                  "that uncertainty can be removed：第一个表语从句，被动语态 can be removed",
+                  "that societies … recover faster than those…：第二个表语从句，其中 societies 是从句主语，recover 是从句谓语",
+                  "which accept it, plan for several outcomes, and protect their most vulnerable members：定语从句修饰 societies，三个并列谓语 accept / plan / protect",
+                  "which pretend that the future is already certain：定语从句修饰 those，that 引导宾语从句"
+                ],
+                "translation": "最近几次危机的教训不是“不确定性可以被消除”，而是：那些接受它、为多种结果做准备、保护最脆弱成员的社会，比那些假装未来已经确定无疑的社会恢复得更快。"
+              }
+            ]
+          },
+          "source_label": "原创长难句（英语学习空间，2026-12-01）",
+          "source_url": ""
+        },
+        {
+          "kind": "writing",
+          "date": "2026-12-01",
+          "level": "A2",
+          "payload": {
+            "level": "A2",
+            "title": "A Day When My Plan Changed",
+            "task": "Write 80–100 words about a day when your plan changed. What was your first plan? What happened? What did you do next? How did you feel at the end of the day?",
+            "requirement": "Use all 5 must-use words below at least once. Use the past simple for things that happened (e.g. I planned, it rained, we stayed). Write in short, clear sentences.",
+            "words": [
+              {
+                "w": "change",
+                "phonetic": "/tʃeɪndʒ/",
+                "pos": "v.",
+                "zh": "改变"
+              },
+              {
+                "w": "plan",
+                "phonetic": "/plæn/",
+                "pos": "n.",
+                "zh": "计划"
+              },
+              {
+                "w": "help",
+                "phonetic": "/help/",
+                "pos": "v.",
+                "zh": "帮助"
+              },
+              {
+                "w": "together",
+                "phonetic": "/təˈɡeðər/",
+                "pos": "adv.",
+                "zh": "一起；共同"
+              },
+              {
+                "w": "friend",
+                "phonetic": "/frend/",
+                "pos": "n.",
+                "zh": "朋友"
+              }
+            ],
+            "socratic": [
+              "你原来的计划是什么？用一句话说出来。",
+              "是什么让计划变了？是一件小事，还是一个大变化？",
+              "计划变了之后，你是生气、难过，还是觉得有意思？为什么？",
+              "最后你做了什么不一样的事？这件事里有没有别人帮你，或你帮了别人？",
+              "如果再来一次，你还会做同样的选择吗？"
+            ],
+            "steps": [
+              "第1步：先写第一句，定下时间和原计划，例如：On Sunday morning, I planned to go to the park with my friend.",
+              "第2步：用一句话写“变化”：It started to rain, so our plan had to change.（用上 change 和 plan）",
+              "第3步：写你接下来做了什么，至少写两件小事，都用过去时。",
+              "第4步：写进一个人：朋友帮了你，或你们一起做了什么（用上 help 和 together）。",
+              "第5步：最后一句写心情和收获，例如：It was not the day I planned, but it was a good day. 然后数一数 5 个必用词是不是都用上了。"
+            ],
+            "sample": "On Sunday morning, I planned to go to the park with my friend Anna. We wanted to play badminton and have lunch outside. But at nine o'clock, it started to rain. Our plan had to change. Anna called me and said, \"Come to my home. We can cook together.\" I took the bus to her home. She helped me make noodles, and I helped her clean the kitchen. We ate together and watched a funny film. It was not the day I planned, but it was a happy day. Sometimes a change can bring a good surprise.",
+            "points": [
+              "必用词检查：change、plan、help、together、friend 是否各至少出现一次（注意 change 在范文中作动词，plan 作名词）。",
+              "过去时检查：planned、started、called、took、helped、ate、was 等过去式是否用对，不要写成现在时。",
+              "逻辑检查：原计划 → 变化 → 新安排 → 结尾心情，四段意思是否都写到了，顺序是否清楚。",
+              "句子检查：每句是否只有一个谓语（先找动词），有没有两个动词挤在一句里、或一句话没有动词。",
+              "升级建议：把 and 连接的短句改成 because / so / but 连接的句子，例如：It rained, so we stayed at home.（注意不要为了用难句而写错。）"
+            ]
+          },
+          "source_label": "原创写作打卡（英语学习空间，2026-12-01）",
+          "source_url": ""
+        }
+      ]
+    },
+    "2026-12-05": {
+      "requested_date": "2026-12-05",
+      "returned_date": "2026-12-01",
+      "fallback_to_earlier_date": true,
+      "items": [
+        {
+          "kind": "ramp",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "title": "Before Memory Fails: When Change Becomes Hard",
+            "titleZh": "在记忆衰退之前：当“变通”开始变难",
+            "levelLabel": "B2–C1 · 坡道3",
+            "ramp": 3,
+            "intro": "记忆力下降之前，大脑可能先失去“随机应变”的能力——一项12月1日发表的新研究在小鼠身上发现了这个早期信号。",
+            "paragraphs": [
+              "Memory loss is often seen as the first sign of Alzheimer's disease. New research, however, suggests that an earlier warning may be much quieter: difficulty in adapting when rules change. Scientists at Texas A&M Health studied this ability, known as cognitive flexibility, in mice that develop Alzheimer's-like changes in the brain.",
+              "The mice carried genes that cause amyloid-beta proteins to build up, a hallmark of the disease. When the rules of a task changed, the affected mice struggled to adjust, while healthy mice learned the new pattern more quickly. The researchers linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system, which helps control attention and learning.",
+              "The authors are careful about the limits of their work. The experiments were done in mice, not in people, and the findings do not prove that a flexibility test can diagnose Alzheimer's. Still, the study raises an important question: if trouble with change appears before memory fails, future tests might catch the disease sooner — and give families and doctors more time to prepare."
+            ],
+            "words": [
+              {
+                "w": "flexibility",
+                "pos": "n.",
+                "zh": "灵活性；随机应变的能力",
+                "f": "词根 flex（弯曲）+ -ibility（能力）；flexible 是形容词，inflexible 是反义词；常与 cognitive 连用"
+              },
+              {
+                "w": "hallmark",
+                "pos": "n.",
+                "zh": "标志；特征",
+                "f": "hall（大厅）+ mark（标记），原指金银器上的官方印记；a hallmark of sth. 是固定搭配"
+              },
+              {
+                "w": "excessive",
+                "pos": "adj.",
+                "zh": "过度的；过多的",
+                "f": "excess（过量，名词）+ -ive；excess 作名词重音在前，excessive 作形容词重音在中"
+              },
+              {
+                "w": "struggle",
+                "pos": "v.",
+                "zh": "挣扎；努力应对",
+                "f": "struggle to do sth.（努力做某事）/ struggle with sth.（与某事作斗争）；名词也是 struggle"
+              },
+              {
+                "w": "diagnose",
+                "pos": "v.",
+                "zh": "诊断",
+                "f": "dia-（穿过、彻底）+ -gnose（知道）；名词是 diagnosis，医生是 doctor，诊断书是 diagnosis"
+              },
+              {
+                "w": "pattern",
+                "pos": "n.",
+                "zh": "模式；规律",
+                "f": "-tern 结尾，读音 /ˈpætən/；pattern 可指行为模式、图案或规律，常与 learn / follow / break 搭配"
+              }
+            ],
+            "grammar": [
+              "一词一谓：每句先找唯一的谓语动词再拆结构，如第一句 Memory loss is seen 中 is seen 是谓语，often seen 是被动语态。",
+              "定语从句：which helps control attention and learning 修饰 system，which 指代 the brain's cholinergic system；that develop Alzheimer's-like changes 修饰 mice。",
+              "条件状语从句：if trouble with change appears before memory fails 中，if 引导条件，appears 是从句谓语，主句是 future tests might catch the disease sooner。",
+              "被动语态：The experiments were done in mice 中 were done 是谓语，动作发出者（研究者）被省略，强调实验本身。"
+            ],
+            "sentenceZh": [
+              "记忆力下降常常被看作阿尔茨海默病的第一个信号。",
+              "不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。",
+              "德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。",
+              "这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。",
+              "当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。",
+              "研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。",
+              "作者对这项工作的局限很谨慎。",
+              "实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。",
+              "不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。"
+            ],
+            "fullZh": "记忆力下降常常被看作阿尔茨海默病的第一个信号。不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。作者对这项工作的局限很谨慎。实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。",
+            "quiz": [
+              {
+                "q": "According to the research, what may appear before memory loss in Alzheimer's disease?",
+                "options": [
+                  "Difficulty in adapting when rules change",
+                  "A complete loss of attention",
+                  "A sudden improvement in learning"
+                ],
+                "answer": 0,
+                "explain": "正文第一段说，更早的警示可能是 difficulty in adapting when rules change（规则变了却很难变通）。"
+              },
+              {
+                "q": "What did the researchers link the mice's struggle to?",
+                "options": [
+                  "Too little sleep and too much food",
+                  "Excessive activity in certain brain circuits and problems in the cholinergic system",
+                  "A lack of amyloid-beta proteins in the brain"
+                ],
+                "answer": 1,
+                "explain": "第二段明确写 linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system。"
+              },
+              {
+                "q": "What is an important limit of this study?",
+                "options": [
+                  "It was done in mice, not in people, and it does not prove a flexibility test can diagnose Alzheimer's",
+                  "It studied only healthy mice",
+                  "It proved that memory loss can be cured"
+                ],
+                "answer": 0,
+                "explain": "第三段说实验是在小鼠身上做的，不是在人身上，而且发现并不能证明灵活性测试可以诊断阿尔茨海默病。"
+              }
+            ],
+            "sourceName": "Medical Dialogues",
+            "sourceDate": "2026-12-01",
+            "sourceUrl": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331",
+            "sourceNote": "按 Medical Dialogues 2026-12-01 对 Nature Communications 研究（Texas A&M Health，Huang 等）的报道改写：小鼠实验、淀粉样β蛋白、脑回路过度活跃、胆碱能系统、非人类实验、不能作为诊断依据等事实均与报道一致；英文正文为本空间按 B2–C1 级别原创改写，未整段复制原文。"
+          },
+          "source_label": "Medical Dialogues, 2026-12-01（报道 Nature Communications 研究）",
+          "source_url": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331"
+        },
+        {
+          "kind": "daily3",
+          "date": "2026-12-01",
+          "level": "C2",
+          "payload": {
+            "level": "C2",
+            "theme": "When Plans Break: Disruption, Adaptation and Recovery",
+            "words": [
+              {
+                "w": "disruption",
+                "pos": "n.",
+                "zh": "中断；打乱；扰乱",
+                "f": "dis-（分开、否定）+ rupt（断裂，rupture 同根）+ -ion；动词是 disrupt，形容词是 disruptive"
+              },
+              {
+                "w": "resilience",
+                "pos": "n.",
+                "zh": "复原力；韧性",
+                "f": "re-（回）+ salire（跳），原义“弹回”；形容词是 resilient，resilience 常与 build / show 搭配"
+              },
+              {
+                "w": "adapt",
+                "pos": "v.",
+                "zh": "适应；调整",
+                "f": "ad-（朝向）+ apt（适合的）；名词是 adaptation，形容词是 adaptive / adaptable；adapt to sth. 是固定搭配"
+              },
+              {
+                "w": "uncertainty",
+                "pos": "n.",
+                "zh": "不确定性",
+                "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain"
+              },
+              {
+                "w": "coordinate",
+                "pos": "v.",
+                "zh": "协调；统筹",
+                "f": "co-（共同）+ ordinate（排列）；名词是 coordination，形容词是 coordinated；coordinate sth. / coordinate with sb."
+              },
+              {
+                "w": "vulnerable",
+                "pos": "adj.",
+                "zh": "脆弱的；易受伤害的",
+                "f": "词根 vulner（伤口）+ -able；vulnerable to sth. 是固定搭配；名词是 vulnerability"
+              },
+              {
+                "w": "response",
+                "pos": "n.",
+                "zh": "回应；应对；响应",
+                "f": "re-（回）+ spond（承诺、回答）；动词是 respond，respond to sth.；in response to sth. 是固定搭配"
+              },
+              {
+                "w": "recover",
+                "pos": "v.",
+                "zh": "恢复；复原；找回",
+                "f": "re-（重新）+ cover（覆盖），原义“重新盖好、收回”；名词是 recovery；recover from sth. 是固定搭配"
+              }
+            ],
+            "passages": [
+              {
+                "text": "A sudden disruption can test a whole city. When the power fails, people must adapt fast. Uncertainty grows, and the most vulnerable residents need help first. Good leaders coordinate the response, share clear facts, and ask neighbours to check on each other. Resilience is not luck; it grows when people practise, plan, and recover together after every shock.",
+                "zh": "一场突如其来的中断可以考验整座城市。停电时，人们必须迅速适应。不确定性增加，最脆弱的居民最先需要帮助。好的领导者统筹应对、分享清楚的信息，并请邻里互相照应。复原力不是运气；它在人们一次次练习、计划、共同复原中生长。"
+              },
+              {
+                "text": "Last winter, a storm caused a major disruption across our town. Roads closed, and many families had to adapt to cold rooms and cancelled trains. Uncertainty spread quickly because news arrived late, and the vulnerable — older people living alone — waited longest for help. Volunteers helped coordinate the response, delivered food, and shared updates by phone. The town has shown real resilience since then: it has learned from the crisis, and most households have begun to recover, although some still need support.",
+                "zh": "去年冬天，一场风暴给我们镇子造成了严重中断。道路关闭，许多家庭不得不适应寒冷的房间和取消的列车。消息来得晚，不确定性迅速蔓延，脆弱人群——独居老人——等帮助等得最久。志愿者帮忙统筹应对、送食物、打电话通报最新情况。从那以后，镇子展现了真正的复原力：它从危机中学到了东西，大多数家庭已开始复原，尽管有些仍需要支持。"
+              },
+              {
+                "text": "What disruption reveals, more than damage itself, is whether a society can adapt under uncertainty without leaving the vulnerable behind. When agencies coordinate the response and share data openly — rather than working in isolation — help reaches people faster, and trust, once broken, is easier to rebuild. Resilience, in this deeper sense, is not the absence of fear but the capacity to recover, to learn from failure, and to redesign systems before the next shock arrives.",
+                "zh": "中断所揭示的，比损失本身更重要的，是一个社会能否在不确定性中适应、而不抛下脆弱人群。当各机构统筹应对、公开分享数据——而不是各自为政——帮助就能更快到达人们手中，而信任一旦破裂，也更容易重建。更深意义上的复原力，不是没有恐惧，而是有复原的能力、从失败中学习的能力，以及在下一次冲击到来之前重新设计系统的能力。"
+              }
+            ]
+          },
+          "source_label": "8to5 Morning Briefing, 2026-12-01（今日新闻启发：加拿大政府网络攻击、爱沙尼亚关闭对俄边境等突发事件）",
+          "source_url": "https://8to5.eu/morning-briefing-1-december-2026/"
+        },
+        {
+          "kind": "long",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "theme": "Living with Uncertainty",
+            "word": {
+              "w": "uncertainty",
+              "phonetic": "/ʌnˈsɜːtənti/",
+              "pos": "n.",
+              "zh": "不确定性",
+              "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain，副词是 uncertainly"
+            },
+            "sentences": [
+              {
+                "en": "Uncertainty, which often grows when official information arrives late and rumours spread faster than facts, forces leaders to make decisions before they know the full picture.",
+                "backbone": "一词一谓：主语 Uncertainty，谓语 forces，宾语 leaders；主干是 Uncertainty forces leaders（不确定性迫使领导者……）。",
+                "parts": [
+                  "which often grows when official information arrives late and rumours spread faster than facts：定语从句修饰 Uncertainty，其中 when 引导时间状语从句",
+                  "to make decisions：不定式作宾语补足语，说明 force leaders 去做什么",
+                  "before they know the full picture：before 引导时间状语从句，they know 是从句谓语"
+                ],
+                "translation": "不确定性常常在官方信息来得晚、谣言比事实传得快的时候滋长，它迫使领导者在还没掌握全貌时就得做决定。"
+              },
+              {
+                "en": "Although uncertainty can paralyse a community that waits for perfect answers, it can also push people to prepare, to share what they know, and to build systems that work even when the next shock is unknown.",
+                "backbone": "一词一谓：让步状语从句 Although uncertainty can paralyse a community… 之后，主句主语是 it，谓语是 can push，宾语是 people；主干是 it can push people（它也能推动人们……）。",
+                "parts": [
+                  "Although uncertainty can paralyse a community：Although 引导让步状语从句，can paralyse 是从句谓语",
+                  "that waits for perfect answers：定语从句修饰 community",
+                  "to prepare, to share what they know, and to build systems：三个并列不定式作宾语补足语，what they know 是 share 的宾语从句",
+                  "that work even when the next shock is unknown：定语从句修饰 systems，其中 when 引导时间状语从句"
+                ],
+                "translation": "虽然不确定性会让一个等着完美答案的社群动弹不得，但它也能推动人们去准备、去分享自己知道的、去建立一套即使下一次冲击未知也能运转的系统。"
+              },
+              {
+                "en": "The lesson of recent crises is not that uncertainty can be removed, but that societies which accept it, plan for several outcomes, and protect their most vulnerable members recover faster than those which pretend that the future is already certain.",
+                "backbone": "一词一谓：主语 The lesson，谓语 is，表语是两个并列的 that 从句；主干是 The lesson is not that…, but that…（教训不是……，而是……）。",
+                "parts": [
+                  "of recent crises：介词短语作定语，修饰 lesson",
+                  "that uncertainty can be removed：第一个表语从句，被动语态 can be removed",
+                  "that societies … recover faster than those…：第二个表语从句，其中 societies 是从句主语，recover 是从句谓语",
+                  "which accept it, plan for several outcomes, and protect their most vulnerable members：定语从句修饰 societies，三个并列谓语 accept / plan / protect",
+                  "which pretend that the future is already certain：定语从句修饰 those，that 引导宾语从句"
+                ],
+                "translation": "最近几次危机的教训不是“不确定性可以被消除”，而是：那些接受它、为多种结果做准备、保护最脆弱成员的社会，比那些假装未来已经确定无疑的社会恢复得更快。"
+              }
+            ]
+          },
+          "source_label": "原创长难句（英语学习空间，2026-12-01）",
+          "source_url": ""
+        },
+        {
+          "kind": "writing",
+          "date": "2026-12-01",
+          "level": "A2",
+          "payload": {
+            "level": "A2",
+            "title": "A Day When My Plan Changed",
+            "task": "Write 80–100 words about a day when your plan changed. What was your first plan? What happened? What did you do next? How did you feel at the end of the day?",
+            "requirement": "Use all 5 must-use words below at least once. Use the past simple for things that happened (e.g. I planned, it rained, we stayed). Write in short, clear sentences.",
+            "words": [
+              {
+                "w": "change",
+                "phonetic": "/tʃeɪndʒ/",
+                "pos": "v.",
+                "zh": "改变"
+              },
+              {
+                "w": "plan",
+                "phonetic": "/plæn/",
+                "pos": "n.",
+                "zh": "计划"
+              },
+              {
+                "w": "help",
+                "phonetic": "/help/",
+                "pos": "v.",
+                "zh": "帮助"
+              },
+              {
+                "w": "together",
+                "phonetic": "/təˈɡeðər/",
+                "pos": "adv.",
+                "zh": "一起；共同"
+              },
+              {
+                "w": "friend",
+                "phonetic": "/frend/",
+                "pos": "n.",
+                "zh": "朋友"
+              }
+            ],
+            "socratic": [
+              "你原来的计划是什么？用一句话说出来。",
+              "是什么让计划变了？是一件小事，还是一个大变化？",
+              "计划变了之后，你是生气、难过，还是觉得有意思？为什么？",
+              "最后你做了什么不一样的事？这件事里有没有别人帮你，或你帮了别人？",
+              "如果再来一次，你还会做同样的选择吗？"
+            ],
+            "steps": [
+              "第1步：先写第一句，定下时间和原计划，例如：On Sunday morning, I planned to go to the park with my friend.",
+              "第2步：用一句话写“变化”：It started to rain, so our plan had to change.（用上 change 和 plan）",
+              "第3步：写你接下来做了什么，至少写两件小事，都用过去时。",
+              "第4步：写进一个人：朋友帮了你，或你们一起做了什么（用上 help 和 together）。",
+              "第5步：最后一句写心情和收获，例如：It was not the day I planned, but it was a good day. 然后数一数 5 个必用词是不是都用上了。"
+            ],
+            "sample": "On Sunday morning, I planned to go to the park with my friend Anna. We wanted to play badminton and have lunch outside. But at nine o'clock, it started to rain. Our plan had to change. Anna called me and said, \"Come to my home. We can cook together.\" I took the bus to her home. She helped me make noodles, and I helped her clean the kitchen. We ate together and watched a funny film. It was not the day I planned, but it was a happy day. Sometimes a change can bring a good surprise.",
+            "points": [
+              "必用词检查：change、plan、help、together、friend 是否各至少出现一次（注意 change 在范文中作动词，plan 作名词）。",
+              "过去时检查：planned、started、called、took、helped、ate、was 等过去式是否用对，不要写成现在时。",
+              "逻辑检查：原计划 → 变化 → 新安排 → 结尾心情，四段意思是否都写到了，顺序是否清楚。",
+              "句子检查：每句是否只有一个谓语（先找动词），有没有两个动词挤在一句里、或一句话没有动词。",
+              "升级建议：把 and 连接的短句改成 because / so / but 连接的句子，例如：It rained, so we stayed at home.（注意不要为了用难句而写错。）"
+            ]
+          },
+          "source_label": "原创写作打卡（英语学习空间，2026-12-01）",
+          "source_url": ""
+        }
+      ]
+    },
+    "2026-12-06": {
+      "requested_date": "2026-12-06",
+      "returned_date": "2026-12-01",
+      "fallback_to_earlier_date": true,
+      "items": [
+        {
+          "kind": "ramp",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "title": "Before Memory Fails: When Change Becomes Hard",
+            "titleZh": "在记忆衰退之前：当“变通”开始变难",
+            "levelLabel": "B2–C1 · 坡道3",
+            "ramp": 3,
+            "intro": "记忆力下降之前，大脑可能先失去“随机应变”的能力——一项12月1日发表的新研究在小鼠身上发现了这个早期信号。",
+            "paragraphs": [
+              "Memory loss is often seen as the first sign of Alzheimer's disease. New research, however, suggests that an earlier warning may be much quieter: difficulty in adapting when rules change. Scientists at Texas A&M Health studied this ability, known as cognitive flexibility, in mice that develop Alzheimer's-like changes in the brain.",
+              "The mice carried genes that cause amyloid-beta proteins to build up, a hallmark of the disease. When the rules of a task changed, the affected mice struggled to adjust, while healthy mice learned the new pattern more quickly. The researchers linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system, which helps control attention and learning.",
+              "The authors are careful about the limits of their work. The experiments were done in mice, not in people, and the findings do not prove that a flexibility test can diagnose Alzheimer's. Still, the study raises an important question: if trouble with change appears before memory fails, future tests might catch the disease sooner — and give families and doctors more time to prepare."
+            ],
+            "words": [
+              {
+                "w": "flexibility",
+                "pos": "n.",
+                "zh": "灵活性；随机应变的能力",
+                "f": "词根 flex（弯曲）+ -ibility（能力）；flexible 是形容词，inflexible 是反义词；常与 cognitive 连用"
+              },
+              {
+                "w": "hallmark",
+                "pos": "n.",
+                "zh": "标志；特征",
+                "f": "hall（大厅）+ mark（标记），原指金银器上的官方印记；a hallmark of sth. 是固定搭配"
+              },
+              {
+                "w": "excessive",
+                "pos": "adj.",
+                "zh": "过度的；过多的",
+                "f": "excess（过量，名词）+ -ive；excess 作名词重音在前，excessive 作形容词重音在中"
+              },
+              {
+                "w": "struggle",
+                "pos": "v.",
+                "zh": "挣扎；努力应对",
+                "f": "struggle to do sth.（努力做某事）/ struggle with sth.（与某事作斗争）；名词也是 struggle"
+              },
+              {
+                "w": "diagnose",
+                "pos": "v.",
+                "zh": "诊断",
+                "f": "dia-（穿过、彻底）+ -gnose（知道）；名词是 diagnosis，医生是 doctor，诊断书是 diagnosis"
+              },
+              {
+                "w": "pattern",
+                "pos": "n.",
+                "zh": "模式；规律",
+                "f": "-tern 结尾，读音 /ˈpætən/；pattern 可指行为模式、图案或规律，常与 learn / follow / break 搭配"
+              }
+            ],
+            "grammar": [
+              "一词一谓：每句先找唯一的谓语动词再拆结构，如第一句 Memory loss is seen 中 is seen 是谓语，often seen 是被动语态。",
+              "定语从句：which helps control attention and learning 修饰 system，which 指代 the brain's cholinergic system；that develop Alzheimer's-like changes 修饰 mice。",
+              "条件状语从句：if trouble with change appears before memory fails 中，if 引导条件，appears 是从句谓语，主句是 future tests might catch the disease sooner。",
+              "被动语态：The experiments were done in mice 中 were done 是谓语，动作发出者（研究者）被省略，强调实验本身。"
+            ],
+            "sentenceZh": [
+              "记忆力下降常常被看作阿尔茨海默病的第一个信号。",
+              "不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。",
+              "德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。",
+              "这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。",
+              "当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。",
+              "研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。",
+              "作者对这项工作的局限很谨慎。",
+              "实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。",
+              "不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。"
+            ],
+            "fullZh": "记忆力下降常常被看作阿尔茨海默病的第一个信号。不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。作者对这项工作的局限很谨慎。实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。",
+            "quiz": [
+              {
+                "q": "According to the research, what may appear before memory loss in Alzheimer's disease?",
+                "options": [
+                  "Difficulty in adapting when rules change",
+                  "A complete loss of attention",
+                  "A sudden improvement in learning"
+                ],
+                "answer": 0,
+                "explain": "正文第一段说，更早的警示可能是 difficulty in adapting when rules change（规则变了却很难变通）。"
+              },
+              {
+                "q": "What did the researchers link the mice's struggle to?",
+                "options": [
+                  "Too little sleep and too much food",
+                  "Excessive activity in certain brain circuits and problems in the cholinergic system",
+                  "A lack of amyloid-beta proteins in the brain"
+                ],
+                "answer": 1,
+                "explain": "第二段明确写 linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system。"
+              },
+              {
+                "q": "What is an important limit of this study?",
+                "options": [
+                  "It was done in mice, not in people, and it does not prove a flexibility test can diagnose Alzheimer's",
+                  "It studied only healthy mice",
+                  "It proved that memory loss can be cured"
+                ],
+                "answer": 0,
+                "explain": "第三段说实验是在小鼠身上做的，不是在人身上，而且发现并不能证明灵活性测试可以诊断阿尔茨海默病。"
+              }
+            ],
+            "sourceName": "Medical Dialogues",
+            "sourceDate": "2026-12-01",
+            "sourceUrl": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331",
+            "sourceNote": "按 Medical Dialogues 2026-12-01 对 Nature Communications 研究（Texas A&M Health，Huang 等）的报道改写：小鼠实验、淀粉样β蛋白、脑回路过度活跃、胆碱能系统、非人类实验、不能作为诊断依据等事实均与报道一致；英文正文为本空间按 B2–C1 级别原创改写，未整段复制原文。"
+          },
+          "source_label": "Medical Dialogues, 2026-12-01（报道 Nature Communications 研究）",
+          "source_url": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331"
+        },
+        {
+          "kind": "daily3",
+          "date": "2026-12-01",
+          "level": "C2",
+          "payload": {
+            "level": "C2",
+            "theme": "When Plans Break: Disruption, Adaptation and Recovery",
+            "words": [
+              {
+                "w": "disruption",
+                "pos": "n.",
+                "zh": "中断；打乱；扰乱",
+                "f": "dis-（分开、否定）+ rupt（断裂，rupture 同根）+ -ion；动词是 disrupt，形容词是 disruptive"
+              },
+              {
+                "w": "resilience",
+                "pos": "n.",
+                "zh": "复原力；韧性",
+                "f": "re-（回）+ salire（跳），原义“弹回”；形容词是 resilient，resilience 常与 build / show 搭配"
+              },
+              {
+                "w": "adapt",
+                "pos": "v.",
+                "zh": "适应；调整",
+                "f": "ad-（朝向）+ apt（适合的）；名词是 adaptation，形容词是 adaptive / adaptable；adapt to sth. 是固定搭配"
+              },
+              {
+                "w": "uncertainty",
+                "pos": "n.",
+                "zh": "不确定性",
+                "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain"
+              },
+              {
+                "w": "coordinate",
+                "pos": "v.",
+                "zh": "协调；统筹",
+                "f": "co-（共同）+ ordinate（排列）；名词是 coordination，形容词是 coordinated；coordinate sth. / coordinate with sb."
+              },
+              {
+                "w": "vulnerable",
+                "pos": "adj.",
+                "zh": "脆弱的；易受伤害的",
+                "f": "词根 vulner（伤口）+ -able；vulnerable to sth. 是固定搭配；名词是 vulnerability"
+              },
+              {
+                "w": "response",
+                "pos": "n.",
+                "zh": "回应；应对；响应",
+                "f": "re-（回）+ spond（承诺、回答）；动词是 respond，respond to sth.；in response to sth. 是固定搭配"
+              },
+              {
+                "w": "recover",
+                "pos": "v.",
+                "zh": "恢复；复原；找回",
+                "f": "re-（重新）+ cover（覆盖），原义“重新盖好、收回”；名词是 recovery；recover from sth. 是固定搭配"
+              }
+            ],
+            "passages": [
+              {
+                "text": "A sudden disruption can test a whole city. When the power fails, people must adapt fast. Uncertainty grows, and the most vulnerable residents need help first. Good leaders coordinate the response, share clear facts, and ask neighbours to check on each other. Resilience is not luck; it grows when people practise, plan, and recover together after every shock.",
+                "zh": "一场突如其来的中断可以考验整座城市。停电时，人们必须迅速适应。不确定性增加，最脆弱的居民最先需要帮助。好的领导者统筹应对、分享清楚的信息，并请邻里互相照应。复原力不是运气；它在人们一次次练习、计划、共同复原中生长。"
+              },
+              {
+                "text": "Last winter, a storm caused a major disruption across our town. Roads closed, and many families had to adapt to cold rooms and cancelled trains. Uncertainty spread quickly because news arrived late, and the vulnerable — older people living alone — waited longest for help. Volunteers helped coordinate the response, delivered food, and shared updates by phone. The town has shown real resilience since then: it has learned from the crisis, and most households have begun to recover, although some still need support.",
+                "zh": "去年冬天，一场风暴给我们镇子造成了严重中断。道路关闭，许多家庭不得不适应寒冷的房间和取消的列车。消息来得晚，不确定性迅速蔓延，脆弱人群——独居老人——等帮助等得最久。志愿者帮忙统筹应对、送食物、打电话通报最新情况。从那以后，镇子展现了真正的复原力：它从危机中学到了东西，大多数家庭已开始复原，尽管有些仍需要支持。"
+              },
+              {
+                "text": "What disruption reveals, more than damage itself, is whether a society can adapt under uncertainty without leaving the vulnerable behind. When agencies coordinate the response and share data openly — rather than working in isolation — help reaches people faster, and trust, once broken, is easier to rebuild. Resilience, in this deeper sense, is not the absence of fear but the capacity to recover, to learn from failure, and to redesign systems before the next shock arrives.",
+                "zh": "中断所揭示的，比损失本身更重要的，是一个社会能否在不确定性中适应、而不抛下脆弱人群。当各机构统筹应对、公开分享数据——而不是各自为政——帮助就能更快到达人们手中，而信任一旦破裂，也更容易重建。更深意义上的复原力，不是没有恐惧，而是有复原的能力、从失败中学习的能力，以及在下一次冲击到来之前重新设计系统的能力。"
+              }
+            ]
+          },
+          "source_label": "8to5 Morning Briefing, 2026-12-01（今日新闻启发：加拿大政府网络攻击、爱沙尼亚关闭对俄边境等突发事件）",
+          "source_url": "https://8to5.eu/morning-briefing-1-december-2026/"
+        },
+        {
+          "kind": "long",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "theme": "Living with Uncertainty",
+            "word": {
+              "w": "uncertainty",
+              "phonetic": "/ʌnˈsɜːtənti/",
+              "pos": "n.",
+              "zh": "不确定性",
+              "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain，副词是 uncertainly"
+            },
+            "sentences": [
+              {
+                "en": "Uncertainty, which often grows when official information arrives late and rumours spread faster than facts, forces leaders to make decisions before they know the full picture.",
+                "backbone": "一词一谓：主语 Uncertainty，谓语 forces，宾语 leaders；主干是 Uncertainty forces leaders（不确定性迫使领导者……）。",
+                "parts": [
+                  "which often grows when official information arrives late and rumours spread faster than facts：定语从句修饰 Uncertainty，其中 when 引导时间状语从句",
+                  "to make decisions：不定式作宾语补足语，说明 force leaders 去做什么",
+                  "before they know the full picture：before 引导时间状语从句，they know 是从句谓语"
+                ],
+                "translation": "不确定性常常在官方信息来得晚、谣言比事实传得快的时候滋长，它迫使领导者在还没掌握全貌时就得做决定。"
+              },
+              {
+                "en": "Although uncertainty can paralyse a community that waits for perfect answers, it can also push people to prepare, to share what they know, and to build systems that work even when the next shock is unknown.",
+                "backbone": "一词一谓：让步状语从句 Although uncertainty can paralyse a community… 之后，主句主语是 it，谓语是 can push，宾语是 people；主干是 it can push people（它也能推动人们……）。",
+                "parts": [
+                  "Although uncertainty can paralyse a community：Although 引导让步状语从句，can paralyse 是从句谓语",
+                  "that waits for perfect answers：定语从句修饰 community",
+                  "to prepare, to share what they know, and to build systems：三个并列不定式作宾语补足语，what they know 是 share 的宾语从句",
+                  "that work even when the next shock is unknown：定语从句修饰 systems，其中 when 引导时间状语从句"
+                ],
+                "translation": "虽然不确定性会让一个等着完美答案的社群动弹不得，但它也能推动人们去准备、去分享自己知道的、去建立一套即使下一次冲击未知也能运转的系统。"
+              },
+              {
+                "en": "The lesson of recent crises is not that uncertainty can be removed, but that societies which accept it, plan for several outcomes, and protect their most vulnerable members recover faster than those which pretend that the future is already certain.",
+                "backbone": "一词一谓：主语 The lesson，谓语 is，表语是两个并列的 that 从句；主干是 The lesson is not that…, but that…（教训不是……，而是……）。",
+                "parts": [
+                  "of recent crises：介词短语作定语，修饰 lesson",
+                  "that uncertainty can be removed：第一个表语从句，被动语态 can be removed",
+                  "that societies … recover faster than those…：第二个表语从句，其中 societies 是从句主语，recover 是从句谓语",
+                  "which accept it, plan for several outcomes, and protect their most vulnerable members：定语从句修饰 societies，三个并列谓语 accept / plan / protect",
+                  "which pretend that the future is already certain：定语从句修饰 those，that 引导宾语从句"
+                ],
+                "translation": "最近几次危机的教训不是“不确定性可以被消除”，而是：那些接受它、为多种结果做准备、保护最脆弱成员的社会，比那些假装未来已经确定无疑的社会恢复得更快。"
+              }
+            ]
+          },
+          "source_label": "原创长难句（英语学习空间，2026-12-01）",
+          "source_url": ""
+        },
+        {
+          "kind": "writing",
+          "date": "2026-12-01",
+          "level": "A2",
+          "payload": {
+            "level": "A2",
+            "title": "A Day When My Plan Changed",
+            "task": "Write 80–100 words about a day when your plan changed. What was your first plan? What happened? What did you do next? How did you feel at the end of the day?",
+            "requirement": "Use all 5 must-use words below at least once. Use the past simple for things that happened (e.g. I planned, it rained, we stayed). Write in short, clear sentences.",
+            "words": [
+              {
+                "w": "change",
+                "phonetic": "/tʃeɪndʒ/",
+                "pos": "v.",
+                "zh": "改变"
+              },
+              {
+                "w": "plan",
+                "phonetic": "/plæn/",
+                "pos": "n.",
+                "zh": "计划"
+              },
+              {
+                "w": "help",
+                "phonetic": "/help/",
+                "pos": "v.",
+                "zh": "帮助"
+              },
+              {
+                "w": "together",
+                "phonetic": "/təˈɡeðər/",
+                "pos": "adv.",
+                "zh": "一起；共同"
+              },
+              {
+                "w": "friend",
+                "phonetic": "/frend/",
+                "pos": "n.",
+                "zh": "朋友"
+              }
+            ],
+            "socratic": [
+              "你原来的计划是什么？用一句话说出来。",
+              "是什么让计划变了？是一件小事，还是一个大变化？",
+              "计划变了之后，你是生气、难过，还是觉得有意思？为什么？",
+              "最后你做了什么不一样的事？这件事里有没有别人帮你，或你帮了别人？",
+              "如果再来一次，你还会做同样的选择吗？"
+            ],
+            "steps": [
+              "第1步：先写第一句，定下时间和原计划，例如：On Sunday morning, I planned to go to the park with my friend.",
+              "第2步：用一句话写“变化”：It started to rain, so our plan had to change.（用上 change 和 plan）",
+              "第3步：写你接下来做了什么，至少写两件小事，都用过去时。",
+              "第4步：写进一个人：朋友帮了你，或你们一起做了什么（用上 help 和 together）。",
+              "第5步：最后一句写心情和收获，例如：It was not the day I planned, but it was a good day. 然后数一数 5 个必用词是不是都用上了。"
+            ],
+            "sample": "On Sunday morning, I planned to go to the park with my friend Anna. We wanted to play badminton and have lunch outside. But at nine o'clock, it started to rain. Our plan had to change. Anna called me and said, \"Come to my home. We can cook together.\" I took the bus to her home. She helped me make noodles, and I helped her clean the kitchen. We ate together and watched a funny film. It was not the day I planned, but it was a happy day. Sometimes a change can bring a good surprise.",
+            "points": [
+              "必用词检查：change、plan、help、together、friend 是否各至少出现一次（注意 change 在范文中作动词，plan 作名词）。",
+              "过去时检查：planned、started、called、took、helped、ate、was 等过去式是否用对，不要写成现在时。",
+              "逻辑检查：原计划 → 变化 → 新安排 → 结尾心情，四段意思是否都写到了，顺序是否清楚。",
+              "句子检查：每句是否只有一个谓语（先找动词），有没有两个动词挤在一句里、或一句话没有动词。",
+              "升级建议：把 and 连接的短句改成 because / so / but 连接的句子，例如：It rained, so we stayed at home.（注意不要为了用难句而写错。）"
+            ]
+          },
+          "source_label": "原创写作打卡（英语学习空间，2026-12-01）",
+          "source_url": ""
+        }
+      ]
+    },
+    "2026-12-07": {
+      "requested_date": "2026-12-07",
+      "returned_date": "2026-12-01",
+      "fallback_to_earlier_date": true,
+      "items": [
+        {
+          "kind": "ramp",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "title": "Before Memory Fails: When Change Becomes Hard",
+            "titleZh": "在记忆衰退之前：当“变通”开始变难",
+            "levelLabel": "B2–C1 · 坡道3",
+            "ramp": 3,
+            "intro": "记忆力下降之前，大脑可能先失去“随机应变”的能力——一项12月1日发表的新研究在小鼠身上发现了这个早期信号。",
+            "paragraphs": [
+              "Memory loss is often seen as the first sign of Alzheimer's disease. New research, however, suggests that an earlier warning may be much quieter: difficulty in adapting when rules change. Scientists at Texas A&M Health studied this ability, known as cognitive flexibility, in mice that develop Alzheimer's-like changes in the brain.",
+              "The mice carried genes that cause amyloid-beta proteins to build up, a hallmark of the disease. When the rules of a task changed, the affected mice struggled to adjust, while healthy mice learned the new pattern more quickly. The researchers linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system, which helps control attention and learning.",
+              "The authors are careful about the limits of their work. The experiments were done in mice, not in people, and the findings do not prove that a flexibility test can diagnose Alzheimer's. Still, the study raises an important question: if trouble with change appears before memory fails, future tests might catch the disease sooner — and give families and doctors more time to prepare."
+            ],
+            "words": [
+              {
+                "w": "flexibility",
+                "pos": "n.",
+                "zh": "灵活性；随机应变的能力",
+                "f": "词根 flex（弯曲）+ -ibility（能力）；flexible 是形容词，inflexible 是反义词；常与 cognitive 连用"
+              },
+              {
+                "w": "hallmark",
+                "pos": "n.",
+                "zh": "标志；特征",
+                "f": "hall（大厅）+ mark（标记），原指金银器上的官方印记；a hallmark of sth. 是固定搭配"
+              },
+              {
+                "w": "excessive",
+                "pos": "adj.",
+                "zh": "过度的；过多的",
+                "f": "excess（过量，名词）+ -ive；excess 作名词重音在前，excessive 作形容词重音在中"
+              },
+              {
+                "w": "struggle",
+                "pos": "v.",
+                "zh": "挣扎；努力应对",
+                "f": "struggle to do sth.（努力做某事）/ struggle with sth.（与某事作斗争）；名词也是 struggle"
+              },
+              {
+                "w": "diagnose",
+                "pos": "v.",
+                "zh": "诊断",
+                "f": "dia-（穿过、彻底）+ -gnose（知道）；名词是 diagnosis，医生是 doctor，诊断书是 diagnosis"
+              },
+              {
+                "w": "pattern",
+                "pos": "n.",
+                "zh": "模式；规律",
+                "f": "-tern 结尾，读音 /ˈpætən/；pattern 可指行为模式、图案或规律，常与 learn / follow / break 搭配"
+              }
+            ],
+            "grammar": [
+              "一词一谓：每句先找唯一的谓语动词再拆结构，如第一句 Memory loss is seen 中 is seen 是谓语，often seen 是被动语态。",
+              "定语从句：which helps control attention and learning 修饰 system，which 指代 the brain's cholinergic system；that develop Alzheimer's-like changes 修饰 mice。",
+              "条件状语从句：if trouble with change appears before memory fails 中，if 引导条件，appears 是从句谓语，主句是 future tests might catch the disease sooner。",
+              "被动语态：The experiments were done in mice 中 were done 是谓语，动作发出者（研究者）被省略，强调实验本身。"
+            ],
+            "sentenceZh": [
+              "记忆力下降常常被看作阿尔茨海默病的第一个信号。",
+              "不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。",
+              "德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。",
+              "这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。",
+              "当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。",
+              "研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。",
+              "作者对这项工作的局限很谨慎。",
+              "实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。",
+              "不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。"
+            ],
+            "fullZh": "记忆力下降常常被看作阿尔茨海默病的第一个信号。不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。作者对这项工作的局限很谨慎。实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。",
+            "quiz": [
+              {
+                "q": "According to the research, what may appear before memory loss in Alzheimer's disease?",
+                "options": [
+                  "Difficulty in adapting when rules change",
+                  "A complete loss of attention",
+                  "A sudden improvement in learning"
+                ],
+                "answer": 0,
+                "explain": "正文第一段说，更早的警示可能是 difficulty in adapting when rules change（规则变了却很难变通）。"
+              },
+              {
+                "q": "What did the researchers link the mice's struggle to?",
+                "options": [
+                  "Too little sleep and too much food",
+                  "Excessive activity in certain brain circuits and problems in the cholinergic system",
+                  "A lack of amyloid-beta proteins in the brain"
+                ],
+                "answer": 1,
+                "explain": "第二段明确写 linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system。"
+              },
+              {
+                "q": "What is an important limit of this study?",
+                "options": [
+                  "It was done in mice, not in people, and it does not prove a flexibility test can diagnose Alzheimer's",
+                  "It studied only healthy mice",
+                  "It proved that memory loss can be cured"
+                ],
+                "answer": 0,
+                "explain": "第三段说实验是在小鼠身上做的，不是在人身上，而且发现并不能证明灵活性测试可以诊断阿尔茨海默病。"
+              }
+            ],
+            "sourceName": "Medical Dialogues",
+            "sourceDate": "2026-12-01",
+            "sourceUrl": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331",
+            "sourceNote": "按 Medical Dialogues 2026-12-01 对 Nature Communications 研究（Texas A&M Health，Huang 等）的报道改写：小鼠实验、淀粉样β蛋白、脑回路过度活跃、胆碱能系统、非人类实验、不能作为诊断依据等事实均与报道一致；英文正文为本空间按 B2–C1 级别原创改写，未整段复制原文。"
+          },
+          "source_label": "Medical Dialogues, 2026-12-01（报道 Nature Communications 研究）",
+          "source_url": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331"
+        },
+        {
+          "kind": "daily3",
+          "date": "2026-12-01",
+          "level": "C2",
+          "payload": {
+            "level": "C2",
+            "theme": "When Plans Break: Disruption, Adaptation and Recovery",
+            "words": [
+              {
+                "w": "disruption",
+                "pos": "n.",
+                "zh": "中断；打乱；扰乱",
+                "f": "dis-（分开、否定）+ rupt（断裂，rupture 同根）+ -ion；动词是 disrupt，形容词是 disruptive"
+              },
+              {
+                "w": "resilience",
+                "pos": "n.",
+                "zh": "复原力；韧性",
+                "f": "re-（回）+ salire（跳），原义“弹回”；形容词是 resilient，resilience 常与 build / show 搭配"
+              },
+              {
+                "w": "adapt",
+                "pos": "v.",
+                "zh": "适应；调整",
+                "f": "ad-（朝向）+ apt（适合的）；名词是 adaptation，形容词是 adaptive / adaptable；adapt to sth. 是固定搭配"
+              },
+              {
+                "w": "uncertainty",
+                "pos": "n.",
+                "zh": "不确定性",
+                "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain"
+              },
+              {
+                "w": "coordinate",
+                "pos": "v.",
+                "zh": "协调；统筹",
+                "f": "co-（共同）+ ordinate（排列）；名词是 coordination，形容词是 coordinated；coordinate sth. / coordinate with sb."
+              },
+              {
+                "w": "vulnerable",
+                "pos": "adj.",
+                "zh": "脆弱的；易受伤害的",
+                "f": "词根 vulner（伤口）+ -able；vulnerable to sth. 是固定搭配；名词是 vulnerability"
+              },
+              {
+                "w": "response",
+                "pos": "n.",
+                "zh": "回应；应对；响应",
+                "f": "re-（回）+ spond（承诺、回答）；动词是 respond，respond to sth.；in response to sth. 是固定搭配"
+              },
+              {
+                "w": "recover",
+                "pos": "v.",
+                "zh": "恢复；复原；找回",
+                "f": "re-（重新）+ cover（覆盖），原义“重新盖好、收回”；名词是 recovery；recover from sth. 是固定搭配"
+              }
+            ],
+            "passages": [
+              {
+                "text": "A sudden disruption can test a whole city. When the power fails, people must adapt fast. Uncertainty grows, and the most vulnerable residents need help first. Good leaders coordinate the response, share clear facts, and ask neighbours to check on each other. Resilience is not luck; it grows when people practise, plan, and recover together after every shock.",
+                "zh": "一场突如其来的中断可以考验整座城市。停电时，人们必须迅速适应。不确定性增加，最脆弱的居民最先需要帮助。好的领导者统筹应对、分享清楚的信息，并请邻里互相照应。复原力不是运气；它在人们一次次练习、计划、共同复原中生长。"
+              },
+              {
+                "text": "Last winter, a storm caused a major disruption across our town. Roads closed, and many families had to adapt to cold rooms and cancelled trains. Uncertainty spread quickly because news arrived late, and the vulnerable — older people living alone — waited longest for help. Volunteers helped coordinate the response, delivered food, and shared updates by phone. The town has shown real resilience since then: it has learned from the crisis, and most households have begun to recover, although some still need support.",
+                "zh": "去年冬天，一场风暴给我们镇子造成了严重中断。道路关闭，许多家庭不得不适应寒冷的房间和取消的列车。消息来得晚，不确定性迅速蔓延，脆弱人群——独居老人——等帮助等得最久。志愿者帮忙统筹应对、送食物、打电话通报最新情况。从那以后，镇子展现了真正的复原力：它从危机中学到了东西，大多数家庭已开始复原，尽管有些仍需要支持。"
+              },
+              {
+                "text": "What disruption reveals, more than damage itself, is whether a society can adapt under uncertainty without leaving the vulnerable behind. When agencies coordinate the response and share data openly — rather than working in isolation — help reaches people faster, and trust, once broken, is easier to rebuild. Resilience, in this deeper sense, is not the absence of fear but the capacity to recover, to learn from failure, and to redesign systems before the next shock arrives.",
+                "zh": "中断所揭示的，比损失本身更重要的，是一个社会能否在不确定性中适应、而不抛下脆弱人群。当各机构统筹应对、公开分享数据——而不是各自为政——帮助就能更快到达人们手中，而信任一旦破裂，也更容易重建。更深意义上的复原力，不是没有恐惧，而是有复原的能力、从失败中学习的能力，以及在下一次冲击到来之前重新设计系统的能力。"
+              }
+            ]
+          },
+          "source_label": "8to5 Morning Briefing, 2026-12-01（今日新闻启发：加拿大政府网络攻击、爱沙尼亚关闭对俄边境等突发事件）",
+          "source_url": "https://8to5.eu/morning-briefing-1-december-2026/"
+        },
+        {
+          "kind": "long",
+          "date": "2026-12-01",
+          "level": "",
+          "payload": {
+            "theme": "Living with Uncertainty",
+            "word": {
+              "w": "uncertainty",
+              "phonetic": "/ʌnˈsɜːtənti/",
+              "pos": "n.",
+              "zh": "不确定性",
+              "f": "un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain，副词是 uncertainly"
+            },
+            "sentences": [
+              {
+                "en": "Uncertainty, which often grows when official information arrives late and rumours spread faster than facts, forces leaders to make decisions before they know the full picture.",
+                "backbone": "一词一谓：主语 Uncertainty，谓语 forces，宾语 leaders；主干是 Uncertainty forces leaders（不确定性迫使领导者……）。",
+                "parts": [
+                  "which often grows when official information arrives late and rumours spread faster than facts：定语从句修饰 Uncertainty，其中 when 引导时间状语从句",
+                  "to make decisions：不定式作宾语补足语，说明 force leaders 去做什么",
+                  "before they know the full picture：before 引导时间状语从句，they know 是从句谓语"
+                ],
+                "translation": "不确定性常常在官方信息来得晚、谣言比事实传得快的时候滋长，它迫使领导者在还没掌握全貌时就得做决定。"
+              },
+              {
+                "en": "Although uncertainty can paralyse a community that waits for perfect answers, it can also push people to prepare, to share what they know, and to build systems that work even when the next shock is unknown.",
+                "backbone": "一词一谓：让步状语从句 Although uncertainty can paralyse a community… 之后，主句主语是 it，谓语是 can push，宾语是 people；主干是 it can push people（它也能推动人们……）。",
+                "parts": [
+                  "Although uncertainty can paralyse a community：Although 引导让步状语从句，can paralyse 是从句谓语",
+                  "that waits for perfect answers：定语从句修饰 community",
+                  "to prepare, to share what they know, and to build systems：三个并列不定式作宾语补足语，what they know 是 share 的宾语从句",
+                  "that work even when the next shock is unknown：定语从句修饰 systems，其中 when 引导时间状语从句"
+                ],
+                "translation": "虽然不确定性会让一个等着完美答案的社群动弹不得，但它也能推动人们去准备、去分享自己知道的、去建立一套即使下一次冲击未知也能运转的系统。"
+              },
+              {
+                "en": "The lesson of recent crises is not that uncertainty can be removed, but that societies which accept it, plan for several outcomes, and protect their most vulnerable members recover faster than those which pretend that the future is already certain.",
+                "backbone": "一词一谓：主语 The lesson，谓语 is，表语是两个并列的 that 从句；主干是 The lesson is not that…, but that…（教训不是……，而是……）。",
+                "parts": [
+                  "of recent crises：介词短语作定语，修饰 lesson",
+                  "that uncertainty can be removed：第一个表语从句，被动语态 can be removed",
+                  "that societies … recover faster than those…：第二个表语从句，其中 societies 是从句主语，recover 是从句谓语",
+                  "which accept it, plan for several outcomes, and protect their most vulnerable members：定语从句修饰 societies，三个并列谓语 accept / plan / protect",
+                  "which pretend that the future is already certain：定语从句修饰 those，that 引导宾语从句"
+                ],
+                "translation": "最近几次危机的教训不是“不确定性可以被消除”，而是：那些接受它、为多种结果做准备、保护最脆弱成员的社会，比那些假装未来已经确定无疑的社会恢复得更快。"
+              }
+            ]
+          },
+          "source_label": "原创长难句（英语学习空间，2026-12-01）",
+          "source_url": ""
+        },
+        {
+          "kind": "writing",
+          "date": "2026-12-01",
+          "level": "A2",
+          "payload": {
+            "level": "A2",
+            "title": "A Day When My Plan Changed",
+            "task": "Write 80–100 words about a day when your plan changed. What was your first plan? What happened? What did you do next? How did you feel at the end of the day?",
+            "requirement": "Use all 5 must-use words below at least once. Use the past simple for things that happened (e.g. I planned, it rained, we stayed). Write in short, clear sentences.",
+            "words": [
+              {
+                "w": "change",
+                "phonetic": "/tʃeɪndʒ/",
+                "pos": "v.",
+                "zh": "改变"
+              },
+              {
+                "w": "plan",
+                "phonetic": "/plæn/",
+                "pos": "n.",
+                "zh": "计划"
+              },
+              {
+                "w": "help",
+                "phonetic": "/help/",
+                "pos": "v.",
+                "zh": "帮助"
+              },
+              {
+                "w": "together",
+                "phonetic": "/təˈɡeðər/",
+                "pos": "adv.",
+                "zh": "一起；共同"
+              },
+              {
+                "w": "friend",
+                "phonetic": "/frend/",
+                "pos": "n.",
+                "zh": "朋友"
+              }
+            ],
+            "socratic": [
+              "你原来的计划是什么？用一句话说出来。",
+              "是什么让计划变了？是一件小事，还是一个大变化？",
+              "计划变了之后，你是生气、难过，还是觉得有意思？为什么？",
+              "最后你做了什么不一样的事？这件事里有没有别人帮你，或你帮了别人？",
+              "如果再来一次，你还会做同样的选择吗？"
+            ],
+            "steps": [
+              "第1步：先写第一句，定下时间和原计划，例如：On Sunday morning, I planned to go to the park with my friend.",
+              "第2步：用一句话写“变化”：It started to rain, so our plan had to change.（用上 change 和 plan）",
+              "第3步：写你接下来做了什么，至少写两件小事，都用过去时。",
+              "第4步：写进一个人：朋友帮了你，或你们一起做了什么（用上 help 和 together）。",
+              "第5步：最后一句写心情和收获，例如：It was not the day I planned, but it was a good day. 然后数一数 5 个必用词是不是都用上了。"
+            ],
+            "sample": "On Sunday morning, I planned to go to the park with my friend Anna. We wanted to play badminton and have lunch outside. But at nine o'clock, it started to rain. Our plan had to change. Anna called me and said, \"Come to my home. We can cook together.\" I took the bus to her home. She helped me make noodles, and I helped her clean the kitchen. We ate together and watched a funny film. It was not the day I planned, but it was a happy day. Sometimes a change can bring a good surprise.",
+            "points": [
+              "必用词检查：change、plan、help、together、friend 是否各至少出现一次（注意 change 在范文中作动词，plan 作名词）。",
+              "过去时检查：planned、started、called、took、helped、ate、was 等过去式是否用对，不要写成现在时。",
+              "逻辑检查：原计划 → 变化 → 新安排 → 结尾心情，四段意思是否都写到了，顺序是否清楚。",
+              "句子检查：每句是否只有一个谓语（先找动词），有没有两个动词挤在一句里、或一句话没有动词。",
+              "升级建议：把 and 连接的短句改成 because / so / but 连接的句子，例如：It rained, so we stayed at home.（注意不要为了用难句而写错。）"
+            ]
+          },
+          "source_label": "原创写作打卡（英语学习空间，2026-12-01）",
+          "source_url": ""
+        }
+      ]
+    }
+  },
+  "raw_rows": [
+    {
+      "id": 1,
+      "kind": "ramp",
+      "date": "2026-12-01",
+      "level": "",
+      "payload_json": "{\"title\":\"Before Memory Fails: When Change Becomes Hard\",\"titleZh\":\"在记忆衰退之前：当“变通”开始变难\",\"levelLabel\":\"B2–C1 · 坡道3\",\"ramp\":3,\"intro\":\"记忆力下降之前，大脑可能先失去“随机应变”的能力——一项12月1日发表的新研究在小鼠身上发现了这个早期信号。\",\"paragraphs\":[\"Memory loss is often seen as the first sign of Alzheimer's disease. New research, however, suggests that an earlier warning may be much quieter: difficulty in adapting when rules change. Scientists at Texas A&M Health studied this ability, known as cognitive flexibility, in mice that develop Alzheimer's-like changes in the brain.\",\"The mice carried genes that cause amyloid-beta proteins to build up, a hallmark of the disease. When the rules of a task changed, the affected mice struggled to adjust, while healthy mice learned the new pattern more quickly. The researchers linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system, which helps control attention and learning.\",\"The authors are careful about the limits of their work. The experiments were done in mice, not in people, and the findings do not prove that a flexibility test can diagnose Alzheimer's. Still, the study raises an important question: if trouble with change appears before memory fails, future tests might catch the disease sooner — and give families and doctors more time to prepare.\"],\"words\":[{\"w\":\"flexibility\",\"pos\":\"n.\",\"zh\":\"灵活性；随机应变的能力\",\"f\":\"词根 flex（弯曲）+ -ibility（能力）；flexible 是形容词，inflexible 是反义词；常与 cognitive 连用\"},{\"w\":\"hallmark\",\"pos\":\"n.\",\"zh\":\"标志；特征\",\"f\":\"hall（大厅）+ mark（标记），原指金银器上的官方印记；a hallmark of sth. 是固定搭配\"},{\"w\":\"excessive\",\"pos\":\"adj.\",\"zh\":\"过度的；过多的\",\"f\":\"excess（过量，名词）+ -ive；excess 作名词重音在前，excessive 作形容词重音在中\"},{\"w\":\"struggle\",\"pos\":\"v.\",\"zh\":\"挣扎；努力应对\",\"f\":\"struggle to do sth.（努力做某事）/ struggle with sth.（与某事作斗争）；名词也是 struggle\"},{\"w\":\"diagnose\",\"pos\":\"v.\",\"zh\":\"诊断\",\"f\":\"dia-（穿过、彻底）+ -gnose（知道）；名词是 diagnosis，医生是 doctor，诊断书是 diagnosis\"},{\"w\":\"pattern\",\"pos\":\"n.\",\"zh\":\"模式；规律\",\"f\":\"-tern 结尾，读音 /ˈpætən/；pattern 可指行为模式、图案或规律，常与 learn / follow / break 搭配\"}],\"grammar\":[\"一词一谓：每句先找唯一的谓语动词再拆结构，如第一句 Memory loss is seen 中 is seen 是谓语，often seen 是被动语态。\",\"定语从句：which helps control attention and learning 修饰 system，which 指代 the brain's cholinergic system；that develop Alzheimer's-like changes 修饰 mice。\",\"条件状语从句：if trouble with change appears before memory fails 中，if 引导条件，appears 是从句谓语，主句是 future tests might catch the disease sooner。\",\"被动语态：The experiments were done in mice 中 were done 是谓语，动作发出者（研究者）被省略，强调实验本身。\"],\"sentenceZh\":[\"记忆力下降常常被看作阿尔茨海默病的第一个信号。\",\"不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。\",\"德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。\",\"这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。\",\"当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。\",\"研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。\",\"作者对这项工作的局限很谨慎。\",\"实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。\",\"不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。\"],\"fullZh\":\"记忆力下降常常被看作阿尔茨海默病的第一个信号。不过，新研究提示，更早的警示可能要安静得多：当规则变了，人却很难跟着变通。德州农工大学健康科学中心的科学家研究了这种能力，也就是“认知灵活性”，研究对象是会出现阿尔茨海默病样脑部变化的小鼠。这些小鼠携带的基因会让淀粉样β蛋白在脑中堆积，这是这种病的一个标志。当任务规则改变时，受影响的小鼠很难调整过来，而健康小鼠学新规律要快得多。研究者把这种困难联系到某些脑回路的过度活跃，以及脑内胆碱能系统的问题——这个系统帮助调控注意力和学习。作者对这项工作的局限很谨慎。实验是在小鼠身上做的，不是在人身上，而且这些发现并不能证明，用灵活性测试就能诊断阿尔茨海默病。不过，这项研究提出了一个重要问题：如果“不会变通”出现在记忆衰退之前，未来的检测也许能更早发现这种病——也给家属和医生留出更多准备时间。\",\"quiz\":[{\"q\":\"According to the research, what may appear before memory loss in Alzheimer's disease?\",\"options\":[\"Difficulty in adapting when rules change\",\"A complete loss of attention\",\"A sudden improvement in learning\"],\"answer\":0,\"explain\":\"正文第一段说，更早的警示可能是 difficulty in adapting when rules change（规则变了却很难变通）。\"},{\"q\":\"What did the researchers link the mice's struggle to?\",\"options\":[\"Too little sleep and too much food\",\"Excessive activity in certain brain circuits and problems in the cholinergic system\",\"A lack of amyloid-beta proteins in the brain\"],\"answer\":1,\"explain\":\"第二段明确写 linked this struggle to excessive activity in certain brain circuits and to problems in the brain's cholinergic system。\"},{\"q\":\"What is an important limit of this study?\",\"options\":[\"It was done in mice, not in people, and it does not prove a flexibility test can diagnose Alzheimer's\",\"It studied only healthy mice\",\"It proved that memory loss can be cured\"],\"answer\":0,\"explain\":\"第三段说实验是在小鼠身上做的，不是在人身上，而且发现并不能证明灵活性测试可以诊断阿尔茨海默病。\"}],\"sourceName\":\"Medical Dialogues\",\"sourceDate\":\"2026-12-01\",\"sourceUrl\":\"https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331\",\"sourceNote\":\"按 Medical Dialogues 2026-12-01 对 Nature Communications 研究（Texas A&M Health，Huang 等）的报道改写：小鼠实验、淀粉样β蛋白、脑回路过度活跃、胆碱能系统、非人类实验、不能作为诊断依据等事实均与报道一致；英文正文为本空间按 B2–C1 级别原创改写，未整段复制原文。\"}",
+      "source_label": "Medical Dialogues, 2026-12-01（报道 Nature Communications 研究）",
+      "source_url": "https://medicaldialogues.in/mdtv/neurology-neurosurgery/videos/researchers-explore-early-alzheimers-symptoms-that-may-appear-before-memory-loss-184331",
+      "created_at": 1796113315424
+    },
+    {
+      "id": 2,
+      "kind": "daily3",
+      "date": "2026-12-01",
+      "level": "C2",
+      "payload_json": "{\"level\":\"C2\",\"theme\":\"When Plans Break: Disruption, Adaptation and Recovery\",\"words\":[{\"w\":\"disruption\",\"pos\":\"n.\",\"zh\":\"中断；打乱；扰乱\",\"f\":\"dis-（分开、否定）+ rupt（断裂，rupture 同根）+ -ion；动词是 disrupt，形容词是 disruptive\"},{\"w\":\"resilience\",\"pos\":\"n.\",\"zh\":\"复原力；韧性\",\"f\":\"re-（回）+ salire（跳），原义“弹回”；形容词是 resilient，resilience 常与 build / show 搭配\"},{\"w\":\"adapt\",\"pos\":\"v.\",\"zh\":\"适应；调整\",\"f\":\"ad-（朝向）+ apt（适合的）；名词是 adaptation，形容词是 adaptive / adaptable；adapt to sth. 是固定搭配\"},{\"w\":\"uncertainty\",\"pos\":\"n.\",\"zh\":\"不确定性\",\"f\":\"un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain\"},{\"w\":\"coordinate\",\"pos\":\"v.\",\"zh\":\"协调；统筹\",\"f\":\"co-（共同）+ ordinate（排列）；名词是 coordination，形容词是 coordinated；coordinate sth. / coordinate with sb.\"},{\"w\":\"vulnerable\",\"pos\":\"adj.\",\"zh\":\"脆弱的；易受伤害的\",\"f\":\"词根 vulner（伤口）+ -able；vulnerable to sth. 是固定搭配；名词是 vulnerability\"},{\"w\":\"response\",\"pos\":\"n.\",\"zh\":\"回应；应对；响应\",\"f\":\"re-（回）+ spond（承诺、回答）；动词是 respond，respond to sth.；in response to sth. 是固定搭配\"},{\"w\":\"recover\",\"pos\":\"v.\",\"zh\":\"恢复；复原；找回\",\"f\":\"re-（重新）+ cover（覆盖），原义“重新盖好、收回”；名词是 recovery；recover from sth. 是固定搭配\"}],\"passages\":[{\"text\":\"A sudden disruption can test a whole city. When the power fails, people must adapt fast. Uncertainty grows, and the most vulnerable residents need help first. Good leaders coordinate the response, share clear facts, and ask neighbours to check on each other. Resilience is not luck; it grows when people practise, plan, and recover together after every shock.\",\"zh\":\"一场突如其来的中断可以考验整座城市。停电时，人们必须迅速适应。不确定性增加，最脆弱的居民最先需要帮助。好的领导者统筹应对、分享清楚的信息，并请邻里互相照应。复原力不是运气；它在人们一次次练习、计划、共同复原中生长。\"},{\"text\":\"Last winter, a storm caused a major disruption across our town. Roads closed, and many families had to adapt to cold rooms and cancelled trains. Uncertainty spread quickly because news arrived late, and the vulnerable — older people living alone — waited longest for help. Volunteers helped coordinate the response, delivered food, and shared updates by phone. The town has shown real resilience since then: it has learned from the crisis, and most households have begun to recover, although some still need support.\",\"zh\":\"去年冬天，一场风暴给我们镇子造成了严重中断。道路关闭，许多家庭不得不适应寒冷的房间和取消的列车。消息来得晚，不确定性迅速蔓延，脆弱人群——独居老人——等帮助等得最久。志愿者帮忙统筹应对、送食物、打电话通报最新情况。从那以后，镇子展现了真正的复原力：它从危机中学到了东西，大多数家庭已开始复原，尽管有些仍需要支持。\"},{\"text\":\"What disruption reveals, more than damage itself, is whether a society can adapt under uncertainty without leaving the vulnerable behind. When agencies coordinate the response and share data openly — rather than working in isolation — help reaches people faster, and trust, once broken, is easier to rebuild. Resilience, in this deeper sense, is not the absence of fear but the capacity to recover, to learn from failure, and to redesign systems before the next shock arrives.\",\"zh\":\"中断所揭示的，比损失本身更重要的，是一个社会能否在不确定性中适应、而不抛下脆弱人群。当各机构统筹应对、公开分享数据——而不是各自为政——帮助就能更快到达人们手中，而信任一旦破裂，也更容易重建。更深意义上的复原力，不是没有恐惧，而是有复原的能力、从失败中学习的能力，以及在下一次冲击到来之前重新设计系统的能力。\"}]}",
+      "source_label": "8to5 Morning Briefing, 2026-12-01（今日新闻启发：加拿大政府网络攻击、爱沙尼亚关闭对俄边境等突发事件）",
+      "source_url": "https://8to5.eu/morning-briefing-1-december-2026/",
+      "created_at": 1796113324495
+    },
+    {
+      "id": 3,
+      "kind": "long",
+      "date": "2026-12-01",
+      "level": "",
+      "payload_json": "{\"theme\":\"Living with Uncertainty\",\"word\":{\"w\":\"uncertainty\",\"phonetic\":\"/ʌnˈsɜːtənti/\",\"pos\":\"n.\",\"zh\":\"不确定性\",\"f\":\"un-（不）+ certain（确定的）+ -ty；反义词是 certainty；形容词是 uncertain，副词是 uncertainly\"},\"sentences\":[{\"en\":\"Uncertainty, which often grows when official information arrives late and rumours spread faster than facts, forces leaders to make decisions before they know the full picture.\",\"backbone\":\"一词一谓：主语 Uncertainty，谓语 forces，宾语 leaders；主干是 Uncertainty forces leaders（不确定性迫使领导者……）。\",\"parts\":[\"which often grows when official information arrives late and rumours spread faster than facts：定语从句修饰 Uncertainty，其中 when 引导时间状语从句\",\"to make decisions：不定式作宾语补足语，说明 force leaders 去做什么\",\"before they know the full picture：before 引导时间状语从句，they know 是从句谓语\"],\"translation\":\"不确定性常常在官方信息来得晚、谣言比事实传得快的时候滋长，它迫使领导者在还没掌握全貌时就得做决定。\"},{\"en\":\"Although uncertainty can paralyse a community that waits for perfect answers, it can also push people to prepare, to share what they know, and to build systems that work even when the next shock is unknown.\",\"backbone\":\"一词一谓：让步状语从句 Although uncertainty can paralyse a community… 之后，主句主语是 it，谓语是 can push，宾语是 people；主干是 it can push people（它也能推动人们……）。\",\"parts\":[\"Although uncertainty can paralyse a community：Although 引导让步状语从句，can paralyse 是从句谓语\",\"that waits for perfect answers：定语从句修饰 community\",\"to prepare, to share what they know, and to build systems：三个并列不定式作宾语补足语，what they know 是 share 的宾语从句\",\"that work even when the next shock is unknown：定语从句修饰 systems，其中 when 引导时间状语从句\"],\"translation\":\"虽然不确定性会让一个等着完美答案的社群动弹不得，但它也能推动人们去准备、去分享自己知道的、去建立一套即使下一次冲击未知也能运转的系统。\"},{\"en\":\"The lesson of recent crises is not that uncertainty can be removed, but that societies which accept it, plan for several outcomes, and protect their most vulnerable members recover faster than those which pretend that the future is already certain.\",\"backbone\":\"一词一谓：主语 The lesson，谓语 is，表语是两个并列的 that 从句；主干是 The lesson is not that…, but that…（教训不是……，而是……）。\",\"parts\":[\"of recent crises：介词短语作定语，修饰 lesson\",\"that uncertainty can be removed：第一个表语从句，被动语态 can be removed\",\"that societies … recover faster than those…：第二个表语从句，其中 societies 是从句主语，recover 是从句谓语\",\"which accept it, plan for several outcomes, and protect their most vulnerable members：定语从句修饰 societies，三个并列谓语 accept / plan / protect\",\"which pretend that the future is already certain：定语从句修饰 those，that 引导宾语从句\"],\"translation\":\"最近几次危机的教训不是“不确定性可以被消除”，而是：那些接受它、为多种结果做准备、保护最脆弱成员的社会，比那些假装未来已经确定无疑的社会恢复得更快。\"}]}",
+      "source_label": "原创长难句（英语学习空间，2026-12-01）",
+      "source_url": "",
+      "created_at": 1796113329836
+    },
+    {
+      "id": 4,
+      "kind": "writing",
+      "date": "2026-12-01",
+      "level": "A2",
+      "payload_json": "{\"level\":\"A2\",\"title\":\"A Day When My Plan Changed\",\"task\":\"Write 80–100 words about a day when your plan changed. What was your first plan? What happened? What did you do next? How did you feel at the end of the day?\",\"requirement\":\"Use all 5 must-use words below at least once. Use the past simple for things that happened (e.g. I planned, it rained, we stayed). Write in short, clear sentences.\",\"words\":[{\"w\":\"change\",\"phonetic\":\"/tʃeɪndʒ/\",\"pos\":\"v.\",\"zh\":\"改变\"},{\"w\":\"plan\",\"phonetic\":\"/plæn/\",\"pos\":\"n.\",\"zh\":\"计划\"},{\"w\":\"help\",\"phonetic\":\"/help/\",\"pos\":\"v.\",\"zh\":\"帮助\"},{\"w\":\"together\",\"phonetic\":\"/təˈɡeðər/\",\"pos\":\"adv.\",\"zh\":\"一起；共同\"},{\"w\":\"friend\",\"phonetic\":\"/frend/\",\"pos\":\"n.\",\"zh\":\"朋友\"}],\"socratic\":[\"你原来的计划是什么？用一句话说出来。\",\"是什么让计划变了？是一件小事，还是一个大变化？\",\"计划变了之后，你是生气、难过，还是觉得有意思？为什么？\",\"最后你做了什么不一样的事？这件事里有没有别人帮你，或你帮了别人？\",\"如果再来一次，你还会做同样的选择吗？\"],\"steps\":[\"第1步：先写第一句，定下时间和原计划，例如：On Sunday morning, I planned to go to the park with my friend.\",\"第2步：用一句话写“变化”：It started to rain, so our plan had to change.（用上 change 和 plan）\",\"第3步：写你接下来做了什么，至少写两件小事，都用过去时。\",\"第4步：写进一个人：朋友帮了你，或你们一起做了什么（用上 help 和 together）。\",\"第5步：最后一句写心情和收获，例如：It was not the day I planned, but it was a good day. 然后数一数 5 个必用词是不是都用上了。\"],\"sample\":\"On Sunday morning, I planned to go to the park with my friend Anna. We wanted to play badminton and have lunch outside. But at nine o'clock, it started to rain. Our plan had to change. Anna called me and said, \\\"Come to my home. We can cook together.\\\" I took the bus to her home. She helped me make noodles, and I helped her clean the kitchen. We ate together and watched a funny film. It was not the day I planned, but it was a happy day. Sometimes a change can bring a good surprise.\",\"points\":[\"必用词检查：change、plan、help、together、friend 是否各至少出现一次（注意 change 在范文中作动词，plan 作名词）。\",\"过去时检查：planned、started、called、took、helped、ate、was 等过去式是否用对，不要写成现在时。\",\"逻辑检查：原计划 → 变化 → 新安排 → 结尾心情，四段意思是否都写到了，顺序是否清楚。\",\"句子检查：每句是否只有一个谓语（先找动词），有没有两个动词挤在一句里、或一句话没有动词。\",\"升级建议：把 and 连接的短句改成 because / so / but 连接的句子，例如：It rained, so we stayed at home.（注意不要为了用难句而写错。）\"]}",
+      "source_label": "原创写作打卡（英语学习空间，2026-12-01）",
+      "source_url": "",
+      "created_at": 1796113338158
+    }
+  ]
+}

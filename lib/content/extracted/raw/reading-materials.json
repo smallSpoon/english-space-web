@@ -1,0 +1,1693 @@
+[
+  {
+    "id": "ao3-ial",
+    "cat": "story",
+    "kind": "故事类 · AO3 作品精选（作者免费发布）",
+    "title": "In Another Life（另一种人生）",
+    "level": "B1",
+    "source": "AO3（Archive of Our Own）作者免费发布作品，作者 LittleLuxray，2015 年发布。本页正文是 AO3 原文开头节选（节选范围见正文上方标注），完整版点下方按钮去 AO3 免费阅读。",
+    "intro": "《排球少年》同人：赤苇京治与木兔光太郎被放进一个没有排球场的世界，舞台是一家医院，讲的是探望、陪伴和珍重——苦和甜掺在一起给，是 AO3 上最有名的催泪短篇之一（警告含主要角色死亡）。主角就是这对「王牌与二传」：一个安静克制，一个热烈直白。看点在对话和细节，几乎每句都有情绪信息，适合精读；单章约 2.3 万词，一个晚上读完。难度 B1–B2：句子不难，难的是读懂言外之意，正好练「读情绪」。",
+    "paragraphs": [],
+    "excerptNote": "节选范围：全文唯一一章的开头 5 句（全章共 22,995 词，本页只节选开头一小段，完整版在 AO3 免费阅读）",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "It ",
+            "role": "subj"
+          },
+          {
+            "t": "had been ",
+            "role": "pred"
+          },
+          {
+            "t": "some time ",
+            "role": "obj"
+          },
+          {
+            "t": "since Akaashi set foot into that hospital.",
+            "role": "clause"
+          }
+        ],
+        "zh": "赤苇已经有一阵子没有踏进那家医院了。"
+      },
+      {
+        "parts": [
+          {
+            "t": "It ",
+            "role": "subj"
+          },
+          {
+            "t": "was ",
+            "role": "pred"
+          },
+          {
+            "t": "a dreary place ",
+            "role": "obj"
+          },
+          {
+            "t": "for him, ",
+            "role": "mod"
+          },
+          {
+            "t": "a place he was not fond of, ",
+            "role": "clause"
+          },
+          {
+            "t": "but a place he was obligated to visit.",
+            "role": "clause"
+          }
+        ],
+        "zh": "对他来说，那是个令人厌倦的地方——一个他并不喜欢、却又不得不去的地方。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Akaashi's parents ",
+            "role": "subj"
+          },
+          {
+            "t": "were intent on having him intern ",
+            "role": "pred"
+          },
+          {
+            "t": "in a hospital nearby, ",
+            "role": "mod"
+          },
+          {
+            "t": "so that he could stockpile more things that would look good on his resume, for future purposes.",
+            "role": "clause"
+          }
+        ],
+        "zh": "赤苇的父母一心要他去附近的一家医院实习，好让他多攒些将来写进简历里好看的东西。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Often times, however, ",
+            "role": "mod"
+          },
+          {
+            "t": "Akaashi ",
+            "role": "subj"
+          },
+          {
+            "t": "would disagree ",
+            "role": "pred"
+          },
+          {
+            "t": "with his parents, ",
+            "role": "mod"
+          },
+          {
+            "t": "unhappy with the suggestions they'd given him.",
+            "role": "mod"
+          }
+        ],
+        "zh": "不过，赤苇常常和父母意见不合，对他们给他的那些建议并不买账。"
+      },
+      {
+        "parts": [
+          {
+            "t": "But ultimately, ",
+            "role": "mod"
+          },
+          {
+            "t": "they ",
+            "role": "subj"
+          },
+          {
+            "t": "would urge ",
+            "role": "pred"
+          },
+          {
+            "t": "him to carry out the task ",
+            "role": "obj"
+          },
+          {
+            "t": "that had been pushed on him, ",
+            "role": "clause"
+          },
+          {
+            "t": "and one way or another, he'd do it.",
+            "role": "clause"
+          }
+        ],
+        "zh": "但最终，他们总会催着他去完成那件硬塞给他的任务；而无论如何，他最后都会去做。"
+      }
+    ],
+    "gloss": {
+      "hospital": {
+        "pos": "n.",
+        "zh": "医院"
+      },
+      "some": {
+        "pos": "adj.",
+        "zh": "一些（some time 一段时间）"
+      },
+      "time": {
+        "pos": "n.",
+        "zh": "时间（some time 一段时间）"
+      },
+      "times": {
+        "pos": "n.",
+        "zh": "次；时候（often times = 常常）"
+      },
+      "way": {
+        "pos": "n.",
+        "zh": "办法；方式（one way or another 不管用什么办法）"
+      },
+      "akaashi": {
+        "pos": "n.",
+        "zh": "人名：赤苇京治（Akaashi），本作主角之一"
+      },
+      "set": {
+        "pos": "v.",
+        "zh": "放；踏（set foot into = 踏进）"
+      },
+      "foot": {
+        "pos": "n.",
+        "zh": "脚（set foot into 踏进、进入）"
+      },
+      "since": {
+        "pos": "conj.",
+        "zh": "自从……以来"
+      },
+      "had": {
+        "pos": "aux.",
+        "zh": "助动词，与 been / 过去分词连用构成过去完成时"
+      },
+      "been": {
+        "pos": "v.",
+        "zh": "be 的过去分词（had been = 已经持续了）"
+      },
+      "place": {
+        "pos": "n.",
+        "zh": "地方"
+      },
+      "fond": {
+        "pos": "adj.",
+        "zh": "喜欢的（be fond of 喜欢）"
+      },
+      "visit": {
+        "pos": "v.",
+        "zh": "前往；拜访（这里是「不得不去」）"
+      },
+      "parents": {
+        "pos": "n.",
+        "zh": "父母"
+      },
+      "having": {
+        "pos": "v.",
+        "zh": "have 的 -ing 形式（having him intern = 让他去实习）"
+      },
+      "intern": {
+        "pos": "v.",
+        "zh": "实习"
+      },
+      "nearby": {
+        "pos": "adj.",
+        "zh": "附近的"
+      },
+      "things": {
+        "pos": "n.",
+        "zh": "东西；事情"
+      },
+      "look": {
+        "pos": "v.",
+        "zh": "看起来（look good = 显得好看、体面）"
+      },
+      "good": {
+        "pos": "adj.",
+        "zh": "好的"
+      },
+      "resume": {
+        "pos": "n.",
+        "zh": "简历（美式拼写，源自法语 résumé）"
+      },
+      "future": {
+        "pos": "adj.",
+        "zh": "将来的（for future purposes 为了将来）"
+      },
+      "purposes": {
+        "pos": "n.",
+        "zh": "目的、用途"
+      },
+      "often": {
+        "pos": "adv.",
+        "zh": "常常"
+      },
+      "however": {
+        "pos": "adv.",
+        "zh": "然而；不过"
+      },
+      "disagree": {
+        "pos": "v.",
+        "zh": "意见不合（disagree with sb.）"
+      },
+      "unhappy": {
+        "pos": "adj.",
+        "zh": "不满意的；不高兴的"
+      },
+      "suggestions": {
+        "pos": "n.",
+        "zh": "建议"
+      },
+      "given": {
+        "pos": "v.",
+        "zh": "give 的过去分词（they'd given him = 他们给过他的）"
+      },
+      "urge": {
+        "pos": "v.",
+        "zh": "催促；力劝（urge sb. to do 催某人做某事）"
+      },
+      "carry": {
+        "pos": "v.",
+        "zh": "携带（carry out = 执行、完成）"
+      },
+      "task": {
+        "pos": "n.",
+        "zh": "任务"
+      },
+      "pushed": {
+        "pos": "v.",
+        "zh": "push 的过去分词（被硬推、被硬塞）"
+      },
+      "another": {
+        "pos": "pron.",
+        "zh": "另一个（one way or another 不管用什么办法）"
+      },
+      "would": {
+        "pos": "modal",
+        "zh": "情态动词，这里讲过去反复发生的习惯：总是会"
+      }
+    },
+    "gist": "赤苇京治在医院实习时遇见木兔光太郎——他以为对方也是实习生，其实木兔是患有致命性失眠症（FFI）的病人。两人在医院里相识、相恋，木兔最爱电影《云图》里「死去的人会在另一种人生里重逢」的设定，这句话成了两人的约定。故事以木兔离世收尾，是 AO3 上点赞最高的排球少年同人之一（约 10 万 kudos），以催泪闻名。节选这 5 句是全篇的第一个场景：赤苇被父母逼着回医院实习，心里一百个不愿意——他还不知道，医院里等着他的是谁。",
+    "words": [
+      {
+        "w": "dreary",
+        "pos": "adj.",
+        "zh": "阴沉的；令人厌倦的",
+        "f": "发音 /ˈdrɪəri/，重音在第一音节，词尾 -y 弱读；常见搭配 a dreary place / dreary weather / a dreary job——形容地方、天气、日子没生气；和 dream 只是长得像，词源无关，别望文生义。"
+      },
+      {
+        "w": "obligated",
+        "pos": "adj.",
+        "zh": "不得不（做某事）的；有义务的",
+        "f": "发音 /ˈɒblɪɡeɪtɪd/；be obligated to do = 有义务、不得不；近义 obliged 更口语；常见搭配 feel obligated to…（觉得有义务去……）——节选里赤苇对医院就是这个状态。"
+      },
+      {
+        "w": "intent",
+        "pos": "adj.",
+        "zh": "一心想（做某事）的；专注的",
+        "f": "发音 /ɪnˈtent/ 重音在后；be intent on doing 是固定骨架：一心要做某事；名词 intent 是「意图」（with intent 故意的）；和 intend（打算）同族。"
+      },
+      {
+        "w": "stockpile",
+        "pos": "v.",
+        "zh": "囤积；大量储备",
+        "f": "发音 /ˈstɒkpaɪl/；合成词 stock（库存）+ pile（堆），字面就是「堆成库存」；常见搭配 stockpile food / supplies；作名词时是「储备物资」。"
+      },
+      {
+        "w": "ultimately",
+        "pos": "adv.",
+        "zh": "最终；到头来",
+        "f": "发音 /ˈʌltɪmətli/ 重音在第一音节；常站在句首或谓语前，讲「绕了一圈最后还是」；近义 finally 更中性，ultimately 带「归根结底」的味道。"
+      }
+    ],
+    "grammar": [
+      "过去完成时 had been / had been pushed：had + 过去分词讲「过去某个时刻之前就已经」——第一句 had been some time 把时间垫在主线之前，先认出 had 这个信号，长句就有了时间坐标。",
+      "be intent on doing：一心要做某事。were intent on having him intern 里 having him intern 是「让他去实习」，have sb. do 是使役骨架，和第五句的 urge sb. to do 一起记。",
+      "so that 目的从句里套 that 定语从句：stockpile more things that would look good on his resume——从句里再挂从句，拆法不变：先找每一层的谓语，各层一词一谓。",
+      "would 讲过去的习惯：would disagree / would urge 不是「将要」，是「在那段日子里总是会」——情态动词的义项要跟着时间坐标读。"
+    ],
+    "quiz": [
+      {
+        "q": "赤苇的父母一心想让他做什么？",
+        "options": [
+          "去附近医院实习，多攒些写进简历的东西",
+          "搬去外地读书",
+          "去医院看病"
+        ],
+        "answer": 0,
+        "explain": "节选第三句：were intent on having him intern in a hospital nearby, so that he could stockpile more things that would look good on his resume。"
+      },
+      {
+        "q": "“they would urge him to carry out the task” 里 urge 的结构是——",
+        "options": [
+          "urge + 宾语 + to do：催促某人做某事",
+          "urge 的被动语态",
+          "urge 引导主语从句"
+        ],
+        "answer": 0,
+        "explain": "urge him to carry out…：him 是宾语，to carry out 是宾语补足语；carry out 是动词短语「执行、完成」。"
+      },
+      {
+        "q": "“set foot into that hospital” 里 set foot into 的意思是——",
+        "options": [
+          "踏进、进入",
+          "在医院里坐下",
+          "逃离医院"
+        ],
+        "answer": 0,
+        "explain": "set foot in/into 是固定搭配，字面「把脚放进去」，实际就是「踏进、到访」；第一句说他已经很久没踏进那家医院了。"
+      }
+    ],
+    "imitate": "仿写任务：模仿节选第二句的骨架 It was a … place for him, but a place he was obligated to visit，用 dreary、obligated、ultimately 中的任意两个词，写 3–4 句介绍一个你不得不常去的地方。",
+    "inquiry": true,
+    "ao3": {
+      "workUrl": "https://archiveofourown.org/works/5096105",
+      "author": "LittleLuxray",
+      "rating": "Teen And Up Audiences（青少年以上）",
+      "status": "已完结",
+      "totalWords": "22,995 词",
+      "chapters": "1/1 章（单篇完结）",
+      "chapterCount": 1,
+      "fandom": "Haikyuu!!（排球少年）",
+      "ship": "Akaashi Keiji / Bokuto Koutarou（赤苇京治 / 木兔光太郎）",
+      "warnings": "Major Character Death（主要角色死亡）",
+      "tags": [
+        "Angst",
+        "Fluff and Angst",
+        "Alternate Universe - Hospital",
+        "Hurt/Comfort",
+        "Emotional Hurt/Comfort"
+      ]
+    }
+  },
+  {
+    "id": "ao3-slowshow",
+    "cat": "story",
+    "kind": "故事类 · AO3 作品精选（作者免费发布）",
+    "title": "Slow Show（慢热的戏）",
+    "level": "B2",
+    "source": "AO3（Archive of Our Own）作者免费发布作品，作者 mia_ugly，2019 年发布。本页正文是 AO3 原文第 1 章开头节选（节选范围见正文上方标注），完整版点下方按钮去 AO3 免费阅读。注意：本作 AO3 评级为 Explicit（成人级），原文含粗口，介意者请跳过，先读另外两篇。",
+    "intro": "《好兆头》同人：天使 Aziraphale 与恶魔 Crowley 被搬进现代娱乐圈——两个演员搭档拍戏，镜头前是同事，镜头外互相暗恋，慢热地靠近。主角就是这对经典搭档：一个端正克制、爱书爱美食，一个玩世不恭、嘴硬心软。看点在对话：俚语、双关和英式幽默密集，是练真实口语语感的好材料；12 章约 9.5 万词，已完结。难度 B2 往上，语言密、对话多。注意：AO3 评级 Explicit（成人级），介意就跳过。",
+    "paragraphs": [],
+    "excerptNote": "节选范围：第 1 章正文开头 7 句（全书 12 章、95,505 词，本页只节选开头一小段；章首引用的 Richard Siken 诗未收入节选）",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "“What ",
+            "role": "subj"
+          },
+          {
+            "t": "happened ",
+            "role": "pred"
+          },
+          {
+            "t": "to your coat?”",
+            "role": "mod"
+          }
+        ],
+        "zh": "「你的大衣怎么了？」"
+      },
+      {
+        "parts": [
+          {
+            "t": "Crowley ",
+            "role": "subj"
+          },
+          {
+            "t": "hadn't meant ",
+            "role": "pred"
+          },
+          {
+            "t": "to start out like that.",
+            "role": "mod"
+          }
+        ],
+        "zh": "Crowley 本来没想用这样一句话开头的。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Had meant ",
+            "role": "pred"
+          },
+          {
+            "t": "to say something really bloody clever, cool even.",
+            "role": "obj"
+          }
+        ],
+        "zh": "他本来想说点真正机灵的话——甚至酷一点的话。"
+      },
+      {
+        "parts": [
+          {
+            "t": "But those ",
+            "role": "subj"
+          },
+          {
+            "t": "were ",
+            "role": "pred"
+          },
+          {
+            "t": "the first words out of his mouth, ",
+            "role": "obj"
+          },
+          {
+            "t": "dropping like pennies in a well, ",
+            "role": "mod"
+          },
+          {
+            "t": "and fucked if he can take them back now.",
+            "role": "clause"
+          }
+        ],
+        "zh": "但那就是从他嘴里蹦出的第一句话，像硬币掉进井里一样落下去——现在他想把话收回也来不及了。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Avery Fell ",
+            "role": "subj"
+          },
+          {
+            "t": "looks over ",
+            "role": "pred"
+          },
+          {
+            "t": "at him.",
+            "role": "mod"
+          }
+        ],
+        "zh": "Avery Fell 朝他看过来。"
+      },
+      {
+        "parts": [
+          {
+            "t": "He",
+            "role": "subj"
+          },
+          {
+            "t": "'s got ",
+            "role": "pred"
+          },
+          {
+            "t": "a darting-rabbit sort of gaze, ",
+            "role": "obj"
+          },
+          {
+            "t": "and his blue eyes quickly return to his champagne.",
+            "role": "clause"
+          }
+        ],
+        "zh": "他的目光像受惊的兔子一样闪烁不定，蓝眼睛很快又回到自己的香槟上。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Most people at the cocktail party ",
+            "role": "subj"
+          },
+          {
+            "t": "have been avoiding ",
+            "role": "pred"
+          },
+          {
+            "t": "Crowley ",
+            "role": "obj"
+          },
+          {
+            "t": "like the Black Death, ",
+            "role": "mod"
+          },
+          {
+            "t": "certain he's contagious.",
+            "role": "mod"
+          }
+        ],
+        "zh": "鸡尾酒会上大多数人一直在躲着 Crowley，像躲黑死病一样，认定他会传染。"
+      }
+    ],
+    "gloss": {
+      "happened": {
+        "pos": "v.",
+        "zh": "发生（happen 的过去式）"
+      },
+      "crowley": {
+        "pos": "n.",
+        "zh": "人名：Anthony Crowley，本作主角之一"
+      },
+      "avery": {
+        "pos": "n.",
+        "zh": "人名：Avery Fell，Crowley 的搭档主演"
+      },
+      "fell": {
+        "pos": "n.",
+        "zh": "人名姓氏：Fell（Avery Fell）"
+      },
+      "got": {
+        "pos": "v.",
+        "zh": "有（'s got = have got，英式口语的「有」）"
+      },
+      "darting-rabbit": {
+        "pos": "adj.",
+        "zh": "像受惊的兔子一样闪烁不定的（形容目光）"
+      },
+      "coat": {
+        "pos": "n.",
+        "zh": "外套；大衣"
+      },
+      "hadn't": {
+        "pos": "aux.",
+        "zh": "had not 的缩写，过去完成时的否定"
+      },
+      "meant": {
+        "pos": "v.",
+        "zh": "本意是；打算（mean 的过去式）"
+      },
+      "start": {
+        "pos": "v.",
+        "zh": "开始（start out = 起头、开口）"
+      },
+      "like": {
+        "pos": "prep.",
+        "zh": "像（like that = 像那样）"
+      },
+      "say": {
+        "pos": "v.",
+        "zh": "说"
+      },
+      "something": {
+        "pos": "pron.",
+        "zh": "某件事；某个东西"
+      },
+      "really": {
+        "pos": "adv.",
+        "zh": "真正地；实在"
+      },
+      "cool": {
+        "pos": "adj.",
+        "zh": "酷的"
+      },
+      "even": {
+        "pos": "adv.",
+        "zh": "甚至"
+      },
+      "those": {
+        "pos": "pron.",
+        "zh": "那些"
+      },
+      "first": {
+        "pos": "adj.",
+        "zh": "第一的"
+      },
+      "words": {
+        "pos": "n.",
+        "zh": "话；话语"
+      },
+      "mouth": {
+        "pos": "n.",
+        "zh": "嘴"
+      },
+      "dropping": {
+        "pos": "v.",
+        "zh": "掉落（drop 的 -ing 形式）"
+      },
+      "pennies": {
+        "pos": "n.",
+        "zh": "硬币（penny 的复数）"
+      },
+      "well": {
+        "pos": "n.",
+        "zh": "井；水井"
+      },
+      "fucked": {
+        "pos": "adj.",
+        "zh": "粗口词（fuck 的分词形，这里表「完蛋、没辙」，正式场合勿用）"
+      },
+      "take": {
+        "pos": "v.",
+        "zh": "拿（take back = 收回说过的话）"
+      },
+      "back": {
+        "pos": "adv.",
+        "zh": "回到原处（take back 收回）"
+      },
+      "now": {
+        "pos": "adv.",
+        "zh": "现在"
+      },
+      "looks": {
+        "pos": "v.",
+        "zh": "看（look over at = 朝……看过去）"
+      },
+      "over": {
+        "pos": "prep.",
+        "zh": "朝向；越过"
+      },
+      "darting": {
+        "pos": "adj.",
+        "zh": "闪烁不定的（dart = 猛冲、闪动）"
+      },
+      "rabbit": {
+        "pos": "n.",
+        "zh": "兔子"
+      },
+      "sort": {
+        "pos": "n.",
+        "zh": "种类（sort of = 有点儿、某种）"
+      },
+      "blue": {
+        "pos": "adj.",
+        "zh": "蓝色的"
+      },
+      "eyes": {
+        "pos": "n.",
+        "zh": "眼睛"
+      },
+      "quickly": {
+        "pos": "adv.",
+        "zh": "很快地"
+      },
+      "return": {
+        "pos": "v.",
+        "zh": "回到；返回"
+      },
+      "champagne": {
+        "pos": "n.",
+        "zh": "香槟"
+      },
+      "fine": {
+        "pos": "int.",
+        "zh": "好吧（无奈接受时的语气词）"
+      },
+      "whatever": {
+        "pos": "int.",
+        "zh": "随便吧（不在乎的语气词）"
+      },
+      "most": {
+        "pos": "adj.",
+        "zh": "大多数的"
+      },
+      "people": {
+        "pos": "n.",
+        "zh": "人们"
+      },
+      "cocktail": {
+        "pos": "n.",
+        "zh": "鸡尾酒（cocktail party 鸡尾酒会）"
+      },
+      "party": {
+        "pos": "n.",
+        "zh": "聚会；派对"
+      },
+      "avoiding": {
+        "pos": "v.",
+        "zh": "避开（avoid 的 -ing 形式）"
+      },
+      "black": {
+        "pos": "adj.",
+        "zh": "黑色的（the Black Death 黑死病）"
+      },
+      "death": {
+        "pos": "n.",
+        "zh": "死亡"
+      },
+      "certain": {
+        "pos": "adj.",
+        "zh": "确信的；认定的"
+      }
+    },
+    "gist": "演员 AU：过气演员 Anthony Crowley 拿到翻身的最后机会，和完美先生 Avery Fell 搭档主演电视剧。Fell 私下把自己的大衣送给街边受冻的女孩，这个小动作先击中了 Crowley。接下来四季拍摄里，两个互相误读的人慢慢发现对方的真实模样，最终走到一起。原作以细腻幽默和慢热著称，是《好兆头》同人圈最有名的长篇之一（约 9.5 万词）。节选这 7 句正是两人的第一次照面：Crowley 的开场白笨拙得让他自己都想捂脸，而 Fell 的一个眼神已经写满了躲闪。",
+    "words": [
+      {
+        "w": "clever",
+        "pos": "adj.",
+        "zh": "聪明的；机灵的",
+        "f": "发音 /ˈklevə/；常见搭配 a clever line（一句机灵话）/ clever at doing；英式英语里 clever 多指「机灵、会说话」，不只是智商高——Crowley 想说的就是这种话。"
+      },
+      {
+        "w": "gaze",
+        "pos": "n.",
+        "zh": "凝视；目光",
+        "f": "发音 /ɡeɪz/，g 读硬音 /ɡ/；常见搭配 a darting gaze（闪烁不定的目光）/ hold one's gaze（与人对视）；作动词 gaze at 是「凝视」，比 look 久、比 stare 礼貌。"
+      },
+      {
+        "w": "contagious",
+        "pos": "adj.",
+        "zh": "传染性的；有感染力的",
+        "f": "发音 /kənˈteɪdʒəs/ 重音在第二音节；常见搭配 a contagious disease / contagious laughter（有感染力的笑声）——节选里是双关：人们像躲传染病一样躲他，怕沾上他的坏名声。"
+      },
+      {
+        "w": "avoid",
+        "pos": "v.",
+        "zh": "避开；躲避",
+        "f": "发音 /əˈvɔɪd/；后面接名词或 -ing（avoid doing），不接 to do；常见搭配 avoid sb. like the plague（像躲瘟疫一样躲某人），和节选里的 like the Black Death 是同一个骨架。"
+      },
+      {
+        "w": "bloody",
+        "pos": "adj. / adv.",
+        "zh": "（英式口语）该死的；非常",
+        "f": "发音 /ˈblʌdi/；英式口语加强词，放在名词前表语气（really bloody clever = 真的很机灵），不是「血腥的」字面义；语气粗，正式场合勿用，读小说要认得出。"
+      }
+    ],
+    "grammar": [
+      "省略主语的片段句 Had meant to say…：内心独白里省掉主语 He，是口语叙事的常见减法——补回去读：He had meant to say something really bloody clever。",
+      "过去完成时 hadn't meant to do：hadn't meant 是「本来没打算」，把「原计划」垫在开口之前，落差感就是这么写出来的。",
+      "现在完成进行时 have been avoiding：have been + -ing 讲「从刚才到现在一直在躲」——完成体写「到现在为止」，进行体写「持续」，两个体貌叠起来用。",
+      "certain he's contagious：certain 后面省了 that 的宾语从句，整块挂在主句尾巴上补心理判断；like the Black Death 是明喻，like + 名词是英语最顺手的比喻骨架。"
+    ],
+    "quiz": [
+      {
+        "q": "Crowley 开口的第一句话是——",
+        "options": [
+          "问 Fell：你的大衣怎么了？",
+          "向 Fell 自我介绍",
+          "向 Fell 道歉"
+        ],
+        "answer": 0,
+        "explain": "节选第一句就是这句台词，他自己都嫌这句开场太笨：hadn't meant to start out like that。"
+      },
+      {
+        "q": "派对上的人们为什么躲着 Crowley？",
+        "options": [
+          "认定他会「传染」，像躲黑死病一样",
+          "他欠了大家的钱",
+          "他迟到了一个小时"
+        ],
+        "answer": 0,
+        "explain": "节选末句：have been avoiding Crowley like the Black Death, certain he's contagious——contagious 在这里是双关，既指疾病，也指「沾上他的坏名声」。"
+      },
+      {
+        "q": "“fucked if he can take them back now”的大意是——",
+        "options": [
+          "话已经说出口，收不回来了",
+          "他想把大衣要回来",
+          "他后悔来参加派对"
+        ],
+        "answer": 0,
+        "explain": "take back 是「收回（话）」；整句是粗口口语，阅读时认得出即可，自己写作别用。"
+      }
+    ],
+    "imitate": "仿写任务：模仿节选最后两句，写一个派对场景的 3–4 句英文，必须用上 gaze、avoid、clever 中的任意两个词，其中一句用 have been doing 写「一直在……」。",
+    "inquiry": true,
+    "ao3": {
+      "workUrl": "https://archiveofourown.org/works/20395261?show_comments=true&view_full_work=true",
+      "author": "mia_ugly",
+      "rating": "Explicit（成人级）",
+      "status": "已完结",
+      "totalWords": "95,505 词",
+      "chapters": "12 章",
+      "chapterCount": 12,
+      "fandom": "Good Omens（好兆头）",
+      "ship": "Aziraphale / Crowley（演员 AU：Avery Fell / Anthony Crowley）",
+      "warnings": "作者自选未用档案警告；标签提示：过往药物成瘾、内化恐同、出柜情节",
+      "tags": [
+        "Human AU",
+        "Showbusiness AU",
+        "Slow Burn",
+        "Pining",
+        "Secret Relationships",
+        "Coming Out"
+      ]
+    }
+  },
+  {
+    "id": "ao3-atyd",
+    "cat": "story",
+    "kind": "故事类 · AO3 作品精选（作者免费发布）",
+    "title": "All the Young Dudes（所有年轻的家伙）",
+    "level": "C1",
+    "source": "AO3（Archive of Our Own）作者免费发布作品，作者 MsKingBean89，2017 年 3 月至 2018 年 11 月连载完结。本页正文是 AO3 原文第 1 章开头节选（节选范围见正文上方标注），完整版点下方按钮去 AO3 免费阅读。",
+    "intro": "哈利·波特「劫盗者」前传：1971 年，带着狼人秘密的少年 Remus Lupin 第一次走进霍格沃茨，故事以他的视角铺开整个学生时代——友情怎样长出来，他与 Sirius 的感情线怎样贯穿始终。主角是四人组里最安静、最温柔的卢平。看点是人物弧光完整、七十年代英国的时代质感扎实；而且人物命运你大概都知道，悬念在过程不在结局，生词压力小很多。难度 B2–C1：188 章约 52.7 万词，适合按章拆成小段慢慢读，练耐力。评级 Mature，含暴力描写与主要角色死亡警告。",
+    "paragraphs": [],
+    "excerptNote": "节选范围：第 1 章开头 7 句（全书 188 章、526,969 词，本页只节选开头一小段；章节开头的日期行「Saturday 7th August, 1971」是原文的场景标记）",
+    "sentences": [
+      {
+        "parts": [
+          {
+            "t": "He ",
+            "role": "subj"
+          },
+          {
+            "t": "woke up ",
+            "role": "pred"
+          },
+          {
+            "t": "in the dark.",
+            "role": "mod"
+          }
+        ],
+        "zh": "他在黑暗中醒来。"
+      },
+      {
+        "parts": [
+          {
+            "t": "It ",
+            "role": "subj"
+          },
+          {
+            "t": "was ",
+            "role": "pred"
+          },
+          {
+            "t": "too hot ",
+            "role": "obj"
+          },
+          {
+            "t": "in the little room ",
+            "role": "mod"
+          },
+          {
+            "t": "they'd put him in, ",
+            "role": "clause"
+          },
+          {
+            "t": "being early August.",
+            "role": "mod"
+          }
+        ],
+        "zh": "他被关着的那间小屋里热得厉害——那时正是八月初。"
+      },
+      {
+        "parts": [
+          {
+            "t": "Though ",
+            "role": "plain"
+          },
+          {
+            "t": "he ",
+            "role": "subj"
+          },
+          {
+            "t": "supposed ",
+            "role": "pred"
+          },
+          {
+            "t": "that could be the fever.",
+            "role": "clause"
+          }
+        ],
+        "zh": "不过他想，也可能是发烧的缘故。"
+      },
+      {
+        "parts": [
+          {
+            "t": "He ",
+            "role": "subj"
+          },
+          {
+            "t": "always had ",
+            "role": "pred"
+          },
+          {
+            "t": "a high temperature, ",
+            "role": "obj"
+          },
+          {
+            "t": "the morning after.",
+            "role": "mod"
+          }
+        ],
+        "zh": "每次事后的那个早晨，他总是发着高烧。"
+      },
+      {
+        "parts": [
+          {
+            "t": "They ",
+            "role": "subj"
+          },
+          {
+            "t": "used to put ",
+            "role": "pred"
+          },
+          {
+            "t": "him in a room with a window, ",
+            "role": "obj"
+          },
+          {
+            "t": "but a few months ago he'd been able to smash one of them, ",
+            "role": "clause"
+          },
+          {
+            "t": "and if it hadn't had bars anyway then he'd have escaped.",
+            "role": "clause"
+          }
+        ],
+        "zh": "他们以前把他关在一间有窗户的屋子里；但几个月前他砸碎了其中一扇窗——要不是窗上本来就有栏杆，他早就逃出去了。"
+      },
+      {
+        "parts": [
+          {
+            "t": "He ",
+            "role": "subj"
+          },
+          {
+            "t": "remembered ",
+            "role": "pred"
+          },
+          {
+            "t": "the feeling of hunger, ",
+            "role": "obj"
+          },
+          {
+            "t": "so intense it transformed into rage.",
+            "role": "mod"
+          }
+        ],
+        "zh": "他记得那种饥饿感，强烈到变成了愤怒。"
+      },
+      {
+        "parts": [
+          {
+            "t": "He ",
+            "role": "subj"
+          },
+          {
+            "t": "remembered ",
+            "role": "pred"
+          },
+          {
+            "t": "howling and keening for hours, circling the cell over and over again.",
+            "role": "obj"
+          }
+        ],
+        "zh": "他记得自己嚎叫、哀鸣了几个小时，在牢房里一圈又一圈地打转。"
+      }
+    ],
+    "gloss": {
+      "woke": {
+        "pos": "v.",
+        "zh": "醒来（wake 的过去式，woke up = 醒来）"
+      },
+      "hadn't": {
+        "pos": "aux.",
+        "zh": "had not 的缩写（hadn't had = 本来没有）"
+      },
+      "dark": {
+        "pos": "n.",
+        "zh": "黑暗（in the dark 在黑暗中）"
+      },
+      "too": {
+        "pos": "adv.",
+        "zh": "太；过于"
+      },
+      "hot": {
+        "pos": "adj.",
+        "zh": "热的；烫的"
+      },
+      "little": {
+        "pos": "adj.",
+        "zh": "小的"
+      },
+      "room": {
+        "pos": "n.",
+        "zh": "房间"
+      },
+      "put": {
+        "pos": "v.",
+        "zh": "放；安置（put him in = 把他关在）"
+      },
+      "being": {
+        "pos": "v.",
+        "zh": "be 的 -ing 形式（being early August = 当时正是八月初）"
+      },
+      "early": {
+        "pos": "adj.",
+        "zh": "早期的；初……的（early August 八月初）"
+      },
+      "august": {
+        "pos": "n.",
+        "zh": "八月"
+      },
+      "though": {
+        "pos": "conj.",
+        "zh": "虽然；不过"
+      },
+      "supposed": {
+        "pos": "v.",
+        "zh": "猜想；料想（suppose 的过去式）"
+      },
+      "could": {
+        "pos": "modal",
+        "zh": "可能；能（could be = 可能是）"
+      },
+      "always": {
+        "pos": "adv.",
+        "zh": "总是；一直"
+      },
+      "high": {
+        "pos": "adj.",
+        "zh": "高的（a high temperature 高烧、高体温）"
+      },
+      "temperature": {
+        "pos": "n.",
+        "zh": "温度；体温"
+      },
+      "morning": {
+        "pos": "n.",
+        "zh": "早晨（the morning after 事后的那个早晨）"
+      },
+      "after": {
+        "pos": "adv.",
+        "zh": "之后"
+      },
+      "used": {
+        "pos": "v.",
+        "zh": "（used to do = 过去常常做某事）"
+      },
+      "window": {
+        "pos": "n.",
+        "zh": "窗户"
+      },
+      "few": {
+        "pos": "adj.",
+        "zh": "几个（a few months ago 几个月前）"
+      },
+      "months": {
+        "pos": "n.",
+        "zh": "月份；月（month 的复数）"
+      },
+      "ago": {
+        "pos": "adv.",
+        "zh": "以前"
+      },
+      "able": {
+        "pos": "adj.",
+        "zh": "能够的（be able to do 能做某事）"
+      },
+      "them": {
+        "pos": "pron.",
+        "zh": "它们（one of them 其中一扇）"
+      },
+      "bars": {
+        "pos": "n.",
+        "zh": "栏杆；铁条"
+      },
+      "anyway": {
+        "pos": "adv.",
+        "zh": "反正；无论如何"
+      },
+      "then": {
+        "pos": "adv.",
+        "zh": "那么；就会（虚拟条件的结果部分）"
+      },
+      "escaped": {
+        "pos": "v.",
+        "zh": "逃脱（escape 的过去分词）"
+      },
+      "remembered": {
+        "pos": "v.",
+        "zh": "记得；回忆起（remember 的过去式）"
+      },
+      "feeling": {
+        "pos": "n.",
+        "zh": "感觉"
+      },
+      "hunger": {
+        "pos": "n.",
+        "zh": "饥饿；饥饿感"
+      },
+      "transformed": {
+        "pos": "v.",
+        "zh": "转变；变成（transform 的过去式）"
+      },
+      "howling": {
+        "pos": "v.",
+        "zh": "嚎叫（howl 的 -ing 形式）"
+      },
+      "keening": {
+        "pos": "v.",
+        "zh": "哀鸣；恸哭（keen 的 -ing 形式）"
+      },
+      "hours": {
+        "pos": "n.",
+        "zh": "小时（for hours 好几个小时）"
+      },
+      "circling": {
+        "pos": "v.",
+        "zh": "绕圈打转（circle 的 -ing 形式）"
+      },
+      "cell": {
+        "pos": "n.",
+        "zh": "牢房；小房间"
+      },
+      "again": {
+        "pos": "adv.",
+        "zh": "再次（over and over again 一次又一次）"
+      }
+    },
+    "gist": "1971 年，狼人男孩 Remus Lupin 被邓布利多接进霍格沃茨，和 James、Peter、Sirius 组成劫盗者四人组。小说以近乎原著正史的密度补完四人从入学、战争到《凤凰社》开场前的全部人生，Sirius 与 Remus 从朋友到爱人的慢热线是全篇的情感主轴。全作 188 章、526,969 词，是 AO3 历史上阅读量最高的同人作品，2026 年已宣布将改编为原创小说出版。节选这 7 句是全书的第一个早晨：满月刚过，卢平在儿童之家的黑屋里醒来——邓布利多还没出现，这就是他全部的人生底色。",
+    "words": [
+      {
+        "w": "fever",
+        "pos": "n.",
+        "zh": "发烧；热病",
+        "f": "发音 /ˈfiːvə/；常见搭配 have a fever（发烧）/ a high fever（高烧）；节选里 the fever 指他每次满月变形后固定的发热症状。"
+      },
+      {
+        "w": "smash",
+        "pos": "v.",
+        "zh": "砸碎；猛击",
+        "f": "发音 /smæʃ/，词尾 sh 是 /ʃ/；常见搭配 smash a window / smash into；比 break 更猛烈、带声音，是动作强度更高的词。"
+      },
+      {
+        "w": "escape",
+        "pos": "v.",
+        "zh": "逃跑；逃脱",
+        "f": "发音 /ɪˈskeɪp/ 重音在第二音节；常见搭配 escape from… / manage to escape；节选里是虚拟语气 he'd have escaped（本来可以逃掉的）。"
+      },
+      {
+        "w": "intense",
+        "pos": "adj.",
+        "zh": "强烈的；剧烈的",
+        "f": "发音 /ɪnˈtens/；常见搭配 intense hunger / pain / heat；词族 intensity（强度）；比 strong 更书面、更极端。"
+      },
+      {
+        "w": "rage",
+        "pos": "n.",
+        "zh": "愤怒；狂怒",
+        "f": "发音 /reɪdʒ/，词尾 ge 读 /dʒ/；常见搭配 fly into a rage（勃然大怒）/ full of rage；比 anger 更失控，是「怒到变形」的级别。"
+      }
+    ],
+    "grammar": [
+      "used to do：过去常常。They used to put him in a room with a window——讲「过去的惯例」，和 be used to doing（习惯于做某事）只差一个 be，意思完全不同。",
+      "与过去事实相反的虚拟：if it hadn't had bars anyway then he'd have escaped——if 从句用过去完成时、主句用 would have + 过去分词，讲「当时要不是……，本来就会……」；事实是窗上有栏杆，他没逃掉。",
+      "so intense (that) it transformed into rage：so + 形容词 + that 结果从句，叙事里 that 常被省掉——读到 so… 后面直接跟一个句子，先想到这条骨架。",
+      "动名词作宾语：remembered howling and keening / remembered the feeling of hunger——remember 后面接 -ing 是「记得做过某事」，接 to do 是「记得要去做」，一个词两种时间方向。"
+    ],
+    "quiz": [
+      {
+        "q": "卢平在小屋里醒来时，身体是什么状态？",
+        "options": [
+          "发着高烧，浑身发热",
+          "饿得睡不着",
+          "受了重伤在流血"
+        ],
+        "answer": 0,
+        "explain": "节选第二到四句：too hot、that could be the fever、always had a high temperature——满月变形之后的固定症状。"
+      },
+      {
+        "q": "几个月前他砸碎窗户后为什么没逃掉？",
+        "options": [
+          "窗上本来就有栏杆",
+          "他被守卫抓住了",
+          "他改变了主意"
+        ],
+        "answer": 0,
+        "explain": "节选第五句的虚拟条件：if it hadn't had bars anyway then he'd have escaped——要不是有栏杆，他早就逃了；事实是有栏杆。"
+      },
+      {
+        "q": "“so intense it transformed into rage”里被省掉的词是——",
+        "options": [
+          "that（so…that 结果结构）",
+          "because",
+          "when"
+        ],
+        "answer": 0,
+        "explain": "so intense that it transformed into rage 的 that 在叙事里常省略；it 指代前面的 hunger：饥饿强烈到变成了愤怒。"
+      }
+    ],
+    "imitate": "仿写任务：模仿节选第一段，用 fever、intense、rage 中的任意两个词写 3–4 句「某人醒来」的场景，其中一句用 used to do 讲过去的习惯。",
+    "inquiry": true,
+    "ao3": {
+      "workUrl": "https://archiveofourown.org/works/10057010",
+      "author": "MsKingBean89",
+      "rating": "Mature（成熟级）",
+      "status": "已完结（2017–2018）",
+      "totalWords": "526,969 词",
+      "chapters": "188/188 章",
+      "chapterCount": 188,
+      "fandom": "Harry Potter（哈利·波特）",
+      "ship": "Remus Lupin / Sirius Black（卢平 / 小天狼星）",
+      "warnings": "Graphic Depictions of Violence（暴力描写）、Major Character Death（主要角色死亡）",
+      "tags": [
+        "Marauders Era",
+        "Slow Burn",
+        "Canon Compliant",
+        "Wolfstar"
+      ]
+    }
+  },
+  {
+    "id": "rd-babylon",
+    "cat": "nonfic",
+    "kind": "非虚构 · 理财经典节选（公版）",
+    "title": "The Richest Man in Babylon — Arkad and the Seven Cures（巴比伦最富有的人 · 节选）",
+    "level": "B2",
+    "source": "George S. Clason《The Richest Man in Babylon》（1926 年出版）。公版作品：美国已于 2022 年进入公有领域，中国大陆按作者终身+50 年（作者 1957 年逝世）亦已到期。节选自 Internet Archive 公版全文，只取开头与「七个疗方」清单。",
+    "intro": "这是理财书里最特别的一本：用古巴比伦寓言讲存钱和投资，本身就是「故事类 + 理财」的合体，也是下方书单里的一本。原文是近百年前的英语，带古风（thy = your），难度不在词而在语序——正好练你拆主干的功夫。",
+    "paragraphs": [
+      "In old Babylon there once lived a certain very rich man named Arkad. Far and wide he was famed for his great wealth. He was generous in his charities, generous with his family, and liberal in his expenditures for himself. But nevertheless, each year his wealth increased more rapidly than he spent it.",
+      "When the king asked Arkad to teach the people how to become rich, Arkad shared the seven cures for a lean purse — the rules that had made him the richest man in Babylon:",
+      "“Money is plentiful for those who understand the simple rules of its acquisition. 1. Start thy purse to fattening. 2. Control thy expenditures. 3. Make thy gold multiply. 4. Guard thy treasures from loss. 5. Make of thy dwelling a profitable investment. 6. Insure a future income. 7. Increase thy ability to earn.”"
+    ],
+    "gist": "古巴比伦有个叫 Arkad 的人，以富有闻名全国：他对慈善、对家人、对自己都很大方，可财富还是年年增长得比花得快。国王请他把致富的方法教给百姓，他给出了「瘦钱包的七个疗方」：先让钱包鼓起来、控制开支、让金子增殖、守住本金不受损失、让住所成为赚钱的投资、保障未来的收入、提高赚钱的本事。",
+    "words": [
+      {
+        "w": "wealth",
+        "pos": "n.",
+        "zh": "财富",
+        "f": "发音 /welθ/，词尾 -th 是咬舌音 /θ/；词族 wealthy（富有的）；常见搭配 great wealth / a wealth of…（大量的，不止指钱）；和 money 的区别：wealth 是总量与存量，money 是流通的钱。"
+      },
+      {
+        "w": "generous",
+        "pos": "adj.",
+        "zh": "慷慨的、大方的",
+        "f": "发音 /ˈdʒenərəs/ 重音在第一音节；词根 gener- 和 general、generation 同源（「生」的一族）；常见搭配 generous in / with / to；反义词 stingy（吝啬的）。"
+      },
+      {
+        "w": "purse",
+        "pos": "n.",
+        "zh": "钱包（古义：钱袋）",
+        "f": "发音 /pɜːs/；古英语里 purse 是装钱的袋子，a lean purse 就是「瘪钱包」；现代义多指女士手包，但理财经典里永远读作「钱包/钱袋」；词组 public purse（国库）。"
+      },
+      {
+        "w": "gold",
+        "pos": "n.",
+        "zh": "金子、黄金",
+        "f": "发音 /ɡəʊld/；文中 Make thy gold multiply 的 gold 泛指「你的钱」；常见搭配 gold medal / a heart of gold（金子般的心）；注意 gold 是不可数名词，不说 golds。"
+      },
+      {
+        "w": "earn",
+        "pos": "v.",
+        "zh": "赚得、挣得",
+        "f": "发音 /ɜːn/；常见搭配 earn money / earn a living（谋生）；和 win（赢得比赛/奖）、gain（获得抽象事物）的分工：工资和收入用 earn；名词形式 earnings（收入、收益）。"
+      }
+    ],
+    "grammar": [
+      "古风英语：thy = your（你的），Start thy purse to fattening =「让你的钱包开始鼓起来」。先把 thy 换回 your，句子立刻现代化。",
+      "语序与被动：Far and wide he was famed for his great wealth——状语 Far and wide 提前，谓语是 was famed（被动语态：以……闻名）。古风文章爱把状语提前，找谓语的方法不变。",
+      "比较级：his wealth increased more rapidly than he spent it——副词比较级 more rapidly；than 后面跟一个小句（he spent it），比较的是「增长的速度」和「花钱的速度」。",
+      "祈使句清单：七个疗方全是祈使句（Start / Control / Make / Guard / Insure / Increase），主语 you 被省略——这是英语「规则清单」的标准写法，今天的理财博主还在用同一个句式。"
+    ],
+    "concepts": [
+      {
+        "term": "Start thy purse to fattening（先让钱包鼓起来）",
+        "plain": "大白话：收入先扣下一部分存起来，别等花剩了再存——和本页《Pay Yourself First》讲的是同一件事，一百年前就写好了。"
+      },
+      {
+        "term": "Control thy expenditures（控制开支）",
+        "plain": "大白话：分清「想要」和「需要」。开支涨得和收入一样快，钱包永远鼓不起来，这叫生活方式膨胀。"
+      },
+      {
+        "term": "Make thy gold multiply（让金子增殖）",
+        "plain": "大白话：存下的钱要拿去投资，让钱生钱、利滚利——就是下一篇讲的复利。"
+      },
+      {
+        "term": "Guard thy treasures from loss（守住本金）",
+        "plain": "大白话：不懂的东西不投，承诺「稳赚高息」的先怀疑。先保住本金，再谈赚多少。"
+      },
+      {
+        "term": "Insure a future income（保障未来收入）",
+        "plain": "大白话：年轻时为老了、生病、失业做准备：应急金、保险、养老储蓄都是这一条的现代版。"
+      },
+      {
+        "term": "Increase thy ability to earn（提高赚钱本事）",
+        "plain": "大白话：回报率最高的投资常常是投资自己——你正在用英语做的事，就是这一条。"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "“Start thy purse to fattening” 里的 thy 是什么意思？",
+        "options": [
+          "你的（your 的古形式）",
+          "这个（this）",
+          "他们（they）"
+        ],
+        "answer": 0,
+        "explain": "thy 是第二人称古形式 = your；thou/thy/thine 是莎士比亚时代的一套人称，理财经典故意用古风讲古巴比伦故事。"
+      },
+      {
+        "q": "七个疗方的第一条，为什么排在「投资（multiply）」之前？",
+        "options": [
+          "没有先存下来的钱，就没有可以增殖的本金——顺序是先储蓄、后投资",
+          "因为作者随便排的",
+          "因为投资不重要"
+        ],
+        "answer": 0,
+        "explain": "整份清单是一条链：存下（1）→ 控住（2）→ 增殖（3）→ 守住（4）→ 安家（5）→ 保障（6）→ 提升自己（7）。理财的顺序错了，努力会漏掉。"
+      },
+      {
+        "q": "“he was famed for his great wealth” 是什么语态？",
+        "options": [
+          "被动语态：be famed for = 以……闻名",
+          "主动语态",
+          "虚拟语气"
+        ],
+        "answer": 0,
+        "explain": "was famed 是 be + 过去分词的被动结构，fame 在这里是动词「使出名」。现代更常见的说法是 he was famous for…"
+      }
+    ],
+    "imitate": "仿写任务：仿照七个疗方的祈使句式，用现代英语给你自己写一份「My Three Rules for Money」（3 条即可），每条一个祈使句开头（Save… / Control… / Learn…），写完读一遍，检查每条是不是只有一个谓语。"
+  },
+  {
+    "id": "rd-fin-1",
+    "cat": "nonfic",
+    "kind": "非虚构 · 理财入门",
+    "title": "Pay Yourself First: A Beginner's Budget That Actually Works（先付给自己：能落地的预算）",
+    "level": "B1",
+    "source": "本空间原创理财短文（概念为个人理财通识：预算、应急金、先付给自己；非任何书籍的摘抄）",
+    "intro": "你最近在学理财，就从理财的第一块地基读起：预算。这篇把 budget、income、expense、debt 这些词在真实句子里一次认全——读完你会发现，它和上面巴比伦的七个疗方讲的是同一件事，隔了一百年，用的是同一套逻辑。",
+    "paragraphs": [
+      "Most people save what is left after they spend. The problem is simple: usually, nothing is left.",
+      "A budget is not a punishment. It is just a plan that tells your money where to go before the month begins. Start with your income — the money that comes in, like your salary. Then list your expenses: rent, food, transport, phone, and fun. Now compare the two numbers. If your expenses are bigger than your income, you are moving toward debt, and no app can save you until the numbers change. Slowly, you learn what you can afford — and what only looked affordable.",
+      "The oldest trick in personal finance is to pay yourself first. On the day your salary arrives, move a small part — ten percent is a classic number — into a separate savings account. Do it before you buy anything. You cannot spend money that you cannot see.",
+      "At first, ten percent feels impossible. Start with three percent if you must. What matters is the habit, not the size. After a few months, the savings grow quietly, and one day they become your emergency fund: money that waits for a broken phone, a lost job, or a sudden trip home — so a bad week does not become a bad year."
+    ],
+    "gist": "大多数人是花剩了再存，结果永远剩不下。预算不是惩罚，而是月初就给钱安排好去向：先看收入，再列开支，两者一比就知道有没有滑向负债。最古老的办法是「先付给自己」：工资到账当天，先把一小部分（经典数字是 10%，从 3% 起步也行）转进单独的储蓄账户，眼不见为净。坚持几个月，这笔钱就长成应急金——手机坏了、丢了工作、突然要回家时，它能保证坏的一周不会变成坏的一年。",
+    "words": [
+      {
+        "w": "budget",
+        "pos": "n. / v.",
+        "zh": "预算",
+        "f": "发音 /ˈbʌdʒɪt/，中间是 /dʒ/ 不是 /ɡ/；常见搭配 make a budget / on a budget（手头紧）；词源小故事：来自法语 bougette（小皮包）——和 purse 一样，理财词一半是「包」变的。"
+      },
+      {
+        "w": "income",
+        "pos": "n.",
+        "zh": "收入",
+        "f": "发音 /ˈɪnkʌm/ 重音在前；in + come 的合成词，「进来的钱」；常见搭配 monthly income / income tax（所得税）；反义支出是 expenses，分开记一对。"
+      },
+      {
+        "w": "expense",
+        "pos": "n.",
+        "zh": "开支、费用（常用复数 expenses）",
+        "f": "发音 /ɪkˈspens/ 重音在后；词根 ex-（出）+ pense（钱）=「花出去的钱」，和 income 正好一进一出；形容词 expensive（贵的）是同族。"
+      },
+      {
+        "w": "salary",
+        "pos": "n.",
+        "zh": "工资（按月发的固定薪水）",
+        "f": "发音 /ˈsæləri/；和 wage（按小时/周计的工钱）的分工：白领月薪多用 salary；词源是拉丁语「买盐的钱」，古罗马士兵的饷银——记词源就是记单词本身的特征。"
+      },
+      {
+        "w": "debt",
+        "pos": "n.",
+        "zh": "债务、欠款",
+        "f": "最爱骗人的词形：b 不发音，读 /det/；常见搭配 in debt（负债中）/ pay off a debt（还清债）；记住「b 是哑巴」这个发音特征，就不会读错。"
+      },
+      {
+        "w": "afford",
+        "pos": "v.",
+        "zh": "买得起、负担得起",
+        "f": "发音 /əˈfɔːd/；几乎总和 can / can't 连用：can afford to buy / can't afford it；本课金句 what you can afford — and what only looked affordable（看起来买得起 ≠ 真买得起）。"
+      },
+      {
+        "w": "save",
+        "pos": "v.",
+        "zh": "存（钱）；节省",
+        "f": "在故事篇第二章它表示「救（王子）」，在这里表示「存钱」——同一个词的第二副面孔；名词 savings（存款）；常见搭配 save money / a savings account（储蓄账户）。"
+      },
+      {
+        "w": "habit",
+        "pos": "n.",
+        "zh": "习惯",
+        "f": "发音 /ˈhæbɪt/；常见搭配 a good/bad habit / build a habit；本课观点 What matters is the habit, not the size——理财和背单词一样，靠的是习惯不是狠劲。"
+      }
+    ],
+    "grammar": [
+      "非虚构的默认时态 = 一般现在时：save / is / comes / grows——讲普遍道理不用过去时，这和小说的叙事过去时正好对照：故事讲「发生过」，道理讲「一直如此」。",
+      "if 条件句：If your expenses are bigger than your income, you are moving toward debt——if 小句用现在时，主句讲结果；bigger than 是比较级，两个数字一比就见分晓。",
+      "What matters is the habit：What 引导主语从句（「重要的东西」= 一个小句当主语），整个小句坐在主语位置上，主句谓语是 is——名词性从句的实战样本。",
+      "so a bad week does not become a bad year：so 引出结果，does not become 里 become 是谓语、does 是助动词——否定挂在助动词上，和语法篇同一条规则。"
+    ],
+    "concepts": [
+      {
+        "term": "budget（预算）",
+        "plain": "大白话：不是记账受罪，是月初先给每笔钱派活儿。钱没有任务，就会被随手花掉。"
+      },
+      {
+        "term": "income vs. expenses（收入 vs 开支）",
+        "plain": "大白话：理财只看两个数：进来的和出去的。出去的长期大于进来的，就叫入不敷出，必然滑向负债。"
+      },
+      {
+        "term": "pay yourself first（先付给自己）",
+        "plain": "大白话：工资一到账，先把一小部分转进储蓄账户「付给自己」，剩下的才拿去花。顺序反过来，永远存不下——巴比伦的第一疗方就是它。"
+      },
+      {
+        "term": "emergency fund（应急金）",
+        "plain": "大白话：专门等坏事的钱：手机坏了、丢工作、家里急事。一般存够 3–6 个月开支，放在随取随用的账户里，不拿去投资冒险。"
+      },
+      {
+        "term": "debt（债务）",
+        "plain": "大白话：提前花的未来的钱。高息债务（比如信用卡分期）会反过来吃掉你的收入，所以理财的第一步常常不是投资，而是先还清高息债。"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "为什么「花剩了再存」通常存不下钱？",
+        "options": [
+          "因为开支会自然涨满全部收入，月底一般什么都不剩",
+          "因为银行不让存小钱",
+          "因为工资太低"
+        ],
+        "answer": 0,
+        "explain": "文中第一段就点破了：usually, nothing is left. 所以要把顺序倒过来——先存，后花。"
+      },
+      {
+        "q": "“pay yourself first” 里第一个被「付」的人是谁？",
+        "options": [
+          "未来的你自己（先把钱转进储蓄账户）",
+          "房东",
+          "银行"
+        ],
+        "answer": 0,
+        "explain": "工资到账当天先转走一笔进储蓄账户，等于先付给未来的自己，剩下的才是本月可花的钱。"
+      },
+      {
+        "q": "应急金（emergency fund）不应该拿去做什么？",
+        "options": [
+          "不应该拿去做有风险的投资，它要随时能取出来救急",
+          "不应该放在银行",
+          "不应该超过一百元"
+        ],
+        "answer": 0,
+        "explain": "应急金的任务是「坏事发生时立刻有钱」，流动性和安全第一，不是用来增殖的——增殖是下一篇的事。"
+      }
+    ],
+    "imitate": "仿写任务（实用写作）：用 I earn… / I spend… / I save… 写三句你自己的预算自述（数字可以写大概或用 X 代替），再用 pay myself first 的句式补一句你打算先存下多少。写完检查：income、expense、save 三个词都用上了吗？"
+  },
+  {
+    "id": "rd-fin-2",
+    "cat": "nonfic",
+    "kind": "非虚构 · 投资入门",
+    "title": "The Quiet Power of Compound Growth（复利的安静力量）",
+    "level": "B2",
+    "source": "本空间原创投资入门短文（复利、指数基金、费用等为投资通识概念，非投资建议；非任何书籍摘抄）",
+    "intro": "预算解决「存下钱」，这一篇解决「钱存下之后怎么长大」：复利、指数基金、费用——三个词撑起普通人投资的大半个框架。先声明：这是英语阅读材料，只讲概念，不构成投资建议；真金白银的决定，要再查证、再想清自己的情况。",
+    "paragraphs": [
+      "If you put money in a bank account, it earns interest: the bank pays you a little for using your money. Compound growth begins when that interest starts to earn interest too. Year after year, the pile grows faster, not because you add more, but because time does more and more of the work.",
+      "An index fund is a simple way to invest in this growth. Instead of choosing one company and hoping it wins, you buy a small piece of hundreds of companies at once. If one company fails, the others carry you. The risk is spread out — it does not disappear, but it stops depending on a single story.",
+      "Why do fees matter so much? Imagine two funds that grow at the same speed. One takes 1% of your money every year; the other takes 0.1%. The difference looks tiny. But fees compound too — quietly, in the wrong direction. After thirty years, the expensive fund can leave you with a quarter less money.",
+      "Compound growth rewards two things: starting early and not interrupting it. You cannot control the market. You can control the fee, the habit, and the time."
+    ],
+    "gist": "钱放银行会生利息；当利息也开始生利息，就是复利——时间越长，雪球滚得越快。指数基金是参与这种增长的简单办法：不赌某一家公司赢，而是一次买下几百家公司的一小片，一家倒了，其他的托着你，风险被摊开（但不会消失）。费用看着小，杀伤力却大：同样涨幅，1% 年费和 0.1% 年费差了十倍，费用本身也在「复利」，三十年下来贵的那只能让你少拿四分之一。复利奖励两件事：早开始，和不中断。",
+    "words": [
+      {
+        "w": "interest",
+        "pos": "n.",
+        "zh": "利息；（另义）兴趣",
+        "f": "发音 /ˈɪntrəst/，实际常读两音节；一词两义：银行语境是利息，日常语境是兴趣（interested in）；常见搭配 earn interest / interest rate（利率）。靠语境认人，是这个词的特征。"
+      },
+      {
+        "w": "compound",
+        "pos": "adj. / v.",
+        "zh": "复合的；（使）叠加增长，复利的",
+        "f": "发音 /ˈkɒmpaʊnd/（形容词/名词重音在前）；com-（一起）+ pound（放）=「把利息放回去一起生息」；固定搭配 compound interest / compound growth。"
+      },
+      {
+        "w": "invest",
+        "pos": "v.",
+        "zh": "投资",
+        "f": "发音 /ɪnˈvest/ 重音在后；名词 investment、investor（投资者）；常见搭配 invest in index funds / invest time in…（把时间投在……，学习也是一种 invest）。"
+      },
+      {
+        "w": "fund",
+        "pos": "n.",
+        "zh": "基金；资金",
+        "f": "发音 /fʌnd/；常见搭配 index fund（指数基金）/ emergency fund（应急金，上一篇刚见过——同一个词在两篇里重复遇见）；动词义是「出资」。"
+      },
+      {
+        "w": "risk",
+        "pos": "n. / v.",
+        "zh": "风险",
+        "f": "发音 /rɪsk/；常见搭配 spread the risk（分散风险）/ at risk / take a risk；本课关键句 The risk is spread out — it does not disappear（风险被摊开，但不会消失）。"
+      },
+      {
+        "w": "fee",
+        "pos": "n.",
+        "zh": "费用（服务费、管理费）",
+        "f": "发音 /fiː/ 长音；和 price（标价）、cost（成本）的分工：fee 专指为服务付的钱——学费 tuition、中介费、基金管理费都用 fee；复数 fees。"
+      },
+      {
+        "w": "grow",
+        "pos": "v.",
+        "zh": "生长、增长",
+        "f": "发音 /ɡrəʊ/；过去式 grew 不规则；名词 growth（增长）；常见搭配 grow faster / compound growth；钱、植物、习惯共用一个词——复利的画面就是「长」。"
+      },
+      {
+        "w": "quiet",
+        "pos": "adj.",
+        "zh": "安静的（quietly 安静地）",
+        "f": "故事篇第一章的词（a quiet boy）在理财篇第二次出现：fees compound quietly——同一个词，一次形容人、一次形容费用，这就是螺旋复现。"
+      }
+    ],
+    "grammar": [
+      "when 时间状语从句：Compound growth begins when that interest starts to earn interest too——主句谓语 begins，从句谓语 starts，各管各的时间点；when 把两个谓语安排在一前一后。",
+      "instead of + 动名词：Instead of choosing one company… you buy…——instead of 后面的 choosing 已降级（不是谓语），主句谓语只有 buy。「不做 A，而做 B」的标准句式，商业写作里极常用。",
+      "not because… but because…：not because you add more, but because time does…——否定前一个原因、肯定后一个原因的对比结构，议论文和商业报告的骨架句型。",
+      "You cannot control the market. You can control the fee…：两句并置、长短对照——短句排比是英语非虚构写作制造节奏感的常用手法，读的时候注意它把「不可控」和「可控」切成了两半。"
+    ],
+    "concepts": [
+      {
+        "term": "compound growth / compound interest（复利）",
+        "plain": "大白话：利息也生利息。时间越长，后段的增长越不是你存进去的钱，而是前面攒下的利息在干活。所以复利拼的不是本金大小，是开始得早不早、中断没中断。"
+      },
+      {
+        "term": "index fund（指数基金）",
+        "plain": "大白话：不猜哪家公司会赢，一次买下整个市场的一小片（比如几百家大公司）。它涨你跟着涨，它跌你也跟着跌——不挑股，就不会挑错股。"
+      },
+      {
+        "term": "spread the risk（分散风险）",
+        "plain": "大白话：鸡蛋不放一个篮子。分散不会让风险消失，但能保证任何一家公司的坏消息都伤不到你的全部。"
+      },
+      {
+        "term": "fees compound too（费用也在复利）",
+        "plain": "大白话：每年 1% 的费，三十年不是 30% 那么简单——它每年都从正在长大的总额里抽，抽走的部分本来还能继续生息。所以低费用是普通人最能自己控制的变量。"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "复利（compound growth）和普通利息最大的区别是什么？",
+        "options": [
+          "利息本身也开始产生利息，增长会越来越快",
+          "复利只有银行才有",
+          "复利的利率一定更高"
+        ],
+        "answer": 0,
+        "explain": "关键句：interest starts to earn interest too. 雪球越滚越大，靠的不是你加得多，是时间在替你加。"
+      },
+      {
+        "q": "指数基金降低风险靠的是什么？",
+        "options": [
+          "一次持有几百家公司，单家公司的失败被其他的托住",
+          "保证不会跌",
+          "只买最贵的股票"
+        ],
+        "answer": 0,
+        "explain": "文中说得很克制：risk is spread out — it does not disappear. 分散是摊开，不是消除；谁承诺「稳赚不赔」，谁就值得怀疑（巴比伦第四疗方）。"
+      },
+      {
+        "q": "为什么文中说费用「在错误的方向上复利」？",
+        "options": [
+          "费用每年从总额里抽走，抽走的钱本来可以继续生息，年年叠加",
+          "费用会自己涨价",
+          "费用只收一次"
+        ],
+        "answer": 0,
+        "explain": "1% vs 0.1% 看着只差 0.9 个百分点，但三十年复利下来，贵的那只基金能让你少拿约四分之一——小数字 × 长时间 = 大差距。"
+      }
+    ],
+    "imitate": "仿写任务（迁移仿写）：仿照本篇第一段的写法，用 compound 的逻辑写 3–4 句英语学习版：English grows like compound interest when…——必须用上 grow、interest、habit 三个词，并用一句 not because… but because… 说清「进步靠的不是突击，而是不断档」。"
+  },
+  {
+    "id": "rd-biz-1",
+    "cat": "nonfic",
+    "kind": "商业写作 · 范文拆解",
+    "title": "Business Writing Sample: One Email, One Short Report（一封邮件，一份简报）",
+    "level": "B1–B2",
+    "source": "本空间原创商业写作范文（邮件与简报均为本页虚构示例，不涉及任何真实公司与个人）",
+    "intro": "商业写作是国外体系里最「手把手」的一块：不比文采，比结构。下面是两篇本空间原创范文——一封申请预算的邮件、一份周销售简报——先读范文，再看拆解：主题行先行、第一句给结论、数字撑腰、结尾给明确动作。读完直接仿写一封你自己的。",
+    "paragraphs": [
+      "Sample A — Email. Subject: Request to approve the training budget for Q3. Hi Ms. Chen, I am writing to request approval for this quarter's English training budget of ¥18,000. The plan covers twelve group lessons for the sales team, and it follows the same format as last quarter, which raised our client email response rate by 15%. Could you please confirm by Friday? The provider offers a 10% discount if we book before the end of the month. Thank you for your time. Best regards, Li Na, Sales Department.",
+      "Sample B — Short report. Weekly Sales Summary — Week 32. Sales reached ¥420,000 this week, up 8% from last week. The growth came mainly from repeat customers. However, delivery delays increased by two days because of the rain. We suggest adding one part-time driver for the next two weeks."
+    ],
+    "gist": "范文 A 是一封申请批准季度英语培训预算（¥18,000）的邮件：主题行直接写明请求，正文第一句就给出金额，接着用上季度「客户邮件回复率提升 15%」的数据撑腰，然后给出明确的确认截止时间（周五）和早订优惠（月底前订省 10%），最后礼貌收尾。范文 B 是一份周销售简报：先报总数（¥420,000，周环比 +8%）和增长来源（回头客），再点问题（雨天导致配送延迟两天），最后一句给出建议（加一名兼职司机两周）。两篇都是「结论先行、数字支撑、动作收尾」。",
+    "words": [
+      {
+        "w": "approve",
+        "pos": "v.",
+        "zh": "批准、同意",
+        "f": "发音 /əˈpruːv/；名词 approval（批准）；常见搭配 approve the budget / request approval for…；商业邮件里最高频的动词之一，主题行常用它的名词形式 Request to approve…"
+      },
+      {
+        "w": "budget",
+        "pos": "n.",
+        "zh": "预算",
+        "f": "理财入门篇刚认过的词，在商业写作里第二次出现：training budget（培训预算）——公司语境里 budget 永远指「批准了能花的额度」。"
+      },
+      {
+        "w": "confirm",
+        "pos": "v.",
+        "zh": "确认",
+        "f": "发音 /kənˈfɜːm/；常见搭配 confirm by Friday（请在周五前确认）——商业邮件给截止时间就靠它；易混词 conform（遵守、顺从）只差一个字母。"
+      },
+      {
+        "w": "discount",
+        "pos": "n.",
+        "zh": "折扣",
+        "f": "发音 /ˈdɪskaʊnt/ 重音在前；常见搭配 a 10% discount / offer a discount；dis-（去掉）+ count（数）=「从价钱里数掉一部分」，词根就是它的特征。"
+      },
+      {
+        "w": "summary",
+        "pos": "n.",
+        "zh": "简报、摘要、总结",
+        "f": "发音 /ˈsʌməri/；常见搭配 weekly summary / in summary（总之）；动词 summarize（总结）；报告标题的标配词。"
+      },
+      {
+        "w": "delay",
+        "pos": "n. / v.",
+        "zh": "延迟、延误",
+        "f": "发音 /dɪˈleɪ/；常见搭配 delivery delays（配送延迟）/ be delayed by…；名词动词同形，靠在句子里的位置认人——又是一个「位置决定身份」的词。"
+      }
+    ],
+    "grammar": [
+      "I am writing to request approval for…：商业邮件的万能开头——现在进行时 + to do，一句话交代写信目的。to request 是降级的非谓语，谓语只有 am writing。",
+      "which raised our response rate by 15%：非限制性定语从句补充上季度的成果；by + 数字 =「提高了多少」（幅度），注意和 to（提高到）的区别：raise by 15% 是涨幅，raise to 15% 是终点值。",
+      "Could you please confirm by Friday?：Could you please… 是请求的最礼貌骨架——could 是委婉的开关，by Friday 给出死线。商业写作的礼貌不在词藻，在「请求 + 期限」说得清不清楚。",
+      "up 8% from last week / increased by two days：报告里报变化的两个标配短语——up/down + 百分比讲比例，by + 数量讲绝对值。"
+    ],
+    "concepts": [
+      {
+        "term": "结论先行（bottom line up front）",
+        "plain": "大白话：商业写作第一句就给结论或请求，不让读者猜你想要什么。对方一天读几十封邮件，先给结论是对读者时间的尊重，也是国外商业写作的第一原则。"
+      },
+      {
+        "term": "数字支撑（numbers as evidence）",
+        "plain": "大白话：不说「效果很好」，说「回复率提升 15%」；不说「卖得不错」，说「¥420,000，环比 +8%」。数字是商业写作的证据，没有数字的形容词都是空话。"
+      },
+      {
+        "term": "明确动作收尾（clear call to action）",
+        "plain": "大白话：每封邮件、每份简报结尾都要让对方知道下一步做什么、什么时候之前做：confirm by Friday、add one driver。没有动作收尾的报告，读完就沉底了。"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "范文 A 的主题行（Subject）为什么不写 “Hello” 或 “A question”，而写 “Request to approve the training budget for Q3”？",
+        "options": [
+          "主题行要让收件人没点开就知道这封信要什么、批什么",
+          "主题行越长越好",
+          "这是邮件软件要求的"
+        ],
+        "answer": 0,
+        "explain": "商业邮件的主题行 = 一句话标题：动作（Request to approve）+ 对象（training budget）+ 范围（Q3）。收件人靠主题行排优先级，含糊的主题行等于把自己的事排到最后。"
+      },
+      {
+        "q": "“which raised our client email response rate by 15%” 中 by 15% 表示——",
+        "options": [
+          "提升的幅度是 15 个百分点/15%",
+          "提升到 15% 为止",
+          "被 15 个人提升"
+        ],
+        "answer": 0,
+        "explain": "raise by X = 涨了 X（幅度）；raise to X = 涨到 X（终点）。报告里写错这两个介词，数字的意思就全变了。"
+      },
+      {
+        "q": "范文 B 最后一句 “We suggest adding one part-time driver…” 起什么作用？",
+        "options": [
+          "给出下一步的具体建议——简报不只报问题，还要给动作",
+          "凑字数",
+          "表示道歉"
+        ],
+        "answer": 0,
+        "explain": "结论（数字）→ 问题（延迟）→ 建议（加人），三段式是简报的标准骨架。只报问题不给建议的简报，在商业写作里算没写完。"
+      }
+    ],
+    "imitate": "仿写任务（商业写作实战）：仿照范文 A，写一封 5 句以内的英文邮件，向主管申请批准一笔小预算（金额、用途自定）：必须包含主题行、第一句给出请求和金额、一个支撑数字、一句带截止日期的 confirm 请求、礼貌收尾。写完对照范文数一遍：五个零件齐了吗？"
+  }
+]

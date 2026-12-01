@@ -3,7 +3,7 @@ module.exports = {
   content: ["./app/**/*.{js,ts,jsx,tsx}", "./components/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
-      colors: { gold: "#c9a227", cream: "#faf7f0" },
+      colors: { gold: "#9A7414", cream: "#F7F3EB", accent: "#C8432B" },
     },
   },
   plugins: [],

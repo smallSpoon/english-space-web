@@ -1,0 +1,154 @@
+[
+  {
+    "cat": "story",
+    "title": "Heartstopper: Volume One（心跳漏一拍 · 第 1 卷）",
+    "author": "Alice Oseman（绘者同为作者）",
+    "publisher": "Graphix（Scholastic 旗下）",
+    "year": "2020（美国版；英国版 2019）",
+    "level": "A2–B1",
+    "rights": "版权期内 · 购买/图书馆借阅",
+    "intro": "图像小说（漫画）：内向的 Charlie 和橄榄球队的 Nick 在学校相遇，从同桌到朋友再到心动。对白短、画面帮理解，是全单里最容易读完的第一本英文原版 BL——一页生词很少，正合 i+1。Netflix 同名剧集原著。",
+    "tip": "先看图猜剧情、再读对白；对白里的缩略式（I'm / don't）和口语省略就是活的听说材料。读完一卷，在本页输出区用故事现在时复述一章。",
+    "links": [
+      {
+        "label": "图书馆借阅（Libby 电子书）",
+        "url": "https://share.libbyapp.com/title/5451129"
+      },
+      {
+        "label": "书店购买页（含 ISBN 与版本信息）",
+        "url": "https://mitpressbookstore.mit.edu/book/9781338617436"
+      }
+    ],
+    "authorNote": "作者官网 aliceoseman.com（出版社作者介绍中提及；本页未附直达链接，可自行访问核对）。"
+  },
+  {
+    "cat": "story",
+    "title": "Red, White & Royal Blue（星条红与皇室蓝）",
+    "author": "Casey McQuiston",
+    "publisher": "St. Martin's Griffin（Macmillan 旗下）",
+    "year": "2019",
+    "level": "B2",
+    "rights": "版权期内 · 购买/图书馆借阅",
+    "intro": "当代英语 BL 言情的代表作：美国总统之子与英国王子从假装友好到真的心动。语言是现代口语 + 社交媒体式对话，幽默密集；《纽约时报》畅销书，2023 年被改编成电影。适合已经能读 B2 短文、想挑战 400 页长篇的人。",
+    "tip": "对话多、叙事快：按章读，每章只查挡路的词，其余靠语境跳过；书信/短信段落是现成的口语与商业写作混合样本，可对照本页范文篇看格式差异。",
+    "links": [
+      {
+        "label": "Open Library 书目页（版本与借阅信息）",
+        "url": "https://openlibrary.org/books/OL57388938M/Red_White_and_Royal_blue"
+      },
+      {
+        "label": "介绍页（Wikipedia）",
+        "url": "https://en.wikipedia.org/wiki/Red,_White_%26_Royal_Blue"
+      }
+    ]
+  },
+  {
+    "cat": "story",
+    "title": "Heaven Official's Blessing: Tian Guan Ci Fu Vol. 1（天官赐福 · 英文版第 1 卷）",
+    "author": "Mo Xiang Tong Xiu（墨香铜臭）；英译 Suika",
+    "publisher": "Seven Seas Entertainment（英文版）",
+    "year": "2021（英文版；中文原作 2017 起连载）",
+    "level": "B2–C1",
+    "rights": "版权期内 · 购买/图书馆借阅 · 出版社标注 17+",
+    "intro": "中国耽美（danmei）走向世界的代表作：飞升八百年、三次成神的谢怜，与等他八百年的鬼王花城。Seven Seas 官方英文版共 8 卷，登上《纽约时报》畅销榜。你熟悉中文原作的情节，正好用「已知剧情」当脚手架读英文版——这是最低成本的原版长篇读法。",
+    "tip": "先读第 1 卷：人名、地名先整词认（拼读例外词的办法），情节靠中文版记忆托底，专攻对白和叙述里的时态切换；每读完一章，回本页故事篇的费曼模板讲一章。",
+    "links": [
+      {
+        "label": "出版社官方页（Seven Seas 授权公告，含本系列介绍）",
+        "url": "https://sevenseasentertainment.com/2021/08/04/seven-seas-licenses-three-blockbuster-chinese-novel-series-from-mo-xiang-tong-xiu-the-scum-villains-self-saving-system-grandmaster-of-demonic-cultivation-and-heaven-officials-blessing/"
+      },
+      {
+        "label": "Goodreads 书目/书评页",
+        "url": "https://www.goodreads.com/book/show/56159560-heaven-official-s-blessing"
+      }
+    ]
+  },
+  {
+    "cat": "story",
+    "title": "Grandmaster of Demonic Cultivation: Mo Dao Zu Shi Vol. 1（魔道祖师 · 英文版第 1 卷）",
+    "author": "Mo Xiang Tong Xiu（墨香铜臭）；英译 Suika",
+    "publisher": "Seven Seas Entertainment（英文版）",
+    "year": "2021（英文版）",
+    "level": "C1",
+    "rights": "版权期内 · 购买/图书馆借阅 · 出版社标注 17+",
+    "intro": "魏无羡与蓝忘机：重生、世家、双线叙事（今生线与回忆线交错），是墨香三部曲里结构最复杂的一部，英文版词汇与句式难度也最高。电视剧《陈情令》的原著。建议排在《天官赐福》之后：同一个译者、同一套仙侠词汇，读第二部时生词密度会明显下降——螺旋复现的真实样本。",
+    "tip": "双时间线是最大难点：读的时候专门留意时态标记（过去时叙事 vs 回忆里的过去完成时），每章画一条时间线；人名表先建认人档案，整词认。",
+    "links": [
+      {
+        "label": "原版购买/书目页（Penguin Random House 发行页）",
+        "url": "https://www.penguinrandomhouse.com/books/696234/grandmaster-of-demonic-cultivation-mo-dao-zu-shi-novel-vol-1-by-mo-xiang-tong-xiu-cover-art-by-jin-fang-illustrated-by-marina-privalova-color-illustration-by-moo-translated-by-suika-with-editor-pengie/"
+      },
+      {
+        "label": "出版社官方页（Seven Seas 授权公告）",
+        "url": "https://sevenseasentertainment.com/2021/08/04/seven-seas-licenses-three-blockbuster-chinese-novel-series-from-mo-xiang-tong-xiu-the-scum-villains-self-saving-system-grandmaster-of-demonic-cultivation-and-heaven-officials-blessing/"
+      }
+    ]
+  },
+  {
+    "cat": "nonfic",
+    "title": "The Richest Man in Babylon（巴比伦最富有的人）",
+    "author": "George S. Clason",
+    "publisher": "初版 1926 年（Clason Publishing / Dutton）",
+    "year": "1926",
+    "level": "B1–B2（古风英语，词汇不难、语序需适应）",
+    "rights": "公版 / 合法免费",
+    "intro": "理财寓言的鼻祖：用古巴比伦故事讲储蓄、控开支、投资与自我提升，「七个疗方」至今仍是个人理财的骨架。本页上方就有它的节选精读。本书在美国已于 2022 年进入公有领域，中国大陆按作者终身+50 年（作者 1957 年逝世）亦已到期，属公版作品：可合法免费阅读全文，也可在安娜图书馆按书名检索公版版本（链接类型：公版免费）。",
+    "tip": "先读本页节选适应古风（thy/thou），再去读全文的 “Seven Cures for a Lean Purse” 一章；其余章节按故事读，遇到古语序先找谓语。",
+    "links": [
+      {
+        "label": "公版全文（Internet Archive，开放获取）",
+        "url": "https://archive.org/stream/RichestManInBabylon_650/the_richest_man_in_babylon_djvu.txt"
+      },
+      {
+        "label": "版权状态说明（各法域公版年份核对页）",
+        "url": "https://www.blackslate.ai/public-domain/the-richest-man-in-babylon-clason"
+      }
+    ]
+  },
+  {
+    "cat": "nonfic",
+    "title": "The Psychology of Money（金钱心理学）",
+    "author": "Morgan Housel",
+    "publisher": "Harriman House",
+    "year": "2020",
+    "level": "B1–B2",
+    "rights": "版权期内 · 购买/图书馆借阅",
+    "intro": "近年最畅销的理财非虚构：19 个短篇故事讲清一件事——理财的结果更多取决于行为和心态，而不是数学。用词平实、句子短、故事性强，是「非虚构」里最适合 B1–B2 的一本；本页《Pay Yourself First》和《复利》两篇的许多概念，都能在这本书里找到更完整的版本。",
+    "tip": "按章读，一章就是一篇独立短文，正合「每日一篇」的节奏；每章读完用本页费曼模板讲清它那一个概念，再把生词存进认人档案。",
+    "links": [
+      {
+        "label": "介绍页（Wikipedia）",
+        "url": "https://en.wikipedia.org/wiki/The_Psychology_of_Money"
+      },
+      {
+        "label": "图书馆借阅（OverDrive / Wake County 公共图书馆）",
+        "url": "https://catalog.wake.gov/OverDrive/b1e07d01-efd7-4767-88e7-5de22657fe51"
+      },
+      {
+        "label": "图书馆书目页（Penn State 大学图书馆）",
+        "url": "https://catalog.libraries.psu.edu/catalog/35160206"
+      }
+    ]
+  },
+  {
+    "cat": "nonfic",
+    "title": "The Little Book of Common Sense Investing（共同基金常识小书 / 指数投资小书）",
+    "author": "John C. Bogle（先锋集团创始人）",
+    "publisher": "John Wiley & Sons",
+    "year": "2007（2017 年十周年修订版）",
+    "level": "B2",
+    "rights": "版权期内 · 购买/图书馆借阅",
+    "intro": "指数基金之父写给普通人的投资小书：核心论点只有一句——低成本指数基金 + 长期持有 + 不折腾。本页《复利的安静力量》里的费用复利、分散风险，都出自这本书代表的这套思想。语言比《金钱心理学》更论证化，适合 B2 练「读懂论证结构」。",
+    "tip": "先读本页复利篇打底，再读原书第一、二章；读时专门标出作者的论证骨架（论点句多在段首），这就是国外体系说的「先看结构、再看句子」。",
+    "links": [
+      {
+        "label": "介绍页（Wikipedia）",
+        "url": "https://en.wikipedia.org/wiki/The_Little_Book_of_Common_Sense_Investing"
+      },
+      {
+        "label": "书目页（Google Books，含版本与购买信息）",
+        "url": "https://www.google.com.br/books/edition/The_Little_Book_of_Common_Sense_Investin/Vrg1DwAAQBAJ?sa=X&ved=2ahUKEwiauvbAo5iYAxXyhYkEHa15Ju8QiqUDegQIERAC"
+      }
+    ]
+  }
+]

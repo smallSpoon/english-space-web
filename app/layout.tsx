@@ -1,5 +1,7 @@
 import "./globals.css";
 import Nav from "../components/Nav";
+import { AuthProvider } from "../lib/auth";
+import { CreditLine } from "../components/SourceCredit";
 import type { ReactNode } from "react";
 
 export const metadata = {
@@ -11,11 +13,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN">
       <body>
-        <Nav />
-        <main className="max-w-5xl mx-auto px-4 py-6">{children}</main>
-        <footer className="max-w-5xl mx-auto px-4 pb-8 text-xs text-gray-500">
-          英语学习空间 · 公开动态版骨架 v0.1.0 · 内容示例来自原 Muse 空间，完整内容待迁移。
-        </footer>
+        <AuthProvider>
+          <Nav />
+          <main className="max-w-5xl mx-auto px-4 py-6">{children}</main>
+          <footer className="max-w-5xl mx-auto px-4 pb-8 text-xs text-gray-500">
+            英语学习空间 · 公开动态版 v0.3.0 · 文本内容已迁移、音频待迁移、每日07:30定时生成已接通（未上线实测）。
+            <CreditLine />
+            {" "}登录与保存需 Supabase Email 已启用（Dashboard 手动确认，未核实）。
+          </footer>
+        </AuthProvider>
       </body>
     </html>
   );

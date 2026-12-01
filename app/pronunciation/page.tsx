@@ -406,7 +406,6 @@ export default function PronunciationPage() {
       {view === "aux" && (
       <section aria-label="辅助资料">
         <h2 className="text-xl font-bold">辅助资料</h2>
-        <h3 className="mt-4 text-sm font-bold text-gray-600">与 48 音标相关</h3>
       <Step open={openStep === "note"} onToggle={() => toggleStep("note")} title="读音说明" sub="现在用什么声音读 · /iː/ 和 bed 的 /e/ 怎么读">
         <div className="rounded border bg-white p-4 text-sm leading-relaxed">
           <p>

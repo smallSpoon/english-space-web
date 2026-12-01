@@ -97,6 +97,31 @@ export default function CaseStudiesPage() {
         <p className="text-sm text-gray-700 mt-1">项目复盘 其实难在后期的细节更改，靠的是个人的判断，而判断来自于个人的审美和知识结构的完整，细节的补充，内容的取舍，做出区别于ai自动生成的作品，完完全全符合个人的使用习惯和需求，前期指令可以保留空间和余地，后期的更改指令就需要精准，清晰和明确。也就是沟通能根据专业给出精准的描述，不停的调试需要耐心和对成品的最终把控</p>
       </article>
       <article className="rounded border bg-white p-5 mt-6">
+        <h2 className="text-lg font-bold">复盘：面对困难时，我是怎么做事的</h2>
+        <section className="mt-3">
+          <h3 className="font-bold">一、定位问题：说得准，才修得准</h3>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">精准描述问题。</span>不说“发音不对”，而是说“错的是第二个长音 /iː/，不是第一个短音 /ɪ/，读成了带疑问上扬的‘疑’，要读成坚定平稳的长音 yi”；不说“bed 读错了”，而是说“bed 上面图示的字母 e 图音同步错了”。位置、对象、错法、要改成的样子，四样一次说清，修的人不用猜。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">拿真实数据和原空间当标准对照。</span>每日三篇难易度说明，对照原空间是 11px 加粗红色 pill，网站旧版塞进标题后丢了红色和字号，就按这个标准逐项搬回来；菜单栏高度从约 86px 掉到约 53px，是量出来的，修回约 85px 只差 1px 也是量出来的；单词卡释义覆盖率 17.4% 也是算出来的，不是感觉“很多词没有释义”。有数字、有原件，就不用争“像不像”。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">二、动手修复：只改点名处，修不好就再修一轮</h3>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">只改点名处，其他地方保持不变。</span>反复划的线是“没说到的保持不变”：整句换男声只动语法篇长难句和写作篇整句，48 音标录音字节不动；每日三篇照搬只动每日三篇相关样式，内容和功能不动。改错了就恢复，并逐项列出改了什么、没改什么、恢复了什么。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">遇到困难不放弃，反复调试；实测不过就再修一轮。</span>发音篇吸顶修了一轮又一轮，桌面 top、手机 top、容器高度轮着调，自由滑动时 /ʃ/、/ʒ/ 卡片还是被菜单栏切，没有一次说“算了”；03:19 实测本质折叠不过，修；03:27 实测自由滑动不过，再修；03:35 再测，再修。每一轮都是“修完再测、测完如实写过没过”，不是修一次就宣布完成。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">部署没生效，先等一等再测。</span>e2bea8b 是 03:19:11 才推上去，03:19–03:20 就测，看到的是上一版，不是代码错了。教训记住了：推送后等 Vercel 构建约一分钟、部署 Ready 后再硬刷新测，测错时间等于白测。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">三、收尾把控：耐心，和对成品的最终把控</h3>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">耐心。</span>调到凌晨 03:38 还在改，说的是“弄好再睡”，不是“明天再说”。一轮一轮地改、测、再改，靠的就是不赶时间、不跳步骤。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">对成品的最终把控。</span>验收标准在自己手里：本质块默认折叠、左右顶部对齐、/ʃ/ /ʒ/ 卡片不被切、难易度红色小字回来，每一项都要在真机实测里亲眼看到才算过，构建通过不等于做完了。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">四、判断的来源：审美、知识结构，和内容取舍</h3>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">审美和知识结构完整。</span>判断不是凭感觉：重点词不加粗、正常字重、浅金色、点亮变红；发音篇大标题后接“发音的三个层次”那一行，大标题才不突兀；日期括号变小变灰、主题英文变红加粗大写——每一处都有“重点、次重点、辅助资料”的层级在后面撑着。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">内容取舍。</span>全站删掉“点这里、点卡片”类点击说明，靠视觉让人一看就知道能点；但来源标注、缺口标注、学习方法文字保留。兴趣阅读导读回到第一次出现时的信息量，扩写版不必要的细节太多就砍掉。删什么、留什么，都是判断。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">做出区别于 AI 自动生成的作品，完全符合个人的使用习惯和需求。</span>网站定位是随时配套学习的系统性工具，不是展示站；单词卡桌面在词旁边、手机在词的上方或下方屏内自适应，都是按自己怎么用顺手来定的。前期指令保留空间和余地，后期更改指令精准、清晰、明确——前期让 AI 有发挥余地，后期靠个人的判断收口，成品才不是 AI 一键生成的模板。</p>
+        </section>
+      </article>
+      <article className="rounded border bg-white p-5 mt-6">
         <h2 className="text-lg font-bold">复盘：调试、跨平台适配与视觉设计</h2>
         <section className="mt-3">
           <h3 className="font-bold">一、调试的本质：先定位，再动手</h3>

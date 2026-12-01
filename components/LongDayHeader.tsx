@@ -1,11 +1,22 @@
-// 长难句“日标题 + 今日目标词”——照搬原空间的两段结构，不要把两段压成一行：
+"use client";
+
+// 主题拆分：原空间 long.tsx:277 日标题整行是 h4 宋体 18px / font-black，
+// 主题原文是“主词：副标题”（如“桥：从实物到比喻”，7 天全是这个结构）。
+// 用户指出副标题和主词一样大一样重、区别不开。本次只在原空间刻度里拆分，
+// 不发明新字号颜色：主词保持 h4 的 18px / font-black / 墨色；副标题（含冒号）
+// 用原空间已有的 text-base 16px / 正常字重 / dim 色 #5C6B64。无冒号的主题
+// （如每日生成版“一座桥，两岸人”）整段保持主词样式，不硬拆。
+function splitTheme(theme: string): { main: string; sub: string } {
+  const i = theme.search(/[：:]/);
+  if (i < 0) return { main: theme, sub: "" };
+  return { main: theme.slice(0, i), sub: theme.slice(i) };
+}
 // 原空间 long.tsx:277 日标题是一行 h4（宋体 18px / font-black），目标词是下面
 // 单独一张卡（long.tsx:282-293）；每日生成版是 daily-gen.tsx:283 + 287 的同款
 // 小一号写法。字号全部取原空间 theme.css 的刻度（lg 18 / xl 20 / base 16 /
 // sm 14 / 13px），颜色全部取原空间变量（--text / --dim / --gold-soft /
 // --gold / --border / --surface），没有自定字号颜色。
 // 响应式只靠 flex-wrap 换行，不改样式。
-"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -44,14 +55,20 @@ export default function LongDayHeader({
     else setSpeakNote("");
   };
 
+  const { main: themeMain, sub: themeSub } = splitTheme(theme);
+
   return (
     <div>
       <h4 className="font-serif-d text-lg font-black">
         {variant === "generated" ? (
-          <>今日长难句 · {theme}</>
+          <>
+            今日长难句 · {themeMain}
+            {themeSub && <span className="text-base font-normal text-[var(--dim)]">{themeSub}</span>}
+          </>
         ) : (
           <>
-            第 {day} 天{date ? `（${date}）` : ""} — {theme}
+            第 {day} 天{date ? `（${date}）` : ""} — {themeMain}
+            {themeSub && <span className="text-base font-normal text-[var(--dim)]">{themeSub}</span>}
           </>
         )}
       </h4>
@@ -59,9 +76,19 @@ export default function LongDayHeader({
       {word && variant === "static" && (
         <div className="mt-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
           <h5 className="font-serif-d text-base font-bold">今日目标词 · 三句共用（先认人，再拆句）</h5>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2">
+          {/* 目标词卡分层（原空间 long.tsx:282-293 的字号照搬，只把原来挤在一行的
+              内容按层级分成三行，不改字号颜色）：第 1 行词本身最大——bridge
+              Georgia 20px 加粗 + 音标 14px 淡色；第 2 行词性·中文意思 14px；
+              第 3 行三个小按钮 12px 加粗；特征说明 13px 淡色最弱。 */}
+          <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
             <span className="en text-xl font-bold">{w}</span>
             {phonetic && <span className="text-sm text-[var(--dim)]">{phonetic}</span>}
+          </p>
+          <p className="mt-1 text-sm">
+            {word.pos ? `${word.pos} · ` : ""}
+            {word.zh}
+          </p>
+          <p className="mt-2 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => hear(0.9)}
@@ -86,10 +113,6 @@ export default function LongDayHeader({
                 去学这个音 /{sound}/ →
               </Link>
             )}
-            <span className="text-sm">
-              {word.pos ? `${word.pos} · ` : ""}
-              {word.zh}
-            </span>
           </p>
           {speakNote && <p className="mt-1 text-xs text-[var(--accent)]">{speakNote}</p>}
           {word.f && (

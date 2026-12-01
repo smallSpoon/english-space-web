@@ -33,7 +33,7 @@
 body { background: var(--bg); color: var(--text); font-family: var(--sans); }
 h1, h2 { font-family: var(--serif); }
 .font-serif-d { font-family: var(--serif); }
-.en { font-family: Georgia, "Times New Roman", serif; }
+.en { font-family: Georgia, "Times New Roman", serif; font-style: normal; }
 
 /* 以下三类是网站其他页沿用的旧类，阅读页（/reading、/interest）已不再
    使用，保留只为不破坏其他页：

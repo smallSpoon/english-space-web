@@ -155,13 +155,27 @@ export default function PronunciationPage() {
   };
   const selectedSound = selected ? PRON_SOUNDS.find((x: any) => x.id === selected) : null;
 
-  // Esc 关弹层。
+  // Esc 关弹层（48 音标弹层、自然拼读弹层共用）。
   useEffect(() => {
-    if (!selected) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSelected(null); };
+    if (!selected && !phSelected) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setSelected(null); setPhSelected(null); } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [selected]);
+  }, [selected, phSelected]);
+
+  // 弹层打开时锁住背景滚动：弹层固定在视口中央，关掉后恢复，
+  // 页面停在原来的网格位置，不用重新找。
+  useEffect(() => {
+    if (!selected && !phSelected) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [selected, phSelected]);
+
+  // 自然拼读弹层里用到的当前阶段 / 当前卡片（弹层关掉后为 null）。
+  const phSelectedStage = phSelected ? PHONICS_STAGES.find((x: any) => x.id === phSelected.stage) : null;
+  const phSelectedItem = phSelectedStage && phSelected ? (phSelectedStage.items ?? [])[phSelected.idx] : null;
+  const phSelectedStageIdx = phSelectedStage ? PHONICS_STAGES.findIndex((x: any) => x.id === phSelectedStage.id) : -1;
 
   const ipaResults = useMemo(() => {
     const q = ipaQuery.trim().toLowerCase();
@@ -259,14 +273,21 @@ export default function PronunciationPage() {
                       onClick={() => openSound(id)}
                       onMouseEnter={() => setHoverGroup(layer.name)}
                       onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
-                      className={`w-full rounded border bg-white p-3 text-center hover:bg-[#F7F3EB] ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
+                      className={`w-full h-full flex flex-col items-center justify-center rounded border bg-white p-3 text-center hover:bg-[#F7F3EB] ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
                       title={`点按读 /${id}/ 本身，弹出口腔图与相关单词`}
                       aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
                     >
-                      <span className="block text-2xl leading-none">/{id}/</span>
+                      {/* 音标符号必须用原空间的正体 IPA 字体 .en（Georgia / Times，
+                          含 IPA 扩展区字形、font-style 正常）：之前这里继承正文无衬线体，
+                          无衬线体没有 ɔ ə ɪ ʊ ː 等字形，浏览器按字逐个回退到别的字体，
+                          同一个 /ɔː/ 里斜杠和字母来自两套字体、字重字高都不一样，
+                          看起来就是歪斜变形的。 */}
+                      <span className="en block text-2xl not-italic leading-none">/{id}/</span>
                       {/* 中文说明只是辅助说明：原空间辅助刻度 11px 淡色（var(--dim) #5C6B64），
-                          正常字重、不加粗；音标本身（24px）仍是卡片里最大最显眼的。 */}
-                      <span className="mt-1 block text-[11px] font-normal leading-snug text-[var(--dim)]">{s.name}</span>
+                          正常字重、不加粗；音标本身（24px）仍是卡片里最大最显眼的。
+                          预留两行高（min-h 2.75em）并垂直居中：中文长短不一也不再
+                          把卡片撑得高低不齐，例词行在每张卡片同一高度。 */}
+                      <span className="mt-1 flex min-h-[2.75em] w-full items-center justify-center text-[11px] font-normal leading-snug text-[var(--dim)]">{s.name}</span>
                       <span className="mt-0.5 block text-[11px] text-[var(--dim)]">
                         {s.kind} · {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
                           <Fragment key={w.w}>
@@ -300,9 +321,6 @@ export default function PronunciationPage() {
         <div className="space-y-6 mt-3">
           {PHONICS_STAGES.map((st: any, si: number) => {
             const open = phonicsOpen === st.id;
-            const ph = phSelected;
-            const selIdx = ph && ph.stage === st.id ? ph.idx : null;
-            const sel = selIdx !== null ? (st.items ?? [])[selIdx] : null;
             return (
               <article key={st.id} className="rounded border border-t-4 border-t-[#9A7414]/30 bg-white p-4">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -325,23 +343,22 @@ export default function PronunciationPage() {
                 {/* 卡片网格：只在展开的阶段里出现，点按即读。 */}
                 <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 mt-3">
                   {(st.items ?? []).map((it: any, i: number) => {
-                    const isSel = selIdx === i;
                     const long = String(it.show ?? "").length > 12;
                     const noteSplit = noteWordSplit(it);
                     return (
                       <button
                         key={i}
                         onClick={() => onPhonicsCard(st, i, it)}
-                        className={`rounded border p-3 text-center ${long ? "col-span-3" : ""} ${isSel ? "bg-[#C8432B] text-white" : "bg-white hover:bg-[#F7F3EB]"}`}
-                        title={`${it.show}：${it.note ?? ""}。点按读该组合的音`}
-                        aria-label={`自然拼读 ${it.show}，${it.note ?? ""}`}
+                        className={`h-full flex flex-col items-center justify-center rounded border bg-white p-3 text-center hover:bg-[#F7F3EB] ${long ? "col-span-3" : ""}`}
+                        title={`${it.show}：${it.note ?? ""}。点按读该组合的音，弹出卡片`}
+                        aria-label={`自然拼读 ${it.show}，${it.note ?? ""}，点按弹出卡片`}
                       >
-                        {/* 例词/字母组合本身加粗（原空间拼读条目 show 就是 font-bold），注文是辅助说明 */}
-                        <span className="block text-lg font-bold leading-snug">{it.show}</span>
-                        <span className={`mt-1 block text-[11px] font-normal ${isSel ? "text-white/80" : "text-[var(--dim)]"}`}>
+                        {/* 例词/字母组合本身加粗（原空间拼读条目 show 就是 en font-bold），注文是辅助说明 */}
+                        <span className="en block text-lg font-bold not-italic leading-snug">{it.show}</span>
+                        <span className="mt-1 block min-h-[2.75em] w-full text-[11px] font-normal leading-snug text-[var(--dim)]">
                           {noteSplit ? (
                             <>
-                              <span className={`font-bold ${isSel ? "text-white" : "text-[var(--ink)]"}`}>{noteSplit.word}</span>{" "}
+                              <span className="font-bold text-[var(--ink)]">{noteSplit.word}</span>{" "}
                               {noteSplit.rest}
                             </>
                           ) : (
@@ -352,31 +369,6 @@ export default function PronunciationPage() {
                     );
                   })}
                 </div>
-                {sel && (
-                  <div className="mt-3 rounded border bg-[#FDFBF7] p-3 text-sm" role="status">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-lg font-bold">{sel.show}</span>
-                      {phonicsIpa(sel) && <span className="text-gray-500">/{phonicsIpa(sel)}/</span>}
-                      <button onClick={() => setPhSelected(null)} className="ml-auto rounded-full border px-3 py-1 text-xs bg-white" aria-label="收起这张卡片的详情">收起 ✕</button>
-                    </div>
-                    {phPlayNote && <p className="mt-1 text-xs text-gray-500">{phPlayNote}</p>}
-                    <p className="mt-2"><span className="text-gray-500">组合说明：</span>{sel.note}</p>
-                    <div className="mt-2 flex gap-3 items-center flex-wrap">
-                      <span className="text-gray-500">例词：</span>
-                      <button onClick={() => onExampleWord(sel.speak)} className="hover:bg-[#f7e9b8] rounded-sm px-1 font-bold" title={`听 ${sel.speak} 的读音`}>{sel.speak} 🔊</button>
-                      {(WORD_IPA as Record<string, any>)[String(sel.speak ?? "").toLowerCase().split(" ")[0]]?.[0] && (
-                        <span className="text-gray-600">{(WORD_IPA as Record<string, any>)[String(sel.speak ?? "").toLowerCase().split(" ")[0]][0]}</span>
-                      )}
-                      {exampleMeaning(sel) ? (
-                        <span className="text-gray-600">{exampleMeaning(sel)}</span>
-                      ) : (
-                        <span className="text-gray-500">暂无释义（只用已提取数据，不现编意思）</span>
-                      )}
-                      <button onClick={() => onExampleWord(sel.speak)} className="rounded-full border px-3 py-1 text-xs bg-white">🔊 再听一遍例词</button>
-                    </div>
-                    <p className="mt-1 text-xs text-gray-400">点卡片读的是组合音本身；上面“例词”点一下就读这个词。{String(sel.speak ?? "").includes(" ") ? "这张卡片是整句，读的是整句。" : ""}</p>
-                  </div>
-                )}
                 <div className="mt-3">
                   <button onClick={() => setPhLessonOpen(phLessonOpen === st.id ? null : st.id)} className="text-xs rounded-full border px-3 py-1 bg-white" aria-expanded={phLessonOpen === st.id}>
                     {phLessonOpen === st.id ? "收起讲法 ↑" : "展开讲法 ↓"}
@@ -460,7 +452,7 @@ export default function PronunciationPage() {
                   <button
                     key={s.id}
                     onClick={() => openSound(s.id)}
-                    className="rounded border bg-white px-2 py-1 text-sm"
+                    className="en rounded border bg-white px-2 py-1 text-sm not-italic"
                   >
                     /{s.id}/
                   </button>
@@ -479,7 +471,7 @@ export default function PronunciationPage() {
             {ipaResults.map(([w, v]: [string, any]) => (
               <p key={w} className="rounded border bg-white px-3 py-1.5 flex gap-3 items-center flex-wrap">
                 <button onClick={() => speakText(w)} className="hover:bg-[#f7e9b8] rounded-sm px-1">{w}</button>
-                <span className="text-gray-600">{v[0]}</span>
+                <span className="en text-gray-600 not-italic">{v[0]}</span>
                 <span className="text-gray-400">主元音 {v[1]}</span>
               </p>
             ))}
@@ -524,7 +516,7 @@ export default function PronunciationPage() {
             <div className="flex items-start gap-3 flex-wrap">
               <button
                 onClick={() => onSpeakSymbol(selectedSound.id)}
-                className="text-3xl leading-none px-1 rounded-sm hover:bg-[#f7e9b8]"
+                className="en text-3xl not-italic leading-none px-1 rounded-sm hover:bg-[#f7e9b8]"
                 title={`点按读 /${selectedSound.id}/ 本身（浏览器语音近似），不是例词`}
                 aria-label={`读音标 /${selectedSound.id}/ 本身`}
               >
@@ -572,6 +564,73 @@ export default function PronunciationPage() {
                 )}
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* 自然拼读弹层：点任意拼读卡片后弹出，和 48 音标弹层同款。
+          fixed 定位、视口居中（items-center justify-center），弹层
+          一打开就在屏幕中间、一屏内看全，不出现在页面下方；面板
+          本身 max-h-[92dvh] 可滚动，关掉回到原来的拼读网格位置。 */}
+      {phSelectedItem && phSelectedStage && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-label={`自然拼读 ${phSelectedItem.show} 卡片`}>
+          <div className="absolute inset-0 bg-black/40" onClick={() => setPhSelected(null)} aria-hidden="true" />
+          <div className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-4 shadow-2xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+            <div className="flex items-start gap-3 flex-wrap">
+              <button
+                onClick={() => onPhonicsCard(phSelectedStage, phSelected!.idx, phSelectedItem)}
+                className="en text-3xl font-bold not-italic leading-none px-1 rounded-sm hover:bg-[#f7e9b8]"
+                title="点按再读这个组合音本身"
+                aria-label="再读这个组合音本身"
+              >
+                {phSelectedItem.show}
+              </button>
+              <div className="flex-1 min-w-40">
+                <p className="font-bold">{phSelectedStage.name}</p>
+                <p className="text-xs text-gray-500">第 {phSelectedStageIdx + 1} / 7 阶段 · {phSelectedStage.cefr}</p>
+                {phonicsIpa(phSelectedItem) && <p className="en text-sm mt-1 not-italic text-gray-600">/{phonicsIpa(phSelectedItem)}/</p>}
+              </div>
+              <button onClick={() => setPhSelected(null)} className="ml-auto rounded-full border px-3 py-1 text-xs bg-white" aria-label="关闭弹层，回到拼读网格">
+                收起 ✕
+              </button>
+            </div>
+            {phPlayNote && <p className="mt-2 text-xs text-gray-500" role="status">{phPlayNote}</p>}
+            <p className="mt-2 text-sm"><span className="text-gray-500">组合说明：</span>{phSelectedItem.note}</p>
+            <div className="mt-3 border-t pt-3">
+              <p className="font-bold text-sm">例词 · 点单词听读音</p>
+              <div className="mt-2 flex gap-3 items-center flex-wrap text-sm">
+                <button onClick={() => onExampleWord(phSelectedItem.speak)} className="hover:bg-[#f7e9b8] rounded-sm px-1 font-bold" title={`听 ${phSelectedItem.speak} 的读音`}>{phSelectedItem.speak} 🔊</button>
+                {(WORD_IPA as Record<string, any>)[String(phSelectedItem.speak ?? "").toLowerCase().split(" ")[0]]?.[0] && (
+                  <span className="text-gray-600">{(WORD_IPA as Record<string, any>)[String(phSelectedItem.speak ?? "").toLowerCase().split(" ")[0]][0]}</span>
+                )}
+                {exampleMeaning(phSelectedItem) ? (
+                  <span className="text-gray-600">{exampleMeaning(phSelectedItem)}</span>
+                ) : (
+                  <span className="text-gray-500">暂无释义（只用已提取数据，不现编意思）</span>
+                )}
+                <button onClick={() => onExampleWord(phSelectedItem.speak)} className="rounded-full border px-3 py-1 text-xs bg-white">🔊 再听一遍例词</button>
+              </div>
+              <p className="mt-1 text-xs text-gray-400">点卡片读的是组合音本身；上面“例词”点一下就读这个词。{String(phSelectedItem.speak ?? "").includes(" ") ? "这张卡片是整句，读的是整句。" : ""}</p>
+            </div>
+            {(phSelectedStage.lessons ?? []).length > 0 && (
+              <div className="mt-3 border-t pt-3 text-sm space-y-2">
+                <p className="font-bold">本阶段讲法</p>
+                {(phSelectedStage.lessons ?? []).map((l: any) => (
+                  <div key={l.key}>
+                    <p><span className="font-bold">{l.title}：</span>{l.logic}</p>
+                    {(SOCRATIC[l.key] ?? []).length > 0 && (
+                      <ul className="mt-1 list-disc pl-5 space-y-1 text-gray-600">
+                        {SOCRATIC[l.key].map((q: string, i: number) => (
+                          <li key={i}>追问：{q}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+                <p className="text-gray-500">{phSelectedStage.practiceTitle}</p>
+                {phSelectedStage.selfTest && <p className="text-gray-600">自测：{phSelectedStage.selfTest}</p>}
+              </div>
+            )}
           </div>
         </div>
       )}

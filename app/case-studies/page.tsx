@@ -204,7 +204,7 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">下一步：三件事还没做完，不假装项目已经完美了</h3>
-          <p className="text-sm text-gray-700 mt-1">下一步就三件事，按顺序是：<span className="font-bold">每日 07:30 真正跑起来</span>——在生产环境里跑通一轮定时生成，看到新一期真的出现在“今日生成”里；<span className="font-bold">历史音频迁移</span>——把原空间的内置录音搬过来，让点读不再走浏览器语音；<span className="font-bold">登录实测</span>——拿真实账号注册、登录，验证一次真实保存真的写进了数据库。三件事做完一项，勾掉一项；没做完的，继续如实标注，不假装项目已经完美了。另外还有一件：<span className="font-bold">手机端适配主流手机模型</span>——手机端发现不适配的地方很多，下一步要按主流手机模型逐项适配，每个页面都要在手机上实测，菜单、音标卡、单词卡、长难句色块、每日三篇、项目复盘折叠，都要在手机上能点、能看、不被切、不遮挡；这件事也还没做完，同样如实标注。</p>
+          <p className="text-sm text-gray-700 mt-1">下一步就三件事，按顺序是：<span className="font-bold">每日 07:30 真正跑起来</span>——在生产环境里跑通一轮定时生成，看到新一期真的出现在“今日生成”里；<span className="font-bold">历史音频迁移</span>——把原空间的内置录音搬过来，让点读不再走浏览器语音；<span className="font-bold">登录实测</span>——拿真实账号注册、登录，验证一次真实保存真的写进了数据库。三件事做完一项，勾掉一项；没做完的，继续如实标注，不假装项目已经完美了。另外还有一件：<span className="font-bold">手机端适配主流手机模型</span>——手机端发现不适配的地方很多，下一步要按主流手机模型逐项适配，每个页面都要在手机上实测，菜单、音标卡、单词卡、长难句色块、每日三篇、项目复盘折叠，都要在手机上能点、能看、不被切、不遮挡；这件事也还没做完，同样如实标注。电脑端一样：<span className="font-bold">自适应适配主流浏览器</span>——电脑端也要按主流浏览器逐项适配（Chrome、Edge、Safari、Firefox），不同浏览器下菜单、音标卡、单词卡、长难句色块、每日三篇、项目复盘折叠，都要能点、能看、不被切、不遮挡；1920px、1440px、1280px 宽屏都要实测，越宽越不对称、吸顶吸不住、卡片被切这些问题不要在电脑端再出现；这件事也还没做完，同样如实标注。</p>
         </section>
       </article>
 
@@ -272,6 +272,10 @@ export default function CaseStudiesPage() {
         <section className="mt-3">
           <h3 className="font-bold">手机端适配主流手机模型</h3>
           <p className="text-sm text-gray-700 mt-1">手机端发现不适配的地方很多，下一步要按主流手机模型逐项适配：iPhone 14 / 15 / 16、主流安卓 6.1–6.8 英寸，375px、390px、412px、430px 宽。每个页面都要在手机上实测，菜单、音标卡、单词卡、长难句色块、每日三篇、项目复盘折叠，都要在手机上能点、能看、不被切、不遮挡。这件事还没做完，只写下一步要做，不说成已经适配完了。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">电脑端一样自适应适配主流浏览器</h3>
+          <p className="text-sm text-gray-700 mt-1">电脑端也要按主流浏览器逐项适配：Chrome、Edge、Safari、Firefox。不同浏览器下菜单、音标卡、单词卡、长难句色块、每日三篇、项目复盘折叠，都要能点、能看、不被切、不遮挡；1920px、1440px、1280px 宽屏都要实测，越宽越不对称、吸顶吸不住、卡片被切这些问题不要在电脑端再出现。这件事还没做完，只写下一步要做，不说成已经适配完了。</p>
         </section>
       </article>
 

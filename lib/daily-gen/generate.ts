@@ -1,12 +1,20 @@
 // Daily generation: candidate picking with dedup + rotation.
 // See README "去重规则" and "每日生成验收标准".
 //
-// Order of candidates for a date:
-//   1. If OPENAI_API_KEY is set: LLM candidates (max 2 attempts per kind),
-//      each checked with validateGenerated() + dedupCheckScoped().
-//   2. Otherwise (or if the LLM fails twice): the hand-written pool
-//      (pools.ts), walked in rotation order starting at
-//      daysSinceEpoch(date) % pool.length, up to MAX_RETRIES candidates.
+// Order of candidates for a date （根据时间来，2026-12-02 用户定）：
+//   1. The hand-written pool (pools.ts) FIRST — it covers 7 days
+//      (2026-12-02～12-08); within those 7 days the pool is used and
+//      the LLM never fires, so the 7 days need no attention. Walked
+//      in rotation order starting at daysSinceEpoch(date) %
+//      pool.length, up to MAX_RETRIES candidates.
+//   2. Only when the pool is exhausted for this kind (after the
+//      7-day coverage) AND OPENAI_API_KEY is set: LLM candidates
+//      (max 2 attempts per kind), each checked with validateGenerated()
+//      + dedupCheckScoped() — the LLM takes over automatically and
+//      writes new content from then on. bookrec-story /
+//      bookrec-nonfic are NEVER LLM-generated: book facts must come
+//      from the hand-verified pools only, so those two kinds stop
+//      after the pool runs out unless the pools are extended by hand.
 // A candidate that fails any check is discarded, never published.
 // If every candidate fails, the kind fails with "pool exhausted" and
 // the day is NOT published for that kind.
@@ -243,10 +251,16 @@ export async function generateDay(dateStr: string, usedAll: UsedSets, wordHist: 
   for (const kind of KINDS) {
     const log: string[] = [];
     let picked: GeneratedItem | null = null;
-    // 1) LLM branch (only when a key is configured, and never for
-    // bookrec-story / bookrec-nonfic — book facts come from the
+    // 1) Pool branch first （根据时间来：手写题库先走，7 天量
+    // 12-02～12-08 内用题库、不用管；题库耗尽后自动走 LLM）。
+    const r = pickPoolCandidate(kind, dateStr, snapAll, snapWords);
+    log.push(...r.attempts);
+    picked = r.item;
+    // 2) LLM branch — only when the pool is exhausted for this kind
+    // (after the 7-day coverage), a key is configured, and never for
+    // bookrec-story / bookrec-nonfic (book facts come from the
     // verified pools only).
-    if (llmEnabled() && LLM_KINDS.includes(kind)) {
+    if (!picked && llmEnabled() && LLM_KINDS.includes(kind)) {
       for (let a = 0; a < 2 && !picked; a++) {
         const res = await llmGenerateOne(kind, rotation.level, "", rotation.tense);
         if (!res || !res.item) {
@@ -265,13 +279,7 @@ export async function generateDay(dateStr: string, usedAll: UsedSets, wordHist: 
         picked = res.item;
         log.push(`llm attempt ${a + 1}: accepted`);
       }
-      if (!picked) log.push("llm exhausted (2 attempts) — falling back to pool");
-    }
-    // 2) Pool branch.
-    if (!picked) {
-      const r = pickPoolCandidate(kind, dateStr, snapAll, snapWords);
-      log.push(...r.attempts);
-      picked = r.item;
+      if (!picked) log.push("llm exhausted (2 attempts)");
     }
     if (picked) {
       items[kind] = picked;

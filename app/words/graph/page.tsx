@@ -78,9 +78,10 @@ import { useAuth } from "../../../lib/auth";
 const BATCH_SIZE = 72;
 const LOCAL_PROGRESS_KEY = "word_progress_local";
 
-type SourceId = "site" | ExternalTierId;
+type SourceId = "site" | "all" | ExternalTierId;
 const SOURCE_LABEL: Record<SourceId, string> = {
   site: "本网站出现的单词",
+  all: "全部来源",
   zk: "初中",
   gk: "高中",
   cet4: "四级",
@@ -666,7 +667,10 @@ function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[
 export default function WordGraphPage() {
   const { user } = useAuth();
   const { activeWord, minimalTip, anchor, handleSelect } = useWordTap([]);
-  const [source, setSource] = useState<SourceId>("site");
+  // “全部来源”默认（2026-12-03 用户要求）：所有等级、所有符合等级
+  // 的词都要，不只本站的 748 个词。默认就从全部 8,732 个不重词里
+  // 出，等级筛出来的是全站该等级的词；想只练一档再点下面的词源。
+  const [source, setSource] = useState<SourceId>("all");
   const [tierPool, setTierPool] = useState<PoolWord[] | null>(null); // 外部词表加载后才有值
   const [tierPoolSource, setTierPoolSource] = useState<SourceId | null>(null); // tierPool 是哪个词源的
   const [tierLoading, setTierLoading] = useState(false);
@@ -747,13 +751,42 @@ export default function WordGraphPage() {
     []
   );
 
-  // 切到外部档位时按需加载词表 JSON（首屏不打包）。
+  // 切到外部档位时按需加载词表 JSON（首屏不打包）。“全部来源”时
+  // 6 档全加载 + 站内词池，去重（站内词优先，保留站内等级与来源），
+  // 共 8,732 个不重词（站内 748 + 6 档去重后 8,568，站内独有 164）。
   useEffect(() => {
     if (source === "site") { setTierPool(null); setTierPoolSource(null); return; }
     let cancelled = false;
     setTierLoading(true);
     setTierPool(null);
     setTierPoolSource(null);
+    if (source === "all") {
+      Promise.all(EXTERNAL_TIERS.map((t) => loadTier(t.id)))
+        .then((lists) => {
+          if (cancelled) return;
+          const seen = new Map<string, PoolWord>();
+          for (const w of sitePool) seen.set(w.word.toLowerCase(), w);
+          lists.forEach((entries, i) => {
+            const label = SOURCE_LABEL[EXTERNAL_TIERS[i].id];
+            for (const e of entries) {
+              const k = String(e.w).toLowerCase();
+              if (seen.has(k)) continue;
+              seen.set(k, {
+                word: e.w,
+                level: frqToLevel(e.frq),
+                source: `${label}词表`,
+                zh: e.zh || undefined,
+                ph: e.ph || undefined,
+              });
+            }
+          });
+          setTierPool(Array.from(seen.values()));
+          setTierPoolSource("all");
+        })
+        .catch(() => { if (!cancelled) { setTierPool([]); setTierPoolSource("all"); } })
+        .finally(() => { if (!cancelled) setTierLoading(false); });
+      return () => { cancelled = true; };
+    }
     loadTier(source)
       .then((entries) => {
         if (cancelled) return;
@@ -769,7 +802,7 @@ export default function WordGraphPage() {
       .catch(() => { if (!cancelled) { setTierPool([]); setTierPoolSource(source); } })
       .finally(() => { if (!cancelled) setTierLoading(false); });
     return () => { cancelled = true; };
-  }, [source]);
+  }, [source, sitePool]);
 
   // tierPool 只在它属于当前词源时才用：切源那一刻，旧词表还留在
   // tierPool 里（清它的 effect 还没跑），直接用会短暂混进上一个
@@ -1204,6 +1237,7 @@ export default function WordGraphPage() {
 
   const sourceCounts: Record<SourceId, number> = {
     site: sitePool.length,
+    all: 8732, // 站内 748 + 6 档去重后 8,568，站内独有 164（2026-12-03 实算）
     zk: 1598,
     gk: 3671,
     cet4: 3846,
@@ -1332,7 +1366,7 @@ export default function WordGraphPage() {
           <button onClick={() => setSeed(Math.floor(Math.random() * 1e9))} className="rounded-full bg-black text-white px-4 py-1.5 font-bold">换一批 ↻</button>
         </div>
         <div className="mt-2 flex flex-wrap justify-center gap-2 text-sm">
-          {(["site", ...EXTERNAL_TIERS.map((t) => t.id)] as SourceId[]).map((id) => (
+          {(["all", "site", ...EXTERNAL_TIERS.map((t) => t.id)] as SourceId[]).map((id) => (
             <button
               key={id}
               onClick={() => setSource(id)}
@@ -1536,7 +1570,9 @@ export default function WordGraphPage() {
         >
           <div className={`absolute inset-x-0 bottom-6 flex justify-center px-3 transition-opacity duration-300 ${showNote ? "opacity-100" : "pointer-events-none opacity-0"}`}>
             <p className="w-fit max-w-full rounded-full bg-white/70 px-3 py-1 text-center text-xs text-gray-500">
-              {source === "site"
+              {source === "all"
+                ? `全部来源：本站 748 词 + 初中、高中、四级、六级、雅思、外贸电商 6 档，去重后共 ${sourceCounts[source].toLocaleString()} 个词；选一个等级（比如 C2）出的就是全站该等级的全部词。`
+                : source === "site"
                 ? `本网站出现的单词：站内已核实等级的 ${sitePool.length} 个词，复习的就是本站学过、出现过的词，针对性复习。`
                 : source === "trade"
                   ? `外贸电商词表：选词来自 say1s 跨境英语常用词（300 词）与 learnenglish.com 国际贸易词汇，只取单字词，共 ${sourceCounts[source].toLocaleString()} 词；释义为跨境电商语境下的意思，音标与词频来自 ECDICT 开源英汉词典（MIT），等级按词频对照估计，仅用于筛选；缩写词（如 FBA、ASIN）与未收录词无音标、等级按 C2 估计。`

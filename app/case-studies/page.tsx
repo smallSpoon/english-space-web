@@ -282,7 +282,7 @@ export default function CaseStudiesPage() {
         <p className="text-sm text-gray-700 mt-1">客观呈现项目从 0 到 1 的过程，从空间站到部署网站的过程遇到的三个问题。</p>
         <section className="mt-3">
           <h3 className="font-bold">六种综合性能力</h3>
-          <p className="text-sm text-gray-700 mt-1">学习、内容、产品、审美、工程判断、AI 协作，六种合在一起用，不是只会一个点。下面只写三个最主要的困难是怎么解决的。</p>
+          <p className="text-sm text-gray-700 mt-1">学习、内容、产品、审美、工程判断、AI 协作，六种合在一起用，不是只会一个点。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">一、判断力</h3>

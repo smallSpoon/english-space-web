@@ -12,6 +12,7 @@ export default function PastFold({
   headingClassName = "font-bold text-xl",
   wrapperClassName = "",
   defaultOpen = false,
+  circleButton = false,
   children,
 }: {
   title: string;
@@ -20,6 +21,8 @@ export default function PastFold({
   wrapperClassName?: string;
   /** 默认折叠（false）。周循环里当天那期不走这个组件，直接展开渲染。 */
   defaultOpen?: boolean;
+  /** 圆形展开按钮：只显示 ↓ / ↑ 的圆圈，不显示“展开 ↓”文字。 */
+  circleButton?: boolean;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -31,9 +34,12 @@ export default function PastFold({
           type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
-          className="ml-auto min-h-[44px] lg:min-h-0 rounded-full border px-3 py-1 text-xs font-bold bg-white"
+          aria-label={open ? "收起" : "展开"}
+          className={circleButton
+            ? "ml-auto flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border bg-white text-base font-bold"
+            : "ml-auto min-h-[44px] lg:min-h-0 rounded-full border px-3 py-1 text-xs font-bold bg-white"}
         >
-          {open ? "收起 ↑" : "展开 ↓"}
+          {circleButton ? (open ? "↑" : "↓") : (open ? "收起 ↑" : "展开 ↓")}
         </button>
       </div>
       {note && <p className="mt-1 text-xs text-[var(--dim)]">{note}</p>}

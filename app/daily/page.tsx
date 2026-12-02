@@ -1,69 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { DAILY_PACKS, GENERATED_1201_ITEMS } from "../../lib/content";
 import { weekCycleDay } from "../../lib/week-cycle";
 import DailyPackView from "../../components/DailyPackView";
-import TodayGenerated from "../../components/TodayGenerated";
 import PastFold from "../../components/PastFold";
 import { SourceCredit } from "../../components/SourceCredit";
 
 const LEVELS = ["全部", "A1", "A2", "B1", "B2", "C1", "C2"];
 const DAYS = ["全部", "1", "2", "3", "4", "5", "6", "7"];
-const KIND_LABELS: Record<string, string> = { ramp: "分级阅读", daily3: "每日三篇", long: "长难句", writing: "写作打卡" };
-type ArchiveDate = { date: string; kinds: string[]; complete: boolean };
-
-/* 往期回顾：只读 Supabase daily_content 已发布日期列表，点某日用
-   TodayGenerated 同款组件在同一页下方显示那一日的完整一期。
-   默认不选任何往期，今日生成照常显示在上面。 */
-function ArchiveReview() {
-  const [state, setState] = useState<{ status: "loading" | "ready" | "empty"; dates?: ArchiveDate[]; note?: string }>({ status: "loading" });
-  const [selected, setSelected] = useState<string | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/daily/archive")
-      .then((r) => r.json())
-      .then((j) => {
-        if (cancelled) return;
-        if (j.available && (j.dates ?? []).length > 0) setState({ status: "ready", dates: j.dates });
-        else setState({ status: "empty", note: j.note ?? "" });
-      })
-      .catch(() => { if (!cancelled) setState({ status: "empty", note: "往期接口暂时不可用。" }); });
-    return () => { cancelled = true; };
-  }, []);
-  return (
-    <div>
-      {state.status === "loading" && <p className="mt-2 text-xs text-[var(--dim)]">往期回顾加载中…</p>}
-      {state.status === "empty" && <p className="mt-2 text-xs text-[var(--dim)]">暂无往期{state.note ? `（${state.note}）` : ""}</p>}
-      {state.status === "ready" && (
-        <>
-          <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="按日期回顾往期">
-            {state.dates!.map((d) => (
-              <button key={d.date} type="button" aria-pressed={selected === d.date}
-                onClick={() => { setSelected(selected === d.date ? null : d.date); }}
-                className={`rounded-full px-3 py-1.5 text-xs font-bold ${selected === d.date ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}>
-                {d.date} · {d.kinds.length}/4{d.complete ? " 齐全" : `（缺${["ramp", "daily3", "long", "writing"].filter((k) => !d.kinds.includes(k)).map((k) => KIND_LABELS[k]).join("、")}）`}
-              </button>
-            ))}
-          </div>
-          <p className="mt-1.5 text-xs text-[var(--dim)]">点某日查看那一期的完整内容，再点一次收起；只显示库里已发布过的日期，不编造。</p>
-          {selected && (
-            <div className="mt-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-bold text-lg">{selected} 一期</h3>
-                <button type="button" onClick={() => { setSelected(null); }} className="rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold">回今日 ↑</button>
-              </div>
-              <div className="mt-2">
-                <TodayGenerated date={selected} />
-              </div>
-            </div>
-          )}
-        </>
-      )}
-    </div>
-  );
-}
-
 export default function DailyPage() {
   const [level, setLevel] = useState("全部");
   const [day, setDay] = useState("全部");
@@ -138,24 +83,6 @@ export default function DailyPage() {
       <div className="mt-3">
         <SourceCredit compact />
       </div>
-      <p className="mt-2 text-xs text-[var(--dim)]">
-        每日 07:30 定时生成：新一期出现在下方“今日生成”。原空间库里仅有 2026-12-01 一期真实生成内容（见本页底部）。
-      </p>
-
-      <section className="mt-6">
-        <h2 className="font-bold text-xl">今日生成</h2>
-        <TodayGenerated />
-      </section>
-
-      <section className="mt-6">
-        <PastFold
-          title="往期回顾"
-          note="定时生成的一期留着、按日期翻回去复习，不只看今天。复习时自己点“展开 ↓”才看往期，默认不展开、不主动推。"
-        >
-          <ArchiveReview />
-        </PastFold>
-      </section>
-
       <div className="space-y-6 mt-4">
         {packsByDay.map(([d, dayPacks]: [number, any[]]) =>
           // 页首点日期选中的那天、当天那天，都直接展开显示（原空间就是点日期出现当天内容）；
@@ -170,9 +97,9 @@ export default function DailyPage() {
           ) : (
             <PastFold
               key={d}
-              title={`Day ${d} · ${dayPacks[0]?.date ?? ""} · ${dayPacks.length} 组`}
-              note="复习或超前学习：点“展开 ↓”看这天的组，默认折叠。"
-              headingClassName="font-bold text-base"
+              title={`Day ${d}`}
+              headingClassName="font-bold text-base text-[var(--accent)]"
+              circleButton
             >
               <div className="space-y-6">
                 {dayPacks.map((p: any) => (

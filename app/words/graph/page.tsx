@@ -1119,6 +1119,21 @@ export default function WordGraphPage() {
   //    点网里的词换卡片（单击只出卡片，网不动）；再点空白收网。
   const netWords = useMemo(() => (netCenter ? [netCenter, ...netEdges.map((ed) => ed.to)] : []), [netCenter, netEdges]);
   const inNet = (word: string) => netWords.includes(word);
+  // 网的信息只放在云外面的固定行里（2026-12-03 用户要求：单词是
+  // 主要的，是为了记住单词，任何标签都不能盖住单词）：
+  // 云里只留词和细线（虚线蓝色样式），不在云里再写字——线中点的
+  // 小牌子在词挨得近时也会盖到主词。关系和意思集中写在云上方
+  // 一行里（正常文档流，不盖词）：中心词 + 意思 + 关系 + 相关词数。
+  // 意思先取词池自带的 zh，没有的用 resolveWord 查站内释义，
+  // 再没有就不写、不现编。
+  const netInfo = useMemo(() => {
+    if (!netCenter) return null;
+    const byWord = new Map(batch.map((w) => [w.word, w] as const));
+    const poolZh = (byWord.get(netCenter) as any)?.zh as string | undefined;
+    const zh = poolZh ? String(poolZh).split(/[；;、]/)[0].trim() : (resolveWord(netCenter, []).zh || "");
+    const labels = Array.from(new Map(netEdges.map((ed) => [`${ed.kind}|${ed.label}`, { kind: ed.kind, label: ed.label, color: ed.kind === "synonym" ? "#C8432B" : ed.kind === "root" ? "#6B8F57" : "#4E8CA8" }])).values());
+    return { center: netCenter, zh, labels, count: netEdges.length };
+  }, [netCenter, netEdges, batch]);
   const posOf = (word: string) => {
     const p = netPos[word];
     if (p) return p;
@@ -1395,6 +1410,24 @@ export default function WordGraphPage() {
         </div>{/* 悬浮可选项面板 */}
       </div>{/* 顶部感应条 + 面板 */}
 
+      {/* 网的信息行（2026-12-03 用户要求：单词是主要的，任何标签
+          都不能盖住单词）：长按出网后，中心词 + 意思 + 关系集中写
+          在云上方这一行里（正常文档流、在云外面，不盖任何一个词）。
+          云里只留词和细线（虚线蓝色样式）。点网里的词看它的卡片，
+          卡片里有那个词的意思和关系；点空白收网，这行也跟着消失。 */}
+      {netInfo && (
+        <div className="relative z-30 mx-auto mt-2 flex max-w-[92vw] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3 text-center text-[13px] leading-5 text-gray-700">
+          <span className="font-black text-gray-900">{netInfo.center}</span>
+          {netInfo.zh && <span>{netInfo.zh}</span>}
+          {netInfo.labels.map((r) => (
+            <span key={`${r.kind}|${r.label}`} className="font-bold" style={{ color: r.color }}>
+              {r.label}
+            </span>
+          ))}
+          <span className="text-gray-400">· {netInfo.count} 个相关词</span>
+        </div>
+      )}
+
       {tierLoading ? (
         <p className="mt-6 text-sm text-gray-500">正在加载{SOURCE_LABEL[source]}词表…</p>
       ) : (
@@ -1427,17 +1460,9 @@ export default function WordGraphPage() {
                     const a = posOf(netCenter);
                     const b = posOf(ed.to);
                     if (!a || !b) return null;
-                    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
                     const color = ed.kind === "synonym" ? "#C8432B" : ed.kind === "root" ? "#6B8F57" : "#4E8CA8";
-                    const wdt = ed.label.length * 11 + 14;
                     return (
-                      <g key={ed.to}>
-                        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={2} strokeDasharray={ed.kind === "prefix" ? "7 4" : undefined} opacity={0.85} />
-                        <g transform={`translate(${mx}, ${my})`}>
-                          <rect x={-wdt / 2} y={-9} width={wdt} height={18} rx={9} fill="#fff" opacity={0.94} stroke={color} strokeWidth={1} />
-                          <text textAnchor="middle" dominantBaseline="central" fontSize={10} fontWeight={700} fill={color}>{ed.label}</text>
-                        </g>
-                      </g>
+                      <line key={ed.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={2} strokeDasharray={ed.kind === "prefix" ? "7 4" : undefined} opacity={0.85} />
                     );
                   })}
                 </svg>

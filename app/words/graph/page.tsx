@@ -17,13 +17,16 @@
 // 级都可能出现——云是五颜六色、大小不一、深浅不一（每级一个颜色，
 // 等级越高字越大）。
 //
-// 一打开词团就落在屏幕正中间（2026-12-02 用户要求，游戏篇同理，
-// 与分级阅读 / 兴趣阅读 / 单词篇 / 长难句 / 语法篇同款，共用
-// lib/use-center-on-open.ts）：词团尺寸按“居中”反推（视口扣掉导
-// 航、顶部两排控制、下方说明、页脚），而不是先占满再顶在导航下面。
-// 换一批、换等级只换词不换尺寸，词团一直在中间。桌面端页面基本一屏
-// 放得下，居中靠布局本身；手机端页面略长，再由 useCenterOnOpen 在
-// 打开时滚一下，把词团送到屏幕正中间。
+// 一打开，上面两排可选项 + 词团 + 下面说明作为一个整块落在屏幕
+// 正中间（2026-12-02 用户要求：最上面的可选项和最下面的说明也要
+// 在屏幕中心；除了发音篇，其他页面都是中间的，关联篇同理，与分级
+// 阅读 / 兴趣阅读 / 单词篇 / 长难句 / 语法篇同款，共用
+// lib/use-center-on-open.ts）。词团尺寸按“整块居中”反推（视口扣
+// 掉导航、顶部两排控制、下方说明、页脚，再留 64px 给整块上下居中
+// 的留白），而不是先占满再把上面两排顶在导航下面、下面说明贴在页
+// 脚上。换一批、换等级只换词不换尺寸，整块一直在中间。桌面端页面
+// 基本一屏放得下，居中靠布局本身；手机端页面略长，再由
+// useCenterOnOpen 在打开时滚一下，把整块送到屏幕正中间。
 //
 // 词库来源（六档，来源选择器里都列出来，默认“本网站出现的单词”）：
 //  - 本网站出现的单词：站内已有数据（lib/content.ts WORD_LEVEL，
@@ -379,9 +382,10 @@ export default function WordGraphPage() {
   const areaRef = useRef<HTMLDivElement | null>(null); // 词团区：只放词团
   const topRef = useRef<HTMLDivElement | null>(null); // 顶部两排控制：等级 + 记分换一批 / 词库来源
   const belowRef = useRef<HTMLDivElement | null>(null); // 词团下方的“复习完了”、词库说明
-  const cloudRef = useRef<HTMLDivElement | null>(null); // 词团本身：打开时落到屏幕正中间
-  // 一打开，词团就落在屏幕正中间（与其他五处同款，见页首注释）。
-  useCenterOnOpen(cloudRef);
+  const cloudRef = useRef<HTMLDivElement | null>(null); // 词团本身
+  const contentRef = useRef<HTMLDivElement | null>(null); // 整块内容：上面两排 + 词团 + 下面说明，打开时整块落到屏幕正中间
+  // 一打开，整块就落在屏幕正中间（与其他五处同款，见页首注释）。
+  useCenterOnOpen(contentRef);
   const [cloudSize, setCloudSize] = useState(680); // 词团实际边长，实测后按它排词
   const [pageMinH, setPageMinH] = useState(600); // 页根最小高，实测后按视口算
 
@@ -437,10 +441,11 @@ export default function WordGraphPage() {
     return [...picked, ...others.slice(0, otherCount)];
   }, [pool, levelFilter, seed]);
 
-  // 实测词团尺寸：宽取词团区宽度，高按“居中”反推——
+  // 实测词团尺寸：宽取词团区宽度，高按“整块居中”反推——
   // 视口高 − 导航 − 主区上下边距 − 顶部两排控制 − 词团下方说明区
-  // − 两处 12px 间距 − 页脚，剩下的才是词团的高度；上下两头重量
-  // 相当，词团自然落在屏幕正中间。不能拿词团区自己的高度来算——
+  // − 两处 12px 间距 − 页脚 − 64px 整块居中留白，剩下的才是词团
+  // 的高度；整块上下留白相当，上面两排不再贴导航、下面说明不再贴
+  // 页脚，词团自然落在屏幕正中间。不能拿词团区自己的高度来算——
   // 那是循环的：词团多大、区就多高，永远缩不下来。
   // 挂载后 500ms 再量一次：首屏字体/异步小块落位、或 innerHeight
   // 在切换视口时短暂读到旧值（手机模拟里复现过：首跑词团 253px、
@@ -455,7 +460,7 @@ export default function WordGraphPage() {
       const footerH = document.querySelector("footer")?.getBoundingClientRect().height ?? 64;
       const topH = topRef.current?.offsetHeight ?? 96;
       const belowH = belowRef.current?.offsetHeight ?? 24;
-      const availH = window.innerHeight - navH - 48 - topH - 12 - belowH - 12 - footerH;
+      const availH = window.innerHeight - navH - 48 - topH - 12 - belowH - 12 - footerH - 64;
       const next = Math.max(240, Math.min(availW, availH, 1000));
       setCloudSize((prev) => (Math.abs(prev - next) < 2 ? prev : next));
       setPageMinH(Math.max(320, window.innerHeight - navH - footerH - 48));
@@ -600,7 +605,7 @@ export default function WordGraphPage() {
   };
 
   return (
-    <div className="flex flex-col lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
+    <div className="flex flex-col justify-center lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
       <style>{`
         .cloud-word { transition: left 0.65s cubic-bezier(.22,1,.36,1), top 0.65s cubic-bezier(.22,1,.36,1), opacity 0.45s ease; }
         .cloud-word.gone { opacity: 0; }
@@ -608,11 +613,16 @@ export default function WordGraphPage() {
         .cloud-pile { animation: cloud-breathe 2.6s ease-in-out infinite; }
       `}</style>
 
+      {/* 整块内容（上面两排 + 词团 + 下面说明）：根容器 justify-center
+          让整块在视口里垂直居中，词团区不再 flex-1 把上下两头撑到
+          两边；手机端再由 useCenterOnOpen(contentRef) 滚到正中间。 */}
+      <div ref={contentRef} className="flex flex-col">
+
       {/* 顶部两排控制（2026-12-02 用户要求：左边竖条、下面词库、上方记分
           全部集中到最上面，2 排字显示；旋转（词自带倾斜角）和换一批保留）。
           第 1 排：等级筛选 + 记分 + 换一批；第 2 排：词库来源。 */}
       <div ref={topRef}>
-        <div className="flex flex-wrap items-center gap-2 text-sm">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
           {(["全部", ...WORD_LEVELS] as const).map((lv) => (
             <button
               key={lv}
@@ -625,7 +635,7 @@ export default function WordGraphPage() {
           <span className="rounded-full bg-white border px-3 py-1">这批 {batchTotal} 个 · 已复习 {reviewed} · 认识 {known.size} · 不认识 {unknown.size}</span>
           <button onClick={() => setSeed(Math.floor(Math.random() * 1e9))} className="rounded-full bg-black text-white px-4 py-1.5 font-bold">换一批 ↻</button>
         </div>
-        <div className="mt-2 flex flex-wrap gap-2 text-sm">
+        <div className="mt-2 flex flex-wrap justify-center gap-2 text-sm">
           {(["site", ...EXTERNAL_TIERS.map((t) => t.id)] as SourceId[]).map((id) => (
             <button
               key={id}
@@ -641,11 +651,12 @@ export default function WordGraphPage() {
       {tierLoading ? (
         <p className="mt-6 text-sm text-gray-500">正在加载{SOURCE_LABEL[source]}词表…</p>
       ) : (
-        <div ref={areaRef} className="mt-3 flex flex-1 items-center justify-center">
+        <div ref={areaRef} className="mt-3 flex items-center justify-center">
           {/* 词团：点前是叠着的一堆（聚拢），点一下向四周放射散开；每个词
               自带固定的随机倾斜角（见按钮上的 rotate），旋转保留。聚拢时
-              整团轻轻呼吸，提示可以点；ref 给 useCenterOnOpen：打开时词
-              团落在屏幕正中间。 */}
+              整团轻轻呼吸，提示可以点；整块（上面两排 + 词团 + 下面说明）
+              由外层 contentRef 交给 useCenterOnOpen，打开时整块落在
+              屏幕正中间。 */}
           <div
             ref={cloudRef}
             className={`relative shrink-0 select-none ${burst ? "" : "cloud-pile"}`}
@@ -694,12 +705,13 @@ export default function WordGraphPage() {
         )}
 
         {/* 词库说明：原来在词库按钮下面的小字，按钮搬到顶部后说明留在这里 */}
-        <p className="text-xs text-gray-500">
+        <p className="text-center text-xs text-gray-500">
           {source === "site"
             ? `本网站出现的单词：站内已核实等级的 ${sitePool.length} 个词，复习的就是本站学过、出现过的词，针对性复习。`
             : `${SOURCE_LABEL[source]}词表：ECDICT 开源英汉词典（MIT）按 ${source} 考试标签筛选，共 ${sourceCounts[source].toLocaleString()} 词；标签是“考纲相关词”，不是官方考试大纲原文。等级按词频对照估计，仅用于筛选。`}
         </p>
       </div>
+      </div>{/* 整块内容 contentRef 到此结束；下面是 fixed 浮层，不进整块 */}
 
       {/* 提示行：浮在底部中央，不占布局（原来在上方占一行，会把顶部撑成三排） */}
       {msg && (

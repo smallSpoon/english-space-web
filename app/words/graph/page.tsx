@@ -16,13 +16,22 @@
 // 两段玩法：点前是一堆叠着的词——叠加聚拢、乱七八糟、有疏有密，
 // 点一下词团，整团向四周无规则放射散开（不是规矩的圆，边缘参差
 // 不齐、像炸开的一样）；再点一下又聚回来，每次散开和回归的位置都
-// 重新随机排、不重复。散开后：
+// 重新随机排、不重复。散开后（2026-12-03 重设计，单击与长按分开）：
 //  - 单击一个词 = 不认识：意思直接在词旁边的卡片里弹出来，点
-//    “不认识，加入单词卡”进艾宾浩斯复习，词留在团里；
+//    “不认识，加入单词卡”进艾宾浩斯复习，词留在团里；单击只出卡片，
+//    不出网（以前是卡片+连线一起出，功能没做出区别）；
 //  - 双击一个词 = 认识：消失有三种方式，每次双击随机一种，记分认识 +1：
 //    ① 无头飞机——整词不拆开，任意方向直线横冲、撞 4 下（每撞一震、弹回、咚一声），唰的风声；
 //    ② 爆炸——boom！！！瞬间的，词一胀就炸成字母，字母四处散开、越飞越大、存在感越来越强、冲到脸上，boom 一声；
 //    ③ 苍蝇——字母绕圈飞走，多绕一圈，嗡嗡嗡在耳边、更惹人讨厌。
+//  - 长按一个词（按住 500ms 不动）= 看有没有关联：出网——这批里
+//    有关系的词连线织网（同义词红线/同词根绿线/同前缀蓝虚线），
+//    线上标关系；没关系就不出网、给一句提示。长按就是用来看单词
+//    有没有彼此联系的；
+//  - 长按后拖着走 = 拽网：词能拖到屏幕任意角落（不再只夹在词团里），
+//    有关联的词被线拽着跟 35%（橡皮筋的拉力，靠 0.6s 过渡慢慢跟，
+//    像抹布一样有拉扯感）；松手弹回原位，网还留着，点空白才收网。
+//    按住就移动（不等长按）也直接拖，拖起来就出网（有关系的话）。
 // 换一批 / 换等级 / 换来源 = 新的一堆。
 //
 // 选等级出一批随机词：所选等级占六成、其他等级随机混入四成，全部等
@@ -689,6 +698,12 @@ export default function WordGraphPage() {
   const [dragWord, setDragWord] = useState<string | null>(null);
   const dragRef = useRef<{ word: string; startX: number; startY: number; baseX: number; baseY: number; moved: boolean } | null>(null);
   const draggedRef = useRef(false); // 刚拖过，压住随后的一次 click（拖不算点）
+  // 长按判别（2026-12-03 用户要求：单击只出卡片，长按才出网）：
+  // 按住 500ms 不动 = 长按（出网）；按住移动 = 拖拽；松手快 = 单击/双击。
+  const LONG_PRESS_MS = 500;
+  const pressRef = useRef<{ word: string; startX: number; startY: number; moved: boolean } | null>(null);
+  const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const longPressedRef = useRef(false); // 这次按是长按，压住随后的一次 click（长按不出卡）
   const [cardPos, setCardPos] = useState<{ left: number; top: number } | null>(null); // 单词卡贴着被点的词出现的位置
   const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
   const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
@@ -872,7 +887,10 @@ export default function WordGraphPage() {
   // 不要出现在浏览区最左上角）。意思直接显示——单击就已经是“不认识”
   // 的表态，不用再“先想想”。卡片放词的右边，右边放不下放左边，上下
   // 都夹在视口里。
-  const openWord = useCallback((w: CloudWord, cx: number, cy: number) => {
+  // 开卡：只开卡片（意思），不出网。单击（正常按）走这里。
+  // （2026-12-03 用户要求：单击只出卡片，长按才出网，两功能分开。
+  // 以前 openWord 是卡片+网一起出，单击就卡片连线全出来了。）
+  const openCard = useCallback((w: CloudWord, cx: number, cy: number) => {
     const vw = window.innerWidth, vh = window.innerHeight;
     const cardW = Math.min(420, vw * 0.92);
     const cardH = 340; // 估算卡高，只用来上下限位
@@ -884,11 +902,26 @@ export default function WordGraphPage() {
     setCardPos({ left: Math.round(left), top: Math.round(top) });
     setSelected({ w, resolved: resolveWord(w.word, []) });
     speakText(w.word, 0.9); // 读一遍发音，顺便听
-    // 单词网：这批里有关系的词，连线织网；没有就不出网。
+  }, []);
+
+  // 开网：只出网（连线+关系标签），不开卡。长按走这里。
+  // 有关系才出网；没关系不出网、给一句提示（表示这词在这批里没关联词，
+  // 长按就是用来看有没有联系的）。返回有没有出网。
+  // quiet=true 时没关系也不给提示（按住就拖的场景：拖不是在查关系，
+  // 提示会干扰，只拖这一个词走）。
+  const openNet = useCallback((w: CloudWord, quiet = false) => {
     const edges = findRelations(w.word, batch.map((b) => b.word));
-    setNetCenter(edges.length > 0 ? w.word : null);
+    if (edges.length === 0) {
+      setNetCenter(null);
+      setNetEdges([]);
+      setNetPos({});
+      if (!quiet) setMsg(`“${w.word}”在这批里没有关联词。`);
+      return false;
+    }
+    setNetCenter(w.word);
     setNetEdges(edges);
     setNetPos({});
+    return true;
   }, [batch]);
 
   const closeOverlay = useCallback(() => {
@@ -989,6 +1022,7 @@ export default function WordGraphPage() {
     // 调，iOS 才肯把 AudioContext 从 suspended 放到 running。
     void unlockAudio();
     if (draggedRef.current) return; // 刚拖完，压住这次 click——拖不算点
+    if (longPressedRef.current) { longPressedRef.current = false; return; } // 刚长按完，压住这次 click——长按不出卡（只出网）
     const cx = e.clientX, cy = e.clientY;
     const pending = clickPending.current;
     if (pending && pending.word === w.word) {
@@ -1010,14 +1044,14 @@ export default function WordGraphPage() {
       word: w.word,
       timer: setTimeout(() => {
         clickPending.current = null;
-        openWord(w, cx, cy);
+        openCard(w, cx, cy); // 单击只出卡片，不出网（网只走长按）
       }, 500),
     };
-  }, [burstCloud, markKnown, openWord]);
+  }, [burstCloud, markKnown, openCard]);
 
-  // —— 单词网的拉扯（2026-12-02 用户要求）：拖住网里的词拉，
-  //    拖的词跟手走，连着的词被线拽着跟 35%（橡皮筋的拉力，靠
-  //    0.65s 过渡慢慢跟）；松手弹回原位。——
+  // —— 单词网（2026-12-03 重设计）：长按出网，拖着走——
+  //    网里的词 = 中心词 + 它在线上的相关词（同义词/同词根/同前缀）。
+  //    点网里的词换卡片（单击只出卡片，网不动）；再点空白收网。
   const netWords = useMemo(() => (netCenter ? [netCenter, ...netEdges.map((ed) => ed.to)] : []), [netCenter, netEdges]);
   const inNet = (word: string) => netWords.includes(word);
   const posOf = (word: string) => {
@@ -1026,12 +1060,38 @@ export default function WordGraphPage() {
     const b = batch.find((x) => x.word === word);
     return b ? { x: b.x, y: b.y } : null;
   };
-  const startNetDrag = (e: React.PointerEvent, w: CloudWord) => {
-    if (!inNet(w.word) || flying[w.word]) return;
+  // —— 长按出网 + 拖拽拉扯（2026-12-03 用户要求，重设计）——
+  //    单击（正常按）只出卡片，不出网；长按（按住 500ms 不动）出网，
+  //    表示有关联的词出现——有关系才出线，没关系不出网、给一句提示；
+  //    长按后拖着走，词能拖到屏幕任意角落（不再只夹在词团里），
+  //    有关联的词被线拽着跟 35%（橡皮筋的拉力，靠 0.6s 过渡慢慢跟，
+  //    像抹布一样有拉扯感）；松手弹回原位，网还留着，点空白才收网。
+  //    按住就移动（不等长按）也直接拖：拖起来就出网（有关系的话），
+  //    不用非等 500ms。——
+  const clearLongPressTimer = () => {
+    if (longPressTimerRef.current) { clearTimeout(longPressTimerRef.current); longPressTimerRef.current = null; }
+  };
+  const pressStart = (e: React.PointerEvent, w: CloudWord) => {
+    if (flying[w.word]) return;
     e.stopPropagation();
     try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* 抓不住就当普通点 */ }
-    dragRef.current = { word: w.word, startX: e.clientX, startY: e.clientY, baseX: w.x, baseY: w.y, moved: false };
-    setDragWord(w.word);
+    longPressedRef.current = false;
+    pressRef.current = { word: w.word, startX: e.clientX, startY: e.clientY, moved: false };
+    clearLongPressTimer();
+    // 按住 500ms 不动 = 长按：出网（有关系才出线），顺便进入可拖状态。
+    longPressTimerRef.current = setTimeout(() => {
+      longPressTimerRef.current = null;
+      const p = pressRef.current;
+      if (!p || p.word !== w.word || p.moved) return;
+      longPressedRef.current = true;
+      // 长按不出卡：把单击判别里挂起的 openCard 取消掉，不然卡片会
+      // 在长按进行中弹出来（单击和长按就没分开）。双击不受影响——
+      // 长按走完 handleWordClick 会被 longPressedRef 压住，不会飞走。
+      if (clickPending.current) { clearTimeout(clickPending.current.timer); clickPending.current = null; }
+      openNet(w); // 没关系也不出网、只给提示；有关系才出线
+      dragRef.current = { word: w.word, startX: p.startX, startY: p.startY, baseX: w.x, baseY: w.y, moved: false };
+      setDragWord(w.word);
+    }, LONG_PRESS_MS);
   };
   const moveNetDrag = (e: React.PointerEvent) => {
     const d = dragRef.current;
@@ -1039,28 +1099,70 @@ export default function WordGraphPage() {
     const dx = e.clientX - d.startX, dy = e.clientY - d.startY;
     if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true;
     if (!d.moved) return;
-    const clamp = (v: number) => Math.max(24, Math.min(cloudSize - 24, v));
+    // 拖到屏幕任意角落（2026-12-03 用户要求）：不再只夹在词团里
+    // （24..cloudSize-24，那是以前“死活拽不动”的原因——一到团边就卡住），
+    // 而是夹到整个屏幕（视口）边缘。词的位置是相对词团容器的坐标，
+    // 用词团当前的 bounding rect 把屏幕坐标换算过来；连着的词也一起夹，
+    // 别拖出屏。
+    const rect = cloudRef.current?.getBoundingClientRect();
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const left0 = rect ? rect.left : (vw - cloudSize) / 2;
+    const top0 = rect ? rect.top : (vh - cloudSize) / 2;
+    const M = 12; // 贴边留 12px，别完全出屏
+    const clampX = (v: number) => Math.max(-left0 + M, Math.min(vw - left0 - M, v));
+    const clampY = (v: number) => Math.max(-top0 + M, Math.min(vh - top0 - M, v));
     setNetPos(() => {
       const next: Record<string, { x: number; y: number }> = {};
+      // 拖的词一定动（哪怕它没关系、没进网，也能单独拖着走——
+      // 长按没关系的词也要能拖到处走，不能因为它不在 netWords 里就不动）。
+      const dragged = batch.find((x) => x.word === d.word);
+      if (dragged) next[d.word] = { x: clampX(d.baseX + dx), y: clampY(d.baseY + dy) };
+      // 连着的词被线拽着跟 35%（橡皮筋的拉力）。
       for (const nw of netWords) {
+        if (nw === d.word) continue;
         const b = batch.find((x) => x.word === nw);
         if (!b) continue;
-        next[nw] = nw === d.word
-          ? { x: clamp(d.baseX + dx), y: clamp(d.baseY + dy) }
-          : { x: b.x + dx * 0.35, y: b.y + dy * 0.35 };
+        next[nw] = { x: clampX(b.x + dx * 0.35), y: clampY(b.y + dy * 0.35) };
       }
       return next;
     });
   };
-  const endNetDrag = () => {
+  const pressMove = (e: React.PointerEvent) => {
+    const p = pressRef.current;
+    if (!p) return;
+    const dx = e.clientX - p.startX, dy = e.clientY - p.startY;
+    if (Math.abs(dx) + Math.abs(dy) <= 6) return;
+    if (!p.moved) {
+      p.moved = true;
+      clearLongPressTimer(); // 动了就是拖，不等长按计时
+      if (!dragRef.current) {
+        // 按住就拖：拖起来就出网（有关系的话），不用非等 500ms。
+        // 没关系也不给提示（拖不是在查关系），只拖这一个词走。
+        const w = batch.find((x) => x.word === p.word);
+        if (w) {
+          if (!netCenter || netCenter !== w.word) openNet(w, true);
+          dragRef.current = { word: w.word, startX: p.startX, startY: p.startY, baseX: w.x, baseY: w.y, moved: true };
+          setDragWord(w.word);
+        }
+      }
+    }
+    moveNetDrag(e);
+  };
+  const pressEnd = () => {
+    clearLongPressTimer();
     const d = dragRef.current;
-    if (!d) return;
-    dragRef.current = null;
-    setDragWord(null);
-    if (d.moved) {
-      draggedRef.current = true;
-      setTimeout(() => { draggedRef.current = false; }, 60);
-      setNetPos({}); // 松手弹回：清掉拖拽位置，过渡把词送回原位
+    const p = pressRef.current;
+    pressRef.current = null;
+    if (d) {
+      dragRef.current = null;
+      setDragWord(null);
+      if (d.moved) {
+        draggedRef.current = true;
+        setTimeout(() => { draggedRef.current = false; }, 60);
+        setNetPos({}); // 松手弹回：清掉拖拽位置，过渡把词送回原位；网还留着
+      }
+    } else if (p && longPressedRef.current) {
+      // 长按完松手：网留着（点空白才收），这次 click 由 handleWordClick 压住
     }
   };
 
@@ -1239,12 +1341,18 @@ export default function WordGraphPage() {
             style={{ width: cloudSize, height: cloudSize }}
             role="group"
             aria-label={burst ? "单词云，点一下聚回来" : "单词云，点一下散开"}
-            onClick={() => { if (!burstRef.current) burstCloud(); else gatherCloud(); }}
+            onClick={() => {
+              // 卡片或网开着时，点词团空白处先收卡/收网（不聚散）；
+              // 都没开时，点一下聚散切换。词按钮自己 stopPropagation，
+              // 点词不会走到这里。
+              if (selected || netCenter) { closeOverlay(); return; }
+              if (!burstRef.current) burstCloud(); else gatherCloud();
+            }}
           >
             <div className="absolute inset-0">
               {/* 单词网：线在词下面画，词盖在线上面，线不挡点词。 */}
               {netCenter && netEdges.length > 0 && (
-                <svg className="pointer-events-none absolute inset-0 h-full w-full" style={{ zIndex: 44 }} viewBox={`0 0 ${cloudSize} ${cloudSize}`} aria-hidden>
+                <svg className="pointer-events-none absolute inset-0 h-full w-full" style={{ zIndex: 44, overflow: "visible" }} viewBox={`0 0 ${cloudSize} ${cloudSize}`} aria-hidden>
                   {netEdges.map((ed) => {
                     const a = posOf(netCenter);
                     const b = posOf(ed.to);
@@ -1281,7 +1389,8 @@ export default function WordGraphPage() {
                       // 2026-12-03 用户说的“还不能拖拽”。线（z-44）在词下面、
                       // 遮罩上面，网看起来还是连着的。网没开时 inNet 全是 false，
                       // 不抬，平时不受影响。卡片本身是 z-50，仍在词上面。
-                      zIndex: inNet(w.word) ? 45 : undefined,
+                      // 正在拖的词也抬上去（哪怕它没关系、没进网，也要能拖着走）。
+                      zIndex: (inNet(w.word) || dragWord === w.word) ? 45 : undefined,
                       ...(fly
                         ? pp
                           ? ({
@@ -1320,13 +1429,13 @@ export default function WordGraphPage() {
                   >
                     <button
                       onClick={(e) => { e.stopPropagation(); handleWordClick(w, e); }}
-                      onPointerDown={(e) => startNetDrag(e, w)}
-                      onPointerMove={moveNetDrag}
-                      onPointerUp={endNetDrag}
-                      onPointerCancel={endNetDrag}
+                      onPointerDown={(e) => pressStart(e, w)}
+                      onPointerMove={pressMove}
+                      onPointerUp={pressEnd}
+                      onPointerCancel={pressEnd}
                       className="inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold hover:bg-[#F5ECD2] hover:underline"
-                      style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)`, cursor: inNet(w.word) ? "grab" : "pointer", touchAction: inNet(w.word) ? "none" : undefined }}
-                      aria-label={`${w.word}（等级 ${w.level}），单击不认识、双击认识飞走${inNet(w.word) ? "，拖住可以拉扯" : ""}`}
+                      style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)`, cursor: inNet(w.word) ? "grab" : "pointer", touchAction: "none" }}
+                      aria-label={`${w.word}（等级 ${w.level}），单击看意思、双击认识飞走，长按看有没有关联词、拖着走${inNet(w.word) ? "（网里，拖住可以拉扯）" : ""}`}
                     >
                       {fly && fly.mode === "boom"
                         ? letterBurst(w.word, fly.seed).map((L, i) => (
@@ -1424,10 +1533,13 @@ export default function WordGraphPage() {
       )}
 
       {/* 点词后的小游戏卡片：单击 = 不认识，卡片贴着词弹出来、意思
-          直接显示；双击 = 认识，词直接乱飞走、不经过这张卡 */}
-      {selected && (
+          直接显示；双击 = 认识，词直接乱飞走、不经过这张卡。
+          遮罩在卡片或网任一开着时都出现（2026-12-03）：只开网时点空白
+          也能收网，不然没卡片就没遮罩、空白点不到。 */}
+      {(selected || netCenter) && (
         <>
           <div className="fixed inset-0 z-40 bg-black/20" onClick={closeOverlay} aria-hidden="true" />
+          {selected && (
           <div
             className="fixed z-50 max-h-[80vh] w-[min(92vw,420px)] overflow-y-auto rounded-2xl border bg-white p-5 shadow-2xl"
             style={{ left: cardPos?.left ?? "50%", top: cardPos?.top ?? "50%" }}
@@ -1466,6 +1578,7 @@ export default function WordGraphPage() {
             <button onClick={() => markKnown(selected.w.word, selected.w.level)} className="mt-3 text-xs text-gray-500 underline">点错了？其实认识 → 飞走</button>
             <p className="mt-2 text-xs text-gray-500">完整单词卡走站内现成的卡片：高于你等级出整卡（含词根、场景例句、加入单词卡），等于/低于只给极简提示。</p>
           </div>
+          )}
         </>
       )}
 

@@ -392,7 +392,7 @@ export default function PronunciationPage() {
                 {open && (
                 <>
                 {/* 卡片网格：只在展开的阶段里出现，点按即读。 */}
-                <div className="ph-card-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 lg:gap-2 xl:gap-1.5 mt-3">
+                <div className="ph-card-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 lg:gap-2 xl:gap-2 mt-3">
                   {(st.items ?? []).map((it: any, i: number) => {
                     const long = String(it.show ?? "").length > 12;
                     const noteSplit = noteWordSplit(it);
@@ -400,15 +400,15 @@ export default function PronunciationPage() {
                       <button
                         key={i}
                         onClick={() => onPhonicsCard(st, i, it)}
-                        className={`ph-card-btn h-full flex flex-col items-center justify-center rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
+                        className={`ph-card-btn h-full flex flex-col items-center justify-between rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
                         aria-label={`自然拼读 ${it.show}，${it.note ?? ""}，点按弹出卡片`}
                       >
-                        {/* 例词/字母组合本身加粗（原空间拼读条目 show 就是 en font-bold），注文是辅助说明 */}
-                        <span className="ph-show en block text-lg lg:text-base font-bold not-italic leading-snug">{it.show}</span>
-                        <span className="ph-note mt-1 block min-h-[2.75em] lg:min-h-[2.2em] w-full text-[11px] lg:text-[10px] font-normal leading-snug lg:leading-[1.2] text-[var(--dim)]">
+                        {/* 字母组合本身是重点：跟 48 音标卡一样，金色、加大、不加粗 */}
+                        <span className="ph-show en block text-lg lg:text-base text-[var(--gold)] not-italic leading-snug">{it.show}</span>
+                        <span className="ph-note mt-2 block min-h-[2.75em] lg:min-h-[2.2em] w-full text-[11px] lg:text-[10px] font-normal leading-[1.5] lg:leading-[1.4] text-[var(--dim)]">
                           {noteSplit ? (
                             <>
-                              <span className="font-bold text-[var(--ink)]">{noteSplit.word}</span>{" "}
+                              <span className="text-[var(--ink)]">{noteSplit.word}</span>{" "}
                               {noteSplit.rest}
                             </>
                           ) : (

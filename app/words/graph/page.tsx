@@ -1119,34 +1119,6 @@ export default function WordGraphPage() {
   //    点网里的词换卡片（单击只出卡片，网不动）；再点空白收网。
   const netWords = useMemo(() => (netCenter ? [netCenter, ...netEdges.map((ed) => ed.to)] : []), [netCenter, netEdges]);
   const inNet = (word: string) => netWords.includes(word);
-  // 网里每个词的中文意思（2026-12-03 用户要求：只要有效信息）：
-  // 先取词池自带的 zh（外部词表有），没有的用 resolveWord 查站内
-  // 释义（分级/兴趣/每日/雅思等），再没有就不显示、不现编。
-  // 只在网开着时算，网一换重新算；平时不算，不拖慢词团。
-  const netMeanings = useMemo(() => {
-    if (!netCenter) return {} as Record<string, string>;
-    const out: Record<string, string> = {};
-    const byWord = new Map(batch.map((w) => [w.word, w] as const));
-    for (const word of netWords) {
-      const poolZh = (byWord.get(word) as any)?.zh as string | undefined;
-      if (poolZh) { out[word] = String(poolZh).split(/[；;、]/)[0].trim(); continue; }
-      const zh = resolveWord(word, []).zh;
-      if (zh) out[word] = String(zh).split(/[；;、]/)[0].trim();
-    }
-    return out;
-  }, [netCenter, netWords, batch]);
-  // 网的关系只说一遍（2026-12-03 用户要求：重复的集中一块表达）：
-  // 每条线都写一遍“同前缀 in-（推算）”太啰嗦，改成去重后只显示
-  // 一次（按关系种类 + 标签去重，带线色，方便按颜色对上哪条线）。
-  const netRelationSummary = useMemo(() => {
-    const seen = new Map<string, { kind: string; label: string; color: string }>();
-    for (const ed of netEdges) {
-      const color = ed.kind === "synonym" ? "#C8432B" : ed.kind === "root" ? "#6B8F57" : "#4E8CA8";
-      const k = `${ed.kind}|${ed.label}`;
-      if (!seen.has(k)) seen.set(k, { kind: ed.kind, label: ed.label, color });
-    }
-    return Array.from(seen.values());
-  }, [netEdges]);
   const posOf = (word: string) => {
     const p = netPos[word];
     if (p) return p;
@@ -1455,35 +1427,21 @@ export default function WordGraphPage() {
                     const a = posOf(netCenter);
                     const b = posOf(ed.to);
                     if (!a || !b) return null;
+                    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
                     const color = ed.kind === "synonym" ? "#C8432B" : ed.kind === "root" ? "#6B8F57" : "#4E8CA8";
+                    const wdt = ed.label.length * 11 + 14;
                     return (
                       <g key={ed.to}>
                         <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={2} strokeDasharray={ed.kind === "prefix" ? "7 4" : undefined} opacity={0.85} />
+                        <g transform={`translate(${mx}, ${my})`}>
+                          <rect x={-wdt / 2} y={-9} width={wdt} height={18} rx={9} fill="#fff" opacity={0.94} stroke={color} strokeWidth={1} />
+                          <text textAnchor="middle" dominantBaseline="central" fontSize={10} fontWeight={700} fill={color}>{ed.label}</text>
+                        </g>
                       </g>
                     );
                   })}
                 </svg>
               )}
-              {/* 网的关系只说一遍（2026-12-03 用户要求）：去重后的关系
-                  集中放在中心词上方一块小牌子上，每条线不再重复写字。
-                  牌子跟着中心词走（拖着中心词它也跟过去），颜色和线对得上。 */}
-              {netCenter && netRelationSummary.length > 0 && (() => {
-                const c = posOf(netCenter);
-                if (!c) return null;
-                return (
-                  <div
-                    className="pointer-events-none absolute z-45 flex max-w-[80vw] -translate-x-1/2 flex-wrap items-center justify-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold shadow"
-                    style={{ left: `${c.x}px`, top: `${Math.max(14, c.y - 52)}px` }}
-                  >
-                    {netRelationSummary.map((r) => (
-                      <span key={`${r.kind}|${r.label}`} className="flex items-center gap-1 whitespace-nowrap" style={{ color: r.color }}>
-                        <span className="inline-block h-2 w-2 rounded-full" style={{ background: r.color }} />
-                        {r.label}
-                      </span>
-                    ))}
-                  </div>
-                );
-              })()}
               {batch.map((w) => {
                 const fly = flying[w.word];
                 const isUnknown = unknown.has(w.word);
@@ -1592,16 +1550,6 @@ export default function WordGraphPage() {
                             </>
                           )}
                     </button>
-                    {/* 网里词的意思（2026-12-03 用户要求：只要有效信息）：
-                        长按出网后，每个相关词下面直接显示中文意思，不用
-                        一个个点开卡片看。只显示第一义（分号前），没有就
-                        不显示、不现编。不转（词本身是斜的，意思要正着才
-                        好读），也不挡点词（pointer-events-none）。 */}
-                    {inNet(w.word) && netMeanings[w.word] && !fly && (
-                      <span className="pointer-events-none absolute left-1/2 top-full z-45 mt-0.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-1.5 py-px text-[10px] font-bold text-gray-700 shadow-sm">
-                        {netMeanings[w.word]}
-                      </span>
-                    )}
                   </div>
                 );
               })}

@@ -316,22 +316,45 @@ function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[
   const out = items.map((w) => ({ ...w }));
   // 大词先放：按实测词宽从宽到窄排，逐个在容器里找不撞的位置（拒绝采样，
   // 按字号估算词的宽高盒）；找不到就把字号缩小一档重试，最小不小于
-  // 11px，不丢词、不叠词。位置是随机撒点（无规则放射），不是螺旋：
-  // 随机方向 + 不均匀的随机距离，每轮换一批点；卡住的词重摇倾斜角
-  // 再试——倾斜角本来就是随机的，换个角度常常就塞得下。
+  // 11px，不丢词、不叠词。卡住的词重摇倾斜角再试——倾斜角本来就是
+  // 随机的，换个角度常常就塞得下。
   // 按“宽”而不是按“字号”排：难放的不是字号大的词，是特别长的词——
   // darting-rabbit 这类 14 字母的词，字号再小也有 100px 宽，等团
   // 快满了再放它，100px 的直槽根本找不到，只能叠在别人身上；先放它，
   // 小词再围着填空。
   const cx = size / 2, cy = size / 2, maxR = size * 0.47;
   // 外边界还是圆（2026-12-02 用户要求：词收进这个圆里、不伸出
-  // 容器），但圆内排布无规则放射、不是均匀填满的圆盘——边缘参差
-  // 不齐，像炸开的一样。
+  // 容器），但圆内不是均匀填满的圆盘——是爆炸：8–13 条射线从中间
+  // 往外喷，词沿着射线出去，线与线之间留空；每条线喷多远、线上
+  // 多少词都不一样，轮廓参差不齐、杂乱无章，有野生冲击感。
   const R = size / 2 - 4;
-  // 每个方向扇区一个随机的最远半径：有的方向喷得远、有的近，
-  // 边缘自然参差不齐。
-  const SECTORS = 12;
-  const sectorR = Array.from({ length: SECTORS }, () => R * (0.55 + rand() * 0.45));
+  const rays = Array.from({ length: 8 + Math.floor(rand() * 6) }, () => ({
+    ang: rand() * Math.PI * 2,
+    maxR: R * (0.45 + rand() * 0.55),
+    w: 0.3 + rand() * 0.7, // 线的权重：有的线词多、有的线词少
+  })).sort((a, b) => a.ang - b.ang);
+  const totalW = rays.reduce((s, r) => s + r.w, 0);
+  const pickRay = () => {
+    let u = rand() * totalW;
+    for (const r of rays) { u -= r.w; if (u <= 0) return r; }
+    return rays[rays.length - 1];
+  };
+  // 沿一条射线喷一个点：距离重尾分布（少数留中间、多数喷出去、
+  // 不少喷到线头），线上位置左右抖——线是毛的、不是直杠杠。
+  const sprayPoint = (ray: { ang: number; maxR: number }, farOnly: boolean) => {
+    const u = rand();
+    const frac = farOnly ? 0.7 + rand() * 0.3
+      : u < 0.1 ? rand() * 0.2
+      : u < 0.6 ? 0.2 + rand() * 0.45
+      : 0.65 + rand() * 0.35;
+    const rr = ray.maxR * frac;
+    const ang = ray.ang + (rand() - 0.5) * 0.12;
+    const perp = (rand() - 0.5) * Math.min(110, 30 + rr * 0.35);
+    return {
+      x: cx + rr * Math.cos(ang) - perp * Math.sin(ang),
+      y: cy + rr * Math.sin(ang) + perp * Math.cos(ang),
+    };
+  };
   // 每个词是一个旋转矩形（中心 x/y、半宽 hw、半高 hh、倾斜角 tilt）。
   // 判碰不能用包围盒：词歪着时包围盒虚大两个字，按包围盒排根本排不下；
   // 用 SAT（分离轴定理）判两个旋转矩形本身是否相交，字形才不真撞。
@@ -375,15 +398,20 @@ function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[
       const fs = Math.max(11, Math.round(it.size * scaleDown));
       const w = measureWidth(it.word, fs); // 画布实测宽，见 measureWidth
       const h = fs * 1.4 + 4; // 实测按钮高约 1.4 倍字号，多留 4px 余量
-      // 无规则放射：每次随机方向 + 随机距离，不按螺旋一圈圈填——
-      // 方向扇区各有随机的最远半径（有的方向喷得远、有的近），距离
-      // 分布不均匀（近处密、远处疏），边缘自然参差不齐，像炸开的
-      // 一样，不是一个规矩的圆盘。
-      for (let t = 0; t < 120 && !placedOk; t++) {
-        const ang = rand() * Math.PI * 2;
-        const sector = Math.floor((((ang % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI * 2) * SECTORS) % SECTORS;
-        const rr = sectorR[sector] * (rand() < 0.35 ? rand() * 0.35 : Math.sqrt(rand()));
-        const rect = toRect(cx + rr * Math.cos(ang), cy + rr * Math.sin(ang), w, h, it.tilt);
+      // 沿射线喷：先在整条线上随机撒，撞上了就往线头滑——爆开的力
+      // 是往外的，不往空里填。
+      for (let t = 0; t < 90 && !placedOk; t++) {
+        const p = sprayPoint(pickRay(), false);
+        const rect = toRect(p.x, p.y, w, h, it.tilt);
+        if (fits(rect)) {
+          placed.push(rect);
+          it.x = rect.x; it.y = rect.y; it.size = fs;
+          placedOk = true;
+        }
+      }
+      for (let t = 0; t < 30 && !placedOk; t++) {
+        const p = sprayPoint(pickRay(), true); // 撞上了，往线头滑
+        const rect = toRect(p.x, p.y, w, h, it.tilt);
         if (fits(rect)) {
           placed.push(rect);
           it.x = rect.x; it.y = rect.y; it.size = fs;
@@ -882,7 +910,7 @@ export default function WordGraphPage() {
   return (
     <div className="relative flex flex-col justify-center lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
       <style>{`
-        .cloud-word { transition: left 0.65s cubic-bezier(.22,1,.36,1), top 0.65s cubic-bezier(.22,1,.36,1), opacity 0.45s ease; }
+        .cloud-word { transition: left 0.6s cubic-bezier(.34,1.56,.64,1), top 0.6s cubic-bezier(.34,1.56,.64,1), opacity 0.45s ease; } /* 散开像炸开一样：词冲过目标点再弹回来一点，有冲击感 */
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
         /* 认识飞走，三种方式（2026-12-02 用户要求），每次双击随机一种：
            ① 无头飞机（flying-plane）：整词不拆开，先猛胀一下蓄力，

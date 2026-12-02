@@ -1244,7 +1244,7 @@ export default function WordGraphPage() {
             <div className="absolute inset-0">
               {/* 单词网：线在词下面画，词盖在线上面，线不挡点词。 */}
               {netCenter && netEdges.length > 0 && (
-                <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${cloudSize} ${cloudSize}`} aria-hidden>
+                <svg className="pointer-events-none absolute inset-0 h-full w-full" style={{ zIndex: 44 }} viewBox={`0 0 ${cloudSize} ${cloudSize}`} aria-hidden>
                   {netEdges.map((ed) => {
                     const a = posOf(netCenter);
                     const b = posOf(ed.to);
@@ -1276,6 +1276,12 @@ export default function WordGraphPage() {
                       left: `${netPos[w.word]?.x ?? w.x}px`,
                       top: `${netPos[w.word]?.y ?? w.y}px`,
                       transform: "translate(-50%, -50%)",
+                      // 网里的词要抬到卡片遮罩（z-40）上面（z-45），不然遮罩盖住
+                      // 整个屏幕、手指/鼠标根本碰不到词，也就拖不动——这就是
+                      // 2026-12-03 用户说的“还不能拖拽”。线（z-44）在词下面、
+                      // 遮罩上面，网看起来还是连着的。网没开时 inNet 全是 false，
+                      // 不抬，平时不受影响。卡片本身是 z-50，仍在词上面。
+                      zIndex: inNet(w.word) ? 45 : undefined,
                       ...(fly
                         ? pp
                           ? ({

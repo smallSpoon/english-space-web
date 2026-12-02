@@ -2,6 +2,10 @@
 // 下载音频文件、没有版权和加载问题。浏览器要求音频上下文由用户手势
 // 触发——双击词本身就是手势，第一次调用时创建并 resume，之后复用。
 // 合成失败不抛错、不影响游戏，只是不出声。
+// （2026-12-03 修手机无声：iOS 上 AudioContext 新建时是 suspended，
+// resume 是异步的，fire-and-forget 的 resume + 立刻按 currentTime
+// 排期会被 iOS 直接丢掉。所以 unlockAudio 必须由手势里同步调，
+// playFlyAway 内部也先等到 running 再排期。）
 //
 // 消失有三种方式（2026-12-02 用户要求），每次双击随机一种，每种
 // 配自己的声音——之前四段全叠在一起不好听，拆开才干净：
@@ -21,10 +25,22 @@ function audioCtx(): AudioContext | null {
       if (!AC) return null;
       ctx = new AC();
     }
-    if (ctx.state === "suspended") void ctx.resume();
     return ctx;
   } catch {
     return null;
+  }
+}
+
+// iOS 解锁音频（2026-12-03 修手机无声）：AudioContext 新建时是
+// suspended，resume 是异步的；必须由点击手势里同步调用才真正
+// 解锁，脱离手势的 resume 不生效。失败静默，不影响游戏。
+export async function unlockAudio(): Promise<void> {
+  try {
+    const ac = audioCtx();
+    if (!ac) return;
+    if (ac.state === "suspended") await ac.resume();
+  } catch {
+    // 静默
   }
 }
 
@@ -205,9 +221,16 @@ export type FlySoundMode = "plane" | "boom" | "fly";
 
 // 一次飞走的音效，按消失方式各配一种声音。dur 跟飞走动画同长；
 // level 决定音高（A1 最低沉、C2 最尖亮）。
-export function playFlyAway(dur = 0.6, level = "B1", mode: FlySoundMode = "boom"): void {
-  const ac = audioCtx();
-  if (!ac) return;
+export async function playFlyAway(dur = 0.6, level = "B1", mode: FlySoundMode = "boom"): Promise<void> {
+  // 先等 context 真正 running 再排期：iOS 上 suspended 时按
+  // currentTime 排的声音会被直接丢掉，所以绝不在 suspended 时排期。
+  try {
+    await unlockAudio();
+  } catch {
+    return;
+  }
+  const ac = ctx;
+  if (!ac || ac.state !== "running") return;
   try {
     const idx = levelIndex(level);
     const t0 = ac.currentTime;

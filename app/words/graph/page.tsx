@@ -60,7 +60,7 @@ import { addWordCard } from "../../../lib/word-cards";
 import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, type ResolvedWord } from "../../../components/reader";
 import SpeakButton from "../../../components/SpeakButton";
 import { speakText } from "../../../lib/speak";
-import { playFlyAway } from "../../../lib/sfx";
+import { playFlyAway, unlockAudio } from "../../../lib/sfx";
 import { findRelations, type RelationEdge } from "../../../lib/word-relations";
 import { supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../lib/auth";
@@ -862,6 +862,16 @@ export default function WordGraphPage() {
     if (flyingRef.current[word]) return; // 已经在飞了，别重复记
     setKnown((prev) => new Set(prev).add(word));
     setUnknown((prev) => { const n = new Set(prev); n.delete(word); return n; });
+    // 先定好本次消失方式并放声音，再做网络保存：声音不要等保存
+    // （await 会脱离点击手势，iOS 就不解锁音频了）。
+    const MODES: FlyMode[] = ["plane", "boom", "fly"];
+    const mode: FlyMode = MODES[Math.floor(Math.random() * MODES.length)];
+    const params: FlyParams = {
+      dur: mode === "fly" ? 1.1 + Math.random() * 0.4 : mode === "plane" ? 0.75 + Math.random() * 0.2 : 0.55 + Math.random() * 0.2, // 飞机撞 4 下要留够时间读出每一撞
+      seed: Math.floor(Math.random() * 1e9),
+      mode,
+    };
+    void playFlyAway(params.dur, level, mode); // 飞走音效：按方式各配一种声音，等级越高音越尖越亮
     // 认识：写进 word_progress（familiarity=已掌握），和单词篇 mark() 同一套。
     if (user && supabase) {
       const { error } = await supabase.from("word_progress").upsert(
@@ -877,14 +887,6 @@ export default function WordGraphPage() {
         setMsg(`“${word}”认识 ✓ 已记为已掌握（仅本机，未登录）。`);
       } catch { setMsg(`“${word}”认识 ✓（本机保存失败）。`); }
     }
-    const MODES: FlyMode[] = ["plane", "boom", "fly"];
-    const mode: FlyMode = MODES[Math.floor(Math.random() * MODES.length)];
-    const params: FlyParams = {
-      dur: mode === "fly" ? 1.1 + Math.random() * 0.4 : mode === "plane" ? 0.75 + Math.random() * 0.2 : 0.55 + Math.random() * 0.2, // 飞机撞 4 下要留够时间读出每一撞
-      seed: Math.floor(Math.random() * 1e9),
-      mode,
-    };
-    playFlyAway(params.dur, level, mode); // 飞走音效：按方式各配一种声音，等级越高音越尖越亮
     flyingRef.current = { ...flyingRef.current, [word]: params };
     setFlying(flyingRef.current);
     flyTimers.current.push(setTimeout(() => {
@@ -902,6 +904,9 @@ export default function WordGraphPage() {
   // 同一词上就是双击；等不到就按单击走。聚拢态第一击先散开，同时也
   // 等 500ms 看是不是双击——双击同一词直接飞走，不开卡。
   const handleWordClick = useCallback((w: CloudWord, e: { clientX: number; clientY: number }) => {
+    // 同步解锁音频（2026-12-03 修手机无声）：必须在点按手势里同步
+    // 调，iOS 才肯把 AudioContext 从 suspended 放到 running。
+    void unlockAudio();
     if (draggedRef.current) return; // 刚拖完，压住这次 click——拖不算点
     const cx = e.clientX, cy = e.clientY;
     const pending = clickPending.current;

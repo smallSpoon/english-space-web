@@ -1,26 +1,9 @@
 // 首页图就是玩一玩（2026-12-02 用户要求）：打开网站第一眼就是词团，
-// 往下翻才是总纲介绍和卡片。词团本身还是 /words/graph 那一页（导航栏
+// 往下翻才是总纲介绍。词团本身还是 /words/graph 那一页（导航栏
 // “玩一玩”照常进），这里直接复用同一组件，两处是同一份代码。
-import Link from "next/link";
 import { SourceCredit } from "../components/SourceCredit";
 import DueTodayBadge from "../components/DueTodayBadge";
 import WordGraphPage from "./words/graph/page";
-
-const CARDS = [
-  { href: "/map", title: "框架地图" },
-  { href: "/grammar", title: "语法篇" },
-  { href: "/words", title: "单词篇" },
-  { href: "/writing", title: "写作篇" },
-  { href: "/pronunciation", title: "发音篇" },
-  { href: "/esl", title: "国外体系" },
-  { href: "/reading", title: "分级阅读" },
-  { href: "/interest", title: "兴趣阅读" },
-  { href: "/daily", title: "每日三篇" },
-  { href: "/sentences", title: "长难句" },
-  { href: "/listening", title: "听说篇" },
-  { href: "/review", title: "复习·错题" },
-  { href: "/case-studies", title: "项目复盘" },
-];
 
 export default function Home() {
   return (
@@ -33,14 +16,6 @@ export default function Home() {
       </div>
       <div className="mt-3">
         <DueTodayBadge />
-      </div>
-
-      <div className="grid sm:grid-cols-2 gap-4 mt-6">
-        {CARDS.map((c) => (
-          <Link key={c.href} href={c.href} className="rounded border bg-white p-4 hover:shadow">
-            <div className="font-bold">{c.title}</div>
-          </Link>
-        ))}
       </div>
     </div>
   );

@@ -19,6 +19,15 @@ function wordCountOfParagraphs(paragraphs: string[]): number {
   return (paragraphs ?? []).join(" ").split(/\s+/).filter(Boolean).length;
 }
 
+/* 当日轮换的日期口径：与全站一周循环一致，2026-12-01 为第 1 天。 */
+function daysSinceDec1(dateStr: string): number {
+  const toDay = (s: string) => {
+    const [y, m, d] = s.split("-").map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  return Math.floor((toDay(dateStr) - toDay("2026-12-01")) / 86400000);
+}
+
 /* AO3 作品信息面板：照搬原空间 reading.tsx（dl 两栏、13px、红底白字入口按钮） */
 function Ao3Meta({ work }: { work: any }) {
   if (!work) return null;
@@ -41,9 +50,9 @@ function Ao3Meta({ work }: { work: any }) {
   );
 }
 
-function SectionHead({ title, note }: { title: string; note?: string }) {
+function SectionHead({ title, note, id }: { title: string; note?: string; id?: string }) {
   return (
-    <div>
+    <div id={id} className={id ? "scroll-mt-40 lg:scroll-mt-28" : undefined}>
       <h3 className="font-serif-d mt-8 text-lg font-black">{title}</h3>
       {note && <p className="mt-0.5 text-[13px] leading-relaxed text-[var(--dim)]">{note}</p>}
     </div>
@@ -118,6 +127,103 @@ function StoryArticle({ m, work, showExcerpt, chapter }: { m: any; work: any; sh
   );
 }
 
+/* 非虚构/商业写作单篇文章卡片：与原先列表里逐篇渲染的 JSX 一字不动，
+   只是抽成组件，好让“今日一篇展开、其余进往期折叠”复用同一份渲染。 */
+function NonficArticle({ m }: { m: any }) {
+  const fullZh: string[] = MATERIAL_FULL_ZH[m.id] ?? [];
+  return (
+    <article className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--gold)]">{m.kind}</span>
+        <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {m.level}</span>
+        <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">约 {wordCountOfParagraphs(m.paragraphs)} 词</span>
+      </div>
+      <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
+      <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
+        <p className="text-xs font-black tracking-wide text-[var(--gold)]">导读</p>
+        <p className="mt-1 text-[13px] leading-relaxed">{m.intro}</p>
+      </div>
+      <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">来源：{m.source}</p>
+      {m.gist && <p className="mt-2 text-[13px] leading-relaxed text-[var(--dim)]">{m.gist}</p>}
+      <div className="mt-3 space-y-2.5">
+        {(m.paragraphs ?? []).map((para: string, i: number) => (
+          <PlainReader
+            key={i}
+            text={para}
+            words={(m.words ?? []).map((w: any) => ({ w: w.w, pos: w.pos, zh: w.zh, f: w.f, colloc: w.colloc }))}
+            cardNote={fullZh[i] ? `本段翻译：${fullZh[i]}` : undefined}
+          />
+        ))}
+      </div>
+      <div className="mt-3">
+        <AudioButton text={(m.paragraphs ?? []).join(" ")} label="🔊 全文朗读" />
+      </div>
+      <HiddenDetails label="全文翻译">
+        {(fullZh ?? []).map((z: string, i: number) => (
+          <p key={i} className="mt-1 text-[13px] leading-relaxed">{z}</p>
+        ))}
+      </HiddenDetails>
+      {m.concepts && (
+        <HiddenDetails label="概念讲解">
+          <ul className="list-disc pl-5 space-y-1 text-[13px] leading-relaxed text-[var(--dim)]">
+            {m.concepts.map((c: any, i: number) => (
+              <li key={i}>{typeof c === "string" ? c : `${c.term ?? ""}：${c.explain ?? c.desc ?? ""}`}</li>
+            ))}
+          </ul>
+        </HiddenDetails>
+      )}
+      {m.grammar && (
+        <HiddenDetails label="语法解析">
+          <ul className="list-disc pl-5 space-y-1 text-[13px] leading-relaxed text-[var(--dim)]">
+            {m.grammar.map((g: string, i: number) => (
+              <li key={i}>{g}</li>
+            ))}
+          </ul>
+        </HiddenDetails>
+      )}
+      {m.quiz && (
+        <HiddenDetails label="理解自测">
+          {m.quiz.map((q: any, i: number) => (
+            <div key={i} className="mt-1 text-sm">
+              <p>{i + 1}. {q.q}</p>
+              <p className="text-[var(--dim)]">{(q.options ?? []).join(" / ")}</p>
+              <details className="mt-1">
+                <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">答案</summary>
+                <p className="mt-1">{q.options?.[q.answer]}{q.explain ? ` —— ${q.explain}` : ""}</p>
+              </details>
+            </div>
+          ))}
+        </HiddenDetails>
+      )}
+    </article>
+  );
+}
+
+/* 书单单本卡片：与原先列表里逐本渲染的 JSX 一字不动，只是抽成组件。 */
+function BookCard({ b }: { b: any }) {
+  return (
+    <article className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${b.cat === "story" ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "bg-[var(--gold-soft)] text-[var(--gold)]"}`}>{b.cat === "story" ? "故事类 · BL" : "非虚构 · 理财"}</span>
+        <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {b.level}（本空间估计）</span>
+        <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">{b.rights}</span>
+      </div>
+      <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{b.title}</p>
+      <p className="mt-0.5 text-xs text-[var(--dim)]">作者：{b.author} · 出版社：{b.publisher} · 出版年份：{b.year}</p>
+      <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--dim)]">{b.intro}</p>
+      <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">读法建议：{b.tip}</p>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        {(b.links ?? []).map((l: any, j: number) => (
+          <a key={j} href={l.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">
+            {l.label} →
+          </a>
+        ))}
+      </p>
+      {b.authorNote && <p className="mt-1 text-xs text-[var(--dim)]">{b.authorNote}</p>}
+    </article>
+  );
+}
+
 export default function InterestPage() {
   const stories = INTEREST_MATERIALS.filter((m: any) => m.cat === "story");
   const nonfic = INTEREST_MATERIALS.filter((m: any) => m.cat !== "story");
@@ -136,6 +242,20 @@ export default function InterestPage() {
     AO3_WORKS.map((w: any) => ({ id: w.id, title: w.title, chapterCount: w.chapterCount, workUrl: w.workUrl }))
   );
 
+  // 非虚构与书单的当日/往期（过渡方案）：管线每天生成新内容之前，
+  // 现有的 4 篇非虚构按 4 天轮换、7 本书单按 7 天轮换，起始日与全站
+  // 一周循环一致（2026-12-01 为第 1 天），今天这篇/这本展开在模块
+  // 首屏，其余进往期折叠。管线接通后，“今天”改为管线当天生成的
+  // 内容；本轮换只保留作无数据时的回退，不改更新逻辑、不编造内容。
+  const todayStr = shanghaiToday();
+  const rotateIdx = (len: number) => ((daysSinceDec1(todayStr) % len) + len) % len;
+  const nonficTodayIdx = rotateIdx(nonfic.length);
+  const nonficToday = nonfic[nonficTodayIdx];
+  const nonficPast = nonfic.filter((_: any, i: number) => i !== nonficTodayIdx);
+  const bookTodayIdx = rotateIdx(INTEREST_BOOKS.length);
+  const bookToday = INTEREST_BOOKS[bookTodayIdx];
+  const booksPast = INTEREST_BOOKS.filter((_: any, i: number) => i !== bookTodayIdx);
+
   return (
     <div>
       {/* 页首总纲：照搬原空间 reading.tsx 的金边大框 */}
@@ -143,7 +263,7 @@ export default function InterestPage() {
         <p className="text-xs font-black tracking-[0.18em] text-[var(--gold)]">按你的兴趣选材料 · 读得下去，才读得进去</p>
         <h3 className="font-serif-d mt-1 text-xl font-black">两条线：你爱看的故事，和你正在学的理财</h3>
         <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
-          两大类：<strong className="text-[var(--text)]">故事类</strong>（BL 小说，AO3 作者免费发布作品）与<strong className="text-[var(--text)]">非虚构和商业写作</strong>（理财类非虚构 + 商业写作范文）。
+          两大类：<a href="#story" className="font-black text-[var(--accent)] underline">故事类</a>（BL 小说，AO3 作者免费发布作品）与<a href="#nonfiction" className="font-black text-[var(--accent)] underline">非虚构和商业写作</a>（理财类非虚构 + 商业写作范文），另有<a href="#booklist" className="font-black text-[var(--accent)] underline">书单推荐</a>。
           故事类只放自写中文导读 + 英文原文短节选，完整版走 AO3 原文入口，绝不转载全文。
         </p>
       </div>
@@ -158,7 +278,7 @@ export default function InterestPage() {
 
       {currentMaterial && day.current && (
         <>
-          <SectionHead title="今日章节" />
+          <SectionHead title="今日章节" id="story" />
           <div className="mt-3 space-y-4">
             <StoryArticle m={currentMaterial} work={currentWork} showExcerpt={day.current.chapter === 1} chapter={day.current.chapter} />
           </div>
@@ -264,106 +384,48 @@ export default function InterestPage() {
 
       <SectionHead
         title="理财类非虚构 + 商业写作范文"
+        id="nonfiction"
         note={`共 ${nonfic.length} 篇：公版《巴比伦最富有的人》节选 1 篇、原创理财短文 2 篇、商业写作范文 1 篇。`}
       />
+      <p className="mt-3 text-xs font-black tracking-wide text-[var(--gold)]">今日 · {todayStr}</p>
       <div className="mt-3 space-y-4">
-        {nonfic.map((m: any) => {
-          const fullZh: string[] = MATERIAL_FULL_ZH[m.id] ?? [];
-          return (
-            <article key={m.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--gold)]">{m.kind}</span>
-                <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {m.level}</span>
-                <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">约 {wordCountOfParagraphs(m.paragraphs)} 词</span>
-              </div>
-              <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
-              <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
-                <p className="text-xs font-black tracking-wide text-[var(--gold)]">导读</p>
-                <p className="mt-1 text-[13px] leading-relaxed">{m.intro}</p>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">来源：{m.source}</p>
-              {m.gist && <p className="mt-2 text-[13px] leading-relaxed text-[var(--dim)]">{m.gist}</p>}
-              <div className="mt-3 space-y-2.5">
-                {(m.paragraphs ?? []).map((para: string, i: number) => (
-                  <PlainReader
-                    key={i}
-                    text={para}
-                    words={(m.words ?? []).map((w: any) => ({ w: w.w, pos: w.pos, zh: w.zh, f: w.f, colloc: w.colloc }))}
-                    cardNote={fullZh[i] ? `本段翻译：${fullZh[i]}` : undefined}
-                  />
-                ))}
-              </div>
-              <div className="mt-3">
-                <AudioButton text={(m.paragraphs ?? []).join(" ")} label="🔊 全文朗读" />
-              </div>
-              <HiddenDetails label="全文翻译">
-                {(fullZh ?? []).map((z: string, i: number) => (
-                  <p key={i} className="mt-1 text-[13px] leading-relaxed">{z}</p>
-                ))}
-              </HiddenDetails>
-              {m.concepts && (
-                <HiddenDetails label="概念讲解">
-                  <ul className="list-disc pl-5 space-y-1 text-[13px] leading-relaxed text-[var(--dim)]">
-                    {m.concepts.map((c: any, i: number) => (
-                      <li key={i}>{typeof c === "string" ? c : `${c.term ?? ""}：${c.explain ?? c.desc ?? ""}`}</li>
-                    ))}
-                  </ul>
-                </HiddenDetails>
-              )}
-              {m.grammar && (
-                <HiddenDetails label="语法解析">
-                  <ul className="list-disc pl-5 space-y-1 text-[13px] leading-relaxed text-[var(--dim)]">
-                    {m.grammar.map((g: string, i: number) => (
-                      <li key={i}>{g}</li>
-                    ))}
-                  </ul>
-                </HiddenDetails>
-              )}
-              {m.quiz && (
-                <HiddenDetails label="理解自测">
-                  {m.quiz.map((q: any, i: number) => (
-                    <div key={i} className="mt-1 text-sm">
-                      <p>{i + 1}. {q.q}</p>
-                      <p className="text-[var(--dim)]">{(q.options ?? []).join(" / ")}</p>
-                      <details className="mt-1">
-                        <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">答案</summary>
-                        <p className="mt-1">{q.options?.[q.answer]}{q.explain ? ` —— ${q.explain}` : ""}</p>
-                      </details>
-                    </div>
-                  ))}
-                </HiddenDetails>
-              )}
-            </article>
-          );
-        })}
+        {nonficToday && <NonficArticle m={nonficToday} />}
+      </div>
+      <div className="mt-8">
+        <PastFold
+          title="往期 · 非虚构和商业写作"
+          note="今天这篇在上面；其他篇在这里，复习或超前学习时点开看。"
+          headingClassName="font-serif-d text-lg font-black"
+        >
+          <div className="space-y-4">
+            {nonficPast.map((m: any) => (
+              <NonficArticle key={m.id} m={m} />
+            ))}
+          </div>
+        </PastFold>
       </div>
 
       <SectionHead
         title={`书单 · ${INTEREST_BOOKS.length} 本`}
+        id="booklist"
         note="只附书目信息与购买/借阅入口，不转载受版权保护的全文。"
       />
+      <p className="mt-3 text-xs font-black tracking-wide text-[var(--gold)]">今日 · {todayStr}</p>
       <div className="mt-3 space-y-3">
-        {INTEREST_BOOKS.map((b: any, i: number) => (
-          <article key={i} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${b.cat === "story" ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "bg-[var(--gold-soft)] text-[var(--gold)]"}`}>{b.cat === "story" ? "故事类 · BL" : "非虚构 · 理财"}</span>
-              <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {b.level}（本空间估计）</span>
-              <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">{b.rights}</span>
-            </div>
-            <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{b.title}</p>
-            <p className="mt-0.5 text-xs text-[var(--dim)]">作者：{b.author} · 出版社：{b.publisher} · 出版年份：{b.year}</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--dim)]">{b.intro}</p>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">读法建议：{b.tip}</p>
-            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {(b.links ?? []).map((l: any, j: number) => (
-                <a key={j} href={l.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">
-                  {l.label} →
-                </a>
-              ))}
-            </p>
-            {b.authorNote && <p className="mt-1 text-xs text-[var(--dim)]">{b.authorNote}</p>}
-          </article>
-        ))}
+        {bookToday && <BookCard b={bookToday} />}
+      </div>
+      <div className="mt-8">
+        <PastFold
+          title="往期 · 书单推荐"
+          note="今天这本在上面；其他书在这里，复习或超前学习时点开看。"
+          headingClassName="font-serif-d text-lg font-black"
+        >
+          <div className="space-y-3">
+            {booksPast.map((b: any) => (
+              <BookCard key={b.title} b={b} />
+            ))}
+          </div>
+        </PastFold>
       </div>
       <FeynmanBox refKey="interest" label="兴趣阅读" pillar="reading" />
     </div>

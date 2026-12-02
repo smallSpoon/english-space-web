@@ -47,7 +47,9 @@ export default function SentencesPage() {
   // 跟每日三篇、写作篇一样：不折叠，首屏只显示当天那天；页首加日期按钮，
   // 点哪天显示哪天，一周走完管线自动生成新内容。样式继承每日三篇那组日期按钮。
   const today = weekCycleDay();
-  const [day, setDay] = useState<number | "全部">("全部");
+  // 当天日期自动点亮（2026-12-03 用户要求）：打开就默认选中今天
+  // 那天，Day N 按钮自动变红，不用自己点；内容仍是当天那篇。
+  const [day, setDay] = useState<number | "全部">(today);
   const shown = LONG_DAYS.filter((d: any) => day === "全部" ? d.day === today : d.day === day);
   // 一打开，今天这天的内容就落在屏幕正中间（2026-12-02 用户要求，分级阅读同款）。
   const todayRef = useRef<HTMLElement | null>(null);

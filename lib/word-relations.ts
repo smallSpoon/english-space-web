@@ -92,6 +92,59 @@ function prefixOf(word: string): { key: string; verified: boolean } | null {
 }
 
 // 一对词之间只留一条线，关系强度：同义词 > 同词根 > 同前缀。
+
+// 哪些词“有联系”：在给定词表里，至少和另一个词有同义词 / 同词根 /
+// 同前缀关系。按分组算（O(n)，不两两比对），大词表也不慢。
+// 用在玩一玩“有关联单词”筛选（2026-12-03 用户要求）：只留这些词
+// 进这批，点哪个词都有相关词在同批、都出网。返回原词形集合。
+export function wordsWithRelations(poolWords: string[]): Set<string> {
+  const normToOrig = new Map<string, string>();
+  for (const w of poolWords) {
+    const n = norm(w);
+    if (!n) continue;
+    if (!normToOrig.has(n)) normToOrig.set(n, w);
+  }
+  const normed = [...normToOrig.keys()];
+  const inPool = new Set(normed);
+  const hasNorm = new Set<string>();
+  // 同前缀：按前缀键分组，一组 ≥2 个就有关系。
+  const byPrefix = new Map<string, string[]>();
+  for (const w of normed) {
+    const p = prefixOf(w);
+    if (!p) continue;
+    const arr = byPrefix.get(p.key) ?? [];
+    arr.push(w);
+    byPrefix.set(p.key, arr);
+  }
+  for (const arr of byPrefix.values()) {
+    if (arr.length >= 2) for (const w of arr) hasNorm.add(w);
+  }
+  // 同义词：58 词的同义词里有在池子里的，双方都有关系。
+  for (const [w, syns] of Object.entries(SYNONYMS)) {
+    if (!inPool.has(w)) continue;
+    for (const s of syns) {
+      if (inPool.has(s)) { hasNorm.add(w); hasNorm.add(s); }
+    }
+  }
+  // 同词根：58 词按 family 分组，一组 ≥2 个就有关系。
+  const byFamily = new Map<string, string[]>();
+  for (const [w, f] of Object.entries(FAMILY)) {
+    if (!inPool.has(w)) continue;
+    const arr = byFamily.get(f) ?? [];
+    arr.push(w);
+    byFamily.set(f, arr);
+  }
+  for (const arr of byFamily.values()) {
+    if (arr.length >= 2) for (const w of arr) hasNorm.add(w);
+  }
+  const out = new Set<string>();
+  for (const n of hasNorm) {
+    const orig = normToOrig.get(n);
+    if (orig) out.add(orig);
+  }
+  return out;
+}
+
 export function findRelations(word: string, batchWords: string[]): RelationEdge[] {
   const center = norm(word);
   const seen = new Set<string>();

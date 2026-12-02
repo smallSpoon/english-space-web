@@ -7,7 +7,7 @@ import { useAuth } from "../lib/auth";
 import WordLevelSelector from "./WordLevelSelector";
 
 // 菜单栏（2026-12-02 用户要求）：依次 框架地图、单词篇、玩一玩、
-// 语法篇、写作篇、发音篇、国外体系、听说篇、阅读篇、复习篇；
+// 语法篇、长难句、写作篇、发音篇、国外体系、听说篇、阅读篇、复习篇；
 //   - 玩一玩（/words/graph）本来不在菜单栏里（首页本身就是词团），
 //     用户 16:54 说菜单栏还要保留一个玩一玩，加回来，放单词篇
 //     后面——玩一玩本来就是单词篇那个词团；点它进 /words/graph，
@@ -15,8 +15,8 @@ import WordLevelSelector from "./WordLevelSelector";
 //   - 国外体系（/esl）本来不在菜单栏里，用户 16:53 说菜单栏
 //     还要一个国外体系，加回来，放发音篇后面、听说篇前面，
 //     跟以前 15 项菜单里的位置一样，不对请说一声；
-//   - 语法篇的子菜单：长难句（用户只说子菜单里有长难句，未点名
-//     归属；长难句是句子结构分析，暂归语法篇，不对请说一声）；
+//   - 长难句（2026-12-03 用户要求）：从语法篇的子菜单提到一级
+//     菜单栏，放在语法篇后面、写作篇前面；语法篇不再带子菜单；
 //   - 阅读篇的子菜单：分级阅读、兴趣阅读、每日三篇；
 //   - 复习篇直接进 /review（原来叫“复习·错题”）；
 // 不在菜单栏里的：总纲（/，点站名回去）、项目复盘（藏在页脚红色小字里）。
@@ -29,11 +29,8 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/map", label: "框架地图" },
   { href: "/words", label: "单词篇" },
   { href: "/words/graph", label: "玩一玩" },
-  {
-    href: "/grammar",
-    label: "语法篇",
-    children: [{ href: "/sentences", label: "长难句" }],
-  },
+  { href: "/grammar", label: "语法篇" },
+  { href: "/sentences", label: "长难句" },
   { href: "/writing", label: "写作篇" },
   { href: "/pronunciation", label: "发音篇" },
   { href: "/esl", label: "国外体系" },
@@ -55,7 +52,7 @@ export default function Nav() {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   // 手机端下拉菜单开关（2026-12-03 用户要求）：只在 lg 以下显示，
-  // 收起时导航栏只剩站名 logo 与等级+登录；展开后 10 个链接竖着排一列。
+  // 收起时导航栏只剩站名 logo 与等级+登录；展开后 11 个链接竖着排一列。
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   // 点菜单外面收起（触屏上没有鼠标移开这回事）。
@@ -91,7 +88,7 @@ export default function Nav() {
           屏幕，但限宽 1980 以内（max-w-[1980px] mx-auto；用户原话
           “1992 还是 1989 以内”，差 3px，先按 1980 取整，不对请
           说一声）。三段权重不一样：站名“英语学习空间”是 logo，
-          固定在左端；10 个链接在中间一栏里按菜单多少平均分布
+          固定在左端；11 个链接在中间一栏里按菜单多少平均分布
           （flex-1 + justify-evenly）；等级+登录在右端，登录最次要。
           lg 以上单行不换行；子菜单是悬浮面板，导航容器不能有
           overflow-x-auto——不然面板会被裁掉。lg 以下正常换行，
@@ -119,7 +116,7 @@ export default function Nav() {
           {mobileOpen ? "✕" : "☰"}
         </button>
         {/* 中间栏：桌面端才显示（lg 以下藏进下面下拉菜单里）。
-            桌面端一处不动：10 个链接 flex-1 + justify-evenly 平均分布，
+            桌面端一处不动：11 个链接 flex-1 + justify-evenly 平均分布，
             悬停子菜单、选中态、高度配色照旧。 */}
         <div className="hidden lg:flex flex-1 flex-nowrap justify-evenly gap-y-2 items-center min-w-0">
         {NAV_ITEMS.map((item) => {
@@ -188,7 +185,7 @@ export default function Nav() {
         </span>
       </nav>
       {/* 手机端下拉菜单（2026-12-03 用户要求）：只在 lg 以下显示；
-          收起时导航栏只剩站名 logo 与等级+登录；展开后 10 个链接竖着排
+          收起时导航栏只剩站名 logo 与等级+登录；展开后 11 个链接竖着排
           成一列、每行一个；子菜单（语法篇→长难句、阅读篇→分级阅读/
           兴趣阅读/每日三篇）点一下展开、再点进页面；点链接进页面后
           收起、点外面收起。面板挂在 header 下面（不在 nav 的 flex 里），

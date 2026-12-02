@@ -66,7 +66,9 @@ export default function WritingPage() {
   // 跟每日三篇一样：不折叠，首屏只显示当天那篇；往期不另列折叠，
   // 页首日期按钮点哪天就显示哪天，一周走完管线自动生成新内容。
   const today = weekCycleDay();
-  const [day, setDay] = useState<number | "全部">("全部");
+  // 当天日期自动点亮（2026-12-03 用户要求）：打开就默认选中今天
+  // 那天，Day N 按钮自动变红，不用自己点；内容仍是当天那篇。
+  const [day, setDay] = useState<number | "全部">(today);
   const shown = WRITING_CHECKINS.filter((c: any) => day === "全部" ? c.day === today : c.day === day);
   return (
     <div>

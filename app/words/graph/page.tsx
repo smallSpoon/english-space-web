@@ -7,10 +7,11 @@
 // 有可能），定在那个角度上不动；整团静止不转。
 //
 // 可选项平时藏起来（悬浮功能）：鼠标移到顶部才浮现上面两排——
-// 第 1 排等级筛选（全部 / A1–C2）+ 记分 + 换一批，第 2 排词库
-// 来源（六档）；鼠标移开就收回去，重点还给单词。触屏点一下顶部
-// 区域也可以开关。底部小字说明（词库来源）同样悬浮隐藏：平时藏
-// 起，鼠标移到最底部才浮现，移开收回去——和上面两排可选项一样。
+// 第 1 排等级筛选（全部 / A1–C2）+“有关联单词”开关 + 记分 +
+// 换一批，第 2 排词库来源（六档）；鼠标移开就收回去，重点还给
+// 单词。触屏点一下顶部区域也可以开关。底部小字说明（词库来源）
+// 同样悬浮隐藏：平时藏起，鼠标移到最底部才浮现，移开收回去——
+// 和上面两排可选项一样。
 //
 // 两段玩法：点前是一堆叠着的词——叠加聚拢、乱七八糟、有疏有密，
 // 点一下词团，整团向四周无规则放射散开（不是规矩的圆，边缘参差
@@ -61,7 +62,7 @@ import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, type ResolvedWo
 import SpeakButton from "../../../components/SpeakButton";
 import { speakText } from "../../../lib/speak";
 import { playFlyAway, unlockAudio } from "../../../lib/sfx";
-import { findRelations, type RelationEdge } from "../../../lib/word-relations";
+import { findRelations, wordsWithRelations, type RelationEdge } from "../../../lib/word-relations";
 import { supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../lib/auth";
 
@@ -254,13 +255,61 @@ const measureWidth = (word: string, fs: number): number => {
 
 // 选词 + 定字号 / 倾斜角（不排位置）：一批词固定下来，聚拢 / 放射两
 // 种排法共用同一批词、同一字号、同一倾斜角，只换位置。
-function pickItems(pool: PoolWord[], seed: number, size: number, countOverride?: number): CloudWord[] {
+// “有关联单词”模式的取词：成簇取——先取一个词，再把它的相关词
+// （同批里能连上网的）一起带进来，保证这批里每个词都有相关词
+// 在同批，点哪个词都出网。簇与簇之间洗牌，同一簇里的词相邻，
+// 预算从尾巴切也只切整簇（或簇里至少留 2 个）；切剩的落单词由
+// pickItems 末尾的剪枝去掉。只在取新一批时走，尺寸变化重排不走。
+function clusterOrder(pool: PoolWord[], seed: number, cap: number): PoolWord[] {
+  const normKey = (w: string) => w.toLowerCase().trim();
   const rand = mulberry32(seed);
   const arr = [...pool];
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
+  const poolWords = pool.map((w) => w.word);
+  const byWord = new Map(pool.map((w) => [normKey(w.word), w]));
+  const relCache = new Map<string, RelationEdge[]>();
+  const relationsOf = (w: string): RelationEdge[] => {
+    const k = normKey(w);
+    let e = relCache.get(k);
+    if (!e) { e = findRelations(w, poolWords); relCache.set(k, e); }
+    return e;
+  };
+  const used = new Set<string>();
+  const ordered: PoolWord[] = [];
+  for (const w of arr) {
+    if (ordered.length >= cap) break;
+    const k = normKey(w.word);
+    if (used.has(k)) continue;
+    const edges = relationsOf(w.word);
+    if (edges.length === 0) continue; // 池子里就没关系，不单放（会落单）
+    const partners = edges.filter((e) => !used.has(normKey(e.to)));
+    ordered.push(w);
+    used.add(k);
+    // 同簇最多再带 2 个相关词，簇小一点、一批里簇多一点。
+    for (const e of partners.slice(0, 2)) {
+      if (ordered.length >= cap) break;
+      const pw = byWord.get(normKey(e.to));
+      if (pw && !used.has(normKey(e.to))) { ordered.push(pw); used.add(normKey(e.to)); }
+    }
+  }
+  return ordered;
+}
+
+function pickItems(pool: PoolWord[], seed: number, size: number, countOverride?: number, clustered?: boolean): CloudWord[] {
+  const rand = mulberry32(seed);
+  const arr = clustered && countOverride === undefined
+    ? clusterOrder(pool, seed, countOverride ?? countForSize(size))
+    : (() => {
+        const a = [...pool];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      })();
   // 一批取多少词：先按词团大小取上限（countForSize），再按墨水面积
   // 预算收。词有大有小，等级越高字越大、词越长：40 个 B1 在 466px
   // 里刚好（墨水约 31%），40 个 C2 能把团撑爆——浏览器实测 1280 档
@@ -294,6 +343,20 @@ function pickItems(pool: PoolWord[], seed: number, size: number, countOverride?:
       if (items.length >= 8 && area + a > budget) break;
       items.push(it);
       area += a;
+    }
+    if (clustered) {
+      // 去掉落单的词：预算从簇尾巴切可能留下一个没伙伴的词，剪掉，
+      // 保证这批里每个词都有相关词在同批、点谁都出网。迭代剪枝
+      // （去掉一个可能让另一个也落单，最多 4 轮；成簇取词时只会
+      // 切到最后一簇的尾巴，实际只剪 0–2 个）。
+      let pruned = items;
+      for (let round = 0; round < 4; round++) {
+        const words = pruned.map((x) => x.word);
+        const next = pruned.filter((x) => findRelations(x.word, words).length > 0);
+        if (next.length === pruned.length || next.length === 0) break;
+        pruned = next;
+      }
+      return pruned;
     }
   }
   return items;
@@ -597,6 +660,10 @@ export default function WordGraphPage() {
   const [tierPool, setTierPool] = useState<PoolWord[] | null>(null); // 外部词表加载后才有值
   const [tierLoading, setTierLoading] = useState(false);
   const [levelFilter, setLevelFilter] = useState<"全部" | WordLevel>("全部");
+  // “有关联单词”开关（2026-12-03 用户要求）：只出有联系的词——
+  // 想拉网、建立联系时打开它，这批里每个词都有相关词在同批，
+  // 点哪个词都出网。默认关（正常复习不过滤）。
+  const [onlyRelated, setOnlyRelated] = useState(false);
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
   const [batch, setBatch] = useState<CloudWord[]>([]);
   const [batchTotal, setBatchTotal] = useState(0);
@@ -677,20 +744,34 @@ export default function WordGraphPage() {
   }, [source]);
 
   const pool: PoolWord[] = source === "site" ? sitePool : (tierPool ?? []);
+  // “有关联单词”开着时，先把词池缩到有联系的词（在池子里至少和
+  // 另一个词有同义词 / 同词根 / 同前缀关系），再按等级混搭；
+  // 取批时再成簇取（见 clusterOrder），保证同批里有相关词。
+  // relatedSet 平时也算一份（memo，只随词池变），按钮上显示个数。
+  const relatedSet = useMemo(
+    () => wordsWithRelations(pool.map((w) => w.word)),
+    [pool]
+  );
+  const relatedPool = useMemo(
+    () => (onlyRelated ? pool.filter((w) => relatedSet.has(w.word)) : pool),
+    [pool, relatedSet, onlyRelated]
+  );
+  const relatedCount = relatedSet.size;
   // 选等级出一批随机词：所选等级占六成、其他等级随机混入四成，全部
   // 等级都可能出现——云是五颜六色、大小不一、深浅不一（2026-12-02
   // 用户要求）。“全部”就是全池随机。顺序在 pickItems 里还会再洗
   // 一次，这里只定组成比例。
   const filtered = useMemo(() => {
-    if (levelFilter === "全部") return pool;
+    const base = relatedPool;
+    if (levelFilter === "全部") return base;
     const rand = mulberry32(seed * 31 + 7);
-    const picked = [...pool.filter((w) => w.level === levelFilter)];
-    const others = [...pool.filter((w) => w.level !== levelFilter)];
+    const picked = [...base.filter((w) => w.level === levelFilter)];
+    const others = [...base.filter((w) => w.level !== levelFilter)];
     for (let i = picked.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [picked[i], picked[j]] = [picked[j], picked[i]]; }
     for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [others[i], others[j]] = [others[j], others[i]]; }
     const otherCount = Math.round((picked.length * 2) / 3);
     return [...picked, ...others.slice(0, otherCount)];
-  }, [pool, levelFilter, seed]);
+  }, [relatedPool, levelFilter, seed]);
 
   // 实测词团尺寸：宽取词团区宽度，高按视口反推——
   // 视口高 − 导航 − 页脚 − 主区上下边距 − 24px 呼吸留白
@@ -726,7 +807,7 @@ export default function WordGraphPage() {
   // 这批词重排位置，分数、飞走状态、已选的词都保留——不然点一下“不认
   // 识”，提示一出、词团一缩，整团重撒、记分归零。批数档位跟着尺寸走：
   // 变大了补几个新词，变小了只裁没碰过的词，已复习的一个不裁。
-  const batchKey = `${seed}|${source}|${levelFilter}|${source === "site" ? "site" : tierPool ? "ready" : "loading"}`;
+  const batchKey = `${seed}|${source}|${levelFilter}|${onlyRelated}|${source === "site" ? "site" : tierPool ? "ready" : "loading"}`;
   const batchKeyRef = useRef("");
   // 聚拢 / 放射两种状态（2026-12-02 用户要求，复杂玩法）：新一批先是
   // 聚拢的一堆（点前，叠着、乱七八糟），点一下词团才放射散开（点后）；
@@ -746,7 +827,7 @@ export default function WordGraphPage() {
       layoutNonceRef.current = 0;
       setBurst(false);
       burstRef.current = false;
-      const next = placePile(pickItems(filtered, seed, cloudSize), seed, cloudSize);
+      const next = placePile(pickItems(filtered, seed, cloudSize, undefined, onlyRelated), seed, cloudSize);
       setBatch(next);
       setBatchTotal(next.length);
       setKnown(new Set());
@@ -1113,6 +1194,18 @@ export default function WordGraphPage() {
               {lv === "全部" ? `全部（${pool.length.toLocaleString()}）` : `${lv}（${counts[lv] ?? 0}）`}
             </button>
           ))}
+          {/* “有关联单词”开关（2026-12-03 用户要求）：想拉网、建立联系时
+              打开它，只出有联系的词，这批里每个词都有相关词在同批，
+              点哪个词都出网；关了是正常复习。 */}
+          <button
+            type="button"
+            aria-pressed={onlyRelated}
+            onClick={() => setOnlyRelated((v) => !v)}
+            className={`rounded-full border px-3 py-1.5 text-xs ${onlyRelated ? "bg-black text-white" : "bg-white"}`}
+            title="只出有联系的词：这批里每个词都有相关词在同批，点谁都出网"
+          >
+            有关联单词（{relatedCount.toLocaleString()}）
+          </button>
           <span className="rounded-full bg-white border px-3 py-1">这批 {batchTotal} 个 · 已复习 {reviewed} · 认识 {known.size} · 不认识 {unknown.size}</span>
           <button onClick={() => setSeed(Math.floor(Math.random() * 1e9))} className="rounded-full bg-black text-white px-4 py-1.5 font-bold">换一批 ↻</button>
         </div>

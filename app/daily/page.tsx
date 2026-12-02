@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { DAILY_PACKS, GENERATED_1201_ITEMS } from "../../lib/content";
+import { weekCycleDay } from "../../lib/week-cycle";
 import DailyPackView from "../../components/DailyPackView";
 import TodayGenerated from "../../components/TodayGenerated";
 import PastFold from "../../components/PastFold";
@@ -74,6 +75,18 @@ export default function DailyPage() {
       ),
     [level, day]
   );
+  // 7 天一周循环：今天是第几天（2026-12-02 是第 2 天，12-08 新一周是第 1 天）。
+  // 42 组按天分组：当天那组默认展开在首屏；其他 6 天默认折叠，复习或超前学习时自己点开。
+  const today = weekCycleDay();
+  const packsByDay = useMemo(() => {
+    const m = new Map<number, any[]>();
+    for (const p of packs as any[]) {
+      const arr = m.get(Number(p.day)) ?? [];
+      arr.push(p);
+      m.set(Number(p.day), arr);
+    }
+    return [...m.entries()].sort((a, b) => a[0] - b[0]);
+  }, [packs]);
   const dayDates = useMemo(() => {
     const m = new Map<string, string>();
     for (const p of DAILY_PACKS as any[]) m.set(String(p.day), p.date);
@@ -144,9 +157,29 @@ export default function DailyPage() {
       </section>
 
       <div className="space-y-6 mt-4">
-        {packs.map((p: any) => (
-          <DailyPackView key={`${p.level}-${p.day}`} pack={p} />
-        ))}
+        {packsByDay.map(([d, dayPacks]: [number, any[]]) =>
+          d === today ? (
+            <div key={d} className="space-y-6">
+              <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">今天 · Day {d} · {dayPacks[0]?.date ?? ""}</p>
+              {dayPacks.map((p: any) => (
+                <DailyPackView key={`${p.level}-${p.day}`} pack={p} />
+              ))}
+            </div>
+          ) : (
+            <PastFold
+              key={d}
+              title={`Day ${d} · ${dayPacks[0]?.date ?? ""} · ${dayPacks.length} 组`}
+              note="复习或超前学习：点“展开 ↓”看这天的组，默认折叠。"
+              headingClassName="font-bold text-base"
+            >
+              <div className="space-y-6">
+                {dayPacks.map((p: any) => (
+                  <DailyPackView key={`${p.level}-${p.day}`} pack={p} />
+                ))}
+              </div>
+            </PastFold>
+          )
+        )}
       </div>
 
       <section className="rounded border bg-white p-4 mt-6">

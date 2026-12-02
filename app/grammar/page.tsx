@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { LONG_SENTENCES_FULL, LONG_DAYS, ANATOMIES, GRAMMAR_STAGES, SOCRATIC, LESSON_LINKS, REVIEW_CATALOG } from "../../lib/content";
+import { weekCycleDay } from "../../lib/week-cycle";
 import { PlainReader, HiddenDetails, TappableText } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
 import LongDayHeader from "../../components/LongDayHeader";
+import PastFold from "../../components/PastFold";
 import FeynmanBox from "../../components/FeynmanBox";
 import LessonList from "../../components/LessonList";
 import PredicateQuiz from "../../components/PredicateQuiz";
@@ -19,6 +21,8 @@ const ROLE_STYLE: Record<string, { backgroundColor?: string; color?: string }> =
 
 export default function GrammarPage() {
   const grammarPoints = REVIEW_CATALOG.filter((c: any) => c.kind === "grammar");
+  // 与 /sentences 同源的 7 天长难句：当天默认展开，其他 6 天默认折叠。
+  const todayLongDay = weekCycleDay();
   return (
     <div>
       <h1 className="text-3xl font-bold">语法篇 · 一词一谓</h1>
@@ -93,35 +97,71 @@ export default function GrammarPage() {
         全量 21 句（7 天 × 3 句），与 <Link href="/sentences" className="underline">长难句页</Link> 同源。
       </p>
       <div className="mt-4 space-y-6">
-        {LONG_DAYS.map((d: any) => (
-          <section key={d.day}>
-            <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
-            <div className="space-y-4 mt-3">
-              {LONG_SENTENCES_FULL.filter((s: any) => s.day === d.day).map((s: any) => (
-                <article key={`${s.day}-${s.index}`} className="rounded border bg-white p-4">
-                  <PlainReader
-                    text={s.text}
-                    words={[{ w: s.targetWord?.w, pos: s.targetWord?.pos, zh: s.targetWord?.zh, f: s.targetWord?.f }]}
-                    cardNote={s.grammar?.backbone}
-                  />
-                  <div className="flex gap-2 mt-2">
-                    <AudioButton text={s.text} label="🔊 点读整句" />
-                  </div>
-                  <HiddenDetails label="翻译 / 主干 / 拆解 / 追问">
-                    <p className="text-sm">翻译：{s.translation}</p>
-                    <p className="text-sm mt-1">主干：{s.grammar?.backbone}</p>
-                    <ul className="text-sm mt-1 list-disc pl-5 space-y-1">
-                      {(s.analysis?.parts ?? []).map((a: string, i: number) => (
-                        <li key={i}>{a}</li>
-                      ))}
-                    </ul>
-                    <p className="text-sm mt-1 text-gray-600">追问：{(s.socratic ?? []).join(" / ")}</p>
-                  </HiddenDetails>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))}
+        {LONG_DAYS.map((d: any) =>
+          d.day === todayLongDay ? (
+            <section key={d.day}>
+              <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">今天 · 第 {d.day} 天</p>
+              <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
+              <div className="space-y-4 mt-3">
+                {LONG_SENTENCES_FULL.filter((s: any) => s.day === d.day).map((s: any) => (
+                  <article key={`${s.day}-${s.index}`} className="rounded border bg-white p-4">
+                    <PlainReader
+                      text={s.text}
+                      words={[{ w: s.targetWord?.w, pos: s.targetWord?.pos, zh: s.targetWord?.zh, f: s.targetWord?.f }]}
+                      cardNote={s.grammar?.backbone}
+                    />
+                    <div className="flex gap-2 mt-2">
+                      <AudioButton text={s.text} label="🔊 点读整句" />
+                    </div>
+                    <HiddenDetails label="翻译 / 主干 / 拆解 / 追问">
+                      <p className="text-sm">翻译：{s.translation}</p>
+                      <p className="text-sm mt-1">主干：{s.grammar?.backbone}</p>
+                      <ul className="text-sm mt-1 list-disc pl-5 space-y-1">
+                        {(s.analysis?.parts ?? []).map((a: string, i: number) => (
+                          <li key={i}>{a}</li>
+                        ))}
+                      </ul>
+                      <p className="text-sm mt-1 text-gray-600">追问：{(s.socratic ?? []).join(" / ")}</p>
+                    </HiddenDetails>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <PastFold
+              key={d.day}
+              title={`第 ${d.day} 天 · ${d.date} · ${d.theme}`}
+              note="复习或超前学习：点“展开 ↓”看这天的 3 句，默认折叠。"
+              headingClassName="font-bold text-base"
+            >
+              <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
+              <div className="space-y-4 mt-3">
+                {LONG_SENTENCES_FULL.filter((s: any) => s.day === d.day).map((s: any) => (
+                  <article key={`${s.day}-${s.index}`} className="rounded border bg-white p-4">
+                    <PlainReader
+                      text={s.text}
+                      words={[{ w: s.targetWord?.w, pos: s.targetWord?.pos, zh: s.targetWord?.zh, f: s.targetWord?.f }]}
+                      cardNote={s.grammar?.backbone}
+                    />
+                    <div className="flex gap-2 mt-2">
+                      <AudioButton text={s.text} label="🔊 点读整句" />
+                    </div>
+                    <HiddenDetails label="翻译 / 主干 / 拆解 / 追问">
+                      <p className="text-sm">翻译：{s.translation}</p>
+                      <p className="text-sm mt-1">主干：{s.grammar?.backbone}</p>
+                      <ul className="text-sm mt-1 list-disc pl-5 space-y-1">
+                        {(s.analysis?.parts ?? []).map((a: string, i: number) => (
+                          <li key={i}>{a}</li>
+                        ))}
+                      </ul>
+                      <p className="text-sm mt-1 text-gray-600">追问：{(s.socratic ?? []).join(" / ")}</p>
+                    </HiddenDetails>
+                  </article>
+                ))}
+              </div>
+            </PastFold>
+          )
+        )}
       </div>
       <FeynmanBox refKey="grammar" label="语法篇" pillar="grammar" />
     </div>

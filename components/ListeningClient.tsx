@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LISTEN_ITEMS, LISTEN_ZH, LONG_DAYS } from "../lib/content";
+import { weekCycleDay } from "../lib/week-cycle";
 import { HiddenDetails, WordCardSheet, MinimalWordTip, WordTokens, useWordTap } from "./reader";
 import AudioButton from "./AudioButton";
 import { speakText } from "../lib/speak";
@@ -275,7 +276,9 @@ function ListenCard({
 }
 
 function ShadowStudio({ onSaveOutput }: { onSaveOutput: (title: string, content: string) => void }) {
-  const [day, setDay] = useState(1);
+  // 7 天一周循环：默认选中今天那天（以前固定 Day 1）。选天的按钮都在，
+  // 复习或超前跟读时自己点别的 Day。
+  const [day, setDay] = useState(() => weekCycleDay());
   const { activeWord, minimalTip, anchor, handleSelect } = useWordTap([]);
   const d = (LONG_DAYS as any[])[day - 1] ?? (LONG_DAYS as any[])[0];
   return (

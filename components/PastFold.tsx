@@ -11,15 +11,18 @@ export default function PastFold({
   note,
   headingClassName = "font-bold text-xl",
   wrapperClassName = "",
+  defaultOpen = false,
   children,
 }: {
   title: string;
   note?: string;
   headingClassName?: string;
   wrapperClassName?: string;
+  /** 默认折叠（false）。周循环里当天那期不走这个组件，直接展开渲染。 */
+  defaultOpen?: boolean;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   return (
     <div className={wrapperClassName}>
       <div className="flex items-center gap-3 flex-wrap">

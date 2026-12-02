@@ -291,11 +291,14 @@ export default function PronunciationPage() {
         </aside>
         {/* 右侧模块：默认一屏放下、没有滚动条；点开展示本质 / 讲法 /
             辅助折叠、内容超出时仍可内部滚动（不是截死）。 */}
+        {/* 右侧内容垂直居中（2026-12-02 用户要求：右侧也自适应屏幕中间，
+            和左侧按钮一样落在屏幕正中间）：三节各加 lg:my-auto——内容比
+            右区短时上下均分居中，比右区长时边距自动为 0、顶头正常滚动。 */}
         <div className="pron-right min-w-0 lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:flex lg:flex-col pr-1 lg:[scroll-snap-type:y_proximity] lg:[scroll-padding-top:8px]" ref={rightRef}>
       {/* 第一主线：48 个国际音标——独立分区，只放音标网格本身。
           分组讲解、路线图、其余音标、455 词不在本区，都收进辅助资料入口。 */}
       {view === "ipa" && (
-      <section aria-label="第一主线：48 个国际音标" className="ipa-section">
+      <section aria-label="第一主线：48 个国际音标" className="ipa-section lg:my-auto">
       {/* 一个统一网格：没分组时 48 张卡连续排（每行 6 个），不按 5 层拆成
           5 个小网格；分组时每组前面出现一行整宽组名（col-span-full），组名
           就是分界，卡片本身不重新挂载，焦点不会丢。悬停组高亮、其余组变淡
@@ -375,7 +378,7 @@ export default function PronunciationPage() {
           是该阶段里的第二层折叠。本区只放自然拼读，不放 48 音标的分组讲解、
           路线图、455 词。 */}
       {view === "phonics" && (
-      <section aria-label="第二主线：自然拼读">
+      <section aria-label="第二主线：自然拼读" className="lg:my-auto">
         {/* 桌面自适应放大（2026-12-02）：7 个阶段在 lg 以上排成两列，收起的
             阶段只留标题行（规则只在展开时显示，手机 <lg 仍全部显示规则、
             原样不动）；展开的阶段占满两列放卡片。卡片网格列数与音标网格
@@ -486,7 +489,7 @@ export default function PronunciationPage() {
       {/* 第三入口：辅助资料——和音标线、拼读线并排在左侧栏里，点一下
           只显示本区，音标和拼读都收起；内容一处不改（6 个折叠入口，本质已移到页首）。 */}
       {view === "aux" && (
-      <section aria-label="辅助资料">
+      <section aria-label="辅助资料" className="lg:my-auto">
         <h2 className="aux-title text-xl lg:text-lg font-bold">辅助资料</h2>
       <Step open={openStep === "note"} onToggle={() => toggleStep("note")} title="读音说明" sub="现在用什么声音读 · /iː/ 和 bed 的 /e/ 怎么读">
         <div className="rounded border bg-white p-4 text-sm leading-relaxed">

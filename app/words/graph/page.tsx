@@ -692,17 +692,17 @@ export default function WordGraphPage() {
       `}</style>
 
       {/* 悬浮可选项（2026-12-02 用户要求）：平时藏起，鼠标移到顶部
-          才浮现，移开收回去、重点还给单词。外层只留 40px 高的感应
-          条（不挡词），两排面板绝对定位在感应条下面、悬浮在词团上
-          方；面板是外层的子元素，鼠标从感应条滑进面板不触发收回。
-          触屏点一下感应条也可以开关。 */}
+          才浮现，移开收回去、重点还给单词。外层只留 24px 高的感应
+          条（不挡词，最上排选项再往上贴近顶边），两排面板绝对定位
+          在感应条下面、悬浮在词团上方；面板是外层的子元素，鼠标从
+          感应条滑进面板不触发收回。触屏点一下感应条也可以开关。 */}
       <div
-        className="absolute inset-x-0 top-0 z-40 h-10"
+        className="absolute inset-x-0 top-0 z-40 h-6"
         onMouseEnter={() => setShowChrome(true)}
         onMouseLeave={() => setShowChrome(false)}
       >
-        <div className="h-10 w-full" onClick={() => setShowChrome((v) => !v)} aria-hidden="true" />
-        <div className={`absolute inset-x-0 top-10 bg-white/75 pb-2 backdrop-blur-sm transition-opacity duration-300 ${showChrome ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+        <div className="h-6 w-full" onClick={() => setShowChrome((v) => !v)} aria-hidden="true" />
+        <div className={`absolute inset-x-0 top-6 bg-white/75 pb-2 backdrop-blur-sm transition-opacity duration-300 ${showChrome ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
           {(["全部", ...WORD_LEVELS] as const).map((lv) => (
             <button

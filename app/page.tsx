@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { SourceCredit } from "../components/SourceCredit";
 import DueTodayBadge from "../components/DueTodayBadge";
+import BelowFoldReveal from "../components/BelowFoldReveal";
 import WordGraphPage from "./words/graph/page";
 
 const CARDS = [
@@ -28,20 +29,24 @@ export default function Home() {
     <div>
       <WordGraphPage />
 
-      <div className="mt-3">
-        <SourceCredit />
-      </div>
-      <div className="mt-3">
-        <DueTodayBadge />
-      </div>
+      {/* 词团下方整块（来源、复习提醒、12 个小长条）默认隐藏、下拉才出现，
+          第一屏只剩词团；见 components/BelowFoldReveal.tsx。 */}
+      <BelowFoldReveal>
+        <div className="mt-3">
+          <SourceCredit />
+        </div>
+        <div className="mt-3">
+          <DueTodayBadge />
+        </div>
 
-      <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-6">
-        {CARDS.map((c) => (
-          <Link key={c.href} href={c.href} className="rounded-md border bg-white px-2 py-1.5 text-sm font-bold text-center hover:shadow hover:border-[var(--accent)] hover:text-[var(--accent)]">
-            {c.title}
-          </Link>
-        ))}
-      </div>
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-6">
+          {CARDS.map((c) => (
+            <Link key={c.href} href={c.href} className="rounded-md border bg-white px-2 py-1.5 text-sm font-bold text-center hover:shadow hover:border-[var(--accent)] hover:text-[var(--accent)]">
+              {c.title}
+            </Link>
+          ))}
+        </div>
+      </BelowFoldReveal>
     </div>
   );
 }

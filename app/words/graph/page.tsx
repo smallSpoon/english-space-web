@@ -13,11 +13,13 @@
 // 屏幕，不跟可选项一起藏。
 //
 // 两段玩法：点前是一堆叠着的词——叠加聚拢、乱七八糟、有疏有密，
-// 点一下词团，整团向四周放射散开；散开后：
+// 点一下词团，整团向四周放射散开成圆形（不是方形）、圆内无规律；
+// 再点一下又聚回来，每次散开和回归的位置都重新随机排、不重复。散开后：
 //  - 单击一个词 = 不认识：意思直接在词旁边的卡片里弹出来，点
 //    “不认识，加入单词卡”进艾宾浩斯复习，词留在团里；
-//  - 双击一个词 = 认识：词像失事飞机一样沿一条随机弯曲路径、
-//    边打转边晃，朝屏幕任意方向乱飞出去、消失，记分认识 +1。
+//  - 双击一个词 = 认识：词先变大、再像爆炸一样炸成字母，每片
+//    各飞各的随机方向，像无头苍蝇一样乱撞，从慢到快、到极快消失，
+//    记分认识 +1。
 // 换一批 / 换等级 / 换来源 = 新的一堆。
 //
 // 选等级出一批随机词：所选等级占六成、其他等级随机混入四成，全部等
@@ -95,11 +97,38 @@ type CloudWord = PoolWord & {
   tilt: number; // 弧度，固定的随机倾斜角：向左歪、向右歪、向上、向下，360° 都有可能；静止不动，不转
 };
 
-// 乱飞路径参数（2026-12-02 用户要求：像失事飞机一样四处乱飞）：
-// 随机方向、随机远近的终点（dx/dy，px，相对词原位），中途再往垂直
-// 方向随机晃一下（mx/my，px），边飞边打转（rot，度，可正可负），
-// 全程 dur 秒。动画见下面 <style> 里的 fly-away。
-type FlyParams = { dx: number; dy: number; mx: number; my: number; rot: number; dur: number };
+// 乱飞参数（2026-12-02 用户要求：像失事飞机、无头苍蝇一样）：
+// 先变大、再炸成字母，每片各飞各的随机方向，从慢到快、到极快
+// 消失。dur 是全程秒数，seed 是本次爆炸的随机种子（字母各自的
+// 方向、距离、打转由 seed 在渲染时现算，保证同一词每次渲染一致、
+// 不闪烁）。动画见下面 <style> 里的 fly-swell / fly-letter / boom-ring。
+type FlyParams = { dur: number; seed: number };
+
+// 短字符串哈希（给 letterBurst 当种子的一部分）。
+function hashStr(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+// 爆炸成字母：一词飞走时拆成单个字母，每片各飞各的随机方向、
+// 各打各的转；中途再左右乱晃一下（jx/jy），像无头苍蝇一样没头
+// 没脑地乱撞，不走平滑弧线。方向、距离由 seed 定，渲染稳定。
+function letterBurst(word: string, seed: number) {
+  const rand = mulberry32((seed ^ hashStr(word)) >>> 0);
+  return word.split("").map((ch) => {
+    const ang = rand() * Math.PI * 2;
+    const dist = 320 + rand() * 680;
+    return {
+      ch,
+      lx: Math.round(Math.cos(ang) * dist),
+      ly: Math.round(Math.sin(ang) * dist),
+      jx: Math.round((rand() - 0.5) * 140),
+      jy: Math.round((rand() - 0.5) * 140),
+      lrot: Math.round((rand() < 0.5 ? -1 : 1) * (360 + rand() * 540)),
+    };
+  });
+}
 
 // 确定性伪随机（同一批号撒出来的位置可复现，不闪烁）。
 function mulberry32(seed: number) {
@@ -234,6 +263,9 @@ function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[
   // 快满了再放它，100px 的直槽根本找不到，只能叠在别人身上；先放它，
   // 小词再围着填空。
   const cx = size / 2, cy = size / 2, maxR = size * 0.47;
+  // 散开的团是圆形、不是方形（2026-12-02 用户要求）：所有词收进
+  // 这个圆里，圆内排布可以无规律（螺旋照旧，只是边界改成圆）。
+  const R = size / 2 - 4;
   // 每个词是一个旋转矩形（中心 x/y、半宽 hw、半高 hh、倾斜角 tilt）。
   // 判碰不能用包围盒：词歪着时包围盒虚大两个字，按包围盒排根本排不下；
   // 用 SAT（分离轴定理）判两个旋转矩形本身是否相交，字形才不真撞。
@@ -259,13 +291,18 @@ function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[
     }
     return true;
   };
+  // 圆约束：词的旋转矩形整个收进圆里——中心到圆心的距离 + 包围盒
+  // 半对角线不超过圆半径，角不伸出圆外，散开的团自然成圆形。
+  const inCircle = (r: RRect) => {
+    const { aw, ah } = aabbOf(r);
+    return Math.hypot(r.x - cx, r.y - cy) + Math.hypot(aw / 2, ah / 2) <= R;
+  };
   const placed: RRect[] = [];
   const fits = (r: RRect) => {
-    const { aw, ah } = aabbOf(r);
-    if (r.x - aw / 2 < 4 || r.x + aw / 2 > size - 4 || r.y - ah / 2 < 4 || r.y + ah / 2 > size - 4) return false;
+    if (!inCircle(r)) return false;
     return !placed.some((p) => rectsHit(r, p));
   };
-  const maxStep = Math.ceil((size * 0.75) / 0.3); // 螺旋步数：臂距约 7.5px，盖满整个容器
+  const maxStep = Math.ceil((size * 0.5) / 0.3); // 螺旋步数：臂距约 7.5px，盖满整个圆
   for (const it of [...out].sort((a, b) => measureWidth(b.word, b.size) - measureWidth(a.word, a.size))) {
     let placedOk = false;
     for (let attempt = 0; attempt < 5 && !placedOk; attempt++) {
@@ -328,7 +365,7 @@ function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[
             const y = cy + r * Math.sin(ang);
             const rect = toRect(x, y, w, h, tilt);
             const { aw, ah } = aabbOf(rect);
-            if (x - aw / 2 < 4 || x + aw / 2 > size - 4 || y - ah / 2 < 4 || y + ah / 2 > size - 4) continue;
+            if (!inCircle(rect)) continue;
             const hits = placed.filter((p) => rectsHit(rect, p)).length;
             let area = 0;
             for (const p of placed) {
@@ -495,11 +532,16 @@ export default function WordGraphPage() {
   // 不回聚拢、不清分。burstRef 是给 effect 里读的，burst 是给界面读的。
   const [burst, setBurst] = useState(false);
   const burstRef = useRef(false);
+  // 聚散切换的排布种子（2026-12-02 用户要求）：每次散开 / 回归都
+  // 重新随机排一次位置，不重复。nonce 每次切换 +1，混进排布种子。
+  const layoutNonceRef = useRef(0);
+  const layoutSeed = () => (seed ^ ((layoutNonceRef.current + 1) * 2654435761)) >>> 0;
   useEffect(() => {
     if (source !== "site" && tierPool === null) return; // 外部词表还在加载，等它
     const keyChanged = batchKeyRef.current !== batchKey;
     batchKeyRef.current = batchKey;
     if (keyChanged) {
+      layoutNonceRef.current = 0;
       setBurst(false);
       burstRef.current = false;
       const next = placePile(pickItems(filtered, seed, cloudSize), seed, cloudSize);
@@ -527,7 +569,7 @@ export default function WordGraphPage() {
           words = [...prev, ...filtered.filter((w) => !have.has(w.word)).slice(0, target - prev.length)];
         }
         const items = pickItems(words, seed, cloudSize, words.length);
-        return burstRef.current ? placeRadial(items, seed, cloudSize) : placePile(items, seed, cloudSize);
+        return burstRef.current ? placeRadial(items, layoutSeed(), cloudSize) : placePile(items, layoutSeed(), cloudSize);
       });
     }
   }, [filtered, seed, source, tierPool, cloudSize, batchKey]);
@@ -569,14 +611,27 @@ export default function WordGraphPage() {
     if (burstRef.current) return;
     setBurst(true);
     burstRef.current = true;
-    setBatch((prev) => placeRadial(prev, seed, cloudSize));
+    layoutNonceRef.current += 1; // 每次散开都重新随机排一次位置
+    setBatch((prev) => placeRadial(prev, layoutSeed(), cloudSize));
   }, [seed, cloudSize]);
 
-  // 双击一个词 = 认识（2026-12-02 用户要求）：词像失事飞机一样沿一
-  // 条随机弯曲路径、边打转边晃，朝屏幕任意方向乱飞出去、消失。路径
-  // 参数每次现摇：随机方向、700–1400px 远的终点，中途往垂直方向再
-  // 晃 100–260px，打转 360–720 度，全程 0.8–1.3 秒。动画跑完才从
-  // 团里拿掉，飞的时候词还在 DOM 里。
+  // 再点一下词团：散开的词又聚回一堆（2026-12-02 用户要求，聚散
+  // 来回切）。每次回归都重新随机排一次位置，和上次堆的样子不一样；
+  // 只重排位置，不换词、不清分，卡片也一起收掉。
+  const gatherCloud = useCallback(() => {
+    if (!burstRef.current) return;
+    setBurst(false);
+    burstRef.current = false;
+    closeOverlay();
+    if (clickPending.current) { clearTimeout(clickPending.current.timer); clickPending.current = null; }
+    layoutNonceRef.current += 1; // 每次回归都重新随机堆一次
+    setBatch((prev) => placePile(prev, layoutSeed(), cloudSize));
+  }, [seed, cloudSize, closeOverlay]);
+
+  // 双击一个词 = 认识（2026-12-02 用户要求）：词先变大、再像爆炸
+  // 一样炸成字母，每片各飞各的随机方向，像无头苍蝇一样乱撞，
+  // 从慢到快、到极快消失，唰的一声飞走、有冲击感。全程 0.55–0.75
+  // 秒，动画跑完才从团里拿掉，飞的时候词还在 DOM 里。
   const markKnown = useCallback(async (word: string) => {
     if (flyingRef.current[word]) return; // 已经在飞了，别重复记
     setKnown((prev) => new Set(prev).add(word));
@@ -596,16 +651,9 @@ export default function WordGraphPage() {
         setMsg(`“${word}”认识 ✓ 已记为已掌握（仅本机，未登录）。`);
       } catch { setMsg(`“${word}”认识 ✓（本机保存失败）。`); }
     }
-    const ang = Math.random() * Math.PI * 2;
-    const dist = 700 + Math.random() * 700;
-    const perp = (Math.random() < 0.5 ? -1 : 1) * (100 + Math.random() * 160);
     const params: FlyParams = {
-      dx: Math.cos(ang) * dist,
-      dy: Math.sin(ang) * dist,
-      mx: Math.cos(ang) * dist * 0.45 - Math.sin(ang) * perp,
-      my: Math.sin(ang) * dist * 0.45 + Math.cos(ang) * perp,
-      rot: (Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 360),
-      dur: 0.8 + Math.random() * 0.5,
+      dur: 0.55 + Math.random() * 0.2,
+      seed: Math.floor(Math.random() * 1e9),
     };
     flyingRef.current = { ...flyingRef.current, [word]: params };
     setFlying(flyingRef.current);
@@ -680,12 +728,28 @@ export default function WordGraphPage() {
     <div className="relative flex flex-col justify-center lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
       <style>{`
         .cloud-word { transition: left 0.65s cubic-bezier(.22,1,.36,1), top 0.65s cubic-bezier(.22,1,.36,1), opacity 0.45s ease; }
-        .cloud-word.flying { animation: fly-away var(--fdur, 0.9s) cubic-bezier(.36,.07,.19,.97) forwards; pointer-events: none; }
-        @keyframes fly-away {
-          0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 1; }
-          30% { transform: translate(calc(-50% + var(--fmx, 0px) * 0.45), calc(-50% + var(--fmy, 0px) * 0.45)) rotate(calc(var(--frot, 360deg) * 0.35)); opacity: 1; }
-          60% { transform: translate(calc(-50% + var(--fmx, 0px)), calc(-50% + var(--fmy, 0px))) rotate(calc(var(--frot, 360deg) * 0.7)); opacity: 1; }
-          100% { transform: translate(calc(-50% + var(--fx, 0px)), calc(-50% + var(--fy, 0px))) rotate(var(--frot, 360deg)) scale(0.55); opacity: 0; }
+        /* 认识飞走：先变大（蓄力），再炸成字母四处乱飞。整词先胀大
+           1.7 倍、同时炸出一圈冲击环；字母各飞各的随机方向，中途
+           左右乱晃（无头苍蝇），先慢后快、到极快消失，唰的一声、
+           有冲击感——全程只有 0.55–0.75 秒。 */
+        .cloud-word.flying { animation: fly-swell var(--fdur, 0.65s) ease-out forwards; pointer-events: none; }
+        .cloud-word.flying::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 3px solid var(--fc, #C8432B); border-radius: 9999px; animation: boom-ring 0.35s ease-out forwards; pointer-events: none; }
+        @keyframes boom-ring { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(5.5); opacity: 0; } }
+        @keyframes fly-swell {
+          0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+          20% { transform: translate(-50%, -50%) scale(1.7) rotate(-4deg); opacity: 1; }
+          30% { transform: translate(-50%, -50%) scale(1.6) rotate(2deg); opacity: 1; }
+          85% { transform: translate(-50%, -50%) scale(1.6) rotate(0deg); opacity: 1; }
+          100% { transform: translate(-50%, -50%) scale(1.6) rotate(0deg); opacity: 0; }
+        }
+        .fly-letter { display: inline-block; animation: fly-letter var(--fdur, 0.65s) forwards; }
+        @keyframes fly-letter {
+          0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; animation-timing-function: ease-out; }
+          25% { transform: translate(calc(var(--lx, 0px) * 0.12 + var(--jx, 0px)), calc(var(--ly, 0px) * 0.12 + var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.15)); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.84,.42); }
+          50% { transform: translate(calc(var(--lx, 0px) * 0.35 - var(--jx, 0px)), calc(var(--ly, 0px) * 0.35 - var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.4)); opacity: 1; }
+          75% { transform: translate(calc(var(--lx, 0px) * 0.65 + var(--jx, 0px) * 0.5), calc(var(--ly, 0px) * 0.65 + var(--jy, 0px) * 0.5)) rotate(calc(var(--lrot, 360deg) * 0.7)); opacity: 1; }
+          85% { transform: translate(calc(var(--lx, 0px) * 0.85 + var(--jx, 0px) * 0.25), calc(var(--ly, 0px) * 0.85 + var(--jy, 0px) * 0.25)) rotate(calc(var(--lrot, 360deg) * 0.85)); opacity: 1; }
+          100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lrot, 360deg)) scale(0.4); opacity: 0; }
         }
         @keyframes cloud-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
         .cloud-pile { animation: cloud-breathe 2.6s ease-in-out infinite; }
@@ -735,16 +799,18 @@ export default function WordGraphPage() {
       ) : (
         <div ref={areaRef} className="flex items-center justify-center">
           {/* 词团：打开就只有它在屏幕中心，又大又满。点前是叠着的一堆
-              （聚拢），点一下向四周放射散开；每个词自带固定的随机倾
-              斜角（见按钮上的 rotate），旋转保留。聚拢时整团轻轻呼吸，
-              提示可以点；手机端由 useCenterOnOpen(cloudRef) 滚到正中间。 */}
+              （聚拢），点一下向四周放射散开，再点一下又聚回来；每次
+              散开和回归的位置都重新随机排、不重复。每个词自带固定的
+              随机倾斜角（见按钮上的 rotate），旋转保留。聚拢时整团轻
+              轻呼吸，提示可以点；手机端由 useCenterOnOpen(cloudRef)
+              滚到正中间。 */}
           <div
             ref={cloudRef}
             className={`relative shrink-0 select-none ${burst ? "" : "cloud-pile"}`}
             style={{ width: cloudSize, height: cloudSize }}
             role="group"
-            aria-label={burst ? "单词云，点一个词开始复习" : "单词云，点一下散开"}
-            onClick={() => { if (!burstRef.current) burstCloud(); }}
+            aria-label={burst ? "单词云，点一下聚回来" : "单词云，点一下散开"}
+            onClick={() => { if (!burstRef.current) burstCloud(); else gatherCloud(); }}
           >
             <div className="absolute inset-0">
               {batch.map((w) => {
@@ -760,24 +826,40 @@ export default function WordGraphPage() {
                       transform: "translate(-50%, -50%)",
                       ...(fly
                         ? ({
-                            "--fx": `${fly.dx}px`,
-                            "--fy": `${fly.dy}px`,
-                            "--fmx": `${fly.mx}px`,
-                            "--fmy": `${fly.my}px`,
-                            "--frot": `${fly.rot}deg`,
                             "--fdur": `${fly.dur}s`,
+                            "--fc": LEVEL_COLOR[w.level] ?? "#C8432B",
                           } as CSSProperties)
                         : {}),
                     }}
                   >
                     <button
-                      onClick={(e) => handleWordClick(w, e)}
+                      onClick={(e) => { e.stopPropagation(); handleWordClick(w, e); }}
                       className="inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold hover:bg-[#F5ECD2] hover:underline"
                       style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)` }}
                       aria-label={`${w.word}（等级 ${w.level}），单击不认识、双击认识飞走`}
                     >
-                      {w.word}
-                      {isUnknown && <span className="ml-1 align-middle text-[10px] font-black text-[#C8432B]">·待复习</span>}
+                      {fly
+                        ? letterBurst(w.word, fly.seed).map((L, i) => (
+                            <span
+                              key={i}
+                              className="fly-letter"
+                              style={{
+                                "--lx": `${L.lx}px`,
+                                "--ly": `${L.ly}px`,
+                                "--jx": `${L.jx}px`,
+                                "--jy": `${L.jy}px`,
+                                "--lrot": `${L.lrot}deg`,
+                              } as CSSProperties}
+                            >
+                              {L.ch}
+                            </span>
+                          ))
+                        : (
+                          <>
+                            {w.word}
+                            {isUnknown && <span className="ml-1 align-middle text-[10px] font-black text-[#C8432B]">·待复习</span>}
+                          </>
+                        )}
                     </button>
                   </div>
                 );

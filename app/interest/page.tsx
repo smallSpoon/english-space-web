@@ -130,7 +130,7 @@ function StoryArticle({ m, work, showExcerpt, chapter }: { m: any; work: any; sh
 
 /* 非虚构/商业写作单篇文章卡片：与原先列表里逐篇渲染的 JSX 一字不动，
    只是抽成组件，好让“今日一篇展开、其余进往期折叠”复用同一份渲染。 */
-function NonficArticle({ m }: { m: any }) {
+function NonficArticle({ m, hideTitle = false }: { m: any; hideTitle?: boolean }) {
   const fullZh: string[] = MATERIAL_FULL_ZH[m.id] ?? [];
   return (
     <article className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
@@ -139,7 +139,7 @@ function NonficArticle({ m }: { m: any }) {
         <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {m.level}</span>
         <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">约 {wordCountOfParagraphs(m.paragraphs)} 词</span>
       </div>
-      <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
+      {!hideTitle && <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>}
       <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
         <p className="text-xs font-black tracking-wide text-[var(--gold)]">导读</p>
         <p className="mt-1 text-[13px] leading-relaxed">{m.intro}</p>
@@ -201,7 +201,7 @@ function NonficArticle({ m }: { m: any }) {
 }
 
 /* 书单单本卡片：与原先列表里逐本渲染的 JSX 一字不动，只是抽成组件。 */
-function BookCard({ b }: { b: any }) {
+function BookCard({ b, hideTitle = false }: { b: any; hideTitle?: boolean }) {
   return (
     <article className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
       <div className="flex flex-wrap items-center gap-1.5">
@@ -209,7 +209,7 @@ function BookCard({ b }: { b: any }) {
         <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {b.level}（本空间估计）</span>
         <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">{b.rights}</span>
       </div>
-      <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{b.title}</p>
+      {!hideTitle && <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{b.title}</p>}
       <p className="mt-0.5 text-xs text-[var(--dim)]">作者：{b.author} · 出版社：{b.publisher} · 出版年份：{b.year}</p>
       <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--dim)]">{b.intro}</p>
       <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">读法建议：{b.tip}</p>
@@ -353,16 +353,14 @@ export default function InterestPage() {
         {nonficToday && <NonficArticle m={nonficToday} />}
       </div>
       <div className="mt-8">
-        <PastFold
-          title="往期 · 非虚构和商业写作"
-          headingClassName="font-serif-d text-lg font-black"
-        >
-          <div className="space-y-4">
-            {nonficPast.map((m: any) => (
-              <NonficArticle key={m.id} m={m} />
-            ))}
-          </div>
-        </PastFold>
+        <h3 className="font-serif-d text-lg font-black">往期 · 非虚构和商业写作</h3>
+        <div className="mt-3 space-y-4">
+          {nonficPast.map((m: any) => (
+            <PastFold key={m.id} title={m.title} headingClassName="font-serif-d text-base font-black">
+              <NonficArticle m={m} hideTitle />
+            </PastFold>
+          ))}
+        </div>
       </div>
 
       <SectionHead
@@ -386,16 +384,14 @@ export default function InterestPage() {
         )}
       </div>
       <div className="mt-8">
-        <PastFold
-          title="往期 · 书单推荐"
-          headingClassName="font-serif-d text-lg font-black"
-        >
-          <div className="space-y-3">
-            {booksPast.map((b: any) => (
-              <BookCard key={b.title} b={b} />
-            ))}
-          </div>
-        </PastFold>
+        <h3 className="font-serif-d text-lg font-black">往期 · 书单推荐</h3>
+        <div className="mt-3 space-y-4">
+          {booksPast.map((b: any) => (
+            <PastFold key={b.title} title={b.title} headingClassName="font-serif-d text-base font-black">
+              <BookCard b={b} hideTitle />
+            </PastFold>
+          ))}
+        </div>
       </div>
       <FeynmanBox refKey="interest" label="兴趣阅读" pillar="reading" />
     </div>

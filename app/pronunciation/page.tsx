@@ -335,8 +335,8 @@ export default function PronunciationPage() {
                           无衬线体没有 ɔ ə ɪ ʊ ː 等字形，浏览器按字逐个回退到别的字体，
                           同一个 /ɔː/ 里斜杠和字母来自两套字体、字重字高都不一样，
                           看起来就是歪斜变形的。 */}
-                      <span className="ipa-sym en block text-2xl xl:text-sm not-italic leading-none">/{id}/</span>
-                      <span className="ipa-ex mt-0.5 block text-[11px] xl:text-[9px] xl:leading-[1.2] text-[var(--dim)]">
+                      <span className="ipa-sym en block text-2xl xl:text-sm text-[var(--gold)] not-italic leading-none">/{id}/</span>
+                      <span className="ipa-ex mt-3 xl:mt-4 block text-[11px] xl:text-[9px] leading-[1.5] xl:leading-[1.4] text-[var(--dim)]">
                         {s.kind} · {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
                           <Fragment key={w.w}>
                             {i > 0 && <span> / </span>}

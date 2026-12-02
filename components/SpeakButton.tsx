@@ -1,8 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { speakText } from "../lib/speak";
 
-// Speak text with the browser SpeechSynthesis API (en-GB preferred).
+// Speak text with the browser SpeechSynthesis API.
+// Uses the same male-voice standard as lib/speak.ts (male en-GB voice,
+// natural speed/pitch — the daily pipeline's acceptance gate:
+// en-GB-RyanNeural, male, F0 80–180 Hz, no female/wrong-voice fallback).
 // This is the interim pronunciation path: the original space's 1,936
 // built-in recordings are a later migration step (see README.md).
 export default function SpeakButton({ text, label = "🔊 点读" }: { text: string; label?: string }) {
@@ -13,16 +17,12 @@ export default function SpeakButton({ text, label = "🔊 点读" }: { text: str
       return;
     }
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-GB";
-    u.rate = 0.9;
-    const voices = window.speechSynthesis.getVoices();
-    const gb = voices.find((v) => v.lang.startsWith("en-GB"));
-    if (gb) u.voice = gb;
-    u.onstart = () => setSpeaking(true);
-    u.onend = () => setSpeaking(false);
-    u.onerror = () => setSpeaking(false);
-    window.speechSynthesis.speak(u);
+    if (!speakText(text, 0.9)) {
+      setSpeaking(false);
+      return;
+    }
+    setSpeaking(true);
+    window.setTimeout(() => setSpeaking(false), Math.max(1500, text.length * 90));
   };
   return (
     <button onClick={speak} className="rounded-full border px-3 py-1 text-sm bg-white hover:bg-cream">

@@ -1,6 +1,10 @@
+// 首页图就是玩一玩（2026-12-02 用户要求）：打开网站第一眼就是词团，
+// 往下翻才是总纲介绍和卡片。词团本身还是 /words/graph 那一页（导航栏
+// “玩一玩”照常进），这里直接复用同一组件，两处是同一份代码。
 import Link from "next/link";
 import { SourceCredit } from "../components/SourceCredit";
 import DueTodayBadge from "../components/DueTodayBadge";
+import WordGraphPage from "./words/graph/page";
 
 const CARDS = [
   { href: "/map", title: "框架地图" },
@@ -21,6 +25,8 @@ const CARDS = [
 export default function Home() {
   return (
     <div>
+      <WordGraphPage />
+
       <h1 className="text-3xl font-bold">英语学习空间</h1>
       <p className="mt-3 text-base leading-relaxed">
         这不是一个展示站，而是一个随时可以配套学习的系统：随时随地打开就能学（手机/电脑响应式），

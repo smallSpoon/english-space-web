@@ -1,32 +1,33 @@
 "use client";
 
-// 单词关联图 · 复习小游戏（复杂玩法，2026-12-02 用户要求，不紧急）：
-// 打开就是一团词霸占屏幕：页首没有标题、没有说明文字，词团是页面的
-// 绝对主体，尽可能大、聚在屏幕中间。上面所有选择集中到最上面、2 排
-// 字显示：第 1 排等级筛选（全部 / A1–C2）+ 记分 + 换一批，第 2 排
-// 词库来源（六档）。词团静止不动，不转；每个词带一个固定的随机倾斜
-// 角（向左歪、向右歪、向上、向下，360° 都有可能），定在那个角度上
-// 不动；旋转和换一批保留。
+// 单词关联图 · 复习小游戏（2026-12-02 用户要求）：
+// 打开就只有单词在屏幕中心，又大又满、很有冲击力：页首没有标题、
+// 没有说明文字，词团是页面的绝对主体，尽可能大、铺满屏幕。每个词
+// 带一个固定的随机倾斜角（向左歪、向右歪、向上、向下，360° 都
+// 有可能），定在那个角度上不动；整团静止不转。
 //
-// 两段玩法：点前是一堆叠着的词——叠加聚拢、乱七八糟、有疏有密，点
-// 一下词团，整团向四周放射散开；散开后点一个词先自己想意思，想起来
-// 再揭晓；卡片上点“认识”这个词就从团里飞走消失，点“不认识”它留
-// 下来、并进艾宾浩斯复习。换一批 / 换等级 / 换来源 = 新的一堆。
+// 可选项平时藏起来（悬浮功能）：鼠标移到顶部才浮现上面两排——
+// 第 1 排等级筛选（全部 / A1–C2）+ 记分 + 换一批，第 2 排词库
+// 来源（六档）；鼠标移开就收回去，重点还给单词。触屏点一下顶部
+// 区域也可以开关。底部小字说明（词库来源）常驻最底部、自适应
+// 屏幕，不跟可选项一起藏。
+//
+// 两段玩法：点前是一堆叠着的词——叠加聚拢、乱七八糟、有疏有密，
+// 点一下词团，整团向四周放射散开；散开后：
+//  - 单击一个词 = 不认识：意思直接在词旁边的卡片里弹出来，点
+//    “不认识，加入单词卡”进艾宾浩斯复习，词留在团里；
+//  - 双击一个词 = 认识：词像失事飞机一样沿一条随机弯曲路径、
+//    边打转边晃，朝屏幕任意方向乱飞出去、消失，记分认识 +1。
+// 换一批 / 换等级 / 换来源 = 新的一堆。
 //
 // 选等级出一批随机词：所选等级占六成、其他等级随机混入四成，全部等
 // 级都可能出现——云是五颜六色、大小不一、深浅不一（每级一个颜色，
 // 等级越高字越大）。
 //
-// 一打开，上面两排可选项 + 词团 + 下面说明作为一个整块落在屏幕
-// 正中间（2026-12-02 用户要求：最上面的可选项和最下面的说明也要
-// 在屏幕中心；除了发音篇，其他页面都是中间的，关联篇同理，与分级
-// 阅读 / 兴趣阅读 / 单词篇 / 长难句 / 语法篇同款，共用
-// lib/use-center-on-open.ts）。词团尺寸按“整块居中”反推（视口扣
-// 掉导航、顶部两排控制、下方说明、页脚，再留 64px 给整块上下居中
-// 的留白），而不是先占满再把上面两排顶在导航下面、下面说明贴在页
-// 脚上。换一批、换等级只换词不换尺寸，整块一直在中间。桌面端页面
-// 基本一屏放得下，居中靠布局本身；手机端页面略长，再由
-// useCenterOnOpen 在打开时滚一下，把整块送到屏幕正中间。
+// 词团尺寸按视口反推（视口扣掉导航、页脚、主区边距、底部小字、
+// 呼吸留白）；可选项是悬浮层、不占布局。换一批、换等级只换词不
+// 换尺寸。桌面端页面基本一屏放得下，居中靠布局本身；手机端页面
+// 略长时由 useCenterOnOpen 把词团滚到屏幕正中间。
 //
 // 词库来源（六档，来源选择器里都列出来，默认“本网站出现的单词”）：
 //  - 本网站出现的单词：站内已有数据（lib/content.ts WORD_LEVEL，
@@ -46,7 +47,7 @@
 //  - 不认识：addWordCard() 进 review_items（艾宾浩斯 step 0，
 //    当天到期），和单词卡“加入单词卡”同一个入口。
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { WORD_LEVEL } from "../../../lib/content";
 import { WORD_LEVELS, readStoredLevel, type WordLevel } from "../../../lib/word-level";
 import { useCenterOnOpen } from "../../../lib/use-center-on-open";
@@ -58,7 +59,7 @@ import { speakText } from "../../../lib/speak";
 import { supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../lib/auth";
 
-const BATCH_SIZE = 60;
+const BATCH_SIZE = 72;
 const LOCAL_PROGRESS_KEY = "word_progress_local";
 
 type SourceId = "site" | ExternalTierId;
@@ -71,8 +72,9 @@ const SOURCE_LABEL: Record<SourceId, string> = {
   ielts: "雅思",
 };
 
-// 等级越高字越大（px，另加随机抖动，要有明显的大小差别）。
-const LEVEL_SIZE: Record<string, number> = { A1: 14, A2: 18, B1: 22, B2: 27, C1: 33, C2: 39 };
+// 等级越高字越大（px，另加随机抖动，要有明显的大小差别；单词是
+// 重点，字要够大、铺得够满，2026-12-02 用户要求再放大、多放词）。
+const LEVEL_SIZE: Record<string, number> = { A1: 16, A2: 21, B1: 26, B2: 31, C1: 38, C2: 46 };
 // 等级颜色：每级一个颜色，五颜六色（2026-12-02 用户要求：选等级出
 // 随机混级的一批，全部等级都可能出现，云是五颜六色、大小不一、
 // 深浅不一）。字号仍按等级：等级越高字越大。
@@ -93,6 +95,12 @@ type CloudWord = PoolWord & {
   tilt: number; // 弧度，固定的随机倾斜角：向左歪、向右歪、向上、向下，360° 都有可能；静止不动，不转
 };
 
+// 乱飞路径参数（2026-12-02 用户要求：像失事飞机一样四处乱飞）：
+// 随机方向、随机远近的终点（dx/dy，px，相对词原位），中途再往垂直
+// 方向随机晃一下（mx/my，px），边飞边打转（rot，度，可正可负），
+// 全程 dur 秒。动画见下面 <style> 里的 fly-away。
+type FlyParams = { dx: number; dy: number; mx: number; my: number; rot: number; dur: number };
+
 // 确定性伪随机（同一批号撒出来的位置可复现，不闪烁）。
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -106,12 +114,12 @@ function mulberry32(seed: number) {
 
 // 一批多少词随词团大小走：歪着的词占地方（一个斜 45° 的长词，
 // 包围盒面积是词本身的近 4 倍），60 个词在小词团里按随机撒点排不开
-// （填充率 80% 以上）；按尺寸分档：手机 16 个、400 档 35 个、492 档
-// 40 个、600 档 50 个、772 档 55 个、1000 档 60 个。这是上限，
+// （填充率 80% 以上）；按尺寸分档：手机 20 个、400 档 40 个、492 档
+// 48 个、600 档 58 个、772 档 64 个、1000 档 72 个。这是上限，
 // 真正取多少还看下面 scatter 里的墨水面积预算——等级越高字越大、
 // 词越长，同一档里 B1 刚好、C2 能把团撑爆。
 function countForSize(size: number): number {
-  return size < 340 ? 16 : size < 420 ? 35 : size < 560 ? 40 : size < 700 ? 50 : size < 900 ? 55 : BATCH_SIZE;
+  return size < 340 ? 20 : size < 420 ? 40 : size < 560 ? 48 : size < 700 ? 58 : size < 900 ? 64 : BATCH_SIZE;
 }
 
 // 量真实渲染宽：画布按按钮实际字体（粗体 + 页面字体）量词宽，比按字元
@@ -163,7 +171,7 @@ function pickItems(pool: PoolWord[], seed: number, size: number, countOverride?:
   if (countOverride !== undefined) {
     for (const w of arr.slice(0, cap)) items.push(sized(w));
   } else {
-    const budget = size * size * 0.35;
+    const budget = size * size * 0.5;
     let area = 0;
     for (const w of arr) {
       if (items.length >= cap) break;
@@ -186,7 +194,7 @@ function placePile(items: CloudWord[], seed: number, size: number): CloudWord[] 
   const cx = size / 2, cy = size / 2;
   for (const it of out) {
     const core = rand() < 0.6;
-    const R = (core ? 0.16 : 0.36) * size;
+    const R = (core ? 0.18 : 0.42) * size;
     const r = R * Math.pow(rand(), 0.7);
     const ang = rand() * Math.PI * 2;
     let w = measureWidth(it.word, it.size);
@@ -373,19 +381,23 @@ export default function WordGraphPage() {
   const unknownRef = useRef(unknown);
   knownRef.current = known;
   unknownRef.current = unknown;
-  const [gone, setGone] = useState<Set<string>>(new Set()); // 正在飞走淡出的词
+  // 正在乱飞走的词：词 → 本次乱飞的随机路径参数（见 markKnown）。
+  // 飞完才从团里拿掉，飞的时候词还在 DOM 里跑动画。
+  const [flying, setFlying] = useState<Record<string, FlyParams>>({});
+  const flyingRef = useRef<Record<string, FlyParams>>({});
   const [selected, setSelected] = useState<{ w: CloudWord; resolved: ResolvedWord } | null>(null);
-  const [revealed, setRevealed] = useState(false);
+  const [cardPos, setCardPos] = useState<{ left: number; top: number } | null>(null); // 单词卡贴着被点的词出现的位置
+  const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
   const [msg, setMsg] = useState("");
-  const goneTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const flyTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  // 单击/双击的 280ms 判别窗：第一击先记下来，第二击落在同一词上
+  // 就是双击（认识飞走），否则第一击按单击走。
+  const clickPending = useRef<{ word: string; timer: ReturnType<typeof setTimeout> } | null>(null);
   const levelInit = useRef(false);
   const areaRef = useRef<HTMLDivElement | null>(null); // 词团区：只放词团
-  const topRef = useRef<HTMLDivElement | null>(null); // 顶部两排控制：等级 + 记分换一批 / 词库来源
-  const belowRef = useRef<HTMLDivElement | null>(null); // 词团下方的“复习完了”、词库说明
-  const cloudRef = useRef<HTMLDivElement | null>(null); // 词团本身
-  const contentRef = useRef<HTMLDivElement | null>(null); // 整块内容：上面两排 + 词团 + 下面说明，打开时整块落到屏幕正中间
-  // 一打开，整块就落在屏幕正中间（与其他五处同款，见页首注释）。
-  useCenterOnOpen(contentRef);
+  const cloudRef = useRef<HTMLDivElement | null>(null); // 词团本身：打开时落到屏幕正中间
+  // 一打开，词团就落在屏幕正中间（与其他五处同款，见页首注释）。
+  useCenterOnOpen(cloudRef);
   const [cloudSize, setCloudSize] = useState(680); // 词团实际边长，实测后按它排词
   const [pageMinH, setPageMinH] = useState(600); // 页根最小高，实测后按视口算
 
@@ -441,12 +453,11 @@ export default function WordGraphPage() {
     return [...picked, ...others.slice(0, otherCount)];
   }, [pool, levelFilter, seed]);
 
-  // 实测词团尺寸：宽取词团区宽度，高按“整块居中”反推——
-  // 视口高 − 导航 − 主区上下边距 − 顶部两排控制 − 词团下方说明区
-  // − 两处 12px 间距 − 页脚 − 64px 整块居中留白，剩下的才是词团
-  // 的高度；整块上下留白相当，上面两排不再贴导航、下面说明不再贴
-  // 页脚，词团自然落在屏幕正中间。不能拿词团区自己的高度来算——
-  // 那是循环的：词团多大、区就多高，永远缩不下来。
+  // 实测词团尺寸：宽取词团区宽度，高按视口反推——
+  // 视口高 − 导航 − 页脚 − 主区上下边距 − 24px 呼吸留白
+  // − 28px（底部常驻小字说明占的地方），剩下的才是词团的高度。
+  // 可选项是悬浮层、不占布局，不扣它。不能拿词团区自己的高度来
+  // 算——那是循环的：词团多大、区就多高，永远缩不下来。
   // 挂载后 500ms 再量一次：首屏字体/异步小块落位、或 innerHeight
   // 在切换视口时短暂读到旧值（手机模拟里复现过：首跑词团 253px、
   // 页高 845，再跑变 290px / 约 1660，就是首量读大了），量晚
@@ -458,9 +469,7 @@ export default function WordGraphPage() {
       const availW = el.clientWidth;
       const navH = document.querySelector("nav")?.getBoundingClientRect().height ?? 84;
       const footerH = document.querySelector("footer")?.getBoundingClientRect().height ?? 64;
-      const topH = topRef.current?.offsetHeight ?? 96;
-      const belowH = belowRef.current?.offsetHeight ?? 24;
-      const availH = window.innerHeight - navH - 48 - topH - 12 - belowH - 12 - footerH - 64;
+      const availH = window.innerHeight - navH - footerH - 48 - 24 - 28;
       const next = Math.max(240, Math.min(availW, availH, 1000));
       setCloudSize((prev) => (Math.abs(prev - next) < 2 ? prev : next));
       setPageMinH(Math.max(320, window.innerHeight - navH - footerH - 48));
@@ -469,8 +478,6 @@ export default function WordGraphPage() {
     const t = window.setTimeout(update, 500);
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    if (topRef.current) ro.observe(topRef.current);
-    if (belowRef.current) ro.observe(belowRef.current);
     window.addEventListener("resize", update);
     return () => { window.clearTimeout(t); ro.disconnect(); window.removeEventListener("resize", update); };
   }, []);
@@ -500,8 +507,10 @@ export default function WordGraphPage() {
       setBatchTotal(next.length);
       setKnown(new Set());
       setUnknown(new Set());
-      setGone(new Set());
+      setFlying({});
+      flyingRef.current = {};
       setSelected(null);
+      setCardPos(null);
       setMsg("");
     } else {
       setBatch((prev) => {
@@ -523,19 +532,35 @@ export default function WordGraphPage() {
     }
   }, [filtered, seed, source, tierPool, cloudSize, batchKey]);
 
-  useEffect(() => () => { goneTimers.current.forEach(clearTimeout); }, []);
+  useEffect(() => () => {
+    flyTimers.current.forEach(clearTimeout);
+    if (clickPending.current) clearTimeout(clickPending.current.timer);
+  }, []);
 
   const reviewed = known.size + unknown.size;
   const done = batchTotal > 0 && batch.length === 0; // 团里一个不剩 = 全认识了
 
-  const openWord = useCallback((w: CloudWord) => {
-    setRevealed(false);
+  // 单击一个词 = 不认识：卡片就贴着这个词弹出来（2026-12-02 用户要求，
+  // 不要出现在浏览区最左上角）。意思直接显示——单击就已经是“不认识”
+  // 的表态，不用再“先想想”。卡片放词的右边，右边放不下放左边，上下
+  // 都夹在视口里。
+  const openWord = useCallback((w: CloudWord, cx: number, cy: number) => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const cardW = Math.min(420, vw * 0.92);
+    const cardH = 340; // 估算卡高，只用来上下限位
+    let left: number;
+    if (cx + 24 + cardW <= vw - 8) left = cx + 24;
+    else if (cx - 24 - cardW >= 8) left = cx - 24 - cardW;
+    else left = Math.max(8, Math.min(cx - cardW / 2, vw - cardW - 8));
+    const top = Math.max(8, Math.min(cy - 140, vh - cardH - 8));
+    setCardPos({ left: Math.round(left), top: Math.round(top) });
     setSelected({ w, resolved: resolveWord(w.word, []) });
-    speakText(w.word, 0.9); // 先听发音、自己想意思，意思先盖住
+    speakText(w.word, 0.9); // 读一遍发音，顺便听
   }, []);
 
   const closeOverlay = useCallback(() => {
     setSelected(null);
+    setCardPos(null);
   }, []);
 
   // 点一下词团：聚拢的一堆向四周放射散开（只重排位置，不换词、不清分、
@@ -547,12 +572,13 @@ export default function WordGraphPage() {
     setBatch((prev) => placeRadial(prev, seed, cloudSize));
   }, [seed, cloudSize]);
 
-  const handleWordClick = useCallback((w: CloudWord) => {
-    if (!burstRef.current) { burstCloud(); return; }
-    openWord(w);
-  }, [burstCloud, openWord]);
-
+  // 双击一个词 = 认识（2026-12-02 用户要求）：词像失事飞机一样沿一
+  // 条随机弯曲路径、边打转边晃，朝屏幕任意方向乱飞出去、消失。路径
+  // 参数每次现摇：随机方向、700–1400px 远的终点，中途往垂直方向再
+  // 晃 100–260px，打转 360–720 度，全程 0.8–1.3 秒。动画跑完才从
+  // 团里拿掉，飞的时候词还在 DOM 里。
   const markKnown = useCallback(async (word: string) => {
+    if (flyingRef.current[word]) return; // 已经在飞了，别重复记
     setKnown((prev) => new Set(prev).add(word));
     setUnknown((prev) => { const n = new Set(prev); n.delete(word); return n; });
     // 认识：写进 word_progress（familiarity=已掌握），和单词篇 mark() 同一套。
@@ -570,13 +596,59 @@ export default function WordGraphPage() {
         setMsg(`“${word}”认识 ✓ 已记为已掌握（仅本机，未登录）。`);
       } catch { setMsg(`“${word}”认识 ✓（本机保存失败）。`); }
     }
-    // 先飞走淡出，再从团里拿掉。
-    setGone((prev) => new Set(prev).add(word));
-    goneTimers.current.push(setTimeout(() => {
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 700 + Math.random() * 700;
+    const perp = (Math.random() < 0.5 ? -1 : 1) * (100 + Math.random() * 160);
+    const params: FlyParams = {
+      dx: Math.cos(ang) * dist,
+      dy: Math.sin(ang) * dist,
+      mx: Math.cos(ang) * dist * 0.45 - Math.sin(ang) * perp,
+      my: Math.sin(ang) * dist * 0.45 + Math.cos(ang) * perp,
+      rot: (Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 360),
+      dur: 0.8 + Math.random() * 0.5,
+    };
+    flyingRef.current = { ...flyingRef.current, [word]: params };
+    setFlying(flyingRef.current);
+    flyTimers.current.push(setTimeout(() => {
       setBatch((b) => b.filter((x) => x.word !== word));
-    }, 450));
+      const next = { ...flyingRef.current };
+      delete next[word];
+      flyingRef.current = next;
+      setFlying(next);
+    }, params.dur * 1000 + 60));
     closeOverlay();
   }, [user, closeOverlay]);
+
+  // 单击 / 双击分流（2026-12-02 用户要求）：单击 = 不认识（弹卡），
+  // 双击 = 认识（乱飞走）。第一击先记下来，等 280ms：第二击落在
+  // 同一词上就是双击；等不到就按单击走。聚拢态第一击先散开，同时也
+  // 等 280ms 看是不是双击——双击同一词直接飞走，不开卡。
+  const handleWordClick = useCallback((w: CloudWord, e: { clientX: number; clientY: number }) => {
+    const cx = e.clientX, cy = e.clientY;
+    const pending = clickPending.current;
+    if (pending && pending.word === w.word) {
+      clearTimeout(pending.timer);
+      clickPending.current = null;
+      markKnown(w.word);
+      return;
+    }
+    if (pending) { clearTimeout(pending.timer); clickPending.current = null; }
+    if (!burstRef.current) {
+      burstCloud();
+      clickPending.current = {
+        word: w.word,
+        timer: setTimeout(() => { clickPending.current = null; }, 280),
+      };
+      return;
+    }
+    clickPending.current = {
+      word: w.word,
+      timer: setTimeout(() => {
+        clickPending.current = null;
+        openWord(w, cx, cy);
+      }, 280),
+    };
+  }, [burstCloud, markKnown, openWord]);
 
   const markUnknown = useCallback(async (word: string) => {
     setUnknown((prev) => new Set(prev).add(word));
@@ -605,23 +677,32 @@ export default function WordGraphPage() {
   };
 
   return (
-    <div className="flex flex-col justify-center lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
+    <div className="relative flex flex-col justify-center lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
       <style>{`
         .cloud-word { transition: left 0.65s cubic-bezier(.22,1,.36,1), top 0.65s cubic-bezier(.22,1,.36,1), opacity 0.45s ease; }
-        .cloud-word.gone { opacity: 0; }
+        .cloud-word.flying { animation: fly-away var(--fdur, 0.9s) cubic-bezier(.36,.07,.19,.97) forwards; pointer-events: none; }
+        @keyframes fly-away {
+          0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 1; }
+          30% { transform: translate(calc(-50% + var(--fmx, 0px) * 0.45), calc(-50% + var(--fmy, 0px) * 0.45)) rotate(calc(var(--frot, 360deg) * 0.35)); opacity: 1; }
+          60% { transform: translate(calc(-50% + var(--fmx, 0px)), calc(-50% + var(--fmy, 0px))) rotate(calc(var(--frot, 360deg) * 0.7)); opacity: 1; }
+          100% { transform: translate(calc(-50% + var(--fx, 0px)), calc(-50% + var(--fy, 0px))) rotate(var(--frot, 360deg)) scale(0.55); opacity: 0; }
+        }
         @keyframes cloud-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
         .cloud-pile { animation: cloud-breathe 2.6s ease-in-out infinite; }
       `}</style>
 
-      {/* 整块内容（上面两排 + 词团 + 下面说明）：根容器 justify-center
-          让整块在视口里垂直居中，词团区不再 flex-1 把上下两头撑到
-          两边；手机端再由 useCenterOnOpen(contentRef) 滚到正中间。 */}
-      <div ref={contentRef} className="flex flex-col">
-
-      {/* 顶部两排控制（2026-12-02 用户要求：左边竖条、下面词库、上方记分
-          全部集中到最上面，2 排字显示；旋转（词自带倾斜角）和换一批保留）。
-          第 1 排：等级筛选 + 记分 + 换一批；第 2 排：词库来源。 */}
-      <div ref={topRef}>
+      {/* 悬浮可选项（2026-12-02 用户要求）：平时藏起，鼠标移到顶部
+          才浮现，移开收回去、重点还给单词。外层只留 40px 高的感应
+          条（不挡词），两排面板绝对定位在感应条下面、悬浮在词团上
+          方；面板是外层的子元素，鼠标从感应条滑进面板不触发收回。
+          触屏点一下感应条也可以开关。 */}
+      <div
+        className="absolute inset-x-0 top-0 z-40 h-10"
+        onMouseEnter={() => setShowChrome(true)}
+        onMouseLeave={() => setShowChrome(false)}
+      >
+        <div className="h-10 w-full" onClick={() => setShowChrome((v) => !v)} aria-hidden="true" />
+        <div className={`absolute inset-x-0 top-10 bg-white/75 pb-2 backdrop-blur-sm transition-opacity duration-300 ${showChrome ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
           {(["全部", ...WORD_LEVELS] as const).map((lv) => (
             <button
@@ -646,17 +727,17 @@ export default function WordGraphPage() {
             </button>
           ))}
         </div>
-      </div>
+        </div>{/* 悬浮可选项面板 */}
+      </div>{/* 顶部感应条 + 面板 */}
 
       {tierLoading ? (
         <p className="mt-6 text-sm text-gray-500">正在加载{SOURCE_LABEL[source]}词表…</p>
       ) : (
-        <div ref={areaRef} className="mt-3 flex items-center justify-center">
-          {/* 词团：点前是叠着的一堆（聚拢），点一下向四周放射散开；每个词
-              自带固定的随机倾斜角（见按钮上的 rotate），旋转保留。聚拢时
-              整团轻轻呼吸，提示可以点；整块（上面两排 + 词团 + 下面说明）
-              由外层 contentRef 交给 useCenterOnOpen，打开时整块落在
-              屏幕正中间。 */}
+        <div ref={areaRef} className="flex items-center justify-center">
+          {/* 词团：打开就只有它在屏幕中心，又大又满。点前是叠着的一堆
+              （聚拢），点一下向四周放射散开；每个词自带固定的随机倾
+              斜角（见按钮上的 rotate），旋转保留。聚拢时整团轻轻呼吸，
+              提示可以点；手机端由 useCenterOnOpen(cloudRef) 滚到正中间。 */}
           <div
             ref={cloudRef}
             className={`relative shrink-0 select-none ${burst ? "" : "cloud-pile"}`}
@@ -667,19 +748,33 @@ export default function WordGraphPage() {
           >
             <div className="absolute inset-0">
               {batch.map((w) => {
-                const isGone = gone.has(w.word);
+                const fly = flying[w.word];
                 const isUnknown = unknown.has(w.word);
                 return (
                   <div
                     key={w.word}
-                    className={`cloud-word absolute ${isGone ? "gone" : ""}`}
-                    style={{ left: `${w.x}px`, top: `${w.y}px`, transform: "translate(-50%, -50%)" }}
+                    className={`cloud-word absolute ${fly ? "flying" : ""}`}
+                    style={{
+                      left: `${w.x}px`,
+                      top: `${w.y}px`,
+                      transform: "translate(-50%, -50%)",
+                      ...(fly
+                        ? ({
+                            "--fx": `${fly.dx}px`,
+                            "--fy": `${fly.dy}px`,
+                            "--fmx": `${fly.mx}px`,
+                            "--fmy": `${fly.my}px`,
+                            "--frot": `${fly.rot}deg`,
+                            "--fdur": `${fly.dur}s`,
+                          } as CSSProperties)
+                        : {}),
+                    }}
                   >
                     <button
-                      onClick={() => handleWordClick(w)}
+                      onClick={(e) => handleWordClick(w, e)}
                       className="inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold hover:bg-[#F5ECD2] hover:underline"
                       style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)` }}
-                      aria-label={`${w.word}（等级 ${w.level}），点开复习`}
+                      aria-label={`${w.word}（等级 ${w.level}），单击不认识、双击认识飞走`}
                     >
                       {w.word}
                       {isUnknown && <span className="ml-1 align-middle text-[10px] font-black text-[#C8432B]">·待复习</span>}
@@ -695,23 +790,24 @@ export default function WordGraphPage() {
         </div>
       )}
 
-      <div ref={belowRef} className="mt-3 space-y-3">
+      {/* 底部小字说明（2026-12-02 用户要求）：游戏篇最下面一排小字，
+          常驻最底部、自适应屏幕（窄屏自动换行、居中），不跟上面两排
+          可选项一起藏；“复习完了”横幅出现时叠在它上面。 */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 px-3 pb-2">
         {done && (
-          <div className="rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4 text-center">
+          <div className="pointer-events-auto rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4 text-center">
             <p className="font-bold">这批复习完了 🎉 认识 {known.size}/{batchTotal} 个</p>
             <p className="mt-1 text-sm text-gray-600">不认识的已经进了艾宾浩斯复习，明天再见。想继续就换一批新的。</p>
             <button onClick={() => setSeed(Math.floor(Math.random() * 1e9))} className="mt-3 rounded-full bg-black text-white px-4 py-2 text-sm font-bold">换一批新的 ↻</button>
           </div>
         )}
 
-        {/* 词库说明：原来在词库按钮下面的小字，按钮搬到顶部后说明留在这里 */}
-        <p className="text-center text-xs text-gray-500">
+        <p className="w-fit max-w-full rounded-full bg-white/70 px-3 py-1 text-center text-xs text-gray-500">
           {source === "site"
             ? `本网站出现的单词：站内已核实等级的 ${sitePool.length} 个词，复习的就是本站学过、出现过的词，针对性复习。`
             : `${SOURCE_LABEL[source]}词表：ECDICT 开源英汉词典（MIT）按 ${source} 考试标签筛选，共 ${sourceCounts[source].toLocaleString()} 词；标签是“考纲相关词”，不是官方考试大纲原文。等级按词频对照估计，仅用于筛选。`}
         </p>
       </div>
-      </div>{/* 整块内容 contentRef 到此结束；下面是 fixed 浮层，不进整块 */}
 
       {/* 提示行：浮在底部中央，不占布局（原来在上方占一行，会把顶部撑成三排） */}
       {msg && (
@@ -720,13 +816,19 @@ export default function WordGraphPage() {
         </div>
       )}
 
-      {/* 点词后的小游戏卡片：先想、再揭晓、再选认识/不认识 */}
+      {/* 点词后的小游戏卡片：单击 = 不认识，卡片贴着词弹出来、意思
+          直接显示；双击 = 认识，词直接乱飞走、不经过这张卡 */}
       {selected && (
         <>
           <div className="fixed inset-0 z-40 bg-black/20" onClick={closeOverlay} aria-hidden="true" />
-          <div className="fixed left-1/2 top-1/2 z-50 w-[min(92vw,420px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border bg-white p-5 shadow-2xl" role="dialog" aria-label={`复习：${selected.w.word}`}>
+          <div
+            className="fixed z-50 max-h-[80vh] w-[min(92vw,420px)] overflow-y-auto rounded-2xl border bg-white p-5 shadow-2xl"
+            style={{ left: cardPos?.left ?? "50%", top: cardPos?.top ?? "50%" }}
+            role="dialog"
+            aria-label={`复习：${selected.w.word}`}
+          >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-black tracking-[0.14em] text-gray-500">先想想 · 再揭晓</span>
+              <span className="text-[11px] font-black tracking-[0.14em] text-gray-500">不认识 · 看意思</span>
               <button onClick={closeOverlay} className="rounded-full border px-3 py-1 text-xs font-bold" aria-label="关闭">收起 ✕</button>
             </div>
             <div className="mt-2 flex items-center gap-2 flex-wrap">
@@ -736,29 +838,17 @@ export default function WordGraphPage() {
               {(selected.w.ph ?? selected.resolved.phonetic) && <span className="text-gray-500">{selected.w.ph ?? selected.resolved.phonetic}</span>}
               {selected.resolved.pos && <span className="text-gray-500">{selected.resolved.pos}</span>}
             </div>
-            {revealed ? (
-              <div className="mt-3 text-sm space-y-1">
-                {(selected.w.zh ?? selected.resolved.zh) ? (
-                  <p className="text-base">{selected.w.zh ?? selected.resolved.zh}</p>
-                ) : (
-                  <p className="text-gray-500">暂无释义——这个词不在已提取的释义表里，没有现编意思。</p>
-                )}
-                {selected.resolved.f && <p className="text-gray-600">{selected.resolved.f}</p>}
-                {selected.resolved.colloc && selected.resolved.colloc.length > 0 && <p className="text-gray-600">搭配：{selected.resolved.colloc.join("；")}</p>}
-              </div>
-            ) : (
-              <p className="mt-3 text-sm text-gray-500">意思先盖住——自己想一想，想起来再点揭晓。</p>
-            )}
+            <div className="mt-3 text-sm space-y-1">
+              {(selected.w.zh ?? selected.resolved.zh) ? (
+                <p className="text-base">{selected.w.zh ?? selected.resolved.zh}</p>
+              ) : (
+                <p className="text-gray-500">暂无释义——这个词不在已提取的释义表里，没有现编意思。</p>
+              )}
+              {selected.resolved.f && <p className="text-gray-600">{selected.resolved.f}</p>}
+              {selected.resolved.colloc && selected.resolved.colloc.length > 0 && <p className="text-gray-600">搭配：{selected.resolved.colloc.join("；")}</p>}
+            </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              {!revealed && (
-                <button onClick={() => setRevealed(true)} className="rounded-full bg-black text-white px-4 py-2 text-sm font-bold">想起来了，看意思</button>
-              )}
-              {revealed && (
-                <>
-                  <button onClick={() => markKnown(selected.w.word)} className="rounded-full bg-[#2e7d32] text-white px-4 py-2 text-sm font-bold">认识 ✓（飞走）</button>
-                  <button onClick={() => markUnknown(selected.w.word)} className="rounded-full bg-[#C8432B] text-white px-4 py-2 text-sm font-bold">不认识（留下复习）</button>
-                </>
-              )}
+              <button onClick={() => markUnknown(selected.w.word)} className="rounded-full bg-[#C8432B] text-white px-4 py-2 text-sm font-bold">不认识，加入单词卡</button>
               <button
                 onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, el), 0); }}
                 className="rounded-full border px-4 py-2 text-sm font-bold bg-white"
@@ -766,6 +856,7 @@ export default function WordGraphPage() {
                 看完整单词卡 →
               </button>
             </div>
+            <button onClick={() => markKnown(selected.w.word)} className="mt-3 text-xs text-gray-500 underline">点错了？其实认识 → 飞走</button>
             <p className="mt-2 text-xs text-gray-500">完整单词卡走站内现成的卡片：高于你等级出整卡（含词根、场景例句、加入单词卡），等于/低于只给极简提示。</p>
           </div>
         </>

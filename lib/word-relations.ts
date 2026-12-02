@@ -168,12 +168,15 @@ export function findRelations(word: string, batchWords: string[]): RelationEdge[
       push(other, "root", `同词根 ${FAMILY[center]}`, true);
       continue;
     }
-    // 同前缀（58 词已核实，其余按拼写推算）。
+    // 同前缀（58 词已核实，其余按拼写推算）。线上只写前缀本身
+    // （如 in-），不写“同前缀”三个字——看到 in- 就知道是前缀，
+    // 每条线都重复写一遍太啰嗦（2026-12-03 用户要求：重复的集中
+    // 一块表达、只要有效信息）。
     const a = prefixOf(center);
     const b = prefixOf(o);
     if (a && b && a.key === b.key) {
       const bothVerified = a.verified && b.verified;
-      push(other, "prefix", `同前缀 ${a.key}-${bothVerified ? "" : "（推算）"}`, bothVerified);
+      push(other, "prefix", `${a.key}-${bothVerified ? "" : "（推算）"}`, bothVerified);
     }
   }
   return edges;

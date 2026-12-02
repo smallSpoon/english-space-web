@@ -62,10 +62,12 @@ export default function SentencesPage() {
       <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="按日期回顾">
         {(["全部", ...LONG_DAYS.map((d: any) => d.day)] as const).map((d) => {
           const dd = d === "全部" ? null : LONG_DAYS.find((x: any) => x.day === d);
+          const w = dd?.word?.w ?? "";
+          const capW = w ? w.charAt(0).toUpperCase() + w.slice(1) : "";
           return (
             <button key={String(d)} type="button" aria-pressed={day === d} onClick={() => setDay(d)}
               className={`rounded-full px-3 py-1.5 text-xs font-bold ${day === d ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}>
-              {d === "全部" ? "全部" : `Day ${d} · ${dd?.date ?? ""}`}
+              {d === "全部" ? "全部" : `Day ${d} · ${dd?.date ?? ""}${capW ? ` · ${capW}` : ""}`}
             </button>
           );
         })}

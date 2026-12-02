@@ -45,9 +45,9 @@ const GROUP_SHORT = ["前元音", "后元音与中央元音", "双元音", "辅�
 function Step({ open, onToggle, title, sub, children }: { open: boolean; onToggle: () => void; title: string; sub: string; children: ReactNode }) {
   return (
     <section className="mt-3">
-      <button onClick={onToggle} aria-expanded={open} className="w-full rounded border bg-white px-4 py-3 lg:py-2 text-left hover:bg-[#F7F3EB]">
+      <button onClick={onToggle} aria-expanded={open} className="pron-step-btn w-full rounded border bg-white px-4 py-3 lg:py-2 text-left hover:bg-[#F7F3EB]">
         <span className="flex items-center gap-2 flex-wrap">
-          <span className="font-bold">{title}</span>
+          <span className="pron-step-title font-bold">{title}</span>
           <span className="text-xs text-gray-500">{sub}</span>
           <span className="ml-auto text-xs text-gray-500">{open ? "收起 ↑" : "展开 ↓"}</span>
         </span>
@@ -215,7 +215,7 @@ export default function PronunciationPage() {
           <h1 className="text-3xl font-bold">），不要空着。
           大标题在金框外面，金框里不再另起一行小标题，避免重复。 */}
       <div className="flex shrink-0 items-center gap-3 flex-wrap">
-        <h1 className="text-3xl lg:text-2xl xl:text-xl font-bold">发音篇：本质逻辑</h1>
+        <h1 className="pron-title text-3xl lg:text-2xl xl:text-xl font-bold">发音篇：本质逻辑</h1>
         <button
           onClick={() => setEssenceOpen(!essenceOpen)}
           aria-expanded={essenceOpen}
@@ -225,7 +225,7 @@ export default function PronunciationPage() {
         </button>
       </div>
       {/* 大标题后接着显示的一行：一直显示、不折叠；两段本质文字仍在下面默认折叠。 */}
-      <p className="mt-2 lg:mt-1 shrink-0 text-sm lg:text-xs leading-relaxed">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
+      <p className="pron-intro mt-2 lg:mt-1 shrink-0 text-sm lg:text-xs leading-relaxed">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
       {/* 先讲本质放在大标题下面、页面最前面，再进三条入口。
           默认收起：点大标题旁的“展开 ↓”才显示，再点“收起 ↑”收回；
           大标题始终留在外面，不跟着藏。内容一字不改，样式原样。 */}
@@ -262,21 +262,21 @@ export default function PronunciationPage() {
             <button
               onClick={() => switchView("ipa")}
               aria-pressed={view === "ipa"}
-              className={`min-h-[44px] lg:min-h-0 flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "ipa" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
+              className={`pron-side-btn min-h-[44px] lg:min-h-0 flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "ipa" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
             >
               国际音标
             </button>
             <button
               onClick={() => switchView("phonics")}
               aria-pressed={view === "phonics"}
-              className={`min-h-[44px] lg:min-h-0 flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "phonics" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
+              className={`pron-side-btn min-h-[44px] lg:min-h-0 flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "phonics" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
             >
               自然拼读
             </button>
             <button
               onClick={() => switchView("aux")}
               aria-pressed={view === "aux"}
-              className={`min-h-[44px] lg:min-h-0 flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "aux" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
+              className={`pron-side-btn min-h-[44px] lg:min-h-0 flex-1 rounded-full px-4 py-2 text-sm font-bold ${view === "aux" ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}
             >
               辅助资料
             </button>
@@ -284,20 +284,22 @@ export default function PronunciationPage() {
         </aside>
         {/* 右侧模块：默认一屏放下、没有滚动条；点开展示本质 / 讲法 /
             辅助折叠、内容超出时仍可内部滚动（不是截死）。 */}
-        <div className="min-w-0 lg:flex-1 lg:min-h-0 lg:overflow-y-auto pr-1 lg:[scroll-snap-type:y_proximity] lg:[scroll-padding-top:8px]" ref={rightRef}>
+        <div className="pron-right min-w-0 lg:flex-1 lg:min-h-0 lg:overflow-y-auto lg:flex lg:flex-col pr-1 lg:[scroll-snap-type:y_proximity] lg:[scroll-padding-top:8px]" ref={rightRef}>
       {/* 第一主线：48 个国际音标——独立分区，只放音标网格本身。
           分组讲解、路线图、其余音标、455 词不在本区，都收进辅助资料入口。 */}
       {view === "ipa" && (
-      <section aria-label="第一主线：48 个国际音标">
+      <section aria-label="第一主线：48 个国际音标" className="ipa-section">
       {/* 一个统一网格：没分组时 48 张卡连续排（每行 6 个），不按 5 层拆成
           5 个小网格；分组时每组前面出现一行整宽组名（col-span-full），组名
           就是分界，卡片本身不重新挂载，焦点不会丢。悬停组高亮、其余组变淡
           但都看得见；移开鼠标组名消失，恢复干净网格。分组只靠悬停显示。 */}
-      {/* 桌面压紧（xl 以上一屏放下 48 卡 + 5 个分组标题，不再内部滚动）：
-          网格 14 列——每层 4/8/8/14/14 个音各占一行，共 5 行卡片；
-          卡片 padding、字号、行高都收小（内容、颜色一处不动）。 */}
+      {/* 桌面自适应放大（2026-12-02）：网格行 minmax(0,1fr) 均分撑满右区
+          高度，卡片字号/内边距跟 100vh 走（见 globals.css 的 .pron-page
+          变量）；超宽屏减列（1920 起 10 列、2400 起 8 列）。默认 4 行卡
+          （无表头时连续排）；悬停分组时每层前出现整宽表头，网格改固定行高、
+          卡片不缩水，只在悬停时产生内滚。内容、颜色一处不动。 */}
       <div
-        className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 xl:gap-0.5"
+        className={`ipa-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 xl:gap-0.5${showGroups ? " ipa-grouped" : ""}`}
         onMouseEnter={() => setHoverOn(true)}
         onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
       >
@@ -312,9 +314,9 @@ export default function PronunciationPage() {
                   className={`snap-start col-span-full flex items-baseline gap-2 flex-wrap border-l-4 pl-2 pt-1 xl:pt-0 ${active ? "border-[#9A7414]" : "border-gray-300"}`}
                   onMouseEnter={() => setHoverGroup(layer.name)}
                 >
-                  <span className={`text-sm xl:text-[10px] xl:leading-none font-bold ${active ? "text-[#9A7414]" : "text-gray-700"}`}>{meta?.short}</span>
-                  <span className="text-xs xl:text-[10px] xl:leading-none text-gray-500">· {meta?.count} 个音</span>
-                  {active && meta?.sub && <span className="text-xs xl:text-[10px] xl:leading-none text-gray-500">· {meta.sub}</span>}
+                  <span className={`ipa-head text-sm xl:text-[10px] xl:leading-none font-bold ${active ? "text-[#9A7414]" : "text-gray-700"}`}>{meta?.short}</span>
+                  <span className="ipa-head text-xs xl:text-[10px] xl:leading-none text-gray-500">· {meta?.count} 个音</span>
+                  {active && meta?.sub && <span className="ipa-head text-xs xl:text-[10px] xl:leading-none text-gray-500">· {meta.sub}</span>}
                 </div>
               )}
               {layer.ids.map((id: string) => {
@@ -326,7 +328,7 @@ export default function PronunciationPage() {
                       onClick={() => openSound(id)}
                       onMouseEnter={() => setHoverGroup(layer.name)}
                       onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
-                      className={`w-full h-full flex flex-col items-center justify-center rounded border bg-white p-3 xl:px-1 xl:py-1 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
+                      className={`ipa-card-btn w-full h-full flex flex-col items-center justify-center rounded border bg-white p-3 xl:px-1 xl:py-1 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
                       aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
                     >
                       {/* 音标符号必须用原空间的正体 IPA 字体 .en（Georgia / Times，
@@ -334,13 +336,13 @@ export default function PronunciationPage() {
                           无衬线体没有 ɔ ə ɪ ʊ ː 等字形，浏览器按字逐个回退到别的字体，
                           同一个 /ɔː/ 里斜杠和字母来自两套字体、字重字高都不一样，
                           看起来就是歪斜变形的。 */}
-                      <span className="en block text-2xl xl:text-sm not-italic leading-none">/{id}/</span>
+                      <span className="ipa-sym en block text-2xl xl:text-sm not-italic leading-none">/{id}/</span>
                       {/* 中文说明只是辅助说明：原空间辅助刻度 11px 淡色（var(--dim) #5C6B64），
                           正常字重、不加粗；音标本身（24px）仍是卡片里最大最显眼的。
                           预留两行高（min-h 2.75em）并垂直居中：中文长短不一也不再
                           把卡片撑得高低不齐，例词行在每张卡片同一高度。 */}
-                      <span className="mt-1 xl:mt-0.5 flex min-h-[2.75em] xl:min-h-[2.2em] w-full items-center justify-center text-[11px] xl:text-[9px] font-normal leading-snug xl:leading-[1.2] text-[var(--dim)]">{s.name}</span>
-                      <span className="mt-0.5 block text-[11px] xl:text-[9px] xl:leading-[1.2] text-[var(--dim)]">
+                      <span className="ipa-name mt-1 xl:mt-0.5 flex min-h-[2.75em] xl:min-h-[2.2em] w-full items-center justify-center text-[11px] xl:text-[9px] font-normal leading-snug xl:leading-[1.2] text-[var(--dim)]">{s.name}</span>
+                      <span className="ipa-ex mt-0.5 block text-[11px] xl:text-[9px] xl:leading-[1.2] text-[var(--dim)]">
                         {s.kind} · {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
                           <Fragment key={w.w}>
                             {i > 0 && <span> / </span>}
@@ -368,15 +370,16 @@ export default function PronunciationPage() {
           路线图、455 词。 */}
       {view === "phonics" && (
       <section aria-label="第二主线：自然拼读">
-        {/* 桌面压紧（xl 以上一屏放下 7 个阶段 + 展开阶段的卡片）：7 个阶段
-            在 lg 以上排成两列，收起的阶段只留标题行（规则只在展开时显示，
-            手机 <lg 仍全部显示规则、原样不动）；展开的阶段占满两列放卡片。
-            卡片网格 14 列，字号、内边距收小（内容一处不动）。 */}
-        <div className="space-y-6 lg:grid lg:grid-cols-2 lg:gap-2 xl:gap-1.5 lg:space-y-0">
+        {/* 桌面自适应放大（2026-12-02）：7 个阶段在 lg 以上排成两列，收起的
+            阶段只留标题行（规则只在展开时显示，手机 <lg 仍全部显示规则、
+            原样不动）；展开的阶段占满两列放卡片。卡片网格列数与音标网格
+            同款（1920 起 10 列、2400 起 8 列），字号、内边距跟 100vh 走
+            （内容一处不动）。 */}
+        <div className="ph-stages space-y-6 lg:grid lg:grid-cols-2 lg:gap-2 xl:gap-1.5 lg:space-y-0">
           {PHONICS_STAGES.map((st: any, si: number) => {
             const open = phonicsOpen === st.id;
             return (
-              <article key={st.id} className={`snap-start rounded border border-t-4 border-t-[#9A7414]/30 bg-white p-4 lg:p-2 xl:p-1.5 ${open ? "lg:col-span-2" : ""}`}>
+              <article key={st.id} className={`ph-stage snap-start rounded border border-t-4 border-t-[#9A7414]/30 bg-white p-4 lg:p-2 xl:p-1.5 ${open ? "lg:col-span-2" : ""}`}>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="rounded-full bg-[#9A7414] px-2.5 py-0.5 text-xs font-bold text-white">第 {si + 1} / 7 阶段</span>
                   <h3 className="font-bold">{st.name}</h3>
@@ -392,7 +395,7 @@ export default function PronunciationPage() {
                 {open && (
                 <>
                 {/* 卡片网格：只在展开的阶段里出现，点按即读。 */}
-                <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 lg:gap-2 xl:gap-1.5 mt-3">
+                <div className="ph-card-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 lg:gap-2 xl:gap-1.5 mt-3">
                   {(st.items ?? []).map((it: any, i: number) => {
                     const long = String(it.show ?? "").length > 12;
                     const noteSplit = noteWordSplit(it);
@@ -400,12 +403,12 @@ export default function PronunciationPage() {
                       <button
                         key={i}
                         onClick={() => onPhonicsCard(st, i, it)}
-                        className={`h-full flex flex-col items-center justify-center rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
+                        className={`ph-card-btn h-full flex flex-col items-center justify-center rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
                         aria-label={`自然拼读 ${it.show}，${it.note ?? ""}，点按弹出卡片`}
                       >
                         {/* 例词/字母组合本身加粗（原空间拼读条目 show 就是 en font-bold），注文是辅助说明 */}
-                        <span className="en block text-lg lg:text-base font-bold not-italic leading-snug">{it.show}</span>
-                        <span className="mt-1 block min-h-[2.75em] lg:min-h-[2.2em] w-full text-[11px] lg:text-[10px] font-normal leading-snug lg:leading-[1.2] text-[var(--dim)]">
+                        <span className="ph-show en block text-lg lg:text-base font-bold not-italic leading-snug">{it.show}</span>
+                        <span className="ph-note mt-1 block min-h-[2.75em] lg:min-h-[2.2em] w-full text-[11px] lg:text-[10px] font-normal leading-snug lg:leading-[1.2] text-[var(--dim)]">
                           {noteSplit ? (
                             <>
                               <span className="font-bold text-[var(--ink)]">{noteSplit.word}</span>{" "}
@@ -454,7 +457,7 @@ export default function PronunciationPage() {
           只显示本区，音标和拼读都收起；内容一处不改（6 个折叠入口，本质已移到页首）。 */}
       {view === "aux" && (
       <section aria-label="辅助资料">
-        <h2 className="text-xl lg:text-lg font-bold">辅助资料</h2>
+        <h2 className="aux-title text-xl lg:text-lg font-bold">辅助资料</h2>
       <Step open={openStep === "note"} onToggle={() => toggleStep("note")} title="读音说明" sub="现在用什么声音读 · /iː/ 和 bed 的 /e/ 怎么读">
         <div className="rounded border bg-white p-4 text-sm leading-relaxed">
           <p>
@@ -495,7 +498,7 @@ export default function PronunciationPage() {
                   <button
                     key={s.id}
                     onClick={() => openSound(s.id)}
-                    className="en rounded border bg-white px-2 py-1 text-sm not-italic shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow hover:border-[#9A7414]/60"
+                    className="aux-chip en rounded border bg-white px-2 py-1 text-sm not-italic shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow hover:border-[#9A7414]/60"
                   >
                     /{s.id}/
                   </button>

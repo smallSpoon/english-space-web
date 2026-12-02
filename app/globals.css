@@ -66,4 +66,69 @@ h1, h2 { font-family: var(--serif); }
      50% 按父级 main 内容盒（992px）算：50% − 50vw + 24px，任意视口宽
      左缘都是 24px。手机（<lg）不走这套，原样居中。 */
   .pron-page { width: calc(100vw - 48px); margin-left: calc(50% - 50vw + 24px); }
+
+  /* 自适应放大（2026-12-02）：卡片随屏幕放大、网格撑满右区高度。
+     真基线（桌面默认、无表头、4 行卡）：1280x800 右区 551 / 网格 369 /
+     下方空 182、卡 73x88；1440x900 右区 651 / 网格 315 / 空 336、卡
+     84x77；1920x1080 右区 831 / 网格 272 / 空 559、卡 118x66；
+     2560x1440 右区 1191 / 网格 264 / 空 927、卡 164x65。
+     做法：右区变 flex 列，音标区 flex-1，网格行 minmax(0,1fr) 均分撑满
+     （行高不再是内容高，而是容器高/行数）；字号/内边距用 100vh 驱动的
+     clamp——800px 高时就是现值（1280 档原样不动），屏越高越大；
+     超宽屏减列（1920 起 10 列、2400 起 8 列），卡片不至于又窄又长。
+     悬停分组时表头占行：网格改固定行高 --ipa-row-h（cqh 计，约等于默认
+     行高），卡片不缩水，多出的 5 行表头只在悬停时产生内滚，默认态仍 0 滚动。
+     手机（<lg）不走这套，原样自然流式滚动。 */
+  .pron-page {
+    --ipa-sym: clamp(14px, calc(14px + (100vh - 800px) * 0.05), 38px);
+    --ipa-name: clamp(9px, calc(9px + (100vh - 800px) * 0.03), 20px);
+    --ipa-ex: clamp(9px, calc(9px + (100vh - 800px) * 0.025), 18px);
+    --ipa-pad: clamp(4px, calc(4px + (100vh - 800px) * 0.03), 18px);
+    --ipa-head: clamp(10px, calc(10px + (100vh - 800px) * 0.015), 16px);
+    --ipa-row-h: 24cqh;
+  }
+  .pron-page .pron-right { container-type: size; }
+  .pron-page .ipa-section { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; }
+  .pron-page .ipa-grid { flex: 1 1 0%; min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+  /* 分组态：表头是整宽行、卡片行是内容行，两者不能共用一个固定行高
+     （之前 grid-auto-rows: var(--ipa-row-h) 把 5 行表头也撑到 194px、
+     网格 2352px、悬停滚 1161px）。改成 auto 行：卡片行高由每张卡片的
+     min-height（= 默认拉伸行高）撑住，表头行只按内容高约 20px；网格
+     总高 = 卡片行 + 表头行，悬停时只多滚约 300px、卡片不缩水。 */
+  .pron-page .ipa-grid article { min-height: var(--ipa-row-h); }
+  .pron-page .ipa-grid.ipa-grouped { flex: 0 0 auto; grid-auto-rows: auto; }
+  .pron-page .ipa-card-btn { padding: var(--ipa-pad); }
+  .pron-page .ipa-sym { font-size: var(--ipa-sym); }
+  .pron-page .ipa-name { font-size: var(--ipa-name); }
+  .pron-page .ipa-ex { font-size: var(--ipa-ex); }
+  .pron-page .ipa-head { font-size: var(--ipa-head); }
+  /* 自然拼读卡片同款放大（字号/内边距与音标卡同一套变量）。 */
+  .pron-page .ph-card-btn { padding: var(--ipa-pad); }
+  .pron-page .ph-show { font-size: var(--ipa-sym); }
+  .pron-page .ph-note { font-size: var(--ipa-name); }
+  @media (min-width: 1920px) {
+    .pron-page { --ipa-row-h: 19.4cqh; }
+    .pron-page .ipa-grid, .pron-page .ph-card-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .pron-page .pron-title { font-size: 24px; }
+    .pron-page .pron-intro { font-size: 14px; }
+    .pron-page .pron-side-btn { padding-top: 12px; padding-bottom: 12px; font-size: 16px; }
+    .pron-page .ph-stage { padding: 14px; }
+    .pron-page .ph-stages { gap: 12px; }
+    .pron-page .pron-step-btn { padding-top: 14px; padding-bottom: 14px; }
+    .pron-page .pron-step-title { font-size: 18px; }
+    .pron-page .aux-title { font-size: 24px; }
+    .pron-page .aux-chip { font-size: 16px; }
+  }
+  @media (min-width: 2400px) {
+    .pron-page { --ipa-row-h: 16.3cqh; }
+    .pron-page .ipa-grid, .pron-page .ph-card-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .pron-page .pron-title { font-size: 28px; }
+    .pron-page .pron-intro { font-size: 16px; }
+    .pron-page .pron-side-btn { padding-top: 16px; padding-bottom: 16px; font-size: 18px; }
+    .pron-page .ph-stage { padding: 20px; }
+    .pron-page .ph-stages { gap: 16px; }
+    .pron-page .pron-step-btn { padding-top: 16px; padding-bottom: 16px; }
+    .pron-page .pron-step-title { font-size: 20px; }
+    .pron-page .aux-title { font-size: 28px; }
+  }
 }

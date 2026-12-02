@@ -711,7 +711,7 @@ export default function WordGraphPage() {
       const availH = window.innerHeight - navH - footerH - 48 - 24 - 28;
       const next = Math.max(240, Math.min(availW, availH, 1000));
       setCloudSize((prev) => (Math.abs(prev - next) < 2 ? prev : next));
-      setPageMinH(Math.max(320, window.innerHeight - navH - footerH - 48));
+      setPageMinH(Math.max(320, window.innerHeight - navH - 24)); // 词团占满一屏（2026-12-03 用户要求）：只扣导航栏和 main 的上内边距，不扣页脚——首页的来源模块、玩一玩的页脚都落到一屏之外，手机和网页打开都只看见一屏幕单词；按视口实测算，自适应主流屏幕
     };
     update();
     const t = window.setTimeout(update, 500);

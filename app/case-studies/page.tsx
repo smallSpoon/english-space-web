@@ -285,7 +285,7 @@ export default function CaseStudiesPage() {
           <button
             onClick={() => setAnalysisOpen(!analysisOpen)}
             aria-expanded={analysisOpen}
-            className="ml-auto rounded-full border px-3 py-1 text-xs bg-white"
+            className="ml-auto min-h-[44px] lg:min-h-0 rounded-full border px-3 py-1 text-xs bg-white"
           >
             {analysisOpen ? "收起 ↑" : "展开 ↓"}
           </button>
@@ -322,7 +322,7 @@ export default function CaseStudiesPage() {
           <button
             onClick={() => setAiEvalOpen(!aiEvalOpen)}
             aria-expanded={aiEvalOpen}
-            className="ml-auto rounded-full border px-3 py-1 text-xs bg-white"
+            className="ml-auto min-h-[44px] lg:min-h-0 rounded-full border px-3 py-1 text-xs bg-white"
           >
             {aiEvalOpen ? "收起 ↑" : "展开 ↓"}
           </button>
@@ -348,7 +348,7 @@ export default function CaseStudiesPage() {
           <button
             onClick={() => setSoftSkillsOpen(!softSkillsOpen)}
             aria-expanded={softSkillsOpen}
-            className="ml-auto rounded-full border px-3 py-1 text-xs bg-white"
+            className="ml-auto min-h-[44px] lg:min-h-0 rounded-full border px-3 py-1 text-xs bg-white"
           >
             {softSkillsOpen ? "收起 ↑" : "展开 ↓"}
           </button>

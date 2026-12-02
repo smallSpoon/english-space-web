@@ -546,7 +546,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
         <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
         <div className="mb-1.5 flex items-center justify-between gap-2">
           <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡</span>
-          <button onClick={onClose} className="min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起单词卡">
+          <button onClick={onClose} className="min-h-[44px] lg:min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起单词卡">
             收起 ✕
           </button>
         </div>
@@ -685,7 +685,7 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
         <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">已掌握水平 · 只提示，不出整卡</span>
-            <button onClick={onClose} className="min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起提示">收起 ✕</button>
+            <button onClick={onClose} className="min-h-[44px] lg:min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起提示">收起 ✕</button>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="en text-lg font-bold">{tip.display}</span>

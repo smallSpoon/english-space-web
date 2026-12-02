@@ -88,8 +88,7 @@ export default function WritingPage() {
             <PastFold
               key={c.day}
               title={`第 ${c.day} 天（${c.date}）· ${c.title}（${c.level}）`}
-              note="复习或超前学习：点“展开 ↓”看这篇打卡与范文，默认折叠。"
-              headingClassName="font-bold text-base"
+              headingClassName="font-bold text-lg"
             >
               <CheckinArticle c={c} />
             </PastFold>

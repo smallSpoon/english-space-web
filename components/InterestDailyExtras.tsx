@@ -286,7 +286,6 @@ export default function InterestDailyExtras() {
       <div>
         <PastFold
           title="往期非虚构与书单推荐 · 留痕回顾"
-          note="以前每天的非虚构与书单推荐按日期留在这里，能翻回去复习；复习或超前学习时自己点“展开 ↓”才看，默认不展开。"
           headingClassName="font-serif-d text-lg font-black"
         >
           <PastContent />

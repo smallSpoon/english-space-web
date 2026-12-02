@@ -298,7 +298,6 @@ export default function InterestPage() {
       <div className="mt-8">
         <PastFold
           title="往期章节 · 留痕回顾"
-          note="读过的章节按日期留着，能翻回去复习；今天以前的章节都在这里，今天的章节在上面。复习时自己点“展开 ↓”才看，默认不展开。"
           headingClassName="font-serif-d text-lg font-black"
         >
           {pastChapters.length === 0 ? (
@@ -404,7 +403,6 @@ export default function InterestPage() {
       <div className="mt-8">
         <PastFold
           title="往期 · 非虚构和商业写作"
-          note="今天这篇在上面；其他篇在这里，复习或超前学习时点开看。"
           headingClassName="font-serif-d text-lg font-black"
         >
           <div className="space-y-4">
@@ -438,7 +436,6 @@ export default function InterestPage() {
       <div className="mt-8">
         <PastFold
           title="往期 · 书单推荐"
-          note="今天这两本在上面；其他书在这里，复习或超前学习时点开看。"
           headingClassName="font-serif-d text-lg font-black"
         >
           <div className="space-y-3">

@@ -98,7 +98,7 @@ export default function DailyPage() {
             <PastFold
               key={d}
               title={`Day ${d}`}
-              headingClassName="font-bold text-base text-[var(--accent)]"
+              headingClassName="font-bold text-lg text-[var(--accent)]"
               circleButton
             >
               <div className="space-y-6">

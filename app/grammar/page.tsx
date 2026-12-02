@@ -131,8 +131,7 @@ export default function GrammarPage() {
             <PastFold
               key={d.day}
               title={`第 ${d.day} 天 · ${d.date} · ${d.theme}`}
-              note="复习或超前学习：点“展开 ↓”看这天的 3 句，默认折叠。"
-              headingClassName="font-bold text-base"
+              headingClassName="font-bold text-lg"
             >
               <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
               <div className="space-y-4 mt-3">

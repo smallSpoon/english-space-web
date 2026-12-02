@@ -163,8 +163,7 @@ export default function ReadingPage() {
           <PastFold
             key={a.id}
             title={`${a.date} · ${a.title}`}
-            note="复习或超前学习：点“展开 ↓”看这篇，默认折叠。"
-            headingClassName="font-bold text-base"
+            headingClassName="font-bold text-lg"
           >
             <GradedArticle a={a} />
           </PastFold>

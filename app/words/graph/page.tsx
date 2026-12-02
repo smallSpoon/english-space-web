@@ -884,7 +884,7 @@ export default function WordGraphPage() {
         const cur = JSON.parse(localStorage.getItem(LOCAL_PROGRESS_KEY) ?? "{}");
         cur[word] = "mastered";
         localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(cur));
-        setMsg(`“${word}”认识 ✓ 已记为已掌握（仅本机，未登录）。`);
+        setMsg(`“${word}”认识 ✓ 已记为已掌握。`);
       } catch { setMsg(`“${word}”认识 ✓（本机保存失败）。`); }
     }
     flyingRef.current = { ...flyingRef.current, [word]: params };

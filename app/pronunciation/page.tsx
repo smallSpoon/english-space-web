@@ -7,7 +7,6 @@ import { speakPhoneme, speakText } from "../../lib/speak";
 import { HiddenDetails, TappableText } from "../../components/reader";
 import LessonList from "../../components/LessonList";
 import FeynmanBox from "../../components/FeynmanBox";
-import { SourceCredit } from "../../components/SourceCredit";
 
 const KIND_ORDER = ["单元音", "双元音", "辅音"];
 
@@ -538,10 +537,6 @@ export default function PronunciationPage() {
       </Step>
       </section>
       )}
-        {/* 来源说明收进右侧底部。45vh 底部留白已删：它只为滚动吸附服务，
-            现在 xl 以上不滚动，留白只会把内容顶出可视区。 */}
-        <div className="mt-6 xl:mt-0 pb-2 xl:pb-0">
-          <SourceCredit compact />
         </div>
         </div>
       </div>

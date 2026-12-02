@@ -266,9 +266,11 @@ function pickItems(pool: PoolWord[], seed: number, size: number, countOverride?:
   // 里刚好（墨水约 31%），40 个 C2 能把团撑爆——浏览器实测 1280 档
   // C2 单等级一批 22 对重叠、C1 5–12 对、B2 0–4 对；早先离线仿真
   // 说的“最坏 0–1 个词兜底”不作数，它没洗牌、只测了固定一批。
-  // 预算 = 词团面积的 35%：B1 默认批基本全留，高等级批自动少取
-  // 几个，字大但不叠；至少留 8 个，团不至于太空。countOverride
-  // （尺寸变化重排）不走预算，原样重排当前这批词。
+  // 预算 = 词团面积的 35%（保守值：词是斜着放的，旋转包围盒比词
+  // 本身大 ~2.7 倍，预算按未旋转面积算就得收紧，不然装不下只能叠）：
+  // B1 默认批基本全留，高等级批自动少取几个，字大但不叠；至少留
+  // 8 个，团不至于太空。countOverride（尺寸变化重排）不走预算，
+  // 原样重排当前这批词。
   const cap = countOverride ?? countForSize(size);
   const scale = Math.max(0.55, Math.min(2, size / 680));
   const sized = (w: PoolWord): CloudWord => {
@@ -283,7 +285,7 @@ function pickItems(pool: PoolWord[], seed: number, size: number, countOverride?:
   if (countOverride !== undefined) {
     for (const w of arr.slice(0, cap)) items.push(sized(w));
   } else {
-    const budget = size * size * 0.5;
+    const budget = size * size * 0.35;
     let area = 0;
     for (const w of arr) {
       if (items.length >= cap) break;
@@ -472,7 +474,10 @@ function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[
       // 放下，不丢词。长词（darting-rabbit 这类 14 字母的）在满团里
       // 原尺寸根本塞不下，收小一档常常就找到干净空位——以前兜底只用
       // 0.6 档，比螺旋最后一档（0.52）还大，干净点找得到才怪。
-      type BestSpot = { x: number; y: number; score: number; rect: RRect; tilt: number; size: number } | null;
+      // 兜底收紧（2026-12-03）：重叠只接受“少量叠”（撞 1 个且包围盒
+      // 重叠不超自身两成）；撞得多的在最小字号上多换几个倾斜角再找
+      // 一轮，实在没有才接受撞得最少的。圆心不再丢词。
+      type BestSpot = { x: number; y: number; score: number; rect: RRect; tilt: number; size: number; hits: number; area: number } | null;
       const bestBox: { current: BestSpot } = { current: null };
       for (const f of [0.6, 0.5, 0.4, 0.32]) {
         const fs = Math.max(11, Math.round(it.size * f));
@@ -497,7 +502,7 @@ function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[
             }
             const score = hits * 100000 + area;
             const cur = bestBox.current;
-            if (!cur || score < cur.score) bestBox.current = { x, y, score, rect, tilt, size: fs };
+            if (!cur || score < cur.score) bestBox.current = { x, y, score, rect, tilt, size: fs, hits, area };
             if (score === 0) return true; // 找到干净位置，不用再试
           }
           return false;
@@ -512,11 +517,74 @@ function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[
         const cur = bestBox.current;
         if (cur && cur.score === 0) break; // 这档找到干净位置了，不用再收
       }
-      const best = bestBox.current;
+      let best = bestBox.current;
+      // 重叠只接受“少量叠”：撞上 1 个、且包围盒重叠不超自身面积两成。
+      // 撞得多的，先在最小字号上多换几个倾斜角再找一轮，实在没有
+      // 才接受撞得最少的那个，不丢词。
+      if (best && best.hits > 0) {
+        const bb = aabbOf(best.rect);
+        const small = best.hits === 1 && best.area <= 0.2 * bb.aw * bb.ah;
+        if (!small) {
+          const fs = Math.max(11, Math.round(it.size * 0.32));
+          const w = measureWidth(it.word, fs);
+          const h = fs * 1.4 + 4;
+          const tryTilt2 = (tilt: number): boolean => {
+            for (let t = 0; t < 500; t++) {
+              const ang = rand() * Math.PI * 2;
+              const r = maxR * Math.pow(rand(), 0.6);
+              const x = cx + r * Math.cos(ang);
+              const y = cy + r * Math.sin(ang);
+              const rect = toRect(x, y, w, h, tilt);
+              if (!inCircle(rect)) continue;
+              const hits = placed.filter((p) => rectsHit(rect, p)).length;
+              if (hits === 0) {
+                bestBox.current = { x, y, score: 0, rect, tilt, size: fs, hits: 0, area: 0 };
+                return true;
+              }
+              const { aw, ah } = aabbOf(rect);
+              let area = 0;
+              for (const p of placed) {
+                const pa = aabbOf(p);
+                const ox = Math.min(p.x + pa.aw / 2, x + aw / 2) - Math.max(p.x - pa.aw / 2, x - aw / 2);
+                const oy = Math.min(p.y + pa.ah / 2, y + ah / 2) - Math.max(p.y - pa.ah / 2, y - ah / 2);
+                if (ox > 0 && oy > 0) area += ox * oy;
+              }
+              const score = hits * 100000 + area;
+              const cur = bestBox.current;
+              if (!cur || score < cur.score) bestBox.current = { x, y, score, rect, tilt, size: fs, hits, area };
+            }
+            return false;
+          };
+          for (let rt = 0; rt < 4; rt++) { if (tryTilt2(rand() * Math.PI * 2)) break; }
+          best = bestBox.current;
+        }
+      }
       if (best) {
         placed.push(best.rect);
         it.x = best.x; it.y = best.y; it.size = best.size; it.tilt = best.tilt;
-      } else { it.x = cx; it.y = cy; }
+      } else {
+        // 一个圆内点都没采样到（极少见）：收小到最小字号后随机找
+        // 一个圆内点放下，词留在团里，但不丢到圆心。
+        const fsMin = 11;
+        const wMin = measureWidth(it.word, fsMin);
+        const hMin = fsMin * 1.4 + 4;
+        let done = false;
+        for (let t = 0; t < 200 && !done; t++) {
+          const ang = rand() * Math.PI * 2;
+          const rr = R * Math.sqrt(rand());
+          const rect = toRect(cx + rr * Math.cos(ang), cy + rr * Math.sin(ang), wMin, hMin, it.tilt);
+          if (inCircle(rect)) {
+            placed.push(rect);
+            it.x = rect.x; it.y = rect.y; it.size = fsMin;
+            done = true;
+          }
+        }
+        if (!done) {
+          const rect = toRect(cx + R * 0.3, cy, wMin, hMin, it.tilt);
+          placed.push(rect);
+          it.x = rect.x; it.y = rect.y; it.size = fsMin;
+        }
+      }
     }
   }
   return out;
@@ -559,8 +627,10 @@ export default function WordGraphPage() {
   const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
   const [msg, setMsg] = useState("");
   const flyTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
-  // 单击/双击的 280ms 判别窗：第一击先记下来，第二击落在同一词上
-  // 就是双击（认识飞走），否则第一击按单击走。
+  // 单击/双击的 500ms 判别窗：第一击先记下来，第二击落在同一词上
+  // 就是双击（认识飞走），否则第一击按单击走。卡片只在计时器走完、
+  // 确认不是双击之后才弹（双击不弹卡）。500ms 贴近系统默认双击间隔
+  //（Windows 默认 500ms）。
   const clickPending = useRef<{ word: string; timer: ReturnType<typeof setTimeout> } | null>(null);
   const levelInit = useRef(false);
   const areaRef = useRef<HTMLDivElement | null>(null); // 词团区：只放词团
@@ -828,9 +898,9 @@ export default function WordGraphPage() {
   }, [user, closeOverlay]);
 
   // 单击 / 双击分流（2026-12-02 用户要求）：单击 = 不认识（弹卡），
-  // 双击 = 认识（乱飞走）。第一击先记下来，等 280ms：第二击落在
+  // 双击 = 认识（乱飞走）。第一击先记下来，等 500ms：第二击落在
   // 同一词上就是双击；等不到就按单击走。聚拢态第一击先散开，同时也
-  // 等 280ms 看是不是双击——双击同一词直接飞走，不开卡。
+  // 等 500ms 看是不是双击——双击同一词直接飞走，不开卡。
   const handleWordClick = useCallback((w: CloudWord, e: { clientX: number; clientY: number }) => {
     if (draggedRef.current) return; // 刚拖完，压住这次 click——拖不算点
     const cx = e.clientX, cy = e.clientY;
@@ -846,7 +916,7 @@ export default function WordGraphPage() {
       burstCloud();
       clickPending.current = {
         word: w.word,
-        timer: setTimeout(() => { clickPending.current = null; }, 280),
+        timer: setTimeout(() => { clickPending.current = null; }, 500),
       };
       return;
     }
@@ -855,7 +925,7 @@ export default function WordGraphPage() {
       timer: setTimeout(() => {
         clickPending.current = null;
         openWord(w, cx, cy);
-      }, 280),
+      }, 500),
     };
   }, [burstCloud, markKnown, openWord]);
 

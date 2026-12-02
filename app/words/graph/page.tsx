@@ -67,13 +67,16 @@ const SOURCE_LABEL: Record<SourceId, string> = {
 
 // 等级越高字越大（px，另加随机抖动，要有明显的大小差别）。
 const LEVEL_SIZE: Record<string, number> = { A1: 14, A2: 18, B1: 22, B2: 27, C1: 33, C2: 39 };
+// 等级颜色：同一金色系、随等级加深（2026-12-02 用户要求：等级越高字越
+// 大、颜色越深）。原来 A1–B1 是灰黑、B2 金、C1 红，色相跳变、看不出等级
+// 深浅（B2 的金比 B1 的黑还浅），现改成 A1 浅金 → C2 深褐单色渐变。
 const LEVEL_COLOR: Record<string, string> = {
-  A1: "#6b7280",
-  A2: "#4b5563",
-  B1: "#1f2937",
-  B2: "#9A7414",
-  C1: "#C8432B",
-  C2: "#7c2d12",
+  A1: "#C8A93B",
+  A2: "#B3921F",
+  B1: "#9A7414",
+  B2: "#7E5E0D",
+  C1: "#634A08",
+  C2: "#453304",
 };
 
 type PoolWord = { word: string; level: string; source: string; zh?: string; ph?: string };
@@ -144,7 +147,9 @@ function scatter(pool: PoolWord[], seed: number, size: number, countOverride?: n
     // 字号按词团实际尺寸缩放（大屏词团大、字跟着放大，小屏等比缩小），
     // 等级越高字越大，另加随机抖动。抖动放宽到 ×(0.70–1.35)：默认视图
     // 是单等级（跟用户等级走），级内大小落差只能靠抖动撑出来。
-    let s = (LEVEL_SIZE[w.level] ?? 22) * scale * (0.70 + rand() * 0.65);
+    // 同级内小幅抖动（±12%），保留“有大有小”的云感，但等级的字号顺序不
+    // 被打乱（原来 ±35%，B1 的大词会比 B2 的小词还大，等级看不出来）。
+    let s = (LEVEL_SIZE[w.level] ?? 22) * scale * (0.88 + rand() * 0.24);
     if (w.word.length > 8) s *= 0.9; // 长词略收一点，少撞在一起
     return { ...w, x: 0, y: 0, size: Math.round(Math.max(11, Math.min(76, s))), tilt: rand() * Math.PI * 2 };
   };

@@ -6,7 +6,7 @@ import { SourceCredit } from "../../components/SourceCredit";
 import InterestDaily from "../../components/InterestDaily";
 import InterestDailyExtras from "../../components/InterestDailyExtras";
 import PastFold from "../../components/PastFold";
-import { interestScheduleFor, interestPastChapters, ao3ChapterUrl, shanghaiToday } from "../../lib/interest-daily";
+import { interestScheduleFor, shanghaiToday } from "../../lib/interest-daily";
 
 function wordCountOfSentences(sentences: any[]): number {
   return (sentences ?? [])
@@ -237,11 +237,6 @@ export default function InterestPage() {
   );
   const currentMaterial = day.current ? stories.find((m: any) => m.id === day.current!.work.id) : undefined;
   const currentWork = day.current ? ao3ById.get(day.current.work.id) : undefined;
-  // 往期章节留痕：从 2026-12-01 起到昨天为止已过的章节，按日期倒序。
-  const pastChapters = interestPastChapters(
-    shanghaiToday(),
-    AO3_WORKS.map((w: any) => ({ id: w.id, title: w.title, chapterCount: w.chapterCount, workUrl: w.workUrl }))
-  );
 
   // 非虚构与书单的当日/往期（过渡方案）：管线每天生成新内容之前，
   // 现有的 4 篇非虚构按 4 天轮换、书单每天 2 本（故事类 4 本按 4 天
@@ -289,54 +284,11 @@ export default function InterestPage() {
         </>
       )}
 
-      {/* 往期章节 · 留痕回顾：默认折叠，刷新后仍默认折叠，不记展开
-          状态、不自动展开。复习时用户自己点“展开 ↓”才看往期章节，
-          再点“收起 ↑”收回。按日期倒序，只写排期算得出的日期、书名、
-          第几章/共几章。第 1 章附“站内节选”说明（只有每本第 1 章站内有
-          开头节选）；第 2 章起章节标题与节选未核实，站内不编造。每行都
-          给 AO3 原文入口。已读完的书仍保留下面原有的书名标记，不动。 */}
-      <div className="mt-8">
-        <PastFold
-          title="往期章节 · 留痕回顾"
-          headingClassName="font-serif-d text-lg font-black"
-        >
-          {pastChapters.length === 0 ? (
-            <p className="text-[13px] leading-relaxed text-[var(--dim)]">暂无往期章节——排期从 2026-12-01 开始，今天是第一天。</p>
-          ) : (
-            <div className="space-y-3">
-              {pastChapters.map((p) => {
-                const w: any = ao3ById.get(p.work.id);
-                const url = ao3ChapterUrl(w ?? p.work);
-                return (
-                  <article key={`${p.date}-${p.work.id}-${p.chapter}`} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">{p.date}</span>
-                      <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">第 {p.chapter} / {p.totalChapters} 章</span>
-                    </div>
-                    <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{w?.title ?? p.work.title}</p>
-                    <p className="mt-0.5 text-xs text-[var(--dim)]">作者：{w?.author} · {w?.fandom}</p>
-                    {p.chapter === 1 ? (
-                      <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">站内节选：只有每本第 1 章站内有开头节选，完整版走 AO3 原文入口。</p>
-                    ) : (
-                      <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">章节标题与节选未核实，站内不编造（AO3 章节目录此前抓取返回 HTTP 429）。</p>
-                    )}
-                    {url && (
-                      <a href={url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-bold text-[var(--accent)] underline">
-                        去 AO3 读第 {p.chapter} 章 ↗
-                      </a>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </PastFold>
-      </div>
 
       {day.finished.length > 0 && (
         <>
           <SectionHead
-            title="已读完 · 书名标记"
+            title="已读完☑️"
             note="读完一本留一个标记，再自动换下一本。"
           />          <div className="mt-3 space-y-3">
             {day.finished.map(({ work, finishedOn }: any) => {

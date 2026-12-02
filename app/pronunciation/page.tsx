@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, Fragment, type ReactNode } from "
 import { PRON_SOUNDS, PRON_LAYERS, PHONICS_STAGES, TONGUE_PRESETS, WORD_IPA, PRON_STAGES, SOCRATIC, LESSON_LINKS, COMMON_GLOSS } from "../../lib/content";
 import MouthDiagram from "../../components/MouthDiagram";
 import { speakPhoneme, speakText } from "../../lib/speak";
+import { PHONEME_AUDIO } from "../../lib/content/phoneme-audio";
 import { HiddenDetails, TappableText } from "../../components/reader";
 import LessonList from "../../components/LessonList";
 import FeynmanBox from "../../components/FeynmanBox";
@@ -375,6 +376,8 @@ export default function PronunciationPage() {
         })}
       </div>
       {speakNote && <p className="mt-2 text-xs text-gray-500" role="status">{speakNote}</p>}
+      {/* 48 音标真人录音来源（2026-12-03）：Wikimedia Commons / Lingua Libre */}
+      <p className="mt-1 text-xs text-gray-400">音标真人录音：Wikimedia Commons（CC BY-SA 3.0/4.0、CC BY 3.0、CC0、公有领域；点开音标见各录音来源）。</p>
       </section>
       )}
 
@@ -637,6 +640,24 @@ export default function PronunciationPage() {
                 )}
               </div>
             </div>
+            {/* 该音标真人录音的来源（2026-12-03）：录音者 + 许可证 + 来源页；没有录音
+                的音标如实写“暂无真人录音”，不假装。点来源是新标签打开，stopPropagation
+                免得点它把弹层关了（弹层面板点任意处都关）。 */}
+            {(() => {
+              const rec = PHONEME_AUDIO[selectedSound.id];
+              if (!rec) {
+                return <p className="mt-3 text-xs text-gray-400">该音标暂无真人录音，当前为合成语音。</p>;
+              }
+              return (
+                <p className="mt-3 text-xs text-gray-400">
+                  真人录音：{rec.author}（{rec.license}）·{" "}
+                  <a href={rec.source} target="_blank" rel="noreferrer" className="underline" onClick={(e) => e.stopPropagation()}>
+                    来源
+                  </a>
+                  {rec.note ? ` · ${rec.note}` : ""}
+                </p>
+              );
+            })()}
           </div>
         </div>
       )}

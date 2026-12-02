@@ -6,6 +6,13 @@
 // steady). They are NOT the original space's built-in recordings, and
 // their pitch/formants are not verified against those recordings.
 // Built-in recordings are still to be migrated (see README).
+//
+// 48 音标真人录音（2026-12-03）：Wikimedia Commons / Lingua Libre 的
+// 真人录音已下载转码为 MP3 自托管（public/audio/phonemes/，见
+// lib/content/phoneme-audio.ts）。speakPhoneme 优先播真人录音，
+// 只有某个音标没有录音时才回落到下面的 TTS 近似读法，并标注
+// “合成语音 · 暂无真人录音”。
+import { PHONEME_AUDIO } from "./content/phoneme-audio";
 
 const PHONEME_APPROX: Record<string, { text: string; rate: number; pitch: number }> = {
   "iː": { text: "eee", rate: 0.55, pitch: 1 },
@@ -104,7 +111,44 @@ function pickMaleVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | u
   );
 }
 
-export function speakPhoneme(id: string, onEnd?: () => void): { ok: boolean; note: string } {
+// 当前正在播的音标真人录音（点得快时先停掉上一条，不叠音；
+// 换音标时也要停——speakPhoneme 开头会先 cancel 掉 TTS，这里同理）。
+let currentPhonemeAudio: HTMLAudioElement | null = null;
+
+/** 播某个音标的真人录音（有录音才返回 ok:true）。播不出来（如文件缺失）
+    时返回 ok:false，调用方回落到 TTS。 */
+export function playPhonemeRecording(id: string, onEnd?: () => void): { ok: boolean; note: string } {
+  const entry = PHONEME_AUDIO[id];
+  if (!entry || typeof window === "undefined") return { ok: false, note: "" };
+  try {
+    if (currentPhonemeAudio) {
+      currentPhonemeAudio.pause();
+      currentPhonemeAudio = null;
+    }
+    // 正在播的浏览器语音也停掉，不跟录音叠在一起。
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    const audio = new Audio(entry.file);
+    currentPhonemeAudio = audio;
+    if (onEnd) audio.onended = () => onEnd();
+    // iOS 上 audio.play() 必须在用户手势里调——调用方（点卡片 / 点重读）
+    // 本来就是手势，这里直接播。播失败时不抛错，返回 ok:false 让调用方回落。
+    const p = audio.play();
+    if (p && typeof (p as Promise<void>).catch === "function") {
+      (p as Promise<void>).catch(() => {
+        if (currentPhonemeAudio === audio) currentPhonemeAudio = null;
+      });
+    }
+    return {
+      ok: true,
+      note: `正在播放真人录音 /${id}/（${entry.author}，${entry.license}）。`,
+    };
+  } catch {
+    return { ok: false, note: "" };
+  }
+}
+
+/** 浏览器语音读某个音标本身（TTS 近似读法，内部函数）。 */
+function speakPhonemeTTS(id: string, onEnd?: () => void): { ok: boolean; note: string } {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
     return { ok: false, note: "当前浏览器不支持语音朗读。" };
   }
@@ -121,8 +165,16 @@ export function speakPhoneme(id: string, onEnd?: () => void): { ok: boolean; not
   window.speechSynthesis.speak(u);
   return {
     ok: true,
-    note: `正在用浏览器语音读 /${id}/ 本身（近似音节“${approx.text}”，非例词；TTS 近似，内置录音待迁移）。`,
+    note: `正在用浏览器语音读 /${id}/ 本身（近似音节“${approx.text}”，非例词；合成语音 · 暂无真人录音）。`,
   };
+}
+
+/** 读某个音标本身：有真人录音就播录音，没有才用浏览器语音近似读法
+    （并标注“合成语音 · 暂无真人录音”，不假装是真人）。 */
+export function speakPhoneme(id: string, onEnd?: () => void): { ok: boolean; note: string } {
+  const rec = playPhonemeRecording(id, onEnd);
+  if (rec.ok) return rec;
+  return speakPhonemeTTS(id, onEnd);
 }
 
 export function speakText(text: string, rate = 0.9, onEnd?: () => void): boolean {

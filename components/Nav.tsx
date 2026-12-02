@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "../lib/auth";
+import WordLevelSelector from "./WordLevelSelector";
 
 const LINKS = [
   { href: "/", label: "总纲" },
@@ -57,6 +58,7 @@ export default function Nav() {
           </Link>
         ))}
         <span className="ml-auto text-sm flex items-center gap-2 shrink-0">
+          <WordLevelSelector />
           {loading ? (
             <span className="text-gray-400">…</span>
           ) : user ? (

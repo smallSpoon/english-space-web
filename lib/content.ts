@@ -150,3 +150,68 @@ export const GLOBAL_GLOSS: Record<string, GlobalGlossEntry> = (() => {
   }
   return m;
 })();
+
+/**
+ * WORD_LEVEL — per-word CEFR level, built ONLY from level data already
+ * extracted in this repo (no invented levels):
+ * - Daily packs: target words carry the pack's CEFR level (A1–C2).
+ * - Writing check-ins: required words carry the check-in's level.
+ * - Graded reading: focus words + gloss keys carry the article's CEFR
+ *   level parsed from its levelLabel ("CEFR A1（对照估计）" etc.).
+ * - Interest reading: focus words + gloss keys carry the material's
+ *   level field (B1 / B2 / C1; "B1–B2" counts as B1, its lower bound).
+ * A word seen at several levels takes the LOWEST (its first introduction
+ * level). Words with no level data here are NOT in this map: the card
+ * says "等级待核对" and treats them as above the user's level (full card),
+ * per the user's rule — never a made-up level.
+ * Coverage (2026-12-02): ~650 words levelled this way; IELTS words have
+ * no CEFR field in the extract, so they stay unlevelled (full card).
+ */
+export type WordLevelInfo = { level: string; source: string };
+export const WORD_LEVEL: Record<string, WordLevelInfo> = (() => {
+  const m: Record<string, WordLevelInfo> = {};
+  const order: Record<string, number> = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+  const add = (w: any, level: any, source: string) => {
+    const k = String(w ?? "").toLowerCase().trim();
+    const lv = String(level ?? "").match(/A1|A2|B1|B2|C1|C2/)?.[0];
+    if (!k || !lv) return;
+    if (!m[k] || order[lv] < order[m[k].level]) m[k] = { level: lv, source };
+  };
+  for (const p of DAILY_PACKS) for (const w of (p as any).targetWords ?? []) add(w.w, p.level, `每日三篇 ${p.level}`);
+  for (const c of WRITING_CHECKINS) for (const w of (c as any).words ?? []) add(w.w, c.level, `写作打卡 ${c.level}`);
+  for (const a of GRADED_ARTICLES) {
+    const lv = String((a as any).levelLabel ?? "").match(/CEFR\s+(A1|A2|B1|B2|C1|C2)/)?.[1];
+    if (!lv) continue;
+    for (const w of (a as any).words ?? []) add(w.w, lv, `分级阅读 ${lv}`);
+    for (const k of Object.keys((a as any).gloss ?? {})) add(k, lv, `分级阅读 ${lv}`);
+  }
+  for (const mat of INTEREST_MATERIALS) {
+    for (const w of (mat as any).words ?? []) add(w.w, mat.level, `兴趣阅读 ${mat.level}`);
+    for (const k of Object.keys((mat as any).gloss ?? {})) add(k, mat.level, `兴趣阅读 ${mat.level}`);
+  }
+  return m;
+})();
+
+/**
+ * WORD_ROOT — verified root/affix + etymology, from the IELTS words
+ * extract only (58 words, each with prefix/root/suffix/etymology
+ * verified in the IELTS space). Any other word: "词根待核对", never
+ * invented. A focus word's own讲解句 f may still mention a root picture
+ * (e.g. uproot) — that stays visible as the讲解句, separate from this.
+ */
+export type WordRootInfo = { prefix?: string; root?: string; suffix?: string; etymology?: string; mnemonic?: string };
+export const WORD_ROOT: Record<string, WordRootInfo> = (() => {
+  const m: Record<string, WordRootInfo> = {};
+  for (const w of IELTS_WORDS) {
+    const k = String(w.word ?? "").toLowerCase().trim();
+    if (!k) continue;
+    m[k] = {
+      ...(w.prefix ? { prefix: String(w.prefix) } : {}),
+      ...(w.root ? { root: String(w.root) } : {}),
+      ...(w.suffix ? { suffix: String(w.suffix) } : {}),
+      ...(w.etymology ? { etymology: String(w.etymology) } : {}),
+      ...(w.mnemonic ? { mnemonic: String(w.mnemonic) } : {}),
+    };
+  }
+  return m;
+})();

@@ -4,10 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { SAMPLE_WORDS } from "../../lib/data";
 import { IELTS_WORDS, WORD_FRIENDS, FAM_LEVELS } from "../../lib/content";
 import { totalOccurrences } from "../../lib/occurrences";
+import { loadLocalWordCards, type WordCardEntry } from "../../lib/word-cards";
+import { resolveWord } from "../../components/reader";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import SpeakButton from "../../components/SpeakButton";
-import { HiddenDetails } from "../../components/reader";
+import { HiddenDetails, TappableText } from "../../components/reader";
 import { SourceCredit } from "../../components/SourceCredit";
 
 type Fam = "unfamiliar" | "familiar" | "mastered";
@@ -26,6 +28,9 @@ export default function WordsPage() {
   const [query, setQuery] = useState("");
   const [theme, setTheme] = useState("全部");
   const [progress, setProgress] = useState<Record<string, Fam>>({});
+  const [myCards, setMyCards] = useState<(WordCardEntry & { source: "账号" | "本机" })[]>([]);
+  const [cardSort, setCardSort] = useState<"added" | "due">("due");
+  const [cardMsg, setCardMsg] = useState("");
   const [saveMsg, setSaveMsg] = useState("");
   const [saveErr, setSaveErr] = useState("");
 
@@ -41,6 +46,25 @@ export default function WordsPage() {
       setProgress(map);
     });
   }, [user]);
+
+  const loadMyCards = async () => {
+    const local = loadLocalWordCards().map((e) => ({ ...e, source: "本机" as const }));
+    if (!user || !supabase) { setMyCards(local); return; }
+    const { data, error } = await supabase.from("review_items").select("item_key,step,due_at,created_at").eq("user_id", user.id).eq("item_type", "word").order("due_at", { ascending: true });
+    if (error) { setCardMsg(`读取单词卡失败：${error.message}，先显示本机部分。`); setMyCards(local); return; }
+    const byWord = new Map<string, (WordCardEntry & { source: "账号" | "本机" })>();
+    for (const e of local) byWord.set(e.word, e);
+    for (const r of data ?? []) byWord.set(String((r as any).item_key), { word: String((r as any).item_key), addedAt: String((r as any).created_at), step: (r as any).step ?? 0, dueAt: String((r as any).due_at), source: "账号" });
+    setMyCards([...byWord.values()]);
+  };
+  useEffect(() => { loadMyCards(); }, [user]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const sortedCards = useMemo(() => {
+    const arr = [...myCards];
+    if (cardSort === "due") arr.sort((a, b) => a.dueAt.localeCompare(b.dueAt));
+    else arr.sort((a, b) => b.addedAt.localeCompare(a.addedAt));
+    return arr;
+  }, [myCards, cardSort]);
 
   const mark = async (word: string, fam: Fam) => {
     setSaveErr(""); setSaveMsg("");
@@ -146,7 +170,7 @@ export default function WordsPage() {
             <p>常见搭配：{w.collocations.join("；")}</p>
             <p>同义词：{w.synonyms.join("、") || "—"}　反义词：{w.antonyms.join("、") || "—"}</p>
             {w.examples.map((e, i) => (
-              <p key={i}>例句：{e.en}<br />{e.zh}（{e.context}）</p>
+              <p key={i}>例句：<TappableText text={e.en} /><br />{e.zh}（{e.context}）</p>
             ))}
           </div>
         )}
@@ -190,6 +214,40 @@ export default function WordsPage() {
         })}
       </div>
 
+      <h2 className="text-lg font-bold mt-8">我的单词卡 · 待重复复习</h2>
+      <p className="mt-1 text-sm text-gray-600">
+        从任意单词卡点「加入单词卡」进来的词，按艾宾浩斯（当天 / 1 / 2 / 4 / 7 / 15 / 30 天）排复习。点词名回到单词卡；到期了去复习·错题页自测，答对延后、答错提前。
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2 items-center text-sm">
+        <button onClick={() => setCardSort("due")} className={`rounded-full border px-3 py-1 ${cardSort === "due" ? "bg-black text-white" : "bg-white"}`}>按下次复习排序</button>
+        <button onClick={() => setCardSort("added")} className={`rounded-full border px-3 py-1 ${cardSort === "added" ? "bg-black text-white" : "bg-white"}`}>按加入时间排序</button>
+        <button onClick={loadMyCards} className="rounded-full border px-3 py-1 bg-white">刷新</button>
+        <span className="text-gray-500">共 {sortedCards.length} 个词</span>
+      </div>
+      {cardMsg && <p className="text-sm text-red-700 mt-1" role="alert">{cardMsg}</p>}
+      {sortedCards.length === 0 ? (
+        <p className="mt-2 text-sm text-gray-500">还没有加入的词。去阅读里点一个高于你等级的词，卡片里点「加入单词卡」，它就会出现在这里。</p>
+      ) : (
+        <div className="space-y-2 mt-3">
+          {sortedCards.map((c) => {
+            const r = resolveWord(c.word, []);
+            const due = new Date(c.dueAt);
+            const isDue = due.getTime() <= Date.now();
+            return (
+              <article key={c.word} className="rounded border bg-white p-3 flex flex-wrap items-center gap-3">
+                <span className="text-lg font-bold"><TappableText text={c.word} /></span>
+                {r.phonetic && <span className="text-sm text-gray-500">{r.phonetic}</span>}
+                {r.zh && <span className="text-sm">{r.zh}</span>}
+                <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isDue ? "bg-[#C8432B] text-white" : "bg-[#F5ECD2] text-[#9A7414]"}`}>
+                  {isDue ? "今天到期" : `下次复习 ${due.toLocaleDateString("zh-CN")}`}
+                </span>
+                <span className="text-xs text-gray-500">第 {c.step} 步 · {c.source}{c.source === "本机" ? "（仅本机）" : ""} · 加入于 {new Date(c.addedAt).toLocaleDateString("zh-CN")}</span>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
       <h2 className="text-lg font-bold mt-8">雅思 58 词专区</h2>
       <p className="mt-1 text-sm text-gray-600">
         来源：雅思单词空间（独立空间 ya-si-dan-ci-kong-jian），不是英语空间原创内容。共 58 词，分研究与方法 16、经济与社会 17、结构与过程 25。
@@ -210,7 +268,7 @@ export default function WordsPage() {
               <span className="aux">{x.phonetic_uk} / {x.phonetic_us} · {x.pos} · {x.theme}</span>
             </div>
             <p className="mt-2 text-sm">{x.meaning_zh}</p>
-            <p className="text-sm text-gray-600">{x.meaning_en}</p>
+            <p className="text-sm text-gray-600"><TappableText text={x.meaning_en} /></p>
             <p className="text-sm mt-1 text-gray-600">
               {[x.prefix, x.root, x.suffix].filter(Boolean).join(" + ")}
               {x.etymology ? ` · 词源：${x.etymology}` : ""}
@@ -220,7 +278,7 @@ export default function WordsPage() {
               <p className="text-sm">常见搭配：{(x.collocations ?? []).join("；")}</p>
               <p className="text-sm mt-1">同义词：{(x.synonyms ?? []).join("、") || "—"}　反义词：{(x.antonyms ?? []).join("、") || "—"}</p>
               {(x.examples ?? []).map((e: any, i: number) => (
-                <p key={i} className="text-sm mt-1">例句：{e.en}（{e.form ?? ""}）<br />{e.zh}（{e.context ?? ""}）</p>
+                <p key={i} className="text-sm mt-1">例句：<TappableText text={e.en} />（{e.form ?? ""}）<br />{e.zh}（{e.context ?? ""}）</p>
               ))}
             </HiddenDetails>
             <div className="mt-3">{famButtons(x.word)}</div>

@@ -6,9 +6,11 @@ import SpeakButton from "./SpeakButton";
 import AudioButton from "./AudioButton";
 import { analyzePlainSentence, hasRoleSegmentation, type PlainSeg } from "../lib/plain-segment";
 import { longTrunkSegments } from "../lib/long-segments";
-import { findOccurrences } from "../lib/occurrences";
-import { COMMON_GLOSS, GLOBAL_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA } from "../lib/content";
+import { findOccurrences, findExampleSentence } from "../lib/occurrences";
+import { COMMON_GLOSS, GLOBAL_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA, WORD_LEVEL, WORD_ROOT, IELTS_WORDS, type WordRootInfo } from "../lib/content";
 import { speakText } from "../lib/speak";
+import { useWordLevel, isAboveLevel, type WordLevel } from "../lib/word-level";
+import { addWordCard, loadLocalWordCards, type WordCardEntry } from "../lib/word-cards";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 
@@ -161,6 +163,10 @@ export type ResolvedWord = {
   f?: string;
   phonetic?: string;
   colloc?: string[];
+  wordLevel?: string;
+  levelSource?: string;
+  root?: WordRootInfo;
+  ieltsExamples?: { en: string; zh: string; context?: string }[];
   isFocus: boolean;
   hasGloss: boolean;
   baseForm?: string; // present when display is an inflected form of key
@@ -243,7 +249,7 @@ function lookupPhonetic(cands: string[], explicit?: string, f?: string): string 
   return extractIpa(f);
 }
 
-export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedWord {
+function resolveWordBase(display: string, focusWords: FocusWord[]): ResolvedWord {
   const key = display.toLowerCase();
   const focus = focusWords.find((w) => w.w.toLowerCase() === key);
   if (focus) {
@@ -293,6 +299,23 @@ export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedW
     }
   }
   return { display, key, phonetic: lookupPhonetic(lemmaCandidates(key)), isFocus: false, hasGloss: false };
+}
+
+
+/** Attach the word's CEFR level (site data only — see WORD_LEVEL) and
+ * verified root info (IELTS extract only — see WORD_ROOT). No level data
+ * in the map means "等级待核对" (wordLevel stays undefined). */
+export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedWord {
+  const r = resolveWordBase(display, focusWords);
+  const lv = (WORD_LEVEL as Record<string, any>)[r.key];
+  const root = (WORD_ROOT as Record<string, any>)[r.key];
+  const ielts = (IELTS_WORDS as any[]).find((w: any) => String(w.word ?? "").toLowerCase() === r.key);
+  return {
+    ...r,
+    ...(lv ? { wordLevel: lv.level, levelSource: lv.source } : {}),
+    ...(root ? { root } : {}),
+    ...(ielts?.examples?.length ? { ieltsExamples: ielts.examples } : {}),
+  };
 }
 
 /** 被点单词在视口里的位置（getBoundingClientRect 快照，滚动时跟着更新）。 */
@@ -426,10 +449,44 @@ export function WordTokens({
  */
 export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWord | null; anchor?: WordAnchor | null; onClose: () => void }) {
   const { user } = useAuth();
+  const { level: userLevel } = useWordLevel();
   const [saveMsg, setSaveMsg] = useState("");
+  const [cardMsg, setCardMsg] = useState("");
+  const [cardDue, setCardDue] = useState<string | null>(null);
+  const [dictEx, setDictEx] = useState<{ text: string; source: string; url: string } | null>(null);
+  const [dictState, setDictState] = useState<"idle" | "loading" | "done" | "missing">("idle");
   const occs = useMemo(() => (active ? findOccurrences(active.key) : []), [active]);
-  // Clear the save message when a different word is opened.
-  useEffect(() => { setSaveMsg(""); }, [active?.key]);
+  const scene = useMemo(() => (active ? findExampleSentence(active.key) : null), [active]);
+  // Clear messages when a different word is opened.
+  useEffect(() => { setSaveMsg(""); setCardMsg(""); setCardDue(null); setDictEx(null); setDictState("idle"); }, [active?.key]);
+  // Scene example, second source: Free Dictionary API (Wiktionary data)
+  // — only when the site itself has no real sentence for this word.
+  // Fetched live, shown with its source + link; nothing invented.
+  useEffect(() => {
+    const a = active;
+    if (!a || scene || a.ieltsExamples?.length) { setDictState(scene || a?.ieltsExamples?.length ? "done" : "idle"); return; }
+    let cancelled = false;
+    setDictState("loading");
+    fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(a.key)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (cancelled || !j) { setDictState("missing"); return; }
+        for (const entry of j ?? []) {
+          for (const m of entry?.meanings ?? []) {
+            for (const d of m?.definitions ?? []) {
+              if (d?.example) {
+                setDictEx({ text: d.example, source: "Free Dictionary API（Wiktionary 数据）", url: `https://dictionaryapi.dev/` });
+                setDictState("done");
+                return;
+              }
+            }
+          }
+        }
+        setDictState("missing");
+      })
+      .catch(() => { if (!cancelled) setDictState("missing"); });
+    return () => { cancelled = true; };
+  }, [active?.key]); // eslint-disable-line react-hooks/exhaustive-deps
   // Esc closes the card; the page never scrolls while it is open.
   useEffect(() => {
     if (!active) return;
@@ -464,6 +521,16 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
     }
   };
 
+  const addToWordCards = async () => {
+    setCardMsg("");
+    const res = await addWordCard(active.key, user?.id ?? null);
+    setCardDue(new Date(res.entry.dueAt).toLocaleDateString("zh-CN"));
+    setCardMsg(res.savedTo === "account"
+      ? `已加入单词卡，下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}（艾宾浩斯，复习页到期可见）。`
+      : `已加入单词卡（仅本机，未登录），下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}。登录后可同步到账号。`);
+    if (res.error) setCardMsg(`${res.error} 下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}（本机）。`);
+  };
+
   return (
     <>
       {/* Transparent backdrop: tapping empty space closes the card. */}
@@ -491,6 +558,11 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             <span className="text-xs text-[var(--dim)]">音标待核对</span>
           )}
           {active.pos && <span className="text-[var(--dim)]">{active.pos}</span>}
+          {active.wordLevel ? (
+            <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-black">词等级 {active.wordLevel} · 高于你当前 {userLevel}（{active.levelSource}）</span>
+          ) : (
+            <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-black">词等级待核对（站内无等级数据，按高于处理）</span>
+          )}
           {active.baseForm && <span className="text-xs text-gray-400">（{active.display} 是 {active.baseForm} 的词形变化）</span>}
           <SpeakButton text={active.display} label="🔊 读音" />
         </div>
@@ -506,6 +578,60 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
         {active.colloc && active.colloc.length > 0 && (
           <p className="mt-1 text-sm text-gray-600">搭配：{active.colloc.join("；")}</p>
         )}
+        <div className="mt-2">
+          <p className="text-[13px] font-bold">记忆词根 · 词根词缀与词源</p>
+          {active.root && (active.root.prefix || active.root.root || active.root.suffix || active.root.etymology) ? (
+            <div className="mt-1 space-y-1 text-sm text-gray-600">
+              {[active.root.prefix, active.root.root, active.root.suffix].filter(Boolean).length > 0 && (
+                <p>{[active.root.prefix, active.root.root, active.root.suffix].filter(Boolean).join(" + ")}</p>
+              )}
+              {active.root.etymology && <p>词源：{active.root.etymology}</p>}
+              {active.root.mnemonic && <p>记忆法：{active.root.mnemonic}</p>}
+              <p className="text-xs text-gray-400">来源：雅思单词空间已核实词根词缀与词源。</p>
+            </div>
+          ) : active.f && /词根|词缀|来自|构成/.test(active.f) ? (
+            <p className="mt-1 text-sm text-gray-600">{active.f}</p>
+          ) : (
+            <p className="mt-1 text-xs text-[var(--dim)]">词根待核对——站内没有该词已核实的词根词缀与词源，不现编。</p>
+          )}
+        </div>
+        <div className="mt-2">
+          <p className="text-[13px] font-bold">场景例句 · 影视 / 小说 / 站内原文</p>
+          {scene ? (
+            <div className="mt-1 text-sm">
+              <p className="leading-relaxed">{scene.text}</p>
+              <p className="mt-1 text-xs text-gray-500">
+                来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link>
+              </p>
+            </div>
+          ) : active.ieltsExamples?.length ? (
+            <div className="mt-1 space-y-2 text-sm">
+              {active.ieltsExamples.map((e, i) => (
+                <div key={i}>
+                  <p className="leading-relaxed">{e.en}</p>
+                  <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}</p>
+                </div>
+              ))}
+              <p className="text-xs text-gray-400">来源：雅思单词空间已核实例句（学术/学习语境）。</p>
+            </div>
+          ) : dictState === "loading" ? (
+            <p className="mt-1 text-xs text-[var(--dim)]">正在查公开例句来源…</p>
+          ) : dictEx ? (
+            <div className="mt-1 text-sm">
+              <p className="leading-relaxed">{dictEx.text}</p>
+              <p className="mt-1 text-xs text-gray-500">
+                来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a>
+              </p>
+            </div>
+          ) : (
+            <p className="mt-1 text-xs text-[var(--dim)]">场景例句待核实——站内原文里没有该词的句子，公开例句来源也查不到现成例句，不编造电影/电视剧/动画/小说台词。</p>
+          )}
+        </div>
+        <p className="mt-2">
+          <button onClick={addToWordCards} className="rounded-full bg-[var(--ink)] px-4 py-1.5 text-xs font-bold text-[var(--bg)]">加入单词卡</button>
+          {cardMsg && <span className="ml-2 text-xs text-gray-600">{cardMsg}</span>}
+          {cardDue && <span className="ml-2 text-xs text-gray-600">下次复习：{cardDue}</span>}
+        </p>
         <details className="mt-2">
           <summary className="min-h-0 cursor-pointer text-xs font-bold text-[var(--dim)] underline decoration-dotted underline-offset-4">展开更多：去学发音 / 存档 / 出现记录</summary>
           <div className="mt-2 space-y-2 text-sm">
@@ -539,9 +665,51 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
   );
 }
 
-/** Shared tap handler for a reader: resolve, auto-speak (user gesture), open card next to the tapped word. Toggle off when tapping the same word again. */
+/** Minimal tip for a word at or below the user's level (already mastered
+ * level): word + IPA + one Chinese meaning, and pronunciation — no full
+ * card. The full card is reserved for words above the user's level. */
+export type MinimalWordTipData = { display: string; phonetic?: string; zh?: string; pos?: string; wordLevel?: string };
+export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipData | null; anchor?: WordAnchor | null; onClose: () => void }) {
+  useEffect(() => {
+    if (!tip) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [tip, onClose]);
+  if (!tip) return null;
+  const place = placeWordCard(anchor ?? null);
+  return (
+    <>
+      <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
+      <div className="fixed z-50" style={{ left: place.left, top: place.top, bottom: place.bottom, width: place.width }} role="dialog" aria-label={`单词提示：${tip.display}`} data-testid="word-tip">
+        <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">已掌握水平 · 只提示，不出整卡</span>
+            <button onClick={onClose} className="min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起提示">收起 ✕</button>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="en text-lg font-bold">{tip.display}</span>
+            {tip.phonetic ? <span className="text-[var(--dim)]">{tip.phonetic}</span> : <span className="text-xs text-[var(--dim)]">音标待核对</span>}
+            {tip.pos && <span className="text-[var(--dim)]">{tip.pos}</span>}
+            {tip.wordLevel && <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-black">词等级 {tip.wordLevel}</span>}
+            <SpeakButton text={tip.display} label="🔊 读音" />
+          </div>
+          {tip.zh ? <p className="mt-1 text-sm">{tip.zh}</p> : <p className="mt-1 text-xs text-[var(--dim)]">暂无释义。</p>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** Shared tap handler for a reader: resolve, auto-speak (user gesture),
+ * then — level rule (user 2026-12-02) — open the full card ONLY for words
+ * above the user's level; at/below level show the minimal tip instead.
+ * Words with no level data count as above level (full card, "等级待核对").
+ * Toggle off when tapping the same word again. */
 export function useWordTap(words: FocusWord[]) {
+  const { level: userLevel } = useWordLevel();
   const [activeWord, setActiveWord] = useState<ResolvedWord | null>(null);
+  const [minimalTip, setMinimalTip] = useState<MinimalWordTipData | null>(null);
   const [anchor, setAnchor] = useState<WordAnchor | null>(null);
   const anchorElRef = useRef<HTMLElement | null>(null);
   const readAnchor = useCallback((el: HTMLElement): WordAnchor => {
@@ -549,17 +717,25 @@ export function useWordTap(words: FocusWord[]) {
     return { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
   }, []);
   const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | null) => {
-    if (!display) { setActiveWord(null); setAnchor(null); anchorElRef.current = null; return; }
+    if (!display) { setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return; }
     const resolved = resolveWord(display, words);
-    if (activeWord && activeWord.key === resolved.key) { setActiveWord(null); setAnchor(null); anchorElRef.current = null; return; }
+    if ((activeWord && activeWord.key === resolved.key) || (minimalTip && minimalTip.display.toLowerCase() === resolved.key)) {
+      setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return;
+    }
     const ok = speakText(resolved.display, 0.9);
     if (anchorEl) { anchorElRef.current = anchorEl; setAnchor(readAnchor(anchorEl)); }
     else { anchorElRef.current = null; setAnchor(null); }
-    setActiveWord({ ...resolved, speakOk: ok });
-  }, [words, activeWord, readAnchor]);
+    if (isAboveLevel(resolved.wordLevel, userLevel)) {
+      setMinimalTip(null);
+      setActiveWord({ ...resolved, speakOk: ok });
+    } else {
+      setActiveWord(null);
+      setMinimalTip({ display: resolved.display, phonetic: resolved.phonetic, zh: resolved.zh, pos: resolved.pos, wordLevel: resolved.wordLevel });
+    }
+  }, [words, activeWord, minimalTip, userLevel, readAnchor]);
   // 单词卡就近弹出：页面滚动 / 窗口大小变化时跟着被点单词走，始终贴在它旁边。
   useEffect(() => {
-    if (!activeWord || !anchorElRef.current) return;
+    if ((!activeWord && !minimalTip) || !anchorElRef.current) return;
     let raf = 0;
     const update = () => {
       cancelAnimationFrame(raf);
@@ -575,19 +751,20 @@ export function useWordTap(words: FocusWord[]) {
       window.removeEventListener("resize", update);
       cancelAnimationFrame(raf);
     };
-  }, [activeWord, readAnchor]);
-  return { activeWord, anchor, handleSelect };
+  }, [activeWord, minimalTip, readAnchor]);
+  return { activeWord, minimalTip, anchor, handleSelect };
 }
 
 /** Self-contained tappable text (own word card + auto-speak) for reading
  * text rendered outside ArticleReader/PlainReader — e.g. the grammar
  * page's sentence-anatomy demo. Same tokeniser, lookup and anchored card. */
 export function TappableText({ text, words = [], className }: { text: string; words?: FocusWord[]; className?: string }) {
-  const { activeWord, anchor, handleSelect } = useWordTap(words);
+  const { activeWord, minimalTip, anchor, handleSelect } = useWordTap(words);
   return (
     <span className={className}>
-      <WordTokens text={text} words={words} activeKey={activeWord?.display.toLowerCase() ?? null} onSelect={handleSelect} />
+      <WordTokens text={text} words={words} activeKey={activeWord?.display.toLowerCase() ?? minimalTip?.display.toLowerCase() ?? null} onSelect={handleSelect} />
       <WordCardSheet active={activeWord} anchor={anchor} onClose={() => handleSelect(null)} />
+      <MinimalWordTip tip={minimalTip} anchor={anchor} onClose={() => handleSelect(null)} />
     </span>
   );
 }
@@ -623,6 +800,7 @@ export function FocusWordPanel({
   onSelect,
   counts,
   title,
+  minimalTip,
 }: {
   words: FocusWord[];
   active: ResolvedWord | null;
@@ -630,6 +808,7 @@ export function FocusWordPanel({
   onSelect: WordSelect;
   counts?: Map<string, number>;
   title?: string;
+  minimalTip?: MinimalWordTipData | null;
 }) {
   return (
     <div className="mt-3 rounded-lg bg-[var(--bg)] p-3">
@@ -650,6 +829,7 @@ export function FocusWordPanel({
         })}
       </div>
       <WordCardSheet active={active} anchor={anchor} onClose={() => onSelect(null)} />
+      <MinimalWordTip tip={minimalTip ?? null} anchor={anchor} onClose={() => onSelect(null)} />
     </div>
   );
 }
@@ -718,7 +898,7 @@ export function ArticleReader({
   sentenceAudio?: (string | null)[];
   panelTitle?: string;
 }) {
-  const { activeWord, anchor, handleSelect } = useWordTap(words);
+  const { activeWord, minimalTip, anchor, handleSelect } = useWordTap(words);
   const [selected, setSelected] = useState<number | null>(null);
 
   const renderSentence = (s: ReaderSentence, idx: number) => {
@@ -789,7 +969,7 @@ export function ArticleReader({
           </button>
         </div>
       )}
-      <FocusWordPanel words={words} active={activeWord} anchor={anchor} onSelect={handleSelect} counts={counts} title={panelTitle} />
+      <FocusWordPanel words={words} active={activeWord} anchor={anchor} onSelect={handleSelect} counts={counts} title={panelTitle} minimalTip={minimalTip} />
       {grammar && grammar.length > 0 && (
         <div className="mt-3">
           <p className="text-sm font-bold">本篇语法点（都连回语法篇）</p>
@@ -881,14 +1061,14 @@ export function PlainReader({
   showSpeakAll?: boolean;
   sentenceAudio?: (string | null)[];
   alwaysSegments?: PlainSeg[] | null;
-  tap?: { activeWord: ResolvedWord | null; anchor: WordAnchor | null; handleSelect: WordSelect };
+  tap?: { activeWord: ResolvedWord | null; minimalTip?: MinimalWordTipData | null; anchor: WordAnchor | null; handleSelect: WordSelect };
   showWordPanel?: boolean;
   speakAllLabel?: string;
   grammarForSentence?: (idx: number) => string[];
   styleForSentence?: (idx: number) => string[];
 }) {
   const ownTap = useWordTap(words);
-  const { activeWord, anchor, handleSelect } = tap ?? ownTap;
+  const { activeWord, minimalTip, anchor, handleSelect } = tap ?? ownTap;
   const [selected, setSelected] = useState<number | null>(null);
   const sentences = useMemo(() => splitSentences(text), [text]);
   const selSegs: PlainSeg[] | null = useMemo(
@@ -1015,7 +1195,7 @@ export function PlainReader({
           </button>
         </div>
       )}
-      {showWordPanel && <FocusWordPanel words={words} active={activeWord} anchor={anchor} onSelect={handleSelect} counts={counts} />}
+      {showWordPanel && <FocusWordPanel words={words} active={activeWord} anchor={anchor} onSelect={handleSelect} counts={counts} minimalTip={minimalTip} />}
     </div>
   );
 }

@@ -47,6 +47,9 @@ export default function GrammarPage() {
               ))}
             </p>
             <p className="mt-1 text-sm text-gray-600">中文：{a.zh}</p>
+            <div className="flex gap-2 mt-2">
+              <AudioButton text={a.tokens.map((t: any) => t.t).join(" ")} label="🔊 点读整句" />
+            </div>
             <p className="mt-1 text-sm leading-relaxed">{a.note}</p>
             <p className="mt-2 text-[11px] text-gray-400">
               图例：<span className="rounded px-1" style={ROLE_STYLE.subj}>主语</span>{" "}

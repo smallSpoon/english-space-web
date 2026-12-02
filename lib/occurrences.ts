@@ -96,3 +96,40 @@ export function findOccurrences(word: string): Occurrence[] {
 export function totalOccurrences(word: string): number {
   return findOccurrences(word).reduce((a, o) => a + o.count, 0);
 }
+
+export type ExampleSentence = { text: string; label: string; href: string };
+/** First real sentence containing the word, from the site's own reading
+ * material — the scene example for a word card. Text is verbatim from
+ * the extracted material, with its source label + page link. */
+export function findExampleSentence(word: string): ExampleSentence | null {
+  const forms = wordFormsOf(word);
+  const has = (t: string) => (t.toLowerCase().match(/[a-z]+/g) ?? []).some((tk) => forms.has(tk));
+  const sentencesOf = (texts: string[]): string[] => {
+    const out: string[] = [];
+    for (const t of texts) for (const s of t.split(/(?<=[.!?])\s+/)) if (has(s)) out.push(s.trim());
+    return out;
+  };
+  for (const a of GRADED_ARTICLES as any[]) {
+    const texts = (a.sentences ?? []).map((s: any) => (s.parts ?? []).map((p: any) => p.t).join(""));
+    const s = sentencesOf(texts)[0];
+    if (s) return { text: s, label: `分级阅读 · Day ${a.day}《${a.titleZh}》`, href: "/reading" };
+  }
+  for (const pack of DAILY_PACKS as any[]) {
+    const s = sentencesOf((pack.passages ?? []).map((p: any) => p.text ?? ""))[0];
+    if (s) return { text: s, label: `每日三篇 · ${pack.level} Day ${pack.day}「${pack.theme}」`, href: "/daily" };
+  }
+  for (const d of LONG_DAYS as any[]) {
+    const s = sentencesOf((d.sentences ?? []).map((x: any) => x.en ?? ""))[0];
+    if (s) return { text: s, label: `每日长难句 · Day ${d.day}「${d.theme}」`, href: "/sentences" };
+  }
+  for (const d of WRITING_CHECKINS as any[]) {
+    const s = sentencesOf([d.sample ?? ""])[0];
+    if (s) return { text: s, label: `每日写作打卡 · Day ${d.day}《${d.title}》`, href: "/writing" };
+  }
+  for (const m of INTEREST_MATERIALS as any[]) {
+    const texts = [...(m.paragraphs ?? []), ...((m.sentences ?? []).map((s: any) => (s.parts ?? []).map((p: any) => p.t).join("")))];
+    const s = sentencesOf(texts)[0];
+    if (s) return { text: s, label: `兴趣阅读 · 《${m.title}》`, href: "/interest" };
+  }
+  return null;
+}

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, Fragment, type ReactNode } from "
 import { PRON_SOUNDS, PRON_LAYERS, PHONICS_STAGES, TONGUE_PRESETS, WORD_IPA, PRON_STAGES, SOCRATIC, LESSON_LINKS, COMMON_GLOSS } from "../../lib/content";
 import MouthDiagram from "../../components/MouthDiagram";
 import { speakPhoneme, speakText } from "../../lib/speak";
-import { HiddenDetails } from "../../components/reader";
+import { HiddenDetails, TappableText } from "../../components/reader";
 import LessonList from "../../components/LessonList";
 import FeynmanBox from "../../components/FeynmanBox";
 import { SourceCredit } from "../../components/SourceCredit";
@@ -511,7 +511,7 @@ export default function PronunciationPage() {
           <div className="mt-2 space-y-1 text-sm">
             {ipaResults.map(([w, v]: [string, any]) => (
               <p key={w} className="rounded border bg-white px-3 py-1.5 flex gap-3 items-center flex-wrap">
-                <button onClick={() => speakText(w)} className="hover:bg-[#f7e9b8] rounded-sm px-1">{w}</button>
+                <TappableText text={w} />
                 <span className="en text-gray-600 not-italic">{v[0]}</span>
                 <span className="text-gray-400">主元音 {v[1]}</span>
               </p>
@@ -588,7 +588,7 @@ export default function PronunciationPage() {
                   const ipa = (WORD_IPA as Record<string, any>)[String(w.w ?? "").toLowerCase()]?.[0] as string | undefined;
                   return (
                     <p key={i} className="rounded border bg-white px-3 py-2 flex gap-3 items-center flex-wrap text-sm">
-                      <button onClick={() => speakText(w.w)} className="hover:bg-[#f7e9b8] rounded-sm px-1 font-bold" title={`听 ${w.w} 的读音`}>{w.w} 🔊</button>
+                      <TappableText text={w.w} />
                       {ipa && <span className="text-gray-600">{ipa}</span>}
                       {w.zh && <span className="text-gray-600">{w.zh}</span>}
                     </p>
@@ -633,7 +633,7 @@ export default function PronunciationPage() {
             <div className="mt-3 border-t pt-3">
               <p className="font-bold text-sm">例词</p>
               <div className="mt-2 flex gap-3 items-center flex-wrap text-sm">
-                <button onClick={() => onExampleWord(phSelectedItem.speak)} className="hover:bg-[#f7e9b8] rounded-sm px-1 font-bold" title={`听 ${phSelectedItem.speak} 的读音`}>{phSelectedItem.speak} 🔊</button>
+                <TappableText text={phSelectedItem.speak} />
                 {(WORD_IPA as Record<string, any>)[String(phSelectedItem.speak ?? "").toLowerCase().split(" ")[0]]?.[0] && (
                   <span className="text-gray-600">{(WORD_IPA as Record<string, any>)[String(phSelectedItem.speak ?? "").toLowerCase().split(" ")[0]][0]}</span>
                 )}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MAP_LAYERS, MAP_NODES, SOCRATIC, TOPIC_EXTRAS } from "../../lib/content";
+import { TappableText } from "../../components/reader";
 import { SourceCredit } from "../../components/SourceCredit";
 import FeynmanBox from "../../components/FeynmanBox";
 
@@ -65,7 +66,7 @@ export default function MapPage() {
                         <div className="mt-2 space-y-2 leading-relaxed">
                           <p><span className="font-bold">本质：</span>{n.essence}</p>
                           <p>{n.plain}</p>
-                          <p><span className="font-bold">例子：</span><span className="en">{n.exampleEn}</span> —— {n.exampleZh}</p>
+                          <p><span className="font-bold">例子：</span><span className="en"><TappableText text={n.exampleEn} /></span> —— {n.exampleZh}</p>
                           <p><span className="font-bold">易错点：</span>{n.mistake}</p>
                           <p><span className="font-bold">练习：</span>{n.practice}</p>
                           <p><span className="font-bold">自测：</span>{n.selfTest}</p>

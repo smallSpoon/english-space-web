@@ -31,7 +31,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { PlainReader, HiddenDetails, WordCardSheet, useWordTap } from "./reader";
+import { PlainReader, HiddenDetails, WordCardSheet, MinimalWordTip, TappableText, useWordTap } from "./reader";
 import { splitSentences } from "../lib/text";
 
 export function packWords(pack: any) {
@@ -114,7 +114,7 @@ function PassageFullTranslation({ ps, pack }: { ps: any; pack: any }) {
               }).join("；");
               return (
                 <div key={si} className="text-[13px] leading-relaxed">
-                  <p className="en font-bold">{sent}</p>
+                  <p className="en font-bold"><TappableText text={sent} /></p>
                   <p className="mt-0.5">{zhArr[si] ?? "（这句的翻译暂缺，先自己试着翻）"}</p>
                   {noteText && <p className="mt-0.5 text-[var(--dim)]">解析：{noteText}</p>}
                 </div>
@@ -174,6 +174,7 @@ export default function DailyPackView({ pack }: { pack: any }) {
           })}
         </div>
         <WordCardSheet active={tap.activeWord} anchor={tap.anchor} onClose={() => tap.handleSelect(null)} />
+        <MinimalWordTip tip={tap.minimalTip} anchor={tap.anchor} onClose={() => tap.handleSelect(null)} />
       </div>
 
       <div className="mt-3 space-y-3">
@@ -262,7 +263,7 @@ export default function DailyPackView({ pack }: { pack: any }) {
             <div className="mt-3 space-y-3">
               {(pack.targetWords ?? []).map((w: any) => (
                 <div key={w.w} className="rounded-lg bg-[var(--bg)] p-3">
-                  <p className="en text-sm font-bold">{w.w} <span className="text-xs font-normal text-[var(--dim)]">{w.pos} · {w.zh}</span></p>
+                  <p className="en text-sm font-bold"><TappableText text={w.w} /> <span className="text-xs font-normal text-[var(--dim)]">{w.pos} · {w.zh}</span></p>
                   <div className="mt-1.5 space-y-1 text-[13px] leading-relaxed">
                     {(pack.passages ?? []).map((p: any, i: number) => {
                       const f = p.forms?.[w.w];

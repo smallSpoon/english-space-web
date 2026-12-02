@@ -78,18 +78,21 @@ h1, h2 { font-family: var(--serif); }
      超宽屏减列（1920 起 10 列、2400 起 8 列），卡片不至于又窄又长。
      悬停分组时表头占行：网格改固定行高 --ipa-row-h（cqh 计，约等于默认
      行高），卡片不缩水，多出的 5 行表头只在悬停时产生内滚，默认态仍 0 滚动。
-     手机（<lg）不走这套，原样自然流式滚动。 */
+     手机（<lg）不走这套，原样自然流式滚动。
+     2026-12-02 13:35 再改（用户：卡片中文口诀已删、方块别那么长、音标加粗
+     加大做重点）：行高不再均分撑满，改 auto 行 + 垂直居中，卡片只按内容
+     高（--ipa-row-h 是下限）；音标字号基数 14→22px、上限 38→58px 并加粗。 */
   .pron-page {
-    --ipa-sym: clamp(14px, calc(14px + (100vh - 800px) * 0.05), 38px);
+    --ipa-sym: clamp(22px, calc(22px + (100vh - 800px) * 0.07), 58px);
     --ipa-name: clamp(9px, calc(9px + (100vh - 800px) * 0.03), 20px);
     --ipa-ex: clamp(9px, calc(9px + (100vh - 800px) * 0.025), 18px);
     --ipa-pad: clamp(4px, calc(4px + (100vh - 800px) * 0.03), 18px);
     --ipa-head: clamp(10px, calc(10px + (100vh - 800px) * 0.015), 16px);
-    --ipa-row-h: 24cqh;
+    --ipa-row-h: 13cqh;
   }
   .pron-page .pron-right { container-type: size; }
   .pron-page .ipa-section { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; }
-  .pron-page .ipa-grid { flex: 1 1 0%; min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+  .pron-page .ipa-grid { flex: 1 1 0%; min-height: 0; grid-auto-rows: auto; align-content: center; }
   /* 分组态：表头是整宽行、卡片行是内容行，两者不能共用一个固定行高
      （之前 grid-auto-rows: var(--ipa-row-h) 把 5 行表头也撑到 194px、
      网格 2352px、悬停滚 1161px）。改成 auto 行：卡片行高由每张卡片的
@@ -107,7 +110,7 @@ h1, h2 { font-family: var(--serif); }
   .pron-page .ph-show { font-size: var(--ipa-sym); }
   .pron-page .ph-note { font-size: var(--ipa-name); }
   @media (min-width: 1920px) {
-    .pron-page { --ipa-row-h: 19.4cqh; }
+    .pron-page { --ipa-row-h: 10.5cqh; }
     .pron-page .ipa-grid, .pron-page .ph-card-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
     .pron-page .pron-title { font-size: 24px; }
     .pron-page .pron-intro { font-size: 14px; }

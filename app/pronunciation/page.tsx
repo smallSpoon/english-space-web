@@ -335,12 +335,7 @@ export default function PronunciationPage() {
                           无衬线体没有 ɔ ə ɪ ʊ ː 等字形，浏览器按字逐个回退到别的字体，
                           同一个 /ɔː/ 里斜杠和字母来自两套字体、字重字高都不一样，
                           看起来就是歪斜变形的。 */}
-                      <span className="ipa-sym en block text-2xl xl:text-sm not-italic leading-none">/{id}/</span>
-                      {/* 中文说明只是辅助说明：原空间辅助刻度 11px 淡色（var(--dim) #5C6B64），
-                          正常字重、不加粗；音标本身（24px）仍是卡片里最大最显眼的。
-                          预留两行高（min-h 2.75em）并垂直居中：中文长短不一也不再
-                          把卡片撑得高低不齐，例词行在每张卡片同一高度。 */}
-                      <span className="ipa-name mt-1 xl:mt-0.5 flex min-h-[2.75em] xl:min-h-[2.2em] w-full items-center justify-center text-[11px] xl:text-[9px] font-normal leading-snug xl:leading-[1.2] text-[var(--dim)]">{s.name}</span>
+                      <span className="ipa-sym en block text-2xl xl:text-sm font-bold not-italic leading-none">/{id}/</span>
                       <span className="ipa-ex mt-0.5 block text-[11px] xl:text-[9px] xl:leading-[1.2] text-[var(--dim)]">
                         {s.kind} · {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
                           <Fragment key={w.w}>

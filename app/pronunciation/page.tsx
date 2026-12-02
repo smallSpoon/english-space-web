@@ -77,7 +77,7 @@ export default function PronunciationPage() {
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
   const [hoverOn, setHoverOn] = useState(false);
   // 一步一步展开：一次只展开一步（null = 全部收起，回到干净状态）。
-  const [openStep, setOpenStep] = useState<string | null>(null);
+  const [openStep, setOpenStep] = useState<string | null>("quick");
   // 页首本质块默认收起，点大标题旁的展开才显示，再点收起。
   const [essenceOpen, setEssenceOpen] = useState(false);
   // 侧边切换：三条入口只显示一条，其余收起、不混在一起。
@@ -527,7 +527,7 @@ export default function PronunciationPage() {
         </div>
       </Step>
 
-      <Step open={openStep === "quick"} onToggle={() => toggleStep("quick")} title="其余音标 · 按音类快速点读" sub="单元音 12 · 双元音 8 · 辅音 28">
+      <Step open={openStep === "quick"} onToggle={() => toggleStep("quick")} title="音标速查点读" sub="单元音 12 · 双元音 8 · 辅音 28">
         <div className="rounded border bg-white p-4">
           {KIND_ORDER.map((kind) => (
             <div key={kind} className="mt-3">

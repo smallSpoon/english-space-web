@@ -86,6 +86,7 @@ const SOURCE_LABEL: Record<SourceId, string> = {
   cet4: "四级",
   cet6: "六级",
   ielts: "雅思",
+  trade: "外贸电商",
 };
 
 // 等级越高字越大（px，另加随机抖动，要有明显的大小差别；单词是
@@ -1190,6 +1191,7 @@ export default function WordGraphPage() {
     cet4: 3846,
     cet6: 5406,
     ielts: 5038,
+    trade: 136,
   };
 
   return (
@@ -1518,7 +1520,9 @@ export default function WordGraphPage() {
             <p className="w-fit max-w-full rounded-full bg-white/70 px-3 py-1 text-center text-xs text-gray-500">
               {source === "site"
                 ? `本网站出现的单词：站内已核实等级的 ${sitePool.length} 个词，复习的就是本站学过、出现过的词，针对性复习。`
-                : `${SOURCE_LABEL[source]}词表：ECDICT 开源英汉词典（MIT）按 ${source} 考试标签筛选，共 ${sourceCounts[source].toLocaleString()} 词；标签是“考纲相关词”，不是官方考试大纲原文。等级按词频对照估计，仅用于筛选。`}
+                : source === "trade"
+                  ? `外贸电商词表：选词来自 say1s 跨境英语常用词（300 词）与 learnenglish.com 国际贸易词汇，只取单字词，共 ${sourceCounts[source].toLocaleString()} 词；释义为跨境电商语境下的意思，音标与词频来自 ECDICT 开源英汉词典（MIT），等级按词频对照估计，仅用于筛选；缩写词（如 FBA、ASIN）与未收录词无音标、等级按 C2 估计。`
+                  : `${SOURCE_LABEL[source]}词表：ECDICT 开源英汉词典（MIT）按 ${source} 考试标签筛选，共 ${sourceCounts[source].toLocaleString()} 词；标签是“考纲相关词”，不是官方考试大纲原文。等级按词频对照估计，仅用于筛选。`}
             </p>
           </div>
           <div className="h-6 w-full" onClick={() => setShowNote((v) => !v)} aria-hidden="true" />

@@ -1,0 +1,818 @@
+[
+ {
+  "w": "ACOS",
+  "zh": "广告销售成本比",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "ad",
+  "zh": "广告",
+  "ph": "æd",
+  "frq": 1748
+ },
+ {
+  "w": "affiliate",
+  "zh": "联盟推广员",
+  "ph": "ә'filieit",
+  "frq": 6929
+ },
+ {
+  "w": "appeal",
+  "zh": "申诉",
+  "ph": "ә'pi:l",
+  "frq": 1852
+ },
+ {
+  "w": "arbitrage",
+  "zh": "n. 套利, 套汇, 仲裁",
+  "ph": ".ɑ:bi'trɑ:ʒ",
+  "frq": 26856
+ },
+ {
+  "w": "ASIN",
+  "zh": "亚马逊商品编码",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "backorder",
+  "zh": "缺货待补订单",
+  "ph": "'bækəʊərdər",
+  "frq": 0
+ },
+ {
+  "w": "barcode",
+  "zh": "条形码",
+  "ph": "bɑ:'kəʊd",
+  "frq": 0
+ },
+ {
+  "w": "barter",
+  "zh": "n. 物物交换, 实物交易",
+  "ph": "'bɑ:tә",
+  "frq": 15482
+ },
+ {
+  "w": "bid",
+  "zh": "竞价出价",
+  "ph": "bid",
+  "frq": 4069
+ },
+ {
+  "w": "brand",
+  "zh": "品牌",
+  "ph": "brænd",
+  "frq": 2570
+ },
+ {
+  "w": "budget",
+  "zh": "预算",
+  "ph": "'bʌdʒit",
+  "frq": 1054
+ },
+ {
+  "w": "bundle",
+  "zh": "组合装",
+  "ph": "'bʌndl",
+  "frq": 6005
+ },
+ {
+  "w": "campaign",
+  "zh": "广告活动",
+  "ph": "kæm'pein",
+  "frq": 640
+ },
+ {
+  "w": "cancellation",
+  "zh": "取消订单",
+  "ph": "kænsә'leiʃәn",
+  "frq": 11898
+ },
+ {
+  "w": "cargo",
+  "zh": "n. 货物",
+  "ph": "'kɑ:gәu",
+  "frq": 4905
+ },
+ {
+  "w": "carrier",
+  "zh": "承运商",
+  "ph": "'kæriә",
+  "frq": 3271
+ },
+ {
+  "w": "carton",
+  "zh": "纸箱",
+  "ph": "'kɑ:tn",
+  "frq": 9292
+ },
+ {
+  "w": "catalog",
+  "zh": "商品目录",
+  "ph": "'kætәlɒg",
+  "frq": 4443
+ },
+ {
+  "w": "category",
+  "zh": "商品类目",
+  "ph": "'kætigәri",
+  "frq": 1461
+ },
+ {
+  "w": "chargeback",
+  "zh": "拒付扣款",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "checkout",
+  "zh": "结账",
+  "ph": "'tʃekaut",
+  "frq": 14039
+ },
+ {
+  "w": "click",
+  "zh": "点击",
+  "ph": "klik",
+  "frq": 3794
+ },
+ {
+  "w": "commission",
+  "zh": "佣金",
+  "ph": "kә'miʃәn",
+  "frq": 2379
+ },
+ {
+  "w": "compliance",
+  "zh": "合规",
+  "ph": "kәm'plaiәns",
+  "frq": 4547
+ },
+ {
+  "w": "container",
+  "zh": "集装箱",
+  "ph": "kәn'teinә",
+  "frq": 3361
+ },
+ {
+  "w": "copyright",
+  "zh": "版权",
+  "ph": "'kɒpirait",
+  "frq": 6066
+ },
+ {
+  "w": "cost",
+  "zh": "成本",
+  "ph": "kɒst",
+  "frq": 550
+ },
+ {
+  "w": "counterfeit",
+  "zh": "假冒商品",
+  "ph": "'kauntәfit",
+  "frq": 17208
+ },
+ {
+  "w": "coupon",
+  "zh": "优惠券",
+  "ph": "'ku:pɒn",
+  "frq": 10119
+ },
+ {
+  "w": "CPSC",
+  "zh": "美国消费品安全委员会",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "creator",
+  "zh": "内容创作者；达人",
+  "ph": "kri:'eitә(r)",
+  "frq": 5086
+ },
+ {
+  "w": "customization",
+  "zh": "定制",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "customs",
+  "zh": "n. 海关, 关卡, 关税",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "DDP",
+  "zh": "完税后交货",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "deactivated",
+  "zh": "已停用",
+  "ph": "di:'æktɪveɪtɪd",
+  "frq": 0
+ },
+ {
+  "w": "declare",
+  "zh": "v. 宣布, 声明, 申报, 断言",
+  "ph": "di'klєә",
+  "frq": 1736
+ },
+ {
+  "w": "defect",
+  "zh": "缺陷",
+  "ph": "di'fekt",
+  "frq": 5946
+ },
+ {
+  "w": "delay",
+  "zh": "延误",
+  "ph": "di'lei",
+  "frq": 3105
+ },
+ {
+  "w": "delivered",
+  "zh": "已送达",
+  "ph": "di'livәd",
+  "frq": 35878
+ },
+ {
+  "w": "delivery",
+  "zh": "送货",
+  "ph": "di'livәri",
+  "frq": 2804
+ },
+ {
+  "w": "deposit",
+  "zh": "到账款项",
+  "ph": "di'pɒzit",
+  "frq": 4692
+ },
+ {
+  "w": "discount",
+  "zh": "折扣",
+  "ph": "'diskaunt",
+  "frq": 4504
+ },
+ {
+  "w": "dispute",
+  "zh": "争议；申诉",
+  "ph": "dis'pju:t",
+  "frq": 2705
+ },
+ {
+  "w": "dumping",
+  "zh": "n. 倾销",
+  "ph": "'dʌmpiŋ",
+  "frq": 14717
+ },
+ {
+  "w": "EIN",
+  "zh": "美国雇主识别号",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "export",
+  "zh": "n. 输出品, 输出",
+  "ph": "ik'spɒ:t",
+  "frq": 3456
+ },
+ {
+  "w": "FBA",
+  "zh": "亚马逊仓储配送",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "FBM",
+  "zh": "卖家自配送",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "FCC",
+  "zh": "美国联邦通信委员会",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "FDA",
+  "zh": "美国食品药品监管局",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "fee",
+  "zh": "费用",
+  "ph": "fi:",
+  "frq": 1826
+ },
+ {
+  "w": "FNSKU",
+  "zh": "亚马逊库存识别码",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "FOB",
+  "zh": "船上交货",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "forecast",
+  "zh": "预测",
+  "ph": "'fɒ:kɑ:st",
+  "frq": 5890
+ },
+ {
+  "w": "freight",
+  "zh": "n. 船货, 运费, 货运",
+  "ph": "'freit",
+  "frq": 8566
+ },
+ {
+  "w": "fulfillment",
+  "zh": "订单履约",
+  "ph": "ful'filmәnt",
+  "frq": 8717
+ },
+ {
+  "w": "GMV",
+  "zh": "商品交易总额",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "hook",
+  "zh": "开头吸引点",
+  "ph": "huk",
+  "frq": 3791
+ },
+ {
+  "w": "import",
+  "zh": "n. 进口货, 进口, 输入, 含义, 重要性",
+  "ph": "im'pɒ:t",
+  "frq": 4050
+ },
+ {
+  "w": "impression",
+  "zh": "展示次数",
+  "ph": "im'preʃәn",
+  "frq": 2537
+ },
+ {
+  "w": "influencer",
+  "zh": "达人",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "infringement",
+  "zh": "侵权",
+  "ph": "in'frindʒmәnt",
+  "frq": 15636
+ },
+ {
+  "w": "inspection",
+  "zh": "验货",
+  "ph": "in'spekʃәn",
+  "frq": 3588
+ },
+ {
+  "w": "inventory",
+  "zh": "库存",
+  "ph": "'invәntәri",
+  "frq": 3967
+ },
+ {
+  "w": "invoice",
+  "zh": "发票或账单",
+  "ph": "'invɒis",
+  "frq": 15708
+ },
+ {
+  "w": "irrevocable",
+  "zh": "a. 不能挽回的, 不能取消的, 不能变更的",
+  "ph": "i'revәkәbl",
+  "frq": 19624
+ },
+ {
+  "w": "keyword",
+  "zh": "关键词",
+  "ph": "'ki:wәd",
+  "frq": 15397
+ },
+ {
+  "w": "label",
+  "zh": "标签",
+  "ph": "'leibl",
+  "frq": 2619
+ },
+ {
+  "w": "listing",
+  "zh": "商品页面",
+  "ph": "'listiŋ",
+  "frq": 5669
+ },
+ {
+  "w": "livestream",
+  "zh": "直播",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "LTL",
+  "zh": "零担运输",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "manufacturer",
+  "zh": "生产厂家",
+  "ph": ".mænju'fæktʃәrә",
+  "frq": 2251
+ },
+ {
+  "w": "merchandise",
+  "zh": "n. 商品, 货物",
+  "ph": "'mә:tʃәndaiz",
+  "frq": 7045
+ },
+ {
+  "w": "MOQ",
+  "zh": "最低起订量",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "multipack",
+  "zh": "多件装",
+  "ph": ",mʌlti'pæk",
+  "frq": 0
+ },
+ {
+  "w": "order",
+  "zh": "订单",
+  "ph": "'ɒ:dә",
+  "frq": 684
+ },
+ {
+  "w": "overstock",
+  "zh": "库存积压",
+  "ph": ".әuvә'stɒk",
+  "frq": 38397
+ },
+ {
+  "w": "packaging",
+  "zh": "包装",
+  "ph": "'pækidʒiŋ",
+  "frq": 7654
+ },
+ {
+  "w": "pallet",
+  "zh": "托盘",
+  "ph": "'pælit",
+  "frq": 14299
+ },
+ {
+  "w": "patent",
+  "zh": "专利",
+  "ph": "'pætnt. 'peitnt",
+  "frq": 4405
+ },
+ {
+  "w": "payment",
+  "zh": "付款",
+  "ph": "'peimәnt",
+  "frq": 2106
+ },
+ {
+  "w": "payout",
+  "zh": "平台回款",
+  "ph": "'pei'aut",
+  "frq": 13355
+ },
+ {
+  "w": "pending",
+  "zh": "待处理",
+  "ph": "'pendiŋ",
+  "frq": 6809
+ },
+ {
+  "w": "pickup",
+  "zh": "提货",
+  "ph": "'pikʌp",
+  "frq": 3802
+ },
+ {
+  "w": "pixel",
+  "zh": "追踪像素",
+  "ph": "'piksәl",
+  "frq": 10356
+ },
+ {
+  "w": "placement",
+  "zh": "广告展示位置",
+  "ph": "'pleismәnt",
+  "frq": 4394
+ },
+ {
+  "w": "policy",
+  "zh": "政策规定",
+  "ph": "'pɒlisi",
+  "frq": 388
+ },
+ {
+  "w": "port",
+  "zh": "港口",
+  "ph": "pɒ:t",
+  "frq": 2717
+ },
+ {
+  "w": "PPC",
+  "zh": "按点击付费",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "preorder",
+  "zh": "预购",
+  "ph": "pri:'ɔ:dә",
+  "frq": 0
+ },
+ {
+  "w": "price",
+  "zh": "价格",
+  "ph": "prais",
+  "frq": 475
+ },
+ {
+  "w": "production",
+  "zh": "生产",
+  "ph": "prә'dʌkʃәn",
+  "frq": 959
+ },
+ {
+  "w": "profit",
+  "zh": "利润",
+  "ph": "'prɒfit",
+  "frq": 1704
+ },
+ {
+  "w": "promotion",
+  "zh": "促销",
+  "ph": "prәu'mәuʃәn",
+  "frq": 3786
+ },
+ {
+  "w": "quay",
+  "zh": "n. 码头, 驳岸",
+  "ph": "ki:",
+  "frq": 22357
+ },
+ {
+  "w": "quota",
+  "zh": "n. 配额, 限额",
+  "ph": "'kwәutә",
+  "frq": 6055
+ },
+ {
+  "w": "rating",
+  "zh": "评分",
+  "ph": "'reitiŋ",
+  "frq": 1819
+ },
+ {
+  "w": "receiving",
+  "zh": "收货入库",
+  "ph": "ri'si:viŋ",
+  "frq": 11631
+ },
+ {
+  "w": "refund",
+  "zh": "退款",
+  "ph": "'ri:fʌnd",
+  "frq": 10901
+ },
+ {
+  "w": "reimbursement",
+  "zh": "赔付款；报销款",
+  "ph": ".ri:im'bә:smәnt",
+  "frq": 9788
+ },
+ {
+  "w": "relabel",
+  "zh": "重新贴标",
+  "ph": ".ri:'leibәl",
+  "frq": 0
+ },
+ {
+  "w": "replacement",
+  "zh": "补发品；换货",
+  "ph": "ri'pleismәnt",
+  "frq": 3656
+ },
+ {
+  "w": "replenishment",
+  "zh": "补货",
+  "ph": "rɪ'plenɪʃmənt",
+  "frq": 27415
+ },
+ {
+  "w": "reseller",
+  "zh": "转售商",
+  "ph": "'ri:selə",
+  "frq": 26024
+ },
+ {
+  "w": "reserve",
+  "zh": "平台预留资金",
+  "ph": "ri'zә:v",
+  "frq": 3740
+ },
+ {
+  "w": "restock",
+  "zh": "补货",
+  "ph": ".ri:'stɒk",
+  "frq": 22879
+ },
+ {
+  "w": "retargeting",
+  "zh": "再营销广告",
+  "ph": "re'tɑ:ɡɪtɪŋ",
+  "frq": 0
+ },
+ {
+  "w": "return",
+  "zh": "退货",
+  "ph": "ri'tә:n",
+  "frq": 472
+ },
+ {
+  "w": "revenue",
+  "zh": "销售收入",
+  "ph": "'revinju:",
+  "frq": 1681
+ },
+ {
+  "w": "review",
+  "zh": "评论",
+  "ph": "ri'vju:",
+  "frq": 1384
+ },
+ {
+  "w": "sales",
+  "zh": "销售额；销量",
+  "ph": "",
+  "frq": 1248
+ },
+ {
+  "w": "sample",
+  "zh": "样品",
+  "ph": "'sæmpl",
+  "frq": 1311
+ },
+ {
+  "w": "settlement",
+  "zh": "款项结算",
+  "ph": "'setlmәnt",
+  "frq": 2167
+ },
+ {
+  "w": "ship",
+  "zh": "n. 船, 舰",
+  "ph": "ʃip",
+  "frq": 1219
+ },
+ {
+  "w": "shipment",
+  "zh": "货件",
+  "ph": "'ʃipmәnt",
+  "frq": 6962
+ },
+ {
+  "w": "shipping",
+  "zh": "发货；运输",
+  "ph": "'ʃipiŋ",
+  "frq": 7029
+ },
+ {
+  "w": "shopify",
+  "zh": "独立站建站平台",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "SKU",
+  "zh": "库存编码",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "specification",
+  "zh": "产品规格",
+  "ph": ".spesifi'keiʃәn",
+  "frq": 7835
+ },
+ {
+  "w": "stockout",
+  "zh": "断货",
+  "ph": "ˊstɒkaut",
+  "frq": 0
+ },
+ {
+  "w": "storefront",
+  "zh": "品牌店铺页面",
+  "ph": "'stɒ:frʌnt",
+  "frq": 10601
+ },
+ {
+  "w": "supplier",
+  "zh": "供应商",
+  "ph": "sә'plaiә",
+  "frq": 4352
+ },
+ {
+  "w": "suspension",
+  "zh": "暂停销售权限",
+  "ph": "sә'spenʃәn",
+  "frq": 5034
+ },
+ {
+  "w": "TACOS",
+  "zh": "总广告销售成本比",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "targeting",
+  "zh": "定向投放",
+  "ph": "'tɑ:ɡitiŋ",
+  "frq": 23343
+ },
+ {
+  "w": "tariff",
+  "zh": "关税",
+  "ph": "'tærif",
+  "frq": 7354
+ },
+ {
+  "w": "trademark",
+  "zh": "商标",
+  "ph": "'treidmɑ:k",
+  "frq": 6787
+ },
+ {
+  "w": "traffic",
+  "zh": "流量",
+  "ph": "'træfik",
+  "frq": 1712
+ },
+ {
+  "w": "UPC",
+  "zh": "通用商品条码",
+  "ph": "",
+  "frq": 0
+ },
+ {
+  "w": "variation",
+  "zh": "商品变体",
+  "ph": ".vєәri'eiʃәn",
+  "frq": 2927
+ },
+ {
+  "w": "verification",
+  "zh": "信息验证",
+  "ph": ".verifi'keiʃәn",
+  "frq": 11069
+ },
+ {
+  "w": "violation",
+  "zh": "违规",
+  "ph": ".vaiә'leiʃәn",
+  "frq": 2870
+ },
+ {
+  "w": "warehouse",
+  "zh": "仓库",
+  "ph": "'wєәhaus",
+  "frq": 4922
+ },
+ {
+  "w": "waybill",
+  "zh": "n. 乘客名单, 运货单",
+  "ph": "'weibil",
+  "frq": 0
+ },
+ {
+  "w": "wholesale",
+  "zh": "批发",
+  "ph": "'hәulseil",
+  "frq": 7240
+ }
+]

@@ -9,8 +9,8 @@
 // 可选项平时藏起来（悬浮功能）：鼠标移到顶部才浮现上面两排——
 // 第 1 排等级筛选（全部 / A1–C2）+ 记分 + 换一批，第 2 排词库
 // 来源（六档）；鼠标移开就收回去，重点还给单词。触屏点一下顶部
-// 区域也可以开关。底部小字说明（词库来源）常驻最底部、自适应
-// 屏幕，不跟可选项一起藏。
+// 区域也可以开关。底部小字说明（词库来源）同样悬浮隐藏：平时藏
+// 起，鼠标移到最底部才浮现，移开收回去——和上面两排可选项一样。
 //
 // 两段玩法：点前是一堆叠着的词——叠加聚拢、乱七八糟、有疏有密，
 // 点一下词团，整团向四周放射散开成圆形（不是方形）、圆内无规律；
@@ -58,6 +58,7 @@ import { addWordCard } from "../../../lib/word-cards";
 import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, type ResolvedWord } from "../../../components/reader";
 import SpeakButton from "../../../components/SpeakButton";
 import { speakText } from "../../../lib/speak";
+import { playFlyAway } from "../../../lib/sfx";
 import { supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../lib/auth";
 
@@ -425,6 +426,7 @@ export default function WordGraphPage() {
   const [selected, setSelected] = useState<{ w: CloudWord; resolved: ResolvedWord } | null>(null);
   const [cardPos, setCardPos] = useState<{ left: number; top: number } | null>(null); // 单词卡贴着被点的词出现的位置
   const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
+  const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
   const [msg, setMsg] = useState("");
   const flyTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   // 单击/双击的 280ms 判别窗：第一击先记下来，第二击落在同一词上
@@ -632,7 +634,7 @@ export default function WordGraphPage() {
   // 一样炸成字母，每片各飞各的随机方向，像无头苍蝇一样乱撞，
   // 从慢到快、到极快消失，唰的一声飞走、有冲击感。全程 0.55–0.75
   // 秒，动画跑完才从团里拿掉，飞的时候词还在 DOM 里。
-  const markKnown = useCallback(async (word: string) => {
+  const markKnown = useCallback(async (word: string, level = "B1") => {
     if (flyingRef.current[word]) return; // 已经在飞了，别重复记
     setKnown((prev) => new Set(prev).add(word));
     setUnknown((prev) => { const n = new Set(prev); n.delete(word); return n; });
@@ -655,6 +657,7 @@ export default function WordGraphPage() {
       dur: 0.55 + Math.random() * 0.2,
       seed: Math.floor(Math.random() * 1e9),
     };
+    playFlyAway(params.dur, level); // 飞走音效：爆炸 + 苍蝇乱串 + 唰的风声 + 撞到东西，等级越高音越尖越亮
     flyingRef.current = { ...flyingRef.current, [word]: params };
     setFlying(flyingRef.current);
     flyTimers.current.push(setTimeout(() => {
@@ -677,7 +680,7 @@ export default function WordGraphPage() {
     if (pending && pending.word === w.word) {
       clearTimeout(pending.timer);
       clickPending.current = null;
-      markKnown(w.word);
+      markKnown(w.word, w.level);
       return;
     }
     if (pending) { clearTimeout(pending.timer); clickPending.current = null; }
@@ -872,9 +875,7 @@ export default function WordGraphPage() {
         </div>
       )}
 
-      {/* 底部小字说明（2026-12-02 用户要求）：游戏篇最下面一排小字，
-          常驻最底部、自适应屏幕（窄屏自动换行、居中），不跟上面两排
-          可选项一起藏；“复习完了”横幅出现时叠在它上面。 */}
+      {/* “复习完了”横幅：照常显示，不跟着藏。 */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 px-3 pb-2">
         {done && (
           <div className="pointer-events-auto rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4 text-center">
@@ -883,13 +884,29 @@ export default function WordGraphPage() {
             <button onClick={() => setSeed(Math.floor(Math.random() * 1e9))} className="mt-3 rounded-full bg-black text-white px-4 py-2 text-sm font-bold">换一批新的 ↻</button>
           </div>
         )}
-
-        <p className="w-fit max-w-full rounded-full bg-white/70 px-3 py-1 text-center text-xs text-gray-500">
-          {source === "site"
-            ? `本网站出现的单词：站内已核实等级的 ${sitePool.length} 个词，复习的就是本站学过、出现过的词，针对性复习。`
-            : `${SOURCE_LABEL[source]}词表：ECDICT 开源英汉词典（MIT）按 ${source} 考试标签筛选，共 ${sourceCounts[source].toLocaleString()} 词；标签是“考纲相关词”，不是官方考试大纲原文。等级按词频对照估计，仅用于筛选。`}
-        </p>
       </div>
+
+      {/* 底部小字说明（2026-12-02 用户要求）：和上面两排可选项一样
+          悬浮隐藏——平时藏起，鼠标移到最底部才浮现，移开收回去、
+          重点还给单词。外层只留 24px 高的感应条（不挡词），说明面
+          板绝对定位在感应条上面；触屏点一下感应条也可以开关。
+          复习完了时不显示说明，只留横幅。 */}
+      {!done && (
+        <div
+          className="absolute inset-x-0 bottom-0 z-30"
+          onMouseEnter={() => setShowNote(true)}
+          onMouseLeave={() => setShowNote(false)}
+        >
+          <div className={`absolute inset-x-0 bottom-6 flex justify-center px-3 transition-opacity duration-300 ${showNote ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+            <p className="w-fit max-w-full rounded-full bg-white/70 px-3 py-1 text-center text-xs text-gray-500">
+              {source === "site"
+                ? `本网站出现的单词：站内已核实等级的 ${sitePool.length} 个词，复习的就是本站学过、出现过的词，针对性复习。`
+                : `${SOURCE_LABEL[source]}词表：ECDICT 开源英汉词典（MIT）按 ${source} 考试标签筛选，共 ${sourceCounts[source].toLocaleString()} 词；标签是“考纲相关词”，不是官方考试大纲原文。等级按词频对照估计，仅用于筛选。`}
+            </p>
+          </div>
+          <div className="h-6 w-full" onClick={() => setShowNote((v) => !v)} aria-hidden="true" />
+        </div>
+      )}
 
       {/* 提示行：浮在底部中央，不占布局（原来在上方占一行，会把顶部撑成三排） */}
       {msg && (
@@ -938,7 +955,7 @@ export default function WordGraphPage() {
                 看完整单词卡 →
               </button>
             </div>
-            <button onClick={() => markKnown(selected.w.word)} className="mt-3 text-xs text-gray-500 underline">点错了？其实认识 → 飞走</button>
+            <button onClick={() => markKnown(selected.w.word, selected.w.level)} className="mt-3 text-xs text-gray-500 underline">点错了？其实认识 → 飞走</button>
             <p className="mt-2 text-xs text-gray-500">完整单词卡走站内现成的卡片：高于你等级出整卡（含词根、场景例句、加入单词卡），等于/低于只给极简提示。</p>
           </div>
         </>

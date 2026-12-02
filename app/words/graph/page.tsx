@@ -668,6 +668,7 @@ export default function WordGraphPage() {
   const { activeWord, minimalTip, anchor, handleSelect } = useWordTap([]);
   const [source, setSource] = useState<SourceId>("site");
   const [tierPool, setTierPool] = useState<PoolWord[] | null>(null); // 外部词表加载后才有值
+  const [tierPoolSource, setTierPoolSource] = useState<SourceId | null>(null); // tierPool 是哪个词源的
   const [tierLoading, setTierLoading] = useState(false);
   const [levelFilter, setLevelFilter] = useState<"全部" | WordLevel>("全部");
   // “有关联单词”开关（2026-12-03 用户要求）：只出有联系的词——
@@ -739,10 +740,11 @@ export default function WordGraphPage() {
 
   // 切到外部档位时按需加载词表 JSON（首屏不打包）。
   useEffect(() => {
-    if (source === "site") { setTierPool(null); return; }
+    if (source === "site") { setTierPool(null); setTierPoolSource(null); return; }
     let cancelled = false;
     setTierLoading(true);
     setTierPool(null);
+    setTierPoolSource(null);
     loadTier(source)
       .then((entries) => {
         if (cancelled) return;
@@ -753,13 +755,20 @@ export default function WordGraphPage() {
           zh: e.zh || undefined,
           ph: e.ph || undefined,
         })));
+        setTierPoolSource(source);
       })
-      .catch(() => { if (!cancelled) setTierPool([]); })
+      .catch(() => { if (!cancelled) { setTierPool([]); setTierPoolSource(source); } })
       .finally(() => { if (!cancelled) setTierLoading(false); });
     return () => { cancelled = true; };
   }, [source]);
 
-  const pool: PoolWord[] = source === "site" ? sitePool : (tierPool ?? []);
+  // tierPool 只在它属于当前词源时才用：切源那一刻，旧词表还留在
+  // tierPool 里（清它的 effect 还没跑），直接用会短暂混进上一个
+  // 词源的词（2026-12-03 浏览器实测：切到初中再切回，词云一度
+  // 混进上一个词源的词、与“这批”计数不符）。先判来源，不符就当
+  // 加载中，词池为空、这批先清空，等新词表到了再撒。
+  const tierReady = source === "site" || tierPoolSource === source;
+  const pool: PoolWord[] = source === "site" ? sitePool : (tierReady ? (tierPool ?? []) : []);
   // “有关联单词”开着时，先把词池缩到有联系的词（在池子里至少和
   // 另一个词有同义词 / 同词根 / 同前缀关系），再按等级混搭；
   // 取批时再成簇取（见 clusterOrder），保证同批里有相关词。
@@ -823,7 +832,7 @@ export default function WordGraphPage() {
   // 这批词重排位置，分数、飞走状态、已选的词都保留——不然点一下“不认
   // 识”，提示一出、词团一缩，整团重撒、记分归零。批数档位跟着尺寸走：
   // 变大了补几个新词，变小了只裁没碰过的词，已复习的一个不裁。
-  const batchKey = `${seed}|${source}|${levelFilter}|${onlyRelated}|${source === "site" ? "site" : tierPool ? "ready" : "loading"}`;
+  const batchKey = `${seed}|${source}|${levelFilter}|${onlyRelated}|${source === "site" ? "site" : tierReady ? "ready" : "loading"}`;
   const batchKeyRef = useRef("");
   // 聚拢 / 放射两种状态（2026-12-02 用户要求，复杂玩法）：新一批先是
   // 聚拢的一堆（点前，叠着、乱七八糟），点一下词团才放射散开（点后）；
@@ -874,7 +883,7 @@ export default function WordGraphPage() {
         return burstRef.current ? placeRadial(items, layoutSeed(), cloudSize) : placePile(items, layoutSeed(), cloudSize);
       });
     }
-  }, [filtered, seed, source, tierPool, cloudSize, batchKey]);
+  }, [filtered, seed, source, tierPool, tierPoolSource, cloudSize, batchKey]);
 
   useEffect(() => () => {
     flyTimers.current.forEach(clearTimeout);

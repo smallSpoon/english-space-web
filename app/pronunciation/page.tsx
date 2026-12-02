@@ -217,8 +217,12 @@ export default function PronunciationPage() {
     <div className="pron-page flex flex-col lg:overflow-hidden lg:h-[calc(100dvh-197px)]">
       {/* 页首大标题：和其他页面同一格式（语法篇 / 写作篇等都是
           <h1 className="text-3xl font-bold">），不要空着。
-          大标题在金框外面，金框里不再另起一行小标题，避免重复。 */}
-      <div className="flex shrink-0 items-center gap-3 flex-wrap">
+          大标题在金框外面，金框里不再另起一行小标题，避免重复。
+          位置（2026-12-02 用户要求：页首标题和说明移到绿色框内、
+          放在左侧）：桌面端整块右移、与右侧网格左对齐——
+          lg:ml-[184px] = 左侧栏 160px + 间距 24px，标题在左、
+          “展开 ↓”仍在右；手机端（<lg）不动，还是顶上通栏。 */}
+      <div className="flex shrink-0 items-center gap-3 flex-wrap lg:ml-[184px]">
         <h1 className="pron-title text-3xl lg:text-2xl xl:text-xl font-bold">发音篇：本质逻辑</h1>
         <button
           onClick={() => setEssenceOpen(!essenceOpen)}
@@ -229,12 +233,12 @@ export default function PronunciationPage() {
         </button>
       </div>
       {/* 大标题后接着显示的一行：一直显示、不折叠；两段本质文字仍在下面默认折叠。 */}
-      <p className="pron-intro mt-2 lg:mt-1 shrink-0 text-sm lg:text-xs leading-relaxed">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
+      <p className="pron-intro mt-2 lg:mt-1 shrink-0 text-sm lg:text-xs leading-relaxed lg:ml-[184px]">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
       {/* 先讲本质放在大标题下面、页面最前面，再进三条入口。
           默认收起：点大标题旁的“展开 ↓”才显示，再点“收起 ↑”收回；
           大标题始终留在外面，不跟着藏。内容一字不改，样式原样。 */}
       {essenceOpen && (
-      <div className="mt-4 shrink-0 rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4">
+      <div className="mt-4 shrink-0 rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4 lg:ml-[184px]">
           <p className="text-sm leading-relaxed">
             发音篇的本质：语言先是声音，后是文字。发音连着两头：往下连单词篇——认人先听清名字，声音认错词就认错；往上连听说——句子在声音里也有主干，就是重读词，和一词一谓在文字里找谓语是同一种抓骨架的本事。先从下面的系统模块从 0 到 1 建好声音系统（音标线 + 拼读线），再走后面的重音与句子层路线图。
           </p>

@@ -17,6 +17,10 @@ const TAB_ROUTES: Record<string, string> = {
 // itself is the sequence); 苏格拉底追问 = the node's SOCRATIC questions
 // (fallback: its coreQuestion); 费曼入口 = the node's TOPIC_EXTRAS
 // (collapsed) + the map-level FeynmanBox below.
+// 每一层默认全部收缩（2026-12-02 用户要求）：打开页面只看到 6 层
+// 标题+一句提示，整张地图的骨架一眼看完、有整体感；点一层
+// 的标题就展开看它里面的节点，再点收起。节点里面的
+// “先讲本质/苏格拉底追问/费曼输出”本来就是默认折叠的 <details>，不动。
 export default function MapPage() {
   return (
     <div>
@@ -32,9 +36,11 @@ export default function MapPage() {
         {MAP_LAYERS.map((layer: any) => {
           const nodes = MAP_NODES.filter((n: any) => n.layer === layer.name);
           return (
-            <section key={layer.name}>
-              <h2 className="text-xl font-bold">{layer.name} · {layer.cefr}</h2>
-              <p className="text-sm text-gray-600 mt-1">{layer.hint}</p>
+            <details key={layer.name}>
+              <summary className="cursor-pointer">
+                <span className="text-xl font-bold">{layer.name} · {layer.cefr}</span>
+                <span className="block text-sm text-gray-600 mt-1">{layer.hint}</span>
+              </summary>
               <div className="mt-3 space-y-4">
                 {nodes.map((n: any) => {
                   const idx = MAP_NODES.findIndex((x: any) => x.id === n.id);
@@ -104,7 +110,7 @@ export default function MapPage() {
                   );
                 })}
               </div>
-            </section>
+            </details>
           );
         })}
       </div>

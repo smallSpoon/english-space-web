@@ -1119,39 +1119,54 @@ export default function WordGraphPage() {
   //    点网里的词换卡片（单击只出卡片，网不动）；再点空白收网。
   const netWords = useMemo(() => (netCenter ? [netCenter, ...netEdges.map((ed) => ed.to)] : []), [netCenter, netEdges]);
   const inNet = (word: string) => netWords.includes(word);
-  // 网里每个词的意思（2026-12-03 用户要求：每个单词还是要显示
-  // 对应的意思）：先取词池自带的 zh，没有的用 resolveWord 查站内
-  // 释义，再没有就不显示、不现编。只显示第一义（分号前）。
-  // 显示方式是不盖词的纯文字（不是白底小牌子）：小字、灰色、无
-  // 背景无边框无阴影，正着排在词下面——白底牌子会把下面的词整
-  // 个盖住（2026-12-03 用户反馈），纯文字只是细笔画，不挡词。
-  const netMeanings = useMemo(() => {
+  // 网里每个词的标签（2026-12-03 用户重复需求）：拖拽时长按出网，
+  // 每个词都要显示对应的意思，单词是最主要的、意思不能盖住单词。
+  // 格式——主词：词缀 +（关系）+ 词性意思，如 in- （同前缀） n.椅子
+  // （词缀是后缀时写 -in；关系只在主词这儿说一遍）；其他词：
+  // 词缀 + 词性意思，如 in- adj.好吃的（不重复关系名）。
+  // 词性+意思：词池 zh 里自带词性（如 "n. 能力, 才干"），只要第一义；
+  // 站内词用 resolveWord 的 pos + zh；词性归一化 a. -> adj.（用户
+  // 写的 adj.）；没有词性的只写意思，没有意思的不写、不现编。
+  const netLabels = useMemo(() => {
     if (!netCenter) return {} as Record<string, string>;
     const out: Record<string, string> = {};
     const byWord = new Map(batch.map((w) => [w.word, w] as const));
-    for (const word of netWords) {
+    const posMeaning = (word: string): { pos: string; meaning: string } => {
       const poolZh = (byWord.get(word) as any)?.zh as string | undefined;
-      if (poolZh) { out[word] = String(poolZh).split(/[；;、]/)[0].trim(); continue; }
-      const zh = resolveWord(word, []).zh;
-      if (zh) out[word] = String(zh).split(/[；;、]/)[0].trim();
+      const rw = resolveWord(word, []);
+      let zh = poolZh || rw.zh || "";
+      let pos = rw.pos || "";
+      const m = String(zh).match(/^([a-zA-Z]+\.)\s+(.*)$/);
+      if (m) { pos = m[1]; zh = m[2]; }
+      if (pos === "a.") pos = "adj.";
+      if (pos && !pos.endsWith(".")) pos += ".";
+      const meaning = String(zh).split(/[,，；;、]/)[0].trim();
+      return { pos, meaning };
+    };
+    const edgeInfo = (ed: RelationEdge): { shared: string; relation: string } => {
+      if (ed.kind === "prefix") return { shared: ed.label.replace(/（推算）$/, ""), relation: "同前缀" };
+      if (ed.kind === "root") return { shared: ed.label.replace(/^同词根\s*/, ""), relation: "同词根" };
+      return { shared: "", relation: "同义词" };
+    };
+    const infos = netEdges.map(edgeInfo);
+    const sharedParts = Array.from(new Set(infos.map((i) => i.shared).filter(Boolean)));
+    const relations = Array.from(new Set(infos.map((i) => i.relation)));
+    const centerPM = posMeaning(netCenter);
+    const centerParts = [
+      sharedParts.join(" "),
+      relations.map((r) => `（${r}）`).join(""),
+      centerPM.pos ? `${centerPM.pos}${centerPM.meaning}` : centerPM.meaning,
+    ].filter(Boolean);
+    out[netCenter] = centerParts.join(" ");
+    for (const ed of netEdges) {
+      const info = edgeInfo(ed);
+      const pm = posMeaning(ed.to);
+      const parts = [info.shared, pm.pos ? `${pm.pos}${pm.meaning}` : pm.meaning].filter(Boolean);
+      out[ed.to] = parts.join(" ");
     }
     return out;
-  }, [netCenter, netWords, batch]);
-  // 网的信息只放在云外面的固定行里（2026-12-03 用户要求：单词是
-  // 主要的，是为了记住单词，任何标签都不能盖住单词）：
-  // 云里只留词和细线（虚线蓝色样式），不在云里再写字——线中点的
-  // 小牌子在词挨得近时也会盖到主词。关系和意思集中写在云上方
-  // 一行里（正常文档流，不盖词）：中心词 + 意思 + 关系 + 相关词数。
-  // 意思先取词池自带的 zh，没有的用 resolveWord 查站内释义，
-  // 再没有就不写、不现编。
-  const netInfo = useMemo(() => {
-    if (!netCenter) return null;
-    const byWord = new Map(batch.map((w) => [w.word, w] as const));
-    const poolZh = (byWord.get(netCenter) as any)?.zh as string | undefined;
-    const zh = poolZh ? String(poolZh).split(/[；;、]/)[0].trim() : (resolveWord(netCenter, []).zh || "");
-    const labels = Array.from(new Map(netEdges.map((ed) => [`${ed.kind}|${ed.label}`, { kind: ed.kind, label: ed.label, color: ed.kind === "synonym" ? "#C8432B" : ed.kind === "root" ? "#6B8F57" : "#4E8CA8" }])).values());
-    return { center: netCenter, zh, labels, count: netEdges.length };
   }, [netCenter, netEdges, batch]);
+  // 网的信息只放在云外面的固定行里（2026-12-03 用户要求：单词是
   const posOf = (word: string) => {
     const p = netPos[word];
     if (p) return p;
@@ -1428,24 +1443,6 @@ export default function WordGraphPage() {
         </div>{/* 悬浮可选项面板 */}
       </div>{/* 顶部感应条 + 面板 */}
 
-      {/* 网的信息行（2026-12-03 用户要求：单词是主要的，任何标签
-          都不能盖住单词）：长按出网后，中心词 + 意思 + 关系集中写
-          在云上方这一行里（正常文档流、在云外面，不盖任何一个词）。
-          云里只留词和细线（虚线蓝色样式）。点网里的词看它的卡片，
-          卡片里有那个词的意思和关系；点空白收网，这行也跟着消失。 */}
-      {netInfo && (
-        <div className="relative z-30 mx-auto mt-2 flex max-w-[92vw] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-3 text-center text-[13px] leading-5 text-gray-700">
-          <span className="font-black text-gray-900">{netInfo.center}</span>
-          {netInfo.zh && <span>{netInfo.zh}</span>}
-          {netInfo.labels.map((r) => (
-            <span key={`${r.kind}|${r.label}`} className="font-bold" style={{ color: r.color }}>
-              {r.label}
-            </span>
-          ))}
-          <span className="text-gray-400">· {netInfo.count} 个相关词</span>
-        </div>
-      )}
-
       {tierLoading ? (
         <p className="mt-6 text-sm text-gray-500">正在加载{SOURCE_LABEL[source]}词表…</p>
       ) : (
@@ -1479,12 +1476,14 @@ export default function WordGraphPage() {
                     const b = posOf(ed.to);
                     if (!a || !b) return null;
                     const color = ed.kind === "synonym" ? "#C8432B" : ed.kind === "root" ? "#6B8F57" : "#4E8CA8";
-                    // 蓝虚线（同前缀）细一点、存在感小一点（2026-12-03
-                    // 用户要求）：线宽 1、透明度 0.55，轻轻一根就行；
-                    // 同义词红线、同词根绿线不变（还是 2px、0.85）。
+                    // 统一风格、权重 6:4:1（2026-12-03 用户要求）：
+                    // 单词 6（最显眼）、意思 4、线 1（最淡）。
+                    // 线全部 1px 细线：蓝虚线（同前缀）浅浅细细——
+                    // 透明度 0.4，轻轻一根；同义词红线、同词根绿线
+                    // 也统一成 1px、透明度 0.5（颜色仍区分关系）。
                     const isPrefix = ed.kind === "prefix";
                     return (
-                      <line key={ed.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={isPrefix ? 1 : 2} strokeDasharray={isPrefix ? "7 4" : undefined} opacity={isPrefix ? 0.55 : 0.85} />
+                      <line key={ed.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={1} strokeDasharray={isPrefix ? "7 4" : undefined} opacity={isPrefix ? 0.4 : 0.5} />
                     );
                   })}
                 </svg>
@@ -1597,14 +1596,22 @@ export default function WordGraphPage() {
                             </>
                           )}
                     </button>
-                    {/* 网里每个词的意思（2026-12-03 用户要求）：纯文字、
-                        不盖词——小字灰色、无背景无边框无阴影，正着排在
-                        词下面（词本身是斜的，意思要正着才好读）。白底
-                        小牌子会把下面的词整个盖住，不能用。没有意思
-                        的词不显示、不现编。 */}
-                    {inNet(w.word) && netMeanings[w.word] && !fly && (
-                      <span className="pointer-events-none absolute left-1/2 top-full z-45 mt-0.5 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold text-gray-500">
-                        {netMeanings[w.word]}
+                    {/* 网里每个词的标签（2026-12-03 用户重复需求）：纯文字、
+                        不盖词——正着排在词下面（词本身是斜的，标签要正着
+                        才好读）。主词：词缀 +（关系）+ 词性意思；其他词：
+                        词缀 + 词性意思。没有的项不写、不现编。
+                        权重 6:4:1（用户要求）：单词 6 最显眼，标签意思 4
+                        （11px、蓝灰 slate-600，比刚才的 10px 灰 500 更
+                        好读、仍比单词次要，和蓝线一个色系、风格统一），
+                        线 1 最淡。主词的标签和别的词区别开：只用颜色区
+                        分即可（用户要求）——主词标签用主词自己的等级色，
+                        和主词同色、成一组；别的词标签仍是 slate-600。 */}
+                    {inNet(w.word) && netLabels[w.word] && !fly && (
+                      <span
+                        className="pointer-events-none absolute left-1/2 top-full z-45 mt-0.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold text-slate-600"
+                        style={w.word === netCenter ? { color: LEVEL_COLOR[w.level] ?? "#C8432B" } : undefined}
+                      >
+                        {netLabels[w.word]}
                       </span>
                     )}
                   </div>

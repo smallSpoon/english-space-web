@@ -28,7 +28,6 @@ export default function Home() {
     <div>
       <WordGraphPage />
 
-      <h1 className="text-3xl font-bold">英语学习空间</h1>
       <div className="mt-3">
         <SourceCredit />
       </div>

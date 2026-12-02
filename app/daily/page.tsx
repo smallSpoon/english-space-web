@@ -9,8 +9,14 @@ import { SourceCredit } from "../../components/SourceCredit";
 const LEVELS = ["全部", "A1", "A2", "B1", "B2", "C1", "C2"];
 const DAYS = ["全部", "1", "2", "3", "4", "5", "6", "7"];
 export default function DailyPage() {
+  // 7 天一周循环：今天是第几天（2026-12-02 是第 2 天，12-08 新一周是第 1 天）。
+  // 当天日期自动点亮（2026-12-03 用户要求，跟写作篇/长难句一样）：
+  // 日期默认选中今天（不是“全部”），打开时当天的 Day 按钮自动变红；
+  // 内容不变（默认只显示当天那组，见下面 filter），用户仍可点“全部”
+  // 或其他天回顾。
+  const today = weekCycleDay();
   const [level, setLevel] = useState("全部");
-  const [day, setDay] = useState("全部");
+  const [day, setDay] = useState(String(today));
   const packs = useMemo(
     () =>
       DAILY_PACKS.filter(
@@ -19,9 +25,7 @@ export default function DailyPage() {
       ),
     [level, day]
   );
-  // 7 天一周循环：今天是第几天（2026-12-02 是第 2 天，12-08 新一周是第 1 天）。
   // 42 组按天分组：当天那组默认展开在首屏；其他 6 天默认折叠，复习或超前学习时自己点开。
-  const today = weekCycleDay();
   const packsByDay = useMemo(() => {
     const m = new Map<number, any[]>();
     for (const p of packs as any[]) {

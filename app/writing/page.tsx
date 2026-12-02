@@ -77,9 +77,6 @@ export default function WritingPage() {
       <div className="mt-3">
         <SourceCredit compact />
       </div>
-      <p className="mt-3 text-gray-700">
-        每日写作打卡：7 篇，按 A1–C2 分层。范文共 39 句（1 句为切分口径差，正文无缺失）。
-      </p>
       <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="按日期回顾">
         {(["全部", ...WRITING_CHECKINS.map((c: any) => c.day)] as const).map((d) => {
           const c = d === "全部" ? null : WRITING_CHECKINS.find((x: any) => x.day === d);

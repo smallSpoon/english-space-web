@@ -9,6 +9,10 @@ import { useEffect, useState } from "react";
 // 须在 Supabase SQL Editor 里跑一次才有数；没跑时这里显示 —）。
 // 计数口径：每台设备每天只算一次（localStorage 按本地日期记），
 // 所以是“人数”不是原始页面浏览量；刷新、当天重复打开不重复算。
+// 自动化浏览器不计数（2026-12-03 用户要求“你测试都不算”）：
+// 我跑浏览器实测用的是自动化浏览器（navigator.webdriver 为真），
+// 那种访问只读总数显示、不 POST 计数，免得实测把人数刷上去；
+// 真人用的浏览器 webdriver 为假，正常计数。
 const LAUNCH = new Date("2026-12-01T23:18:00+08:00").getTime();
 
 function uptimeParts(ms: number) {
@@ -42,9 +46,12 @@ export default function SiteStats() {
     let cancelled = false;
     (async () => {
       try {
+        // 自动化浏览器（我跑浏览器实测用的）只读数、不计数。
+        const isAutomated =
+          typeof navigator !== "undefined" && (navigator as any).webdriver === true;
         const now = new Date();
         const key = `site_visited_${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-        if (!localStorage.getItem(key)) {
+        if (!isAutomated && !localStorage.getItem(key)) {
           const r = await fetch("/api/visit", { method: "POST" });
           const j = await r.json().catch(() => null);
           if (!cancelled && j && typeof j.visits === "number") {

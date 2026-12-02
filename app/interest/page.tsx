@@ -4,7 +4,7 @@ import AudioButton from "../../components/AudioButton";
 import FeynmanBox from "../../components/FeynmanBox";
 import { SourceCredit } from "../../components/SourceCredit";
 import InterestDaily from "../../components/InterestDaily";
-import { interestScheduleFor, shanghaiToday } from "../../lib/interest-daily";
+import { interestScheduleFor, interestPastChapters, ao3ChapterUrl, shanghaiToday } from "../../lib/interest-daily";
 
 function wordCountOfSentences(sentences: any[]): number {
   return (sentences ?? [])
@@ -129,6 +129,11 @@ export default function InterestPage() {
   );
   const currentMaterial = day.current ? stories.find((m: any) => m.id === day.current!.work.id) : undefined;
   const currentWork = day.current ? ao3ById.get(day.current.work.id) : undefined;
+  // 往期章节留痕：从 2026-12-01 起到昨天为止已过的章节，按日期倒序。
+  const pastChapters = interestPastChapters(
+    shanghaiToday(),
+    AO3_WORKS.map((w: any) => ({ id: w.id, title: w.title, chapterCount: w.chapterCount, workUrl: w.workUrl }))
+  );
 
   return (
     <div>
@@ -159,13 +164,51 @@ export default function InterestPage() {
         </>
       )}
 
+      {/* 往期章节 · 留痕回顾：按日期倒序，只写排期算得出的日期、书名、
+          第几章/共几章。第 1 章附“站内节选”说明（只有每本第 1 章站内有
+          开头节选）；第 2 章起章节标题与节选未核实，站内不编造。每行都
+          给 AO3 原文入口。已读完的书仍保留下面原有的书名标记，不动。 */}
+      <SectionHead
+        title="往期章节 · 留痕回顾"
+        note="读过的章节按日期留着，能翻回去复习；今天以前的章节都在这里，今天的章节在上面。"
+      />
+      {pastChapters.length === 0 ? (
+        <p className="mt-3 text-[13px] leading-relaxed text-[var(--dim)]">暂无往期章节——排期从 2026-12-01 开始，今天是第一天。</p>
+      ) : (
+        <div className="mt-3 space-y-3">
+          {pastChapters.map((p) => {
+            const w: any = ao3ById.get(p.work.id);
+            const url = ao3ChapterUrl(w ?? p.work);
+            return (
+              <article key={`${p.date}-${p.work.id}-${p.chapter}`} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">{p.date}</span>
+                  <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">第 {p.chapter} / {p.totalChapters} 章</span>
+                </div>
+                <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{w?.title ?? p.work.title}</p>
+                <p className="mt-0.5 text-xs text-[var(--dim)]">作者：{w?.author} · {w?.fandom}</p>
+                {p.chapter === 1 ? (
+                  <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">站内节选：只有每本第 1 章站内有开头节选，完整版走 AO3 原文入口。</p>
+                ) : (
+                  <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">章节标题与节选未核实，站内不编造（AO3 章节目录此前抓取返回 HTTP 429）。</p>
+                )}
+                {url && (
+                  <a href={url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-bold text-[var(--accent)] underline">
+                    去 AO3 读第 {p.chapter} 章 ↗
+                  </a>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+
       {day.finished.length > 0 && (
         <>
           <SectionHead
             title="已读完 · 书名标记"
             note="读完一本留一个标记，再自动换下一本。"
-          />
-          <div className="mt-3 space-y-3">
+          />          <div className="mt-3 space-y-3">
             {day.finished.map(({ work, finishedOn }: any) => {
               const w: any = ao3ById.get(work.id);
               return (

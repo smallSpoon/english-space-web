@@ -110,6 +110,27 @@ export function interestScheduleFor(dateStr: string, works: InterestWorkInput[])
   return { date: dateStr, dayIndex, totalDays, current, finished, upcoming, done };
 }
 
+/** 往期章节留痕：从起始日到昨天（不含今天）所有已过的章节，按日期
+ * 倒序。每项只有排期算得出的日期、书名、第几章/共几章——不编章节名、
+ * 不编导读、不编节选。今天之前没有任何已过章节时返回空数组。 */
+export type InterestPastChapter = {
+  date: string;
+  work: InterestWorkInput;
+  chapter: number;
+  totalChapters: number;
+};
+
+export function interestPastChapters(todayStr: string, works: InterestWorkInput[]): InterestPastChapter[] {
+  const todayIndex = Math.floor((parseDay(todayStr) - parseDay(INTEREST_START_DATE)) / 86400000);
+  const out: InterestPastChapter[] = [];
+  for (let i = Math.min(todayIndex, works.reduce((s, w) => s + chapterCountOf(w), 0)) - 1; i >= 0; i--) {
+    const date = interestAddDays(INTEREST_START_DATE, i);
+    const day = interestScheduleFor(date, works);
+    if (day.current) out.push({ date, work: day.current.work, chapter: day.current.chapter, totalChapters: day.current.totalChapters });
+  }
+  return out;
+}
+
 /** 读完打卡的进度 key（progress 表 / 本机 esw-progress 共用，与 LessonList 同一套）。 */
 export function interestChapterKey(workId: string, chapter: number): string {
   return `interest-${workId}-ch${chapter}`;

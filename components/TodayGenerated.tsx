@@ -115,23 +115,24 @@ function GeneratedWriting({ p }: { p: any }) {
   );
 }
 
-export default function TodayGenerated() {
+export default function TodayGenerated({ date }: { date?: string }) {
   const [state, setState] = useState<{ status: "loading" | "ready" | "empty"; date?: string; items?: TodayItem[]; note?: string }>({ status: "loading" });
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/daily/today")
+    setState({ status: "loading" });
+    fetch(date ? `/api/daily/today?date=${date}` : "/api/daily/today")
       .then((r) => r.json())
       .then((j) => {
         if (cancelled) return;
         if (j.available) setState({ status: "ready", date: j.date, items: j.items });
-        else setState({ status: "empty", note: j.note ?? "今日生成尚未发布。" });
+        else setState({ status: "empty", note: j.note ?? "该日期尚无生成内容。" });
       })
       .catch(() => {
         if (!cancelled) setState({ status: "empty", note: "今日生成接口暂时不可用（Supabase 未配置或网络问题）。" });
       });
     return () => { cancelled = true; };
-  }, []);
+  }, [date]);
 
   if (state.status === "loading") {
     return <p className="mt-2 text-xs text-[var(--dim)]">今日生成加载中…</p>;
@@ -139,7 +140,7 @@ export default function TodayGenerated() {
   if (state.status === "empty" || !state.items?.length) {
     return (
       <p className="mt-2 text-xs text-[var(--dim)]">
-        今日生成尚未发布{state.note ? `（${state.note}）` : ""}新一期发布后会在这里出现。
+        {date ? `${date} 这一期尚未发布` : "今日生成尚未发布"}{state.note ? `（${state.note}）` : ""}{date ? "。" : "新一期发布后会在这里出现。"}
       </p>
     );
   }

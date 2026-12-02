@@ -112,10 +112,18 @@ create policy "own progress" on public.progress
 -- 8. daily_content: one row per generated item per day (daily 07:30 pipeline).
 -- Written only by the cron route with the service-role key (RLS bypass);
 -- anon/authenticated users may read published rows.
+-- kind 'interest' is the daily interest-reading chapter record (2026-12-02
+-- 起每日一章，lib/interest-daily)：只记当天 {workId, chapter}，不生成
+-- 文本、不写 content_history、不合成音频。线上库若由旧版 schema 建表，
+-- 须先跑一次迁移再让 cron 写 interest，否则本步写失败（cron 会记进
+-- detail.interest、不影响其余四种；页面按日期兜底，阅读不受影响）：
+--   alter table public.daily_content drop constraint daily_content_kind_check;
+--   alter table public.daily_content add constraint daily_content_kind_check
+--     check (kind in ('ramp','daily3','long','writing','interest'));
 create table if not exists public.daily_content (
   id uuid primary key default gen_random_uuid(),
   date date not null,
-  kind text not null check (kind in ('ramp','daily3','long','writing')),
+  kind text not null check (kind in ('ramp','daily3','long','writing','interest')),
   level text,
   title text,
   payload jsonb not null,

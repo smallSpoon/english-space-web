@@ -8,6 +8,8 @@
 // Edge TTS → Storage upload → acceptance (fields + dedup re-check +
 // audio; one silent re-synthesis per bad sentence) → publish only the
 // items that pass (daily_content + content_history) → daily_jobs log.
+// Plus an interest-chapter record (date-computed chapter, no text
+// generated, no audio, no content_history — see lib/interest-daily).
 // Silent on success: no notification anywhere. A failed kind is simply
 // not published and the previous issue stays displayed.
 // Never throws a 500 without a daily_jobs row (unless the DB itself
@@ -20,6 +22,8 @@ import { ensureItemAudio, AUDIO_VOICE } from "../../../../lib/daily-gen/audio";
 import { attachAudio, verifyItem } from "../../../../lib/daily-gen/verify";
 import { dedupCheckScoped, emptyUsed, emptyWordHistory, markUsed, sentenceFingerprint } from "../../../../lib/daily-gen/dedup";
 import type { GeneratedItem } from "../../../../lib/daily-gen/types";
+import { interestScheduleFor } from "../../../../lib/interest-daily";
+import { AO3_WORKS } from "../../../../lib/content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -145,6 +149,65 @@ export async function GET(req: NextRequest) {
       (detail.published as string[]).push(`${kind}: ${itemTitle(item)} (${sentences.length} sentences, audio ${check.audio.filter((a) => a.ok).length}/${sentences.length} ok)`);
     }
 
+    // 兴趣阅读每日一章：只记发布记录，不生成文本。
+    // 章节推进是按日期算出来的（lib/interest-daily：2026-12-02 起每天
+    // 一章，三本共 201 天），站内没有第 2 章起的节选文本，章节标题也
+    // 未核实（AO3 章节目录此前抓取返回 HTTP 429），所以这里不写
+    // content_history、不合成音频，只把当天的 {workId, chapter} 写进
+    // daily_content 供核对；页面本身按日期算当天章节，管线没跑过也能显示。
+    // 本步失败只记进 detail.interest，不计入四种的 ok/partial 判定，
+    // 不影响其余四种的发布。
+    // 前置条件：线上库 daily_content 的 kind 约束须先加上 'interest'
+    //（见 supabase/schema.sql 的迁移注释）；未加之前本步会写失败，
+    // 页面按日期兜底，阅读不受影响。
+    try {
+      const sched = interestScheduleFor(
+        dateStr,
+        AO3_WORKS.map((w: any) => ({ id: w.id, title: w.title, chapterCount: w.chapterCount, workUrl: w.workUrl }))
+      );
+      if (!sched.current) {
+        detail.interest = { ok: true, date: dateStr, done: sched.done, note: sched.done ? "三本都读完了" : "排期未开始" };
+      } else {
+        const c = sched.current;
+        const payload = {
+          workId: c.work.id,
+          workTitle: c.work.title,
+          chapter: c.chapter,
+          totalChapters: c.totalChapters,
+          startsOn: c.startsOn,
+          endsOn: c.endsOn,
+          queueDay: sched.dayIndex + 1,
+          totalDays: sched.totalDays,
+          note: "第 2 章起章节标题与节选未核实（AO3 抓取曾返回 HTTP 429），站内不编造；阅读请走 AO3 原文入口。",
+        };
+        if (dry) {
+          detail.interest = { ok: true, date: dateStr, dry: true, ...payload, note: `${payload.note}（dry run — not written）` };
+        } else {
+          const { error: intErr } = await client.from("daily_content").upsert(
+            {
+              date: dateStr,
+              kind: "interest",
+              level: null,
+              title: `兴趣阅读 · ${c.work.title} 第 ${c.chapter} / ${c.totalChapters} 章`,
+              payload,
+              audio: {},
+              used_topics: [],
+              used_words: [],
+              status: "published",
+            },
+            { onConflict: "date,kind" }
+          );
+          if (intErr) {
+            detail.interest = { ok: false, date: dateStr, ...payload, error: intErr.message };
+          } else {
+            detail.interest = { ok: true, date: dateStr, ...payload };
+          }
+        }
+      }
+    } catch (e: any) {
+      detail.interest = { ok: false, date: dateStr, error: e?.message ?? String(e) };
+    }
+
     const published = detail.published as string[];
     const failed = detail.failed as string[];
     const status = failed.length === 0 && published.length === 4 ? "ok" : published.length > 0 ? "partial" : "failed";
@@ -157,7 +220,7 @@ export async function GET(req: NextRequest) {
       }
     }
     return NextResponse.json(
-      { ok: status !== "failed", status, date: dateStr, dry, published, failed },
+      { ok: status !== "failed", status, date: dateStr, dry, published, failed, interest: detail.interest },
       { status: status === "failed" ? 500 : 200 }
     );
   } catch (e: any) {

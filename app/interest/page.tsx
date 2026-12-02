@@ -3,6 +3,8 @@ import { ArticleReader, PlainReader, HiddenDetails } from "../../components/read
 import AudioButton from "../../components/AudioButton";
 import FeynmanBox from "../../components/FeynmanBox";
 import { SourceCredit } from "../../components/SourceCredit";
+import InterestDaily from "../../components/InterestDaily";
+import { interestScheduleFor, shanghaiToday } from "../../lib/interest-daily";
 
 function wordCountOfSentences(sentences: any[]): number {
   return (sentences ?? [])
@@ -47,10 +49,86 @@ function SectionHead({ title, note }: { title: string; note?: string }) {
   );
 }
 
+/* 当天在读的故事卡片。
+   showExcerpt 为 true（第 1 章）时放站内已有的开头节选 + 朗读 + 仿写追问；
+   为 false（第 2 章起）时不放节选——站内没有第 2 章起的节选文本，
+   章节标题也未核实（AO3 章节目录此前抓取返回 HTTP 429），不编造，
+   只留导读、作品信息与 AO3 原文入口，阅读请走 AO3。 */
+function StoryArticle({ m, work, showExcerpt, chapter }: { m: any; work: any; showExcerpt: boolean; chapter: number }) {
+  return (
+    <article className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--accent)]">{m.kind}</span>
+        <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {m.level}</span>
+        <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">AO3 全文 {work?.totalWords} · 本页节选约 {wordCountOfSentences(m.sentences)} 词</span>
+      </div>
+      <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
+      {/* 中文导读（v10 简洁版）：照搬原空间的浅金底导读块，标签 12px 加粗金字、正文 13px */}
+      <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
+        <p className="text-xs font-black tracking-wide text-[var(--gold)]">中文导读 · 不剧透结局</p>
+        <p className="mt-1 text-[13px] leading-relaxed">{m.intro}</p>
+      </div>
+      <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">来源：{m.source}</p>
+      <Ao3Meta work={work} />
+      {showExcerpt ? (
+        <>
+          <p className="mt-3 text-xs font-black tracking-wide text-[var(--dim)]">英文原文节选（AO3 原文 · 不是翻译）</p>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">{m.excerptNote}</p>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
+            节选 {m.sentences?.length ?? 0} 句 · 全文 {work?.totalWords ?? ""} · 来源：{m.source}
+          </p>
+          <div className="mt-3">
+            <ArticleReader
+              sentences={m.sentences ?? []}
+              words={(m.words ?? []).map((w: any) => ({ w: w.w, pos: w.pos, zh: w.zh, f: w.f, colloc: w.colloc }))}
+              sentenceNotes={AO3_NOTES[m.id]}
+              grammar={m.grammar}
+              quiz={m.quiz}
+            />
+          </div>
+          <div className="mt-3">
+            <AudioButton
+              text={(m.sentences ?? []).map((s: any) => s.parts.map((p: any) => p.t).join("")).join(" ")}
+              label="🔊 节选朗读"
+            />
+          </div>
+          <HiddenDetails label="仿写 / 追问">
+            {m.imitate && <p className="text-[13px] leading-relaxed text-[var(--dim)]">仿写：{m.imitate}</p>}
+            {m.inquiry && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">追问：{m.inquiry}</p>}
+            {m.gist && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">大意：{m.gist}</p>}
+            {(SOCRATIC[m.id] ?? []).length > 0 && (
+              <div className="mt-2">
+                <p className="text-sm font-bold">苏格拉底追问（自己先猜）：</p>
+                <ul className="list-disc pl-5 space-y-1 text-sm">
+                  {SOCRATIC[m.id].map((q: string, i: number) => (
+                    <li key={i}>{q}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </HiddenDetails>
+        </>
+      ) : (
+        <p className="mt-3 text-[13px] leading-relaxed text-[var(--dim)]">
+          今日是第 {chapter} 章：本章的章节标题与节选尚未核实（AO3 章节目录此前抓取返回 HTTP 429），站内不编造；请点上方「今日章节」卡片里的 AO3 入口读本章全文。
+        </p>
+      )}
+    </article>
+  );
+}
+
 export default function InterestPage() {
   const stories = INTEREST_MATERIALS.filter((m: any) => m.cat === "story");
   const nonfic = INTEREST_MATERIALS.filter((m: any) => m.cat !== "story");
   const ao3ById = new Map(AO3_WORKS.map((w: any) => [w.id, w]));
+
+  // 每日一章排期：按当天日期（Asia/Shanghai）算出今天读哪本、第几章。
+  const day = interestScheduleFor(
+    shanghaiToday(),
+    AO3_WORKS.map((w: any) => ({ id: w.id, title: w.title, chapterCount: w.chapterCount, workUrl: w.workUrl }))
+  );
+  const currentMaterial = day.current ? stories.find((m: any) => m.id === day.current!.work.id) : undefined;
+  const currentWork = day.current ? ao3ById.get(day.current.work.id) : undefined;
 
   return (
     <div>
@@ -68,66 +146,71 @@ export default function InterestPage() {
         <SourceCredit compact />
       </div>
 
-      <SectionHead
-        title="AO3 作品精选（作者免费发布）"
-      />
-      <div className="mt-3 space-y-4">
-        {stories.map((m: any) => {
-          const work = ao3ById.get(m.id) ?? m.ao3;
-          return (
-            <article key={m.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--accent)]">{m.kind}</span>
-                <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {m.level}</span>
-                <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">AO3 全文 {work?.totalWords} · 本页节选约 {wordCountOfSentences(m.sentences)} 词</span>
-              </div>
-              <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
-              {/* 中文导读（v10 简洁版）：照搬原空间的浅金底导读块，标签 12px 加粗金字、正文 13px */}
-              <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
-                <p className="text-xs font-black tracking-wide text-[var(--gold)]">中文导读 · 不剧透结局</p>
-                <p className="mt-1 text-[13px] leading-relaxed">{m.intro}</p>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">来源：{m.source}</p>
-              <Ao3Meta work={work} />
-              <p className="mt-3 text-xs font-black tracking-wide text-[var(--dim)]">英文原文节选（AO3 原文 · 不是翻译）</p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">{m.excerptNote}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
-                节选 {m.sentences?.length ?? 0} 句 · 全文 {work?.totalWords ?? ""} · 来源：{m.source}
-              </p>
-              <div className="mt-3">
-                <ArticleReader
-                  sentences={m.sentences ?? []}
-                  words={(m.words ?? []).map((w: any) => ({ w: w.w, pos: w.pos, zh: w.zh, f: w.f, colloc: w.colloc }))}
-                  sentenceNotes={AO3_NOTES[m.id]}
-                  grammar={m.grammar}
-                  quiz={m.quiz}
-                />
-              </div>
-              <div className="mt-3">
-                <AudioButton
-                  text={(m.sentences ?? []).map((s: any) => s.parts.map((p: any) => p.t).join("")).join(" ")}
-                  label="🔊 节选朗读"
-                />
-              </div>
-              <HiddenDetails label="仿写 / 追问">
-                {m.imitate && <p className="text-[13px] leading-relaxed text-[var(--dim)]">仿写：{m.imitate}</p>}
-                {m.inquiry && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">追问：{m.inquiry}</p>}
-                {m.gist && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">大意：{m.gist}</p>}
-                {(SOCRATIC[m.id] ?? []).length > 0 && (
-                  <div className="mt-2">
-                    <p className="text-sm font-bold">苏格拉底追问（自己先猜）：</p>
-                    <ul className="list-disc pl-5 space-y-1 text-sm">
-                      {SOCRATIC[m.id].map((q: string, i: number) => (
-                        <li key={i}>{q}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </HiddenDetails>
-            </article>
-          );
-        })}
+      <div className="mt-5">
+        <InterestDaily day={day} work={currentWork} />
       </div>
+
+      {currentMaterial && day.current && (
+        <>
+          <SectionHead title="今日章节" />
+          <div className="mt-3 space-y-4">
+            <StoryArticle m={currentMaterial} work={currentWork} showExcerpt={day.current.chapter === 1} chapter={day.current.chapter} />
+          </div>
+        </>
+      )}
+
+      {day.finished.length > 0 && (
+        <>
+          <SectionHead
+            title="已读完 · 书名标记"
+            note="读完一本留一个标记，再自动换下一本。"
+          />
+          <div className="mt-3 space-y-3">
+            {day.finished.map(({ work, finishedOn }: any) => {
+              const w: any = ao3ById.get(work.id);
+              return (
+                <article key={work.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-full bg-[var(--gold-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--gold)]">已完结 · 读完于 {finishedOn}</span>
+                    <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">共 {work.chapterCount} 章</span>
+                  </div>
+                  <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{w?.title ?? work.title}</p>
+                  <p className="mt-0.5 text-xs text-[var(--dim)]">作者：{w?.author} · {w?.fandom}</p>
+                  {w?.workUrl && (
+                    <a href={w.workUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-bold text-[var(--accent)] underline">
+                      去 AO3 重读全文 →
+                    </a>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      {day.upcoming.length > 0 && (
+        <>
+          <SectionHead
+            title="待读队列 · 读完自动换下一本"
+            note="还没轮到的书只留书名与开始日，不提前放节选。"
+          />
+          <div className="mt-3 space-y-3">
+            {day.upcoming.map(({ work, startsOn }: any) => {
+              const w: any = ao3ById.get(work.id);
+              return (
+                <article key={work.id} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">待读 · 从 {startsOn} 开始</span>
+                    <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">共 {work.chapterCount} 章</span>
+                  </div>
+                  <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{w?.title ?? work.title}</p>
+                  <p className="mt-0.5 text-xs text-[var(--dim)]">作者：{w?.author} · {w?.fandom}</p>
+                </article>
+              );
+            })}
+          </div>
+        </>
+      )}
 
       <SectionHead
         title="理财类非虚构 + 商业写作范文"

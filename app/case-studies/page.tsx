@@ -89,7 +89,7 @@ export default function CaseStudiesPage() {
       </article>
 
       <article className="rounded border bg-white p-5 mt-6">
-        <h2 className="text-lg font-bold">二、复盘：隐藏的知识结构——非专业人士是怎么做到的</h2>
+        <h2 className="text-lg font-bold">二、复盘：隐藏的知识结构</h2>
         <section className="mt-3">
           <h3 className="font-bold">隐藏的知识结构是指什么</h3>
           <p className="text-sm text-gray-700 mt-1">隐藏的知识结构，是指对项目内容的专业了解深浅程度，和项目需求的选取。也就是对内容的筛选和把控，是人的审美。此英文学习网站，就是结合个人的系统的学习思维模式和中式英文苦手的痛点，找到了匹配个人思维模式的学习教程——浪叶轩的一词一谓加认人法——搭建而成。</p>

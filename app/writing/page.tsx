@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { WRITING_CHECKINS } from "../../lib/content";
 import { weekCycleDay } from "../../lib/week-cycle";

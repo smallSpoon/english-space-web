@@ -1,0 +1,40 @@
+// 往期折叠（全站每日更新通用）：默认折叠，刷新后仍默认折叠，
+// 不记展开状态、不自动展开、不主动推给用户。复习时用户自己点
+// “展开 ↓”才看往期内容，再点“收起 ↑”收回。按钮样式照搬发音篇
+// 本质块 / 复盘页已有的折叠按钮（手机 44px 点按高）。
+"use client";
+
+import { useState, type ReactNode } from "react";
+
+export default function PastFold({
+  title,
+  note,
+  headingClassName = "font-bold text-xl",
+  wrapperClassName = "",
+  children,
+}: {
+  title: string;
+  note?: string;
+  headingClassName?: string;
+  wrapperClassName?: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={wrapperClassName}>
+      <div className="flex items-center gap-3 flex-wrap">
+        <h2 className={headingClassName}>{title}</h2>
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className="ml-auto min-h-[44px] lg:min-h-0 rounded-full border px-3 py-1 text-xs font-bold bg-white"
+        >
+          {open ? "收起 ↑" : "展开 ↓"}
+        </button>
+      </div>
+      {note && <p className="mt-1 text-xs text-[var(--dim)]">{note}</p>}
+      {open && <div className="mt-3">{children}</div>}
+    </div>
+  );
+}

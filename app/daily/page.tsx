@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DAILY_PACKS, GENERATED_1201_ITEMS } from "../../lib/content";
 import DailyPackView from "../../components/DailyPackView";
 import TodayGenerated from "../../components/TodayGenerated";
+import PastFold from "../../components/PastFold";
 import { SourceCredit } from "../../components/SourceCredit";
 
 const LEVELS = ["全部", "A1", "A2", "B1", "B2", "C1", "C2"];
@@ -134,9 +135,12 @@ export default function DailyPage() {
       </section>
 
       <section className="mt-6">
-        <h2 className="font-bold text-xl">往期回顾</h2>
-        <p className="mt-1 text-xs text-[var(--dim)]">定时生成的一期留着、按日期翻回去复习，不只看今天。</p>
-        <ArchiveReview />
+        <PastFold
+          title="往期回顾"
+          note="定时生成的一期留着、按日期翻回去复习，不只看今天。复习时自己点“展开 ↓”才看往期，默认不展开、不主动推。"
+        >
+          <ArchiveReview />
+        </PastFold>
       </section>
 
       <div className="space-y-6 mt-4">

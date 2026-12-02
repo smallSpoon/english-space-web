@@ -5,7 +5,7 @@
 //
 // 消失有三种方式（2026-12-02 用户要求），每次双击随机一种，每种
 // 配自己的声音——之前四段全叠在一起不好听，拆开才干净：
-//   1. 无头飞机：唰的风声 + 俯冲哨音，直线横冲；
+//   1. 无头飞机：唰的风声 + 俯冲哨音 + 撞 4 下的咚咚声，直线横冲；
 //   2. 爆炸：只有 boom 一声（低频下坠 + 噪声碎片）；
 //   3. 苍蝇：嗡嗡嗡多绕一圈、左右耳边转、更惹人讨厌的嗡嗡声。
 // 等级越高音越尖越亮（A1 最低沉、C2 最尖亮）。
@@ -83,6 +83,32 @@ function playBoom(ac: AudioContext, t0: number, base: number): void {
   crack.connect(hp).connect(cg).connect(ac.destination);
   crack.start(t0);
   crack.stop(t0 + 0.08);
+}
+
+// 撞一下的咚声（无头飞机方式）：低频正弦下坠 + 一点闷响噪声，短促有力。
+function playThud(ac: AudioContext, t0: number, base: number): void {
+  const osc = ac.createOscillator();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(base, t0);
+  osc.frequency.exponentialRampToValueAtTime(45, t0 + 0.11);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.55, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.13);
+  osc.connect(g).connect(ac.destination);
+  osc.start(t0);
+  osc.stop(t0 + 0.15);
+
+  const src = ac.createBufferSource();
+  src.buffer = getNoise(ac);
+  const bp = ac.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.value = 320;
+  const ng = ac.createGain();
+  ng.gain.setValueAtTime(0.22, t0);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+  src.connect(bp).connect(ng).connect(ac.destination);
+  src.start(t0);
+  src.stop(t0 + 0.07);
 }
 
 // 唰的风声（无头飞机方式）：白噪声过带通滤波器、频率从 f0 扫到 f1，先轻后响。
@@ -188,6 +214,8 @@ export function playFlyAway(dur = 0.6, level = "B1", mode: FlySoundMode = "boom"
     if (mode === "plane") {
       playWhoosh(ac, t0, dur, 350 + idx * 90, 1800 + idx * 400);
       playWhistle(ac, t0, dur, 900 + idx * 150);
+      // 撞 4 下：咚声卡在动画的撞点上（20/38/56/74% 处）。
+      for (const f of [0.2, 0.38, 0.56, 0.74]) playThud(ac, t0 + dur * f, 130 + idx * 12);
     } else if (mode === "boom") {
       playBoom(ac, t0, 130 + idx * 12);
     } else {

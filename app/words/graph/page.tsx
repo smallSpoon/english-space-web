@@ -19,7 +19,7 @@
 //  - 单击一个词 = 不认识：意思直接在词旁边的卡片里弹出来，点
 //    “不认识，加入单词卡”进艾宾浩斯复习，词留在团里；
 //  - 双击一个词 = 认识：消失有三种方式，每次双击随机一种，记分认识 +1：
-//    ① 无头飞机——整词不拆开，任意方向直线横冲（中途猛拐两次），唰的风声；
+//    ① 无头飞机——整词不拆开，任意方向直线横冲、撞 4 下（每撞一震、弹回、咚一声），唰的风声；
 //    ② 爆炸——boom！！！瞬间的，词一胀就炸成字母，字母四处散开、越飞越大、存在感越来越强、冲到脸上，boom 一声；
 //    ③ 苍蝇——字母绕圈飞走，多绕一圈，嗡嗡嗡在耳边、更惹人讨厌。
 // 换一批 / 换等级 / 换来源 = 新的一堆。
@@ -102,7 +102,7 @@ type CloudWord = PoolWord & {
 };
 
 // 消失方式（2026-12-02 用户要求）：三种，每次双击随机一种。
-//   plane：无头飞机——整词不拆开，任意方向直线横冲（中途猛拐两次）；
+//   plane：无头飞机——整词不拆开，任意方向直线横冲、撞 4 下；
 //   boom：爆炸——词炸成字母、越飞越大、放射状冲向屏幕；
 //   fly：苍蝇——字母绕圈飞走，多绕一圈、更惹人讨厌。
 // dur 是全程秒数，seed 是本次飞走的随机种子（字母各自的方向、距离、
@@ -163,28 +163,53 @@ function letterSpiral(word: string, seed: number) {
   });
 }
 
-// 无头飞机（plane）的直线横冲路径：先朝随机方向直冲一段，中途猛拐
-// 两次（2026-12-02 用户要求：多拐一圈）、再朝另一个随机方向直冲
-// 出屏；三段都是直线，不带弯。
+// 无头飞机（plane）的直线横冲路径：先朝随机方向直冲，撞 4 下
+// （2026-12-02 用户要求：飞机消失撞 4 下）——每次撞上东西就猛
+// 地一震、往回弹一下、咚一声，再朝另一个随机方向横冲；撞完第 4
+// 下直冲出屏。五段都是直线，不带弯。
 function planePath(seed: number) {
   const rand = mulberry32((seed ^ 0x1a2b) >>> 0);
-  const a1 = rand() * Math.PI * 2;
-  const a2 = a1 + (rand() < 0.5 ? -1 : 1) * (0.8 + rand() * 1.2); // 猛拐一次 45–115 度
-  const a3 = a2 + (rand() < 0.5 ? -1 : 1) * (0.8 + rand() * 1.2); // 再猛拐一次
-  const d1 = 350 + rand() * 300; // 第一段 350–650px
-  const d2 = 400 + rand() * 400; // 第二段 400–800px
-  const d3 = 500 + rand() * 500; // 第三段 500–1000px
-  const mx = Math.round(Math.cos(a1) * d1);
-  const my = Math.round(Math.sin(a1) * d1);
-  const ex = Math.round(mx + Math.cos(a2) * d2);
-  const ey = Math.round(my + Math.sin(a2) * d2);
+  const deg = (a: number) => Math.round((a * 180) / Math.PI);
+  const dirs: number[] = [];
+  let ang = rand() * Math.PI * 2;
+  dirs.push(ang);
+  for (let i = 0; i < 4; i++) {
+    ang += (rand() < 0.5 ? -1 : 1) * (1.1 + rand() * 1.4); // 撞完猛拐 63–143 度
+    dirs.push(ang);
+  }
+  const dists = [350 + rand() * 300, 220 + rand() * 280, 220 + rand() * 280, 220 + rand() * 280, 400 + rand() * 400];
+  const pts: { x: number; y: number }[] = [];
+  let x = 0, y = 0;
+  for (let i = 0; i < 4; i++) {
+    x += Math.cos(dirs[i]) * dists[i];
+    y += Math.sin(dirs[i]) * dists[i];
+    pts.push({ x: Math.round(x), y: Math.round(y) });
+  }
+  const fx = Math.round(x + Math.cos(dirs[4]) * dists[4]);
+  const fy = Math.round(y + Math.sin(dirs[4]) * dists[4]);
+  // 回弹点：撞点往来向退 16px（撞上东西弹回来那一下）
+  const recoils = pts.map((p, i) => ({
+    x: Math.round(p.x - Math.cos(dirs[i]) * 16),
+    y: Math.round(p.y - Math.sin(dirs[i]) * 16),
+  }));
+  // 机身朝向：按每段飞行方向摆，撞的那一下歪 15 度
+  const tilt = () => (rand() < 0.5 ? -15 : 15);
   return {
-    mx, my,
-    ex, ey,
-    fx: Math.round(ex + Math.cos(a3) * d3),
-    fy: Math.round(ey + Math.sin(a3) * d3),
-    rot: Math.round((rand() < 0.5 ? -1 : 1) * (12 + rand() * 18)), // 机身侧倾
-    rot2: Math.round((rand() < 0.5 ? -1 : 1) * (12 + rand() * 18)), // 第二次拐弯反向侧倾
+    p1x: pts[0].x, p1y: pts[0].y,
+    p2x: pts[1].x, p2y: pts[1].y,
+    p3x: pts[2].x, p3y: pts[2].y,
+    p4x: pts[3].x, p4y: pts[3].y,
+    fx, fy,
+    r1x: recoils[0].x, r1y: recoils[0].y,
+    r2x: recoils[1].x, r2y: recoils[1].y,
+    r3x: recoils[2].x, r3y: recoils[2].y,
+    r4x: recoils[3].x, r4y: recoils[3].y,
+    rot0: deg(dirs[0]),
+    rot1: deg(dirs[1]) + tilt(),
+    rot2: deg(dirs[2]) + tilt(),
+    rot3: deg(dirs[3]) + tilt(),
+    rot4: deg(dirs[4]) + tilt(),
+    rot5: deg(dirs[4]),
   };
 }
 
@@ -751,8 +776,10 @@ export default function WordGraphPage() {
 
   // 双击一个词 = 认识（2026-12-02 用户要求）：消失有三种方式，
   // 每次双击随机一种，记分认识 +1：
-  //   ① 无头飞机：整词不拆开，任意方向直线横冲（中途猛拐两次），
-  //      唰的风声 + 俯冲哨音，0.55–0.75 秒；
+  //   ① 无头飞机：整词不拆开，任意方向直线横冲，撞 4 下——每撞
+  //      一次猛地一震、往回弹一下、咚一声，再拐向另一个方向横冲，
+  //      撞完第 4 下直冲出屏；唰的风声 + 俯冲哨音 + 4 声咚，
+  //      0.75–0.95 秒；
   //   ② 爆炸：boom！！！瞬间的——词猛地一胀、炸出一圈淡淡的冲击环，
   //      字母立刻四处散开，每片各飞各的随机方向，字母放射状越飞越大
   //      （1 → 5 倍）、存在感越来越强、冲到屏幕前面的人脸上，boom 一声，
@@ -783,7 +810,7 @@ export default function WordGraphPage() {
     const MODES: FlyMode[] = ["plane", "boom", "fly"];
     const mode: FlyMode = MODES[Math.floor(Math.random() * MODES.length)];
     const params: FlyParams = {
-      dur: mode === "fly" ? 1.1 + Math.random() * 0.4 : 0.55 + Math.random() * 0.2,
+      dur: mode === "fly" ? 1.1 + Math.random() * 0.4 : mode === "plane" ? 0.75 + Math.random() * 0.2 : 0.55 + Math.random() * 0.2, // 飞机撞 4 下要留够时间读出每一撞
       seed: Math.floor(Math.random() * 1e9),
       mode,
     };
@@ -914,8 +941,10 @@ export default function WordGraphPage() {
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
         /* 认识飞走，三种方式（2026-12-02 用户要求），每次双击随机一种：
            ① 无头飞机（flying-plane）：整词不拆开，先猛胀一下蓄力，
-              再朝随机方向直线横冲，中途猛拐两次、直冲出屏；机身带
-              点侧倾，越飞越小（飞远了），0.55–0.75 秒；
+              再朝随机方向直线横冲，撞 4 下——每撞猛地一震、往回弹
+              一下、咚一声，再拐向另一个方向；撞完第 4 下直冲出屏；
+              机身按飞行方向摆、撞时歪一下，越飞越小（飞远了），
+              0.75–0.95 秒；
            ② 爆炸（flying）：boom！！！瞬间的——整词猛地一胀、同时
               炸出一圈淡淡的冲击环（没那么存在感），字母立刻四处散开；
               字母各飞各的随机方向，先慢后快、到极快消失，唰的一声、
@@ -946,14 +975,21 @@ export default function WordGraphPage() {
           85% { transform: translate(calc(var(--lx, 0px) * 0.85 + var(--jx, 0px) * 0.25), calc(var(--ly, 0px) * 0.85 + var(--jy, 0px) * 0.25)) rotate(calc(var(--lrot, 360deg) * 0.85)) scale(4.6); opacity: 1; }
           100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lrot, 360deg)) scale(5); opacity: 0; }
         }
-        .cloud-word.flying-plane { animation: fly-plane var(--fdur, 0.65s) cubic-bezier(.55,.06,.68,.19) forwards; pointer-events: none; }
+        .cloud-word.flying-plane { animation: fly-plane var(--fdur, 0.85s) cubic-bezier(.55,.06,.68,.19) forwards; pointer-events: none; }
         @keyframes fly-plane {
+          /* 撞 4 下：20/38/56/74% 是撞点，撞完各弹回 3%（23/41/59/77%），
+             每次撞都咚一声（声音见 lib/sfx.ts playFlyAway，同一时间点）。 */
           0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; animation-timing-function: ease-out; }
-          12% { transform: translate(-50%, -50%) scale(1.25) rotate(calc(var(--prot, 15deg) * -0.5)); opacity: 1; }
-          35% { transform: translate(calc(-50% + var(--pdx1, 0px)), calc(-50% + var(--pdy1, 0px))) scale(1.15) rotate(var(--prot, 15deg)); opacity: 1; }
-          60% { transform: translate(calc(-50% + var(--pdx2, 0px)), calc(-50% + var(--pdy2, 0px))) scale(1.1) rotate(var(--prot2, -15deg)); opacity: 1; }
-          85% { transform: translate(calc(-50% + var(--pdx3, 0px)), calc(-50% + var(--pdy3, 0px))) scale(0.85) rotate(calc(var(--prot2, -15deg) * -0.4)); opacity: 1; }
-          100% { transform: translate(calc(-50% + var(--pdx3, 0px)), calc(-50% + var(--pdy3, 0px))) scale(0.85) rotate(calc(var(--prot2, -15deg) * -0.4)); opacity: 0; }
+          8% { transform: translate(-50%, -50%) scale(1.25) rotate(var(--prot0, 0deg)); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.4); }
+          20% { transform: translate(calc(-50% + var(--pdx1, 0px)), calc(-50% + var(--pdy1, 0px))) scale(1) rotate(var(--prot1, 15deg)); opacity: 1; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+          23% { transform: translate(calc(-50% + var(--rdx1, 0px)), calc(-50% + var(--rdy1, 0px))) scale(0.92) rotate(var(--prot1, 15deg)); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.4); }
+          38% { transform: translate(calc(-50% + var(--pdx2, 0px)), calc(-50% + var(--pdy2, 0px))) scale(1) rotate(var(--prot2, -15deg)); opacity: 1; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+          41% { transform: translate(calc(-50% + var(--rdx2, 0px)), calc(-50% + var(--rdy2, 0px))) scale(0.92) rotate(var(--prot2, -15deg)); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.4); }
+          56% { transform: translate(calc(-50% + var(--pdx3, 0px)), calc(-50% + var(--pdy3, 0px))) scale(1) rotate(var(--prot3, 15deg)); opacity: 1; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+          59% { transform: translate(calc(-50% + var(--rdx3, 0px)), calc(-50% + var(--rdy3, 0px))) scale(0.92) rotate(var(--prot3, 15deg)); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.4); }
+          74% { transform: translate(calc(-50% + var(--pdx4, 0px)), calc(-50% + var(--pdy4, 0px))) scale(1) rotate(var(--prot4, -15deg)); opacity: 1; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+          77% { transform: translate(calc(-50% + var(--rdx4, 0px)), calc(-50% + var(--rdy4, 0px))) scale(0.92) rotate(var(--prot4, -15deg)); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.4); }
+          100% { transform: translate(calc(-50% + var(--pdx5, 0px)), calc(-50% + var(--pdy5, 0px))) scale(0.55) rotate(var(--prot5, 0deg)); opacity: 0; }
         }
         .cloud-word.flying-fly { animation: fly-swell-fly var(--fdur, 1.2s) ease-out forwards; pointer-events: none; }
         @keyframes fly-swell-fly {
@@ -1076,14 +1112,30 @@ export default function WordGraphPage() {
                         ? pp
                           ? ({
                               "--fdur": `${fly.dur}s`,
-                              "--pdx1": `${pp.mx}px`,
-                              "--pdy1": `${pp.my}px`,
-                              "--pdx2": `${pp.ex}px`,
-                              "--pdy2": `${pp.ey}px`,
-                              "--pdx3": `${pp.fx}px`,
-                              "--pdy3": `${pp.fy}px`,
-                              "--prot": `${pp.rot}deg`,
+                              "--pdx1": `${pp.p1x}px`,
+                              "--pdy1": `${pp.p1y}px`,
+                              "--pdx2": `${pp.p2x}px`,
+                              "--pdy2": `${pp.p2y}px`,
+                              "--pdx3": `${pp.p3x}px`,
+                              "--pdy3": `${pp.p3y}px`,
+                              "--pdx4": `${pp.p4x}px`,
+                              "--pdy4": `${pp.p4y}px`,
+                              "--pdx5": `${pp.fx}px`,
+                              "--pdy5": `${pp.fy}px`,
+                              "--rdx1": `${pp.r1x}px`,
+                              "--rdy1": `${pp.r1y}px`,
+                              "--rdx2": `${pp.r2x}px`,
+                              "--rdy2": `${pp.r2y}px`,
+                              "--rdx3": `${pp.r3x}px`,
+                              "--rdy3": `${pp.r3y}px`,
+                              "--rdx4": `${pp.r4x}px`,
+                              "--rdy4": `${pp.r4y}px`,
+                              "--prot0": `${pp.rot0}deg`,
+                              "--prot1": `${pp.rot1}deg`,
                               "--prot2": `${pp.rot2}deg`,
+                              "--prot3": `${pp.rot3}deg`,
+                              "--prot4": `${pp.rot4}deg`,
+                              "--prot5": `${pp.rot5}deg`,
                             } as CSSProperties)
                           : ({
                               "--fdur": `${fly.dur}s`,

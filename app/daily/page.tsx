@@ -158,9 +158,11 @@ export default function DailyPage() {
 
       <div className="space-y-6 mt-4">
         {packsByDay.map(([d, dayPacks]: [number, any[]]) =>
-          d === today ? (
+          // 页首点日期选中的那天、当天那天，都直接展开显示（原空间就是点日期出现当天内容）；
+          // 只有“全部”状态下、非当天的天才默认折叠。
+          d === today || day !== "全部" ? (
             <div key={d} className="space-y-6">
-              <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">今天 · Day {d} · {dayPacks[0]?.date ?? ""}</p>
+              <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">{d === today ? "今天" : "已选"} · Day {d} · {dayPacks[0]?.date ?? ""}</p>
               {dayPacks.map((p: any) => (
                 <DailyPackView key={`${p.level}-${p.day}`} pack={p} />
               ))}

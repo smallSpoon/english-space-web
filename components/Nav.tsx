@@ -55,9 +55,11 @@ export default function Nav() {
   // 收起时导航栏只剩站名 logo 与等级+登录；展开后 11 个链接竖着排一列。
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
-  // 菜单栏改 fixed（2026-12-03 用户要求）：sticky 在用户 iPhone 上不
-  // 跟随，下拉后菜单栏滚走了，玩单词时看不见、版面只剩词团很单调；
-  // fixed 百分百钉在视口顶部，首页和玩一玩玩单词时随时能看见菜单栏。
+  // 菜单栏先是 sticky（2026-12-03）：在用户 iPhone 上不跟随，下拉后
+  // 菜单栏滚走了，玩单词时看不见、版面只剩词团很单调；改成 fixed
+  // 后又太死板（用户 2026-12-03：不是想要固定死的效果）。现在是
+  // “悬浮”：定位仍是 fixed（iOS 上可靠），但可见性跟着滚动方向走
+  // （见 showNav）——往下滚收起、往上滚滑出，顶部一定显示。
   // fixed 脱离文档流，正文会被盖住，所以在 header 后面放一个同高
   // 占位（实测 nav 高度 + 1px 底边），把正文顶下去。占位只跟收起时
   // 的导航栏同高；手机下拉菜单展开时面板盖在正文上面（菜单本该如此），
@@ -66,6 +68,33 @@ export default function Nav() {
   const [navH, setNavH] = useState(() =>
     typeof window !== "undefined" && window.innerWidth >= 1024 ? 84 : 52
   );
+  // 菜单栏“悬浮”（2026-12-03 用户要求：不要 fixed 死钉在顶上，
+  // “这样太死板了”）：跟着滚动方向浮现/收起——往下滚时收起（多留
+  // 空间给单词、版面不死板），往上滚时滑出来（想点菜单栏时一抬手
+  // 就看见，随时能点，时不时看见）。顶部（scrollY 很小）时一定
+  // 显示；手机下拉菜单展开时也一定显示，免得点着菜单它自己收走。
+  // 定位仍是 fixed（iOS 上可靠，sticky 在用户 iPhone 上不跟随），
+  // 只是可见性跟着滚动走，用 transform 平滑滑动；正文不回流、不跳动。
+  const [showNav, setShowNav] = useState(true);
+  const lastScrollY = useRef(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const last = lastScrollY.current;
+      if (y <= 8) {
+        setShowNav(true);
+      } else if (mobileOpen) {
+        setShowNav(true);
+      } else if (y > last + 5 && y > 120) {
+        setShowNav(false);
+      } else if (y < last - 5) {
+        setShowNav(true);
+      }
+      lastScrollY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobileOpen]);
   useEffect(() => {
     const el = navRef.current;
     if (!el) return;
@@ -108,7 +137,7 @@ export default function Nav() {
     }`;
   return (
     <>
-    <header ref={headerRef} className="border-b bg-white fixed inset-x-0 top-0 z-40">
+    <header ref={headerRef} className="border-b bg-white fixed inset-x-0 top-0 z-40 transition-transform duration-300 ease-out" style={{ transform: showNav ? "translateY(0)" : "translateY(-110%)" }}>
       {/* 菜单栏（2026-12-02 用户要求，17:11 定稿）：导航容器自适应
           屏幕，但限宽 1980 以内（max-w-[1980px] mx-auto；用户原话
           “1992 还是 1989 以内”，差 3px，先按 1980 取整，不对请

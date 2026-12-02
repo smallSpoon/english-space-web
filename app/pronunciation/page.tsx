@@ -298,7 +298,7 @@ export default function PronunciationPage() {
           （无表头时连续排）；悬停分组时每层前出现整宽表头，网格改固定行高、
           卡片不缩水，只在悬停时产生内滚。内容、颜色一处不动。 */}
       <div
-        className={`ipa-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 xl:gap-0.5${showGroups ? " ipa-grouped" : ""}`}
+        className={`ipa-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 xl:gap-2${showGroups ? " ipa-grouped" : ""}`}
         onMouseEnter={() => setHoverOn(true)}
         onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
       >

@@ -262,7 +262,11 @@ export default function PronunciationPage() {
             居中块（见 globals.css 的 .pron-page），侧栏不再 fixed 贴
             左边缘，占位块已删。 */}
         <aside className="mb-4 shrink-0 bg-[#F7F3EB]/95 lg:mb-0 lg:w-40 lg:shrink-0 lg:bg-transparent" aria-label="发音篇切换">
-          <div className="flex gap-2 lg:flex-col">
+          {/* 左侧三个按钮自适应撑满右侧高度（2026-12-02 用户要求：根据右侧布局，
+              三个按钮在绿色框框内均分高度）：外层行容器 items-stretch 已让侧栏
+              和右侧等高，这里 lg:h-full 让按钮组吃满侧栏高度，三个按钮 flex-1
+              各占三分之一；右侧视图切换、窗口变高变矮时自动跟着变。手机端不变。 */}
+          <div className="flex gap-2 lg:flex-col lg:h-full">
             <button
               onClick={() => switchView("ipa")}
               aria-pressed={view === "ipa"}

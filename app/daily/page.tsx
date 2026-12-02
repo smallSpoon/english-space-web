@@ -4,11 +4,24 @@ import { useMemo, useState } from "react";
 import { DAILY_PACKS, GENERATED_1201_ITEMS } from "../../lib/content";
 import { weekCycleDay } from "../../lib/week-cycle";
 import DailyPackView from "../../components/DailyPackView";
-import PastFold from "../../components/PastFold";
 import { SourceCredit } from "../../components/SourceCredit";
 
 const LEVELS = ["全部", "A1", "A2", "B1", "B2", "C1", "C2"];
 const DAYS = ["全部", "1", "2", "3", "4", "5", "6", "7"];
+/* Day 折叠：标题本身就是按钮，点红字“Day N”展开/收起，右侧不另加按钮。 */
+function DayFold({ d, children }: { d: number; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
+        className="flex min-h-[44px] items-center text-left font-bold text-lg text-[var(--accent)]">
+        Day {d}
+      </button>
+      {open && <div className="mt-3 space-y-6">{children}</div>}
+    </div>
+  );
+}
+
 export default function DailyPage() {
   const [level, setLevel] = useState("全部");
   const [day, setDay] = useState("全部");
@@ -95,18 +108,11 @@ export default function DailyPage() {
               ))}
             </div>
           ) : (
-            <PastFold
-              key={d}
-              title={`Day ${d}`}
-              headingClassName="font-bold text-lg text-[var(--accent)]"
-              circleButton
-            >
-              <div className="space-y-6">
-                {dayPacks.map((p: any) => (
-                  <DailyPackView key={`${p.level}-${p.day}`} pack={p} />
-                ))}
-              </div>
-            </PastFold>
+            <DayFold key={d} d={d}>
+              {dayPacks.map((p: any) => (
+                <DailyPackView key={`${p.level}-${p.day}`} pack={p} />
+              ))}
+            </DayFold>
           )
         )}
       </div>

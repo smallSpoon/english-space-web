@@ -7,8 +7,6 @@
 // rounded-full、border、px-3 py-1、text-xs、bg-white，手机 min-h 44px，
 // 文字“展开 ↓ / 收起 ↑”（不加粗）；展开内容 mt-3。标题层级 text-lg。
 // 不另发明样式，不在标题下堆“点展开看…”之类的说明文字（全站极简规则）。
-// 唯一例外：/daily 的 Day 折叠按用户 2026-12-02 定好的红字“Day N”+
-// 44px 圆圈按钮（circleButton），只用在那一处。
 "use client";
 
 import { useState, type ReactNode } from "react";
@@ -18,7 +16,6 @@ export default function PastFold({
   headingClassName = "font-bold text-lg",
   wrapperClassName = "",
   defaultOpen = false,
-  circleButton = false,
   children,
 }: {
   title: string;
@@ -26,8 +23,6 @@ export default function PastFold({
   wrapperClassName?: string;
   /** 默认折叠（false）。周循环里当天那期不走这个组件，直接展开渲染。 */
   defaultOpen?: boolean;
-  /** 圆形展开按钮：只显示 ↓ / ↑ 的圆圈，不显示“展开 ↓”文字。 */
-  circleButton?: boolean;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -39,12 +34,9 @@ export default function PastFold({
           type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
-          aria-label={open ? "收起" : "展开"}
-          className={circleButton
-            ? "ml-auto flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full border bg-white text-base font-bold"
-            : "ml-auto min-h-[44px] lg:min-h-0 rounded-full border px-3 py-1 text-xs bg-white"}
+          className="ml-auto min-h-[44px] lg:min-h-0 rounded-full border px-3 py-1 text-xs bg-white"
         >
-          {circleButton ? (open ? "↑" : "↓") : (open ? "收起 ↑" : "展开 ↓")}
+          {open ? "收起 ↑" : "展开 ↓"}
         </button>
       </div>
       {open && <div className="mt-3">{children}</div>}

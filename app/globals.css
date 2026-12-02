@@ -102,7 +102,7 @@ h1, h2 { font-family: var(--serif); }
      总高 = 卡片行 + 表头行，悬停时只多滚约 300px、卡片不缩水。 */
   .pron-page .ipa-grid article { min-height: var(--ipa-row-h); }
   .pron-page .ipa-grid.ipa-grouped { flex: 0 0 auto; grid-auto-rows: auto; }
-  .pron-page .ipa-card-btn { padding: var(--ipa-pad); }
+  .pron-page .ipa-card-btn { padding: var(--ipa-pad); padding-top: calc(var(--ipa-pad) + 8px); }
   .pron-page .ipa-sym { font-size: var(--ipa-sym); }
   .pron-page .ipa-name { font-size: var(--ipa-name); }
   .pron-page .ipa-ex { font-size: var(--ipa-ex); }

@@ -68,6 +68,16 @@ export default function PronunciationPage() {
   // 自然拼读：点中的卡片（阶段 + 序号）与本次读了什么的说明。
   const [phSelected, setPhSelected] = useState<{ stage: string; idx: number } | null>(null);
   const [phPlayNote, setPhPlayNote] = useState("");
+  // 弹层自动关闭（2026-12-02 用户要求：点小卡片自动发音，读完自动关闭，
+  // 或点任意地方关闭；现在只能点右上角收起，很不方便）：
+  // modalTouchedRef 记用户动没动过弹层里的东西——点过重读/例词就不自动
+  // 关，免得正看被收走；两个 Ref 记当前开的是哪一个，读完只关当初那一个
+  // （连点下一张卡时，上一声被 cancel 触发的 onend 不许关掉新开的弹层）。
+  const modalTouchedRef = useRef(false);
+  const selectedRef = useRef<string | null>(null);
+  const phSelectedRef = useRef<{ stage: string; idx: number } | null>(null);
+  useEffect(() => { selectedRef.current = selected; }, [selected]);
+  useEffect(() => { phSelectedRef.current = phSelected; }, [phSelected]);
   // 悬浮分组：悬停在网格上时，48 个音同时分成 5 组显示；移开恢复干净网格。
   // hoverGroup = 悬停的那一组（高亮），hoverOn = 指针在网格上。
   // 分组开关按钮已按用户要求去掉：分组只靠悬停显示，不靠按钮锁定。
@@ -130,15 +140,21 @@ export default function PronunciationPage() {
 
   // 点自然拼读卡片：有单音近似读法就读组合音本身（/…/），没有（如 /kw/、/ks/
   // 是两个音拼成）就直接读例词，并如实说明——不硬编一个单音读法。
+  // 读完自动收起（没动过弹层才收；弹层里点重读不走这条，见网格卡片那处）。
   const onPhonicsCard = (st: any, idx: number, it: any) => {
     const ipa = phonicsIpa(it);
+    const autoClose = () => {
+      if (modalTouchedRef.current) return;
+      const cur = phSelectedRef.current;
+      if (cur && cur.stage === st.id && cur.idx === idx) setPhSelected(null);
+    };
     let played = "";
     if (ipa) {
-      const r = speakPhoneme(ipa);
+      const r = speakPhoneme(ipa, autoClose);
       if (r.ok) played = `正在读组合音 /${ipa}/ 本身（浏览器语音近似）。`;
     }
     if (!played) {
-      speakText(it.speak);
+      speakText(it.speak, 0.9, autoClose);
       played = ipa
         ? `/${ipa}/ 由两个音拼成，浏览器语音没有它的单音近似读法，这次直接读例词 ${it.speak}。`
         : `这次读的是例词 ${it.speak}。`;
@@ -154,14 +170,18 @@ export default function PronunciationPage() {
     setPhPlayNote(String(word).includes(" ") ? `正在读整句：${word}` : `正在读例词 ${word}。`);
   };
 
-  const onSpeakSymbol = (id: string) => {
-    const r = speakPhoneme(id);
+  const onSpeakSymbol = (id: string, onEnd?: () => void) => {
+    const r = speakPhoneme(id, onEnd);
     setSpeakNote(r.note);
   };
 
   // 点卡片：先读该音标本身，再弹出它的口腔图 + 相关单词。
+  // 读完自动收起（没动过弹层才收；点过重读/例词就不自动收）。
   const openSound = (id: string) => {
-    onSpeakSymbol(id);
+    modalTouchedRef.current = false;
+    onSpeakSymbol(id, () => {
+      if (!modalTouchedRef.current && selectedRef.current === id) setSelected(null);
+    });
     setSelected(id);
   };
   const selectedSound = selected ? PRON_SOUNDS.find((x: any) => x.id === selected) : null;
@@ -327,27 +347,28 @@ export default function PronunciationPage() {
                       onClick={() => openSound(id)}
                       onMouseEnter={() => setHoverGroup(layer.name)}
                       onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
-                      className={`ipa-card-btn w-full h-full flex flex-col items-center justify-between rounded border bg-white p-3 xl:px-1 xl:py-1 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
+                      className={`ipa-card-btn w-full h-full flex flex-col items-center rounded border bg-white p-3 xl:px-1 xl:py-1 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
                       aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
                     >
-                      {/* 音标符号必须用原空间的正体 IPA 字体 .en（Georgia / Times，
-                          含 IPA 扩展区字形、font-style 正常）：之前这里继承正文无衬线体，
-                          无衬线体没有 ɔ ə ɪ ʊ ː 等字形，浏览器按字逐个回退到别的字体，
-                          同一个 /ɔː/ 里斜杠和字母来自两套字体、字重字高都不一样，
-                          看起来就是歪斜变形的。 */}
-                      <span className="ipa-sym en block text-2xl xl:text-sm text-[var(--gold)] not-italic leading-none">/{id}/</span>
-                      {/* 例词行：只有单词，不加粗。类型标签（单元音/双元音/辅音）是
-                          最次要的信息，单独放卡片底部、变小变浅（见下面一行）。 */}
-                      <span className="ipa-ex block text-[11px] xl:text-[9px] leading-[1.5] xl:leading-[1.4] text-[var(--dim)]">
-                        {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
-                          <Fragment key={w.w}>
-                            {i > 0 && <span> / </span>}
-                            {/* 例词单词本身不加粗（用户 2026-12-02 13:42 要求：音标卡片的单词不要加粗） */}
-                            <span className="text-[var(--ink)]">{w.w}</span>
-                          </Fragment>
-                        ))}
-                      </span>
-                      <span className="block text-[8px] xl:text-[9px] leading-none text-gray-400">{s.kind}</span>
+                      {/* 布局权重 6:4（用户 2026-12-02 14:02 理解确认）：卡片不再三行
+                          等分撑开，音标占 6 成、例词 + 类型占 4 成，顶部边距随之加宽。 */}
+                      <div className="flex-[6] w-full flex items-center justify-center">
+                        <span className="ipa-sym en block text-2xl xl:text-sm text-[var(--gold)] not-italic leading-none">/{id}/</span>
+                      </div>
+                      <div className="flex-[4] w-full flex flex-col items-center justify-between">
+                        {/* 例词行：只有单词，不加粗。类型标签（单元音/双元音/辅音）是
+                            最次要的信息，单独放卡片底部、变小变浅（见下面一行）。 */}
+                        <span className="ipa-ex block text-[11px] xl:text-[9px] leading-[1.5] xl:leading-[1.4] text-[var(--dim)]">
+                          {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
+                            <Fragment key={w.w}>
+                              {i > 0 && <span> / </span>}
+                              {/* 例词单词本身不加粗（用户 2026-12-02 13:42 要求：音标卡片的单词不要加粗） */}
+                              <span className="text-[var(--ink)]">{w.w}</span>
+                            </Fragment>
+                          ))}
+                        </span>
+                        <span className="block text-[8px] xl:text-[9px] leading-none text-gray-400">{s.kind}</span>
+                      </div>
                     </button>
                   </article>
                 );
@@ -399,7 +420,7 @@ export default function PronunciationPage() {
                     return (
                       <button
                         key={i}
-                        onClick={() => onPhonicsCard(st, i, it)}
+                        onClick={() => { modalTouchedRef.current = false; onPhonicsCard(st, i, it); }}
                         className={`ph-card-btn h-full flex flex-col items-center justify-between rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
                         aria-label={`自然拼读 ${it.show}，${it.note ?? ""}，点按弹出卡片`}
                       >
@@ -542,10 +563,12 @@ export default function PronunciationPage() {
       {selectedSound && (
         <div className="fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-label={`/${selectedSound.id}/ 口腔图与相关单词`}>
           <div className="absolute inset-0 bg-black/40" onClick={() => setSelected(null)} aria-hidden="true" />
-          <div className="relative w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-3 sm:p-4 shadow-2xl" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
+          {/* 点面板任意地方关闭（重读按钮、例词行会自己 stopPropagation，
+              点它们是重读/读词，不关弹层）；点中面板即算动过，不再自动收。 */}
+          <div className="relative w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-3 sm:p-4 shadow-2xl" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }} onPointerDown={() => { modalTouchedRef.current = true; }} onClick={() => setSelected(null)}>
             <div className="flex items-start gap-3 flex-wrap">
               <button
-                onClick={() => onSpeakSymbol(selectedSound.id)}
+                onClick={(e) => { e.stopPropagation(); onSpeakSymbol(selectedSound.id); }}
                 className="en text-3xl not-italic leading-none px-1 rounded-sm hover:bg-[#f7e9b8]"
                 aria-label={`读音标 /${selectedSound.id}/ 本身`}
               >
@@ -581,7 +604,7 @@ export default function PronunciationPage() {
                 {(selectedSound.words ?? []).map((w: any, i: number) => {
                   const ipa = (WORD_IPA as Record<string, any>)[String(w.w ?? "").toLowerCase()]?.[0] as string | undefined;
                   return (
-                    <p key={i} className="rounded border bg-white px-3 py-2 flex gap-3 items-center flex-wrap text-sm">
+                    <p key={i} className="rounded border bg-white px-3 py-2 flex gap-3 items-center flex-wrap text-sm" onClick={(e) => e.stopPropagation()}>
                       <TappableText text={w.w} />
                       {ipa && <span className="text-gray-600">{ipa}</span>}
                       {w.zh && <span className="text-gray-600">{w.zh}</span>}
@@ -604,10 +627,12 @@ export default function PronunciationPage() {
       {phSelectedItem && phSelectedStage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-label={`自然拼读 ${phSelectedItem.show} 卡片`}>
           <div className="absolute inset-0 bg-black/40" onClick={() => setPhSelected(null)} aria-hidden="true" />
-          <div className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-4 shadow-2xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
+          {/* 点面板任意地方关闭（重读按钮、例词行会自己 stopPropagation，
+              点它们是重读/读词，不关弹层）；点中面板即算动过，不再自动收。 */}
+          <div className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-4 shadow-2xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }} onPointerDown={() => { modalTouchedRef.current = true; }} onClick={() => setPhSelected(null)}>
             <div className="flex items-start gap-3 flex-wrap">
               <button
-                onClick={() => onPhonicsCard(phSelectedStage, phSelected!.idx, phSelectedItem)}
+                onClick={(e) => { e.stopPropagation(); onPhonicsCard(phSelectedStage, phSelected!.idx, phSelectedItem); }}
                 className="en text-3xl font-bold not-italic leading-none px-1 rounded-sm hover:bg-[#f7e9b8]"
                 aria-label="再读这个组合音本身"
               >
@@ -626,7 +651,7 @@ export default function PronunciationPage() {
             <p className="mt-2 text-sm"><span className="text-gray-500">组合说明：</span>{phSelectedItem.note}</p>
             <div className="mt-3 border-t pt-3">
               <p className="font-bold text-sm">例词</p>
-              <div className="mt-2 flex gap-3 items-center flex-wrap text-sm">
+              <div className="mt-2 flex gap-3 items-center flex-wrap text-sm" onClick={(e) => e.stopPropagation()}>
                 <TappableText text={phSelectedItem.speak} />
                 {(WORD_IPA as Record<string, any>)[String(phSelectedItem.speak ?? "").toLowerCase().split(" ")[0]]?.[0] && (
                   <span className="text-gray-600">{(WORD_IPA as Record<string, any>)[String(phSelectedItem.speak ?? "").toLowerCase().split(" ")[0]][0]}</span>

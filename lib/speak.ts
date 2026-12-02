@@ -104,7 +104,7 @@ function pickMaleVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | u
   );
 }
 
-export function speakPhoneme(id: string): { ok: boolean; note: string } {
+export function speakPhoneme(id: string, onEnd?: () => void): { ok: boolean; note: string } {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
     return { ok: false, note: "当前浏览器不支持语音朗读。" };
   }
@@ -115,6 +115,7 @@ export function speakPhoneme(id: string): { ok: boolean; note: string } {
   u.lang = "en-GB";
   u.rate = approx.rate;
   u.pitch = approx.pitch;
+  if (onEnd) u.onend = () => onEnd();
   const voice = pickMaleVoice(window.speechSynthesis.getVoices());
   if (voice) u.voice = voice;
   window.speechSynthesis.speak(u);
@@ -124,13 +125,14 @@ export function speakPhoneme(id: string): { ok: boolean; note: string } {
   };
 }
 
-export function speakText(text: string, rate = 0.9): boolean {
+export function speakText(text: string, rate = 0.9, onEnd?: () => void): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-GB";
   u.rate = rate;
   u.pitch = 1;
+  if (onEnd) u.onend = () => onEnd();
   const voice = pickMaleVoice(window.speechSynthesis.getVoices());
   if (voice) u.voice = voice;
   window.speechSynthesis.speak(u);

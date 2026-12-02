@@ -261,7 +261,10 @@ export default function PronunciationPage() {
         {/* 侧栏回到文档流里、紧贴内容左侧：≥1440px 时整页收成 920px
             居中块（见 globals.css 的 .pron-page），侧栏不再 fixed 贴
             左边缘，占位块已删。 */}
-        <aside className="mb-4 shrink-0 bg-[#F7F3EB]/95 lg:mb-0 lg:w-40 lg:shrink-0 lg:bg-transparent" aria-label="发音篇切换">
+        {/* 侧栏按钮组垂直居中（2026-12-02 用户要求：按钮本身不变，只是往下挪
+            到绿框正中间；位置由右侧版面/浏览器高度决定，行容器 items-stretch
+            已让侧栏和右侧等高，这里只把按钮组在侧栏里上下居中）。 */}
+        <aside className="mb-4 shrink-0 bg-[#F7F3EB]/95 lg:mb-0 lg:w-40 lg:shrink-0 lg:bg-transparent lg:flex lg:flex-col lg:justify-center" aria-label="发音篇切换">
           <div className="flex gap-2 lg:flex-col">
             <button
               onClick={() => switchView("ipa")}

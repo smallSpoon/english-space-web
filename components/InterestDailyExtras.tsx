@@ -244,30 +244,16 @@ export default function InterestDailyExtras() {
     <div className="space-y-8">
       <section>
         <h3 className="font-serif-d mt-8 text-lg font-black">今日非虚构 · 每日新篇</h3>
-        <p className="mt-0.5 text-[13px] leading-relaxed text-[var(--dim)]">每天 07:30 定时生成一篇新的非虚构短文或商业写作范文（原创，非转载）。</p>
         <div className="mt-3">
           {today.status === "loading" && <p className="text-xs text-[var(--dim)]">今日非虚构加载中…</p>}
-          {today.status === "empty" && (
-            <p className="text-[13px] leading-relaxed text-[var(--dim)]">今日非虚构尚未发布{today.note ? `（${today.note}）` : ""}先看下面原有的非虚构材料。</p>
-          )}
-          {today.status === "ready" && !today.nonfic && (
-            <p className="text-[13px] leading-relaxed text-[var(--dim)]">{today.note ?? "今天这期里还没有非虚构。"}先看下面原有的非虚构材料。</p>
-          )}
           {today.status === "ready" && today.nonfic && <NonficArticle p={today.nonfic.payload} date={today.date} />}
         </div>
       </section>
 
       <section>
         <h3 className="font-serif-d mt-8 text-lg font-black">今日书单推荐 · 每日两本</h3>
-        <p className="mt-0.5 text-[13px] leading-relaxed text-[var(--dim)]">每天 07:30 定时推荐两本真实出版的书：一本 BL 小说 + 一本非虚构写作（作者、出版社、年份均已核实，只给合法购买/借阅入口）。</p>
         <div className="mt-3 space-y-3">
           {today.status === "loading" && <p className="text-xs text-[var(--dim)]">今日书单推荐加载中…</p>}
-          {today.status === "empty" && (
-            <p className="text-[13px] leading-relaxed text-[var(--dim)]">今日书单推荐尚未发布{today.note ? `（${today.note}）` : ""}先看下面原有的书单。</p>
-          )}
-          {today.status === "ready" && !today.bookStory && !today.bookNonfic && (
-            <p className="text-[13px] leading-relaxed text-[var(--dim)]">{today.note ?? "今天这期里还没有书单推荐。"}先看下面原有的书单。</p>
-          )}
           {today.status === "ready" && today.bookStory && (
             <div>
               <p className="mb-2 text-xs font-black tracking-wide text-[var(--gold)]">今日 BL 小说</p>

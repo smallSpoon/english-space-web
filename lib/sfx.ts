@@ -7,7 +7,7 @@
 // 配自己的声音——之前四段全叠在一起不好听，拆开才干净：
 //   1. 无头飞机：唰的风声 + 俯冲哨音，直线横冲；
 //   2. 爆炸：只有 boom 一声（低频下坠 + 噪声碎片）；
-//   3. 苍蝇：嗡嗡嗡绕圈、左右耳边转、很惹人讨厌的嗡嗡声。
+//   3. 苍蝇：嗡嗡嗡多绕一圈、左右耳边转、更惹人讨厌的嗡嗡声。
 // 等级越高音越尖越亮（A1 最低沉、C2 最尖亮）。
 let ctx: AudioContext | null = null;
 let noiseBuf: AudioBuffer | null = null;
@@ -45,30 +45,44 @@ function levelIndex(level: string): number {
   return i < 0 ? 2 : i; // 未知等级按 B1
 }
 
-// 爆炸声（boom 方式专用）：正弦从 base 掉到 38Hz（0.3 秒）+ 低通噪声碎片（0.18 秒）。
+// 爆炸声（boom 方式专用）：正弦从 base 掉到 38Hz（0.35 秒）+ 低通噪声碎片（0.25 秒），再加开头一声脆响；
+// 音量给足，要够强烈（2026-12-02 用户要求：爆炸声再强烈一点）。
 function playBoom(ac: AudioContext, t0: number, base: number): void {
   const osc = ac.createOscillator();
   osc.type = "sine";
   osc.frequency.setValueAtTime(base, t0);
-  osc.frequency.exponentialRampToValueAtTime(38, t0 + 0.28);
+  osc.frequency.exponentialRampToValueAtTime(38, t0 + 0.32);
   const g = ac.createGain();
-  g.gain.setValueAtTime(0.6, t0);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.3);
+  g.gain.setValueAtTime(0.9, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
   osc.connect(g).connect(ac.destination);
   osc.start(t0);
-  osc.stop(t0 + 0.32);
+  osc.stop(t0 + 0.37);
 
   const src = ac.createBufferSource();
   src.buffer = getNoise(ac);
   const lp = ac.createBiquadFilter();
   lp.type = "lowpass";
-  lp.frequency.value = 800;
+  lp.frequency.value = 600;
   const ng = ac.createGain();
-  ng.gain.setValueAtTime(0.4, t0);
-  ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+  ng.gain.setValueAtTime(0.55, t0);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
   src.connect(lp).connect(ng).connect(ac.destination);
   src.start(t0);
-  src.stop(t0 + 0.2);
+  src.stop(t0 + 0.27);
+
+  // 开头的脆响：一点高频碎裂噪声，炸开那一下更脆。
+  const crack = ac.createBufferSource();
+  crack.buffer = getNoise(ac);
+  const hp = ac.createBiquadFilter();
+  hp.type = "highpass";
+  hp.frequency.value = 1500;
+  const cg = ac.createGain();
+  cg.gain.setValueAtTime(0.3, t0);
+  cg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.06);
+  crack.connect(hp).connect(cg).connect(ac.destination);
+  crack.start(t0);
+  crack.stop(t0 + 0.08);
 }
 
 // 唰的风声（无头飞机方式）：白噪声过带通滤波器、频率从 f0 扫到 f1，先轻后响。
@@ -105,46 +119,54 @@ function playWhistle(ac: AudioContext, t0: number, dur: number, f0: number): voi
   osc.stop(t0 + dur);
 }
 
-// 苍蝇嗡嗡声（苍蝇方式专用）：锯齿波嗡嗡声；音高每 60–120ms 随机
-// 跳一次，翅膀扑腾（约 24Hz 颤动）；声像用 0.6Hz 正弦来回扫，
-// 左耳→右耳→左耳，像苍蝇绕着脑袋飞，很惹人讨厌。
+// 苍蝇嗡嗡声（苍蝇方式专用）：锯齿波嗡嗡声；音高每 40–90ms 随机
+// 跳一次（更躁），翅膀扑腾更快（约 30Hz）；声像用 1Hz 正弦来回
+// 扫，多绕一圈，左耳→右耳→左耳，像苍蝇绕着脑袋飞；再加一个微
+// 微跑调的第二只嗡嗡声，两个声音打架、更惹人讨厌。
 function flyBuzz(ac: AudioContext, t0: number, dur: number, baseFreq: number): void {
   const osc = ac.createOscillator();
   osc.type = "sawtooth";
   osc.frequency.setValueAtTime(baseFreq, t0);
-  let t = t0 + 0.06;
+  let t = t0 + 0.04;
   while (t < t0 + dur) {
-    osc.frequency.setValueAtTime(baseFreq * (0.85 + Math.random() * 0.4), t);
-    t += 0.06 + Math.random() * 0.06;
+    osc.frequency.setValueAtTime(baseFreq * (0.8 + Math.random() * 0.5), t);
+    t += 0.04 + Math.random() * 0.05;
   }
+  // 第二只苍蝇：音高偏高 3%，跟第一只打架、嗡嗡声更躁。
+  const osc2 = ac.createOscillator();
+  osc2.type = "sawtooth";
+  osc2.frequency.value = baseFreq * 1.03;
   const lp = ac.createBiquadFilter();
   lp.type = "lowpass";
   lp.frequency.value = 1100; // 滤掉刺耳的高频毛刺
   const g = ac.createGain();
   g.gain.setValueAtTime(0.0001, t0);
-  g.gain.exponentialRampToValueAtTime(0.18, t0 + 0.1);
-  g.gain.setValueAtTime(0.18, t0 + dur * 0.75);
+  g.gain.exponentialRampToValueAtTime(0.24, t0 + 0.1);
+  g.gain.setValueAtTime(0.24, t0 + dur * 0.75);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   const trem = ac.createOscillator();
-  trem.frequency.value = 24; // 翅膀扑腾
+  trem.frequency.value = 30; // 翅膀扑腾更快
   const tremGain = ac.createGain();
-  tremGain.gain.value = 0.07;
+  tremGain.gain.value = 0.09;
   trem.connect(tremGain).connect(g.gain);
 
   const pan = typeof ac.createStereoPanner === "function" ? ac.createStereoPanner() : null;
   let panLfo: OscillatorNode | null = null;
   if (pan) {
     panLfo = ac.createOscillator();
-    panLfo.frequency.value = 0.6; // 绕圈：声像来回扫
+    panLfo.frequency.value = 1.0; // 绕圈：声像来回扫，多绕一圈
     const panDepth = ac.createGain();
     panDepth.gain.value = 0.9;
     panLfo.connect(panDepth).connect(pan.pan);
   }
   osc.connect(lp).connect(g);
+  osc2.connect(lp);
   if (pan) g.connect(pan).connect(ac.destination);
   else g.connect(ac.destination);
   osc.start(t0);
   osc.stop(t0 + dur);
+  osc2.start(t0);
+  osc2.stop(t0 + dur);
   trem.start(t0);
   trem.stop(t0 + dur);
   if (panLfo) {

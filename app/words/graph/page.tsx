@@ -19,9 +19,9 @@
 //  - 单击一个词 = 不认识：意思直接在词旁边的卡片里弹出来，点
 //    “不认识，加入单词卡”进艾宾浩斯复习，词留在团里；
 //  - 双击一个词 = 认识：消失有三种方式，每次双击随机一种，记分认识 +1：
-//    ① 无头飞机——整词不拆开，任意方向直线横冲（中途猛拐一次），唰的风声；
-//    ② 爆炸——词先变大、再炸成字母，字母越飞越大、放射状冲向屏幕，boom 一声；
-//    ③ 苍蝇——字母绕圈飞走，绕着转，嗡嗡嗡在耳边、很惹人讨厌。
+//    ① 无头飞机——整词不拆开，任意方向直线横冲（中途猛拐两次），唰的风声；
+//    ② 爆炸——boom！！！瞬间的，词一胀就炸成字母，字母四处散开、越飞越大、存在感越来越强、冲到脸上，boom 一声；
+//    ③ 苍蝇——字母绕圈飞走，多绕一圈，嗡嗡嗡在耳边、更惹人讨厌。
 // 换一批 / 换等级 / 换来源 = 新的一堆。
 //
 // 选等级出一批随机词：所选等级占六成、其他等级随机混入四成，全部等
@@ -101,9 +101,9 @@ type CloudWord = PoolWord & {
 };
 
 // 消失方式（2026-12-02 用户要求）：三种，每次双击随机一种。
-//   plane：无头飞机——整词不拆开，任意方向直线横冲（中途猛拐一次）；
+//   plane：无头飞机——整词不拆开，任意方向直线横冲（中途猛拐两次）；
 //   boom：爆炸——词炸成字母、越飞越大、放射状冲向屏幕；
-//   fly：苍蝇——字母绕圈飞走，绕着转、很惹人讨厌。
+//   fly：苍蝇——字母绕圈飞走，多绕一圈、更惹人讨厌。
 // dur 是全程秒数，seed 是本次飞走的随机种子（字母各自的方向、距离、
 // 打转由 seed 在渲染时现算，保证同一词每次渲染一致、不闪烁）。
 // 动画见下面 <style> 里的 fly-plane / fly-swell / fly-letter /
@@ -137,15 +137,15 @@ function letterBurst(word: string, seed: number) {
   });
 }
 
-// 苍蝇（fly）绕圈：每片绕着词心转圈飞走，转 1.5–2.5 圈、半径越转
-// 越大；字母本身只轻轻转（能看清），字越飞越大（动画里 1 → 1.8 倍）。
+// 苍蝇（fly）绕圈：每片绕着词心转圈飞走，转 2.5–3.5 圈、半径越转
+// 越大；字母本身只轻轻转（能看清），字越飞越大（动画里 1 → 2 倍）。
 // 途中的四个点在 JS 里现算（CSS 里算三角函数不靠谱），动画按点走。
 function letterSpiral(word: string, seed: number) {
   const rand = mulberry32((seed ^ hashStr(word) ^ 0x9e37) >>> 0);
   return word.split("").map((ch) => {
     const a0 = rand() * Math.PI * 2;
     const dir = rand() < 0.5 ? -1 : 1;
-    const loops = 1.5 + rand(); // 1.5–2.5 圈
+    const loops = 2.5 + rand(); // 2.5–3.5 圈
     const dist = 260 + rand() * 420; // 最终半径 260–680px
     const pt = (t: number) => {
       const a = a0 + dir * loops * Math.PI * 2 * t;
@@ -163,20 +163,27 @@ function letterSpiral(word: string, seed: number) {
 }
 
 // 无头飞机（plane）的直线横冲路径：先朝随机方向直冲一段，中途猛拐
-// 一次、再朝另一个随机方向直冲出屏；两段都是直线，不带弯。
+// 两次（2026-12-02 用户要求：多拐一圈）、再朝另一个随机方向直冲
+// 出屏；三段都是直线，不带弯。
 function planePath(seed: number) {
   const rand = mulberry32((seed ^ 0x1a2b) >>> 0);
   const a1 = rand() * Math.PI * 2;
-  const a2 = a1 + (rand() < 0.5 ? -1 : 1) * (0.8 + rand() * 1.2); // 猛拐 45–115 度
-  const d1 = 500 + rand() * 400; // 第一段 500–900px
-  const d2 = 900 + rand() * 600; // 全程 900–1500px
+  const a2 = a1 + (rand() < 0.5 ? -1 : 1) * (0.8 + rand() * 1.2); // 猛拐一次 45–115 度
+  const a3 = a2 + (rand() < 0.5 ? -1 : 1) * (0.8 + rand() * 1.2); // 再猛拐一次
+  const d1 = 350 + rand() * 300; // 第一段 350–650px
+  const d2 = 400 + rand() * 400; // 第二段 400–800px
+  const d3 = 500 + rand() * 500; // 第三段 500–1000px
   const mx = Math.round(Math.cos(a1) * d1);
   const my = Math.round(Math.sin(a1) * d1);
+  const ex = Math.round(mx + Math.cos(a2) * d2);
+  const ey = Math.round(my + Math.sin(a2) * d2);
   return {
     mx, my,
-    ex: Math.round(mx + Math.cos(a2) * d2),
-    ey: Math.round(my + Math.sin(a2) * d2),
+    ex, ey,
+    fx: Math.round(ex + Math.cos(a3) * d3),
+    fy: Math.round(ey + Math.sin(a3) * d3),
     rot: Math.round((rand() < 0.5 ? -1 : 1) * (12 + rand() * 18)), // 机身侧倾
+    rot2: Math.round((rand() < 0.5 ? -1 : 1) * (12 + rand() * 18)), // 第二次拐弯反向侧倾
   };
 }
 
@@ -691,14 +698,15 @@ export default function WordGraphPage() {
 
   // 双击一个词 = 认识（2026-12-02 用户要求）：消失有三种方式，
   // 每次双击随机一种，记分认识 +1：
-  //   ① 无头飞机：整词不拆开，任意方向直线横冲（中途猛拐一次），
+  //   ① 无头飞机：整词不拆开，任意方向直线横冲（中途猛拐两次），
   //      唰的风声 + 俯冲哨音，0.55–0.75 秒；
-  //   ② 爆炸：词先猛胀大、再炸成字母，每片各飞各的随机方向，
-  //      字母放射状越飞越大（1 → 3.5 倍）、冲向屏幕，boom 一声，
+  //   ② 爆炸：boom！！！瞬间的——词猛地一胀、炸出一圈淡淡的冲击环，
+  //      字母立刻四处散开，每片各飞各的随机方向，字母放射状越飞越大
+  //      （1 → 5 倍）、存在感越来越强、冲到屏幕前面的人脸上，boom 一声，
   //      0.55–0.75 秒；目的（用户要求）：字母在消失之前能看清是
   //      哪几个字母组成的，所以只轻轻打转、只轻轻晃，字不糊；
-  //   ③ 苍蝇：字母绕圈飞走，转 1.5–2.5 圈、半径越转越大，嗡嗡嗡
-  //      在耳边绕、很惹人讨厌，1.0–1.4 秒（多留一会儿才讨厌）。
+  //   ③ 苍蝇：字母绕圈飞走，转 2.5–3.5 圈、半径越转越大，嗡嗡嗡
+  //      在耳边绕、更讨厌，1.1–1.5 秒（多留一会儿才讨厌）。
   // 动画跑完才从团里拿掉，飞的时候词还在 DOM 里。
   const markKnown = useCallback(async (word: string, level = "B1") => {
     if (flyingRef.current[word]) return; // 已经在飞了，别重复记
@@ -722,7 +730,7 @@ export default function WordGraphPage() {
     const MODES: FlyMode[] = ["plane", "boom", "fly"];
     const mode: FlyMode = MODES[Math.floor(Math.random() * MODES.length)];
     const params: FlyParams = {
-      dur: mode === "fly" ? 1.0 + Math.random() * 0.4 : 0.55 + Math.random() * 0.2,
+      dur: mode === "fly" ? 1.1 + Math.random() * 0.4 : 0.55 + Math.random() * 0.2,
       seed: Math.floor(Math.random() * 1e9),
       mode,
     };
@@ -802,45 +810,46 @@ export default function WordGraphPage() {
         .cloud-word { transition: left 0.65s cubic-bezier(.22,1,.36,1), top 0.65s cubic-bezier(.22,1,.36,1), opacity 0.45s ease; }
         /* 认识飞走，三种方式（2026-12-02 用户要求），每次双击随机一种：
            ① 无头飞机（flying-plane）：整词不拆开，先猛胀一下蓄力，
-              再朝随机方向直线横冲，中途猛拐一次、直冲出屏；机身带
+              再朝随机方向直线横冲，中途猛拐两次、直冲出屏；机身带
               点侧倾，越飞越小（飞远了），0.55–0.75 秒；
-           ② 爆炸（flying）：整词先猛胀 2.3 倍、同时炸出一圈冲击环，
-              再炸成字母四处乱飞；字母各飞各的随机方向，先慢后快、
-              到极快消失，唰的一声、有冲击感——全程 0.55–0.75 秒。
-              字母是放射状的：越往外飞越大，从里到外越来越大
-              （1 → 3.5 倍），像冲向屏幕一样，再大再夸张一点。
-              目的：字母在消失之前能看清是哪几个字母组成的——所以
-              只轻轻打转（60–180 度）、只轻轻晃，字不糊；夸张靠的
-              是字越来越大、飞得越来越远，不靠转晕；
+           ② 爆炸（flying）：boom！！！瞬间的——整词猛地一胀、同时
+              炸出一圈淡淡的冲击环（没那么存在感），字母立刻四处散开；
+              字母各飞各的随机方向，先慢后快、到极快消失，唰的一声、
+              有冲击感——全程 0.55–0.75 秒。字母是放射状的：越往外飞
+              越大，从里到外越来越大（1 → 5 倍），存在感越来越强，
+              像冲到屏幕前面的人脸上一样，再大再夸张一点。目的：字母在消失之前能看清是哪几个
+              字母组成的——所以只轻轻打转（60–180 度）、只轻轻晃，
+              字不糊；夸张靠的是字越来越大、飞得越来越远，不靠转晕；
            ③ 苍蝇（flying-fly）：词轻轻胀一下，字母绕圈飞走——转
-              1.5–2.5 圈、半径越转越大，字越飞越大（1 → 1.8 倍），
-              1.0–1.4 秒，多留一会儿才讨厌。 */
+              2.5–3.5 圈、半径越转越大，字越飞越大（1 → 2 倍），
+              1.1–1.5 秒，多留一会儿才讨厌。 */
         .cloud-word.flying { animation: fly-swell var(--fdur, 0.65s) ease-out forwards; pointer-events: none; }
-        .cloud-word.flying::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 5px solid var(--fc, #C8432B); border-radius: 9999px; animation: boom-ring 0.3s ease-out forwards; pointer-events: none; }
-        @keyframes boom-ring { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(10); opacity: 0; } }
+        .cloud-word.flying::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--fc, #C8432B); border-radius: 9999px; animation: boom-ring 0.2s ease-out forwards; pointer-events: none; }
+        @keyframes boom-ring { 0% { transform: scale(0.4); opacity: 0.5; } 100% { transform: scale(8); opacity: 0; } }
         @keyframes fly-swell {
           0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
-          15% { transform: translate(-50%, -50%) scale(2.3) rotate(-6deg); opacity: 1; }
-          25% { transform: translate(-50%, -50%) scale(1.6) rotate(3deg); opacity: 1; }
-          85% { transform: translate(-50%, -50%) scale(1.5) rotate(0deg); opacity: 1; }
-          100% { transform: translate(-50%, -50%) scale(1.5) rotate(0deg); opacity: 0; }
+          8% { transform: translate(-50%, -50%) scale(2.3) rotate(-6deg); opacity: 1; }
+          20% { transform: translate(-50%, -50%) scale(1.7) rotate(3deg); opacity: 1; }
+          85% { transform: translate(-50%, -50%) scale(1.6) rotate(0deg); opacity: 1; }
+          100% { transform: translate(-50%, -50%) scale(1.6) rotate(0deg); opacity: 0; }
         }
         .fly-letter { display: inline-block; animation: fly-letter var(--fdur, 0.65s) forwards; }
         @keyframes fly-letter {
           0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; animation-timing-function: ease-out; }
-          25% { transform: translate(calc(var(--lx, 0px) * 0.12 + var(--jx, 0px)), calc(var(--ly, 0px) * 0.12 + var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.15)) scale(1.6); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.84,.42); }
-          50% { transform: translate(calc(var(--lx, 0px) * 0.35 - var(--jx, 0px)), calc(var(--ly, 0px) * 0.35 - var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.4)) scale(2.2); opacity: 1; }
-          75% { transform: translate(calc(var(--lx, 0px) * 0.65 + var(--jx, 0px) * 0.5), calc(var(--ly, 0px) * 0.65 + var(--jy, 0px) * 0.5)) rotate(calc(var(--lrot, 360deg) * 0.7)) scale(2.9); opacity: 1; }
-          85% { transform: translate(calc(var(--lx, 0px) * 0.85 + var(--jx, 0px) * 0.25), calc(var(--ly, 0px) * 0.85 + var(--jy, 0px) * 0.25)) rotate(calc(var(--lrot, 360deg) * 0.85)) scale(3.3); opacity: 1; }
-          100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lrot, 360deg)) scale(3.5); opacity: 0; }
+          25% { transform: translate(calc(var(--lx, 0px) * 0.12 + var(--jx, 0px)), calc(var(--ly, 0px) * 0.12 + var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.15)) scale(2); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.84,.42); }
+          50% { transform: translate(calc(var(--lx, 0px) * 0.35 - var(--jx, 0px)), calc(var(--ly, 0px) * 0.35 - var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.4)) scale(3); opacity: 1; }
+          75% { transform: translate(calc(var(--lx, 0px) * 0.65 + var(--jx, 0px) * 0.5), calc(var(--ly, 0px) * 0.65 + var(--jy, 0px) * 0.5)) rotate(calc(var(--lrot, 360deg) * 0.7)) scale(4); opacity: 1; }
+          85% { transform: translate(calc(var(--lx, 0px) * 0.85 + var(--jx, 0px) * 0.25), calc(var(--ly, 0px) * 0.85 + var(--jy, 0px) * 0.25)) rotate(calc(var(--lrot, 360deg) * 0.85)) scale(4.6); opacity: 1; }
+          100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lrot, 360deg)) scale(5); opacity: 0; }
         }
         .cloud-word.flying-plane { animation: fly-plane var(--fdur, 0.65s) cubic-bezier(.55,.06,.68,.19) forwards; pointer-events: none; }
         @keyframes fly-plane {
           0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; animation-timing-function: ease-out; }
           12% { transform: translate(-50%, -50%) scale(1.25) rotate(calc(var(--prot, 15deg) * -0.5)); opacity: 1; }
-          45% { transform: translate(calc(-50% + var(--pdx1, 0px)), calc(-50% + var(--pdy1, 0px))) scale(1.15) rotate(var(--prot, 15deg)); opacity: 1; }
-          85% { transform: translate(calc(-50% + var(--pdx2, 0px)), calc(-50% + var(--pdy2, 0px))) scale(0.85) rotate(calc(var(--prot, 15deg) * -0.4)); opacity: 1; }
-          100% { transform: translate(calc(-50% + var(--pdx2, 0px)), calc(-50% + var(--pdy2, 0px))) scale(0.85) rotate(calc(var(--prot, 15deg) * -0.4)); opacity: 0; }
+          35% { transform: translate(calc(-50% + var(--pdx1, 0px)), calc(-50% + var(--pdy1, 0px))) scale(1.15) rotate(var(--prot, 15deg)); opacity: 1; }
+          60% { transform: translate(calc(-50% + var(--pdx2, 0px)), calc(-50% + var(--pdy2, 0px))) scale(1.1) rotate(var(--prot2, -15deg)); opacity: 1; }
+          85% { transform: translate(calc(-50% + var(--pdx3, 0px)), calc(-50% + var(--pdy3, 0px))) scale(0.85) rotate(calc(var(--prot2, -15deg) * -0.4)); opacity: 1; }
+          100% { transform: translate(calc(-50% + var(--pdx3, 0px)), calc(-50% + var(--pdy3, 0px))) scale(0.85) rotate(calc(var(--prot2, -15deg) * -0.4)); opacity: 0; }
         }
         .cloud-word.flying-fly { animation: fly-swell-fly var(--fdur, 1.2s) ease-out forwards; pointer-events: none; }
         @keyframes fly-swell-fly {
@@ -855,11 +864,14 @@ export default function WordGraphPage() {
           25% { transform: translate(var(--x25, 0px), var(--y25, 0px)) rotate(calc(var(--srot, 30deg) * 0.25)) scale(1.2); opacity: 1; }
           50% { transform: translate(var(--x50, 0px), var(--y50, 0px)) rotate(calc(var(--srot, 30deg) * 0.5)) scale(1.45); opacity: 1; }
           75% { transform: translate(var(--x75, 0px), var(--y75, 0px)) rotate(calc(var(--srot, 30deg) * 0.75)) scale(1.65); opacity: 1; }
-          85% { transform: translate(calc(var(--x75, 0px) * 0.7 + var(--x100, 0px) * 0.3), calc(var(--y75, 0px) * 0.7 + var(--y100, 0px) * 0.3)) rotate(calc(var(--srot, 30deg) * 0.85)) scale(1.75); opacity: 1; }
-          100% { transform: translate(var(--x100, 0px), var(--y100, 0px)) rotate(var(--srot, 30deg)) scale(1.8); opacity: 0; }
+          85% { transform: translate(calc(var(--x75, 0px) * 0.7 + var(--x100, 0px) * 0.3), calc(var(--y75, 0px) * 0.7 + var(--y100, 0px) * 0.3)) rotate(calc(var(--srot, 30deg) * 0.85)) scale(1.85); opacity: 1; }
+          100% { transform: translate(var(--x100, 0px), var(--y100, 0px)) rotate(var(--srot, 30deg)) scale(2); opacity: 0; }
         }
         @keyframes cloud-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
         .cloud-pile { animation: cloud-breathe 2.6s ease-in-out infinite; }
+        /* 提示条弹出一点（游戏感）：每次换一条新提示就弹一下。 */
+        .toast-pop { animation: toast-pop 0.35s cubic-bezier(.34,1.56,.64,1) both; }
+        @keyframes toast-pop { 0% { scale: 0.7; opacity: 0; } 60% { scale: 1.08; opacity: 1; } 100% { scale: 1; opacity: 1; } }
       `}</style>
 
       {/* 悬浮可选项（2026-12-02 用户要求）：平时藏起，鼠标移到顶部
@@ -942,7 +954,10 @@ export default function WordGraphPage() {
                               "--pdy1": `${pp.my}px`,
                               "--pdx2": `${pp.ex}px`,
                               "--pdy2": `${pp.ey}px`,
+                              "--pdx3": `${pp.fx}px`,
+                              "--pdy3": `${pp.fy}px`,
                               "--prot": `${pp.rot}deg`,
+                              "--prot2": `${pp.rot2}deg`,
                             } as CSSProperties)
                           : ({
                               "--fdur": `${fly.dur}s`,
@@ -1047,7 +1062,7 @@ export default function WordGraphPage() {
 
       {/* 提示行：浮在底部中央，不占布局（原来在上方占一行，会把顶部撑成三排） */}
       {msg && (
-        <div className="pointer-events-none fixed bottom-4 left-1/2 z-30 max-w-[92vw] -translate-x-1/2 rounded-full bg-black/85 px-4 py-2 text-center text-sm text-white shadow-lg">
+        <div key={msg} className="toast-pop pointer-events-none fixed bottom-4 left-1/2 z-30 max-w-[92vw] -translate-x-1/2 rounded-full bg-black/85 px-4 py-2 text-center text-sm text-white shadow-lg">
           {msg}
         </div>
       )}

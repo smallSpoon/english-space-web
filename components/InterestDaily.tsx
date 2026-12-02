@@ -82,11 +82,11 @@ export default function InterestDaily({
         <p className="text-xs font-black tracking-wide text-[var(--gold)]">今日章节 · 每日一章</p>
         {day.done ? (
           <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
-            三本都读完了（最后一本《All the Young Dudes》读完于 2027-06-20）。下一本还没排，先去 AO3 接着读，或等新书单。
+            三本都读完了（最后一本《All the Young Dudes》读完于 2027-06-19）。下一本还没排，先去 AO3 接着读，或等新书单。
           </p>
         ) : (
           <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
-            每日一章从 2026-12-02 开始，第一本《In Another Life》。
+            每日一章从 2026-12-01 开始，第一本《In Another Life》。
           </p>
         )}
       </div>

@@ -150,7 +150,7 @@ export async function GET(req: NextRequest) {
     }
 
     // 兴趣阅读每日一章：只记发布记录，不生成文本。
-    // 章节推进是按日期算出来的（lib/interest-daily：2026-12-02 起每天
+    // 章节推进是按日期算出来的（lib/interest-daily：2026-12-01 起每天
     // 一章，三本共 201 天），站内没有第 2 章起的节选文本，章节标题也
     // 未核实（AO3 章节目录此前抓取返回 HTTP 429），所以这里不写
     // content_history、不合成音频，只把当天的 {workId, chapter} 写进

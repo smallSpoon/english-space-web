@@ -45,7 +45,7 @@ const GROUP_SHORT = ["前元音", "后元音与中央元音", "双元音", "辅�
 function Step({ open, onToggle, title, sub, children }: { open: boolean; onToggle: () => void; title: string; sub: string; children: ReactNode }) {
   return (
     <section className="mt-3">
-      <button onClick={onToggle} aria-expanded={open} className="w-full rounded border bg-white px-4 py-3 text-left hover:bg-[#F7F3EB]">
+      <button onClick={onToggle} aria-expanded={open} className="w-full rounded border bg-white px-4 py-3 lg:py-2 text-left hover:bg-[#F7F3EB]">
         <span className="flex items-center gap-2 flex-wrap">
           <span className="font-bold">{title}</span>
           <span className="text-xs text-gray-500">{sub}</span>
@@ -197,37 +197,25 @@ export default function PronunciationPage() {
   }, [ipaQuery]);
 
   return (
-    // 根因（89ffeb1 为什么没生效）——上一轮算式的前提全是猜的数字：
-    // 它按导航 85px、页脚 64–80px 算容器高，想让“页面能滚的距离 ≤
-    // 吸顶活动距离”。实测导航底边在 y=108–115px（不是 85px），且容器
-    // 根本没走到吸顶位置：容器自然顶约 y=225，吸顶 top 是 112px，
-    // 要滚 113px 页面它才吸住，可页面最多只能滚约 81px——所以容器
-    // 从头到尾就没吸住过，一直在正常文档流里跟着页面上下滑。
-    // 用户说的“自由滑动三屏”其实是右侧内部滚动在走：/ʃ/、/ʒ/ 卡是
-    // 被内部滚动区的顶边（约 y=182）拦腰截断的，不是被菜单栏
-    // （y=108–115）切的；大标题上半部被遮，是那约 40px 页面滚动
-    // 把页首推到了固定菜单栏底边下面。两处都是“页面滚动 + 内部
-    // 滚动”两套滚动打架，调 top、调容器高都只能换一个数字，修不掉。
-    // 本轮改法：桌面整页不再产生页面滚动——根元素定高
-    // （桌面 100dvh−16rem），overflow-hidden；标题和容器是根里的 flex 列，
-    // 标题 flex-none、本质展开时容器 flex-1 自动变矮，页面高度永
-    // 远不超过视口，标题永远滑不到菜单栏下面，容器顶永远不动，
-    // 不再需要 sticky（已去掉）。唯一能滚的是右侧内部滚动区。
-    // 手机（<lg）不走这套：实测 375×667 时定高只剩 283px、内部滚动区
-    // 仅 116px 高，只看得到一行音标卡、下面直接就是页脚，根本没法用。
-    // 所以定高 + 内部滚动只在 lg 以上生效，手机上整页自然流式滚动，
-    // 和其他页面一样，音标卡一屏接一屏往下看。
-    // 卡片半截停在内部顶边：内部区加 scroll-snap proximity，
-    // 卡片 snap-start，滚停时半截的卡会自动吸到整张可见（或整张
-    // 滚出去），不再停在只剩半张的状态。左右对齐：容器统一 pt-2，
-    // 侧栏和右侧不再各自留上边距，首个按钮顶和首张卡片顶同一高度。
-    // 内容、菜单栏单行、展开/收起、入口切换一处不动。
-    <div className="pron-page flex flex-col lg:overflow-hidden lg:h-[calc(100dvh-16rem)]">
+    // 高度（2026-12-02 实测修正）：上一轮 lg:h-[calc(100dvh-16rem)] 扣多了。
+    // 实测（1280x800 / 1440x900 / 1920x1080 / 2560x1440 四档一致）：
+    // 页眉 84px + 主区上下 py-6 共 48px + 页脚 64px = 实际只占 196px，
+    // 16rem（256px）多扣了 60px——页脚下方空出 59px 大白，右侧却不够高、
+    // 只能内部滚动。现在扣真实值 197px（含主区与页眉之间 1px），容器占满
+    // 屏幕剩下的高度，页脚正好贴住视口底边、下面不再有空。页面本身和右侧
+    // 默认态都不再滚动：右侧内容靠压紧网格一屏放下；45vh 底部留白（只为
+    // 滚动吸附服务）随之去掉。点开展示本质 / 讲法 / 辅助折叠、内容超出时，
+    // 右侧仍可内部滚动（不是截死）。
+    // 宽度（同日用户要求：左侧三个按钮再往左，给右侧腾空间）：.pron-page
+    // 在 globals.css 里放宽到 100vw−48px、左缘贴到离视口 24px（见该处注释），
+    // 左侧栏随之贴左，右侧网格占满腾出来的宽度；导航栏和其他页面不动。
+    // 手机（<lg）不走这套：自然流式滚动、分组标题默认显示，原样不动。
+    <div className="pron-page flex flex-col lg:overflow-hidden lg:h-[calc(100dvh-197px)]">
       {/* 页首大标题：和其他页面同一格式（语法篇 / 写作篇等都是
           <h1 className="text-3xl font-bold">），不要空着。
           大标题在金框外面，金框里不再另起一行小标题，避免重复。 */}
       <div className="flex shrink-0 items-center gap-3 flex-wrap">
-        <h1 className="text-3xl font-bold">发音篇：本质逻辑</h1>
+        <h1 className="text-3xl lg:text-2xl xl:text-xl font-bold">发音篇：本质逻辑</h1>
         <button
           onClick={() => setEssenceOpen(!essenceOpen)}
           aria-expanded={essenceOpen}
@@ -237,7 +225,7 @@ export default function PronunciationPage() {
         </button>
       </div>
       {/* 大标题后接着显示的一行：一直显示、不折叠；两段本质文字仍在下面默认折叠。 */}
-      <p className="mt-2 shrink-0 text-sm leading-relaxed">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
+      <p className="mt-2 lg:mt-1 shrink-0 text-sm lg:text-xs leading-relaxed">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
       {/* 先讲本质放在大标题下面、页面最前面，再进三条入口。
           默认收起：点大标题旁的“展开 ↓”才显示，再点“收起 ↑”收回；
           大标题始终留在外面，不跟着藏。内容一字不改，样式原样。 */}
@@ -265,11 +253,11 @@ export default function PronunciationPage() {
           左右顶部对齐：容器统一 pt-2，侧栏和右侧不再各自留上边距，
           首个按钮顶和首张卡片顶同一高度。层级：导航 z-40 且不透
           明底色，容器不盖导航字。 */}
-      <div className="mt-4 lg:flex-1 lg:min-h-0 flex flex-col lg:flex-row lg:gap-6 lg:items-stretch pt-2" ref={mainRef}>
+      <div className="mt-4 lg:mt-2 xl:mt-1 lg:flex-1 lg:min-h-0 flex flex-col lg:flex-row lg:gap-6 lg:items-stretch pt-2 lg:pt-0" ref={mainRef}>
         {/* 侧栏回到文档流里、紧贴内容左侧：≥1440px 时整页收成 920px
             居中块（见 globals.css 的 .pron-page），侧栏不再 fixed 贴
             左边缘，占位块已删。 */}
-        <aside className="mb-4 shrink-0 bg-[#F7F3EB]/95 lg:mb-0 lg:w-52 lg:shrink-0 lg:bg-transparent" aria-label="发音篇切换">
+        <aside className="mb-4 shrink-0 bg-[#F7F3EB]/95 lg:mb-0 lg:w-40 lg:shrink-0 lg:bg-transparent" aria-label="发音篇切换">
           <div className="flex gap-2 lg:flex-col">
             <button
               onClick={() => switchView("ipa")}
@@ -294,9 +282,8 @@ export default function PronunciationPage() {
             </button>
           </div>
         </aside>
-        {/* 右侧模块：容器里内部滚动（min-h-0 + overflow-y-auto），
-            顶部始终贴在容器顶、也就是菜单栏下方，页面怎么滑都不动；
-            滑到底继续滚页面，才能看到下面的来源说明。 */}
+        {/* 右侧模块：默认一屏放下、没有滚动条；点开展示本质 / 讲法 /
+            辅助折叠、内容超出时仍可内部滚动（不是截死）。 */}
         <div className="min-w-0 lg:flex-1 lg:min-h-0 lg:overflow-y-auto pr-1 lg:[scroll-snap-type:y_proximity] lg:[scroll-padding-top:8px]" ref={rightRef}>
       {/* 第一主线：48 个国际音标——独立分区，只放音标网格本身。
           分组讲解、路线图、其余音标、455 词不在本区，都收进辅助资料入口。 */}
@@ -306,8 +293,11 @@ export default function PronunciationPage() {
           5 个小网格；分组时每组前面出现一行整宽组名（col-span-full），组名
           就是分界，卡片本身不重新挂载，焦点不会丢。悬停组高亮、其余组变淡
           但都看得见；移开鼠标组名消失，恢复干净网格。分组只靠悬停显示。 */}
+      {/* 桌面压紧（xl 以上一屏放下 48 卡 + 5 个分组标题，不再内部滚动）：
+          网格 14 列——每层 4/8/8/14/14 个音各占一行，共 5 行卡片；
+          卡片 padding、字号、行高都收小（内容、颜色一处不动）。 */}
       <div
-        className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3"
+        className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 xl:gap-0.5"
         onMouseEnter={() => setHoverOn(true)}
         onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
       >
@@ -319,12 +309,12 @@ export default function PronunciationPage() {
             <Fragment key={layer.name}>
               {showGroups && (
                 <div
-                  className={`snap-start col-span-full flex items-baseline gap-2 flex-wrap border-l-4 pl-2 pt-1 ${active ? "border-[#9A7414]" : "border-gray-300"}`}
+                  className={`snap-start col-span-full flex items-baseline gap-2 flex-wrap border-l-4 pl-2 pt-1 xl:pt-0 ${active ? "border-[#9A7414]" : "border-gray-300"}`}
                   onMouseEnter={() => setHoverGroup(layer.name)}
                 >
-                  <span className={`text-sm font-bold ${active ? "text-[#9A7414]" : "text-gray-700"}`}>{meta?.short}</span>
-                  <span className="text-xs text-gray-500">· {meta?.count} 个音</span>
-                  {active && meta?.sub && <span className="text-xs text-gray-500">· {meta.sub}</span>}
+                  <span className={`text-sm xl:text-[10px] xl:leading-none font-bold ${active ? "text-[#9A7414]" : "text-gray-700"}`}>{meta?.short}</span>
+                  <span className="text-xs xl:text-[10px] xl:leading-none text-gray-500">· {meta?.count} 个音</span>
+                  {active && meta?.sub && <span className="text-xs xl:text-[10px] xl:leading-none text-gray-500">· {meta.sub}</span>}
                 </div>
               )}
               {layer.ids.map((id: string) => {
@@ -336,7 +326,7 @@ export default function PronunciationPage() {
                       onClick={() => openSound(id)}
                       onMouseEnter={() => setHoverGroup(layer.name)}
                       onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
-                      className={`w-full h-full flex flex-col items-center justify-center rounded border bg-white p-3 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
+                      className={`w-full h-full flex flex-col items-center justify-center rounded border bg-white p-3 xl:px-1 xl:py-1 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
                       aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
                     >
                       {/* 音标符号必须用原空间的正体 IPA 字体 .en（Georgia / Times，
@@ -344,13 +334,13 @@ export default function PronunciationPage() {
                           无衬线体没有 ɔ ə ɪ ʊ ː 等字形，浏览器按字逐个回退到别的字体，
                           同一个 /ɔː/ 里斜杠和字母来自两套字体、字重字高都不一样，
                           看起来就是歪斜变形的。 */}
-                      <span className="en block text-2xl not-italic leading-none">/{id}/</span>
+                      <span className="en block text-2xl xl:text-sm not-italic leading-none">/{id}/</span>
                       {/* 中文说明只是辅助说明：原空间辅助刻度 11px 淡色（var(--dim) #5C6B64），
                           正常字重、不加粗；音标本身（24px）仍是卡片里最大最显眼的。
                           预留两行高（min-h 2.75em）并垂直居中：中文长短不一也不再
                           把卡片撑得高低不齐，例词行在每张卡片同一高度。 */}
-                      <span className="mt-1 flex min-h-[2.75em] w-full items-center justify-center text-[11px] font-normal leading-snug text-[var(--dim)]">{s.name}</span>
-                      <span className="mt-0.5 block text-[11px] text-[var(--dim)]">
+                      <span className="mt-1 xl:mt-0.5 flex min-h-[2.75em] xl:min-h-[2.2em] w-full items-center justify-center text-[11px] xl:text-[9px] font-normal leading-snug xl:leading-[1.2] text-[var(--dim)]">{s.name}</span>
+                      <span className="mt-0.5 block text-[11px] xl:text-[9px] xl:leading-[1.2] text-[var(--dim)]">
                         {s.kind} · {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
                           <Fragment key={w.w}>
                             {i > 0 && <span> / </span>}
@@ -378,11 +368,15 @@ export default function PronunciationPage() {
           路线图、455 词。 */}
       {view === "phonics" && (
       <section aria-label="第二主线：自然拼读">
-        <div className="space-y-6">
+        {/* 桌面压紧（xl 以上一屏放下 7 个阶段 + 展开阶段的卡片）：7 个阶段
+            在 lg 以上排成两列，收起的阶段只留标题行（规则只在展开时显示，
+            手机 <lg 仍全部显示规则、原样不动）；展开的阶段占满两列放卡片。
+            卡片网格 14 列，字号、内边距收小（内容一处不动）。 */}
+        <div className="space-y-6 lg:grid lg:grid-cols-2 lg:gap-2 xl:gap-1.5 lg:space-y-0">
           {PHONICS_STAGES.map((st: any, si: number) => {
             const open = phonicsOpen === st.id;
             return (
-              <article key={st.id} className="snap-start rounded border border-t-4 border-t-[#9A7414]/30 bg-white p-4">
+              <article key={st.id} className={`snap-start rounded border border-t-4 border-t-[#9A7414]/30 bg-white p-4 lg:p-2 xl:p-1.5 ${open ? "lg:col-span-2" : ""}`}>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="rounded-full bg-[#9A7414] px-2.5 py-0.5 text-xs font-bold text-white">第 {si + 1} / 7 阶段</span>
                   <h3 className="font-bold">{st.name}</h3>
@@ -392,13 +386,13 @@ export default function PronunciationPage() {
                     {open ? "收起卡片 ↑" : "展开卡片 ↓"}
                   </button>
                 </div>
-                <p className="text-sm mt-1 text-gray-700">{st.rule}</p>
+                <p className={`text-sm mt-1 text-gray-700 ${open ? "" : "lg:hidden"}`}>{st.rule}</p>
                 {/* 7 个阶段的标题、规则、张数一直可见；卡片一次只展开一个阶段，
                     第 1 阶段默认打开，其余点开再看——92 张卡不再一次全摊开。 */}
                 {open && (
                 <>
                 {/* 卡片网格：只在展开的阶段里出现，点按即读。 */}
-                <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 mt-3">
+                <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 lg:gap-2 xl:gap-1.5 mt-3">
                   {(st.items ?? []).map((it: any, i: number) => {
                     const long = String(it.show ?? "").length > 12;
                     const noteSplit = noteWordSplit(it);
@@ -406,12 +400,12 @@ export default function PronunciationPage() {
                       <button
                         key={i}
                         onClick={() => onPhonicsCard(st, i, it)}
-                        className={`h-full flex flex-col items-center justify-center rounded border bg-white p-3 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
+                        className={`h-full flex flex-col items-center justify-center rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
                         aria-label={`自然拼读 ${it.show}，${it.note ?? ""}，点按弹出卡片`}
                       >
                         {/* 例词/字母组合本身加粗（原空间拼读条目 show 就是 en font-bold），注文是辅助说明 */}
-                        <span className="en block text-lg font-bold not-italic leading-snug">{it.show}</span>
-                        <span className="mt-1 block min-h-[2.75em] w-full text-[11px] font-normal leading-snug text-[var(--dim)]">
+                        <span className="en block text-lg lg:text-base font-bold not-italic leading-snug">{it.show}</span>
+                        <span className="mt-1 block min-h-[2.75em] lg:min-h-[2.2em] w-full text-[11px] lg:text-[10px] font-normal leading-snug lg:leading-[1.2] text-[var(--dim)]">
                           {noteSplit ? (
                             <>
                               <span className="font-bold text-[var(--ink)]">{noteSplit.word}</span>{" "}
@@ -425,7 +419,7 @@ export default function PronunciationPage() {
                     );
                   })}
                 </div>
-                <div className="mt-3">
+                <div className="mt-3 xl:mt-2">
                   <button onClick={() => setPhLessonOpen(phLessonOpen === st.id ? null : st.id)} className="text-xs rounded-full border px-3 py-1 bg-white" aria-expanded={phLessonOpen === st.id}>
                     {phLessonOpen === st.id ? "收起讲法 ↑" : "展开讲法 ↓"}
                   </button>
@@ -460,7 +454,7 @@ export default function PronunciationPage() {
           只显示本区，音标和拼读都收起；内容一处不改（6 个折叠入口，本质已移到页首）。 */}
       {view === "aux" && (
       <section aria-label="辅助资料">
-        <h2 className="text-xl font-bold">辅助资料</h2>
+        <h2 className="text-xl lg:text-lg font-bold">辅助资料</h2>
       <Step open={openStep === "note"} onToggle={() => toggleStep("note")} title="读音说明" sub="现在用什么声音读 · /iː/ 和 bed 的 /e/ 怎么读">
         <div className="rounded border bg-white p-4 text-sm leading-relaxed">
           <p>
@@ -541,20 +535,11 @@ export default function PronunciationPage() {
       </Step>
       </section>
       )}
-        {/* 来源说明收进右侧内部滚动区底部：之前它在吸顶容器外面、正常
-            文档流里，页面往下滚时它会从容器底下滑进来、被吸住的白色
-            网格卡片盖住、只露半行（截图底部那行被压住的来源文字就是
-            它）。现在它跟着右侧内容一起在容器里滚动，滚到底才出现，
-            再也不会被容器压住；三个入口切换时它都在。 */}
-        <div className="mt-6 pb-2">
+        {/* 来源说明收进右侧底部。45vh 底部留白已删：它只为滚动吸附服务，
+            现在 xl 以上不滚动，留白只会把内容顶出可视区。 */}
+        <div className="mt-6 xl:mt-0 pb-2 xl:pb-0">
           <SourceCredit compact />
         </div>
-        {/* 桌面内部滚动区的底部留白（手机自然流式滚动，不需要、也不显示）：
-            最后一行卡片（/r/ /w/ /j/）的吸附点在内容最末尾、超过最大可滚
-            距离，滚到底时它只能停在顶部被切掉大半（实测 top −95px、只剩
-            24px 可见）。留 45vh 空余滚动距离后，最后一行也能吸附到顶、
-            整张可见；代价是桌面滚到底后下方多一段空白。 */}
-        <div className="hidden lg:block h-[45vh]" aria-hidden="true" />
         </div>
       </div>
 

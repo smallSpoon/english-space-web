@@ -356,7 +356,7 @@ export default function InterestPage() {
         <h3 className="font-serif-d text-lg font-black">往期 · 非虚构和商业写作</h3>
         <div className="mt-3 space-y-4">
           {nonficPast.map((m: any) => (
-            <PastFold key={m.id} title={m.title} headingClassName="font-serif-d text-base font-black">
+            <PastFold key={m.id} title={m.title} headingClassName="text-sm font-normal text-[var(--dim)]">
               <NonficArticle m={m} hideTitle />
             </PastFold>
           ))}
@@ -387,7 +387,7 @@ export default function InterestPage() {
         <h3 className="font-serif-d text-lg font-black">往期 · 书单推荐</h3>
         <div className="mt-3 space-y-4">
           {booksPast.map((b: any) => (
-            <PastFold key={b.title} title={b.title} headingClassName="font-serif-d text-base font-black">
+            <PastFold key={b.title} title={b.title} headingClassName="text-sm font-normal text-[var(--dim)]">
               <BookCard b={b} hideTitle />
             </PastFold>
           ))}

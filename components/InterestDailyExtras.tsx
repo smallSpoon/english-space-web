@@ -3,12 +3,11 @@
 // 每天 07:30 管线新出一篇非虚构（kind nonfic）与两本书
 // （kind bookrec-story 一本 BL 小说 + kind bookrec-nonfic 一本
 // 非虚构写作），这里只展示管线已发布的内容，从 /api/daily/today
-// 与 /api/daily/archive 读：
-//  - 今天：首屏默认展开，放在两个静态模块之前；
-//  - 往期：默认折叠（PastFold），复习/超前学习时自己点“展开 ↓”才
-//    拉取、才显示；刷新后仍默认折叠。
-// 管线没跑过、或线上库迁移未做导致当天无内容时，如实写“尚未发布”，
-// 绝不拿静态材料冒充当天内容，也不编造文章、书名与链接。
+// 读：今天首屏默认展开，放在两个静态模块之前；不写说明标题，
+// 更新了自然能看到。往期回顾不在这里，见页面下方静态模块的
+// 往期（按书名/篇名单条折叠）。
+// 管线没跑过、或线上库迁移未做导致当天无内容时，当天那节只留
+// 空白，绝不拿静态材料冒充当天内容，也不编造文章、书名与链接。
 // 渲染复用静态非虚构/书单同一套组件（PlainReader / AudioButton /
 // HiddenDetails），字段与静态材料一致。
 
@@ -17,7 +16,6 @@
 import { useEffect, useState } from "react";
 import { HiddenDetails, PlainReader } from "./reader";
 import AudioButton from "./AudioButton";
-import PastFold from "./PastFold";
 import { splitSentences } from "../lib/text";
 
 type DailyItem = { kind: string; level: string | null; title: string; payload: any; audio: any };
@@ -144,11 +142,9 @@ function BookCard({ p, date }: { p: any; date?: string }) {
   );
 }
 
-type PastEntry = { date: string; nonfic?: any; bookStory?: any; bookNonfic?: any };
 
 export default function InterestDailyExtras() {
   const [today, setToday] = useState<{ status: "loading" | "ready" | "empty"; date?: string; nonfic?: DailyItem; bookStory?: DailyItem; bookNonfic?: DailyItem; note?: string }>({ status: "loading" });
-  const [past, setPast] = useState<{ status: "idle" | "loading" | "ready" | "empty"; entries: PastEntry[]; note?: string }>({ status: "idle", entries: [] });
 
   useEffect(() => {
     let cancelled = false;
@@ -176,74 +172,9 @@ export default function InterestDailyExtras() {
     return () => { cancelled = true; };
   }, []);
 
-  // 往期只在用户点开折叠后才拉取：先拿 archive 的日期列表（只含
-  // 有 nonfic/bookrec-story/bookrec-nonfic 的日期），再按日期逐个取当期内容；最近 30 期。
-  const loadPast = () => {
-    if (past.status !== "idle") return;
-    setPast({ status: "loading", entries: [] });
-    fetch("/api/daily/archive")
-      .then((r) => r.json())
-      .then(async (j) => {
-        if (!j.available) {
-          setPast({ status: "empty", entries: [], note: j.note ?? "往期接口暂时不可用。" });
-          return;
-        }
-        const dates: { date: string; extraKinds: string[] }[] = (j.dates ?? []).filter((d: any) => (d.extraKinds ?? []).some((k: string) => k === "nonfic" || k === "bookrec-story" || k === "bookrec-nonfic"));
-        const mine = dates.filter((d) => d.date !== today.date).slice(0, 30);
-        if (mine.length === 0) {
-          setPast({ status: "empty", entries: [], note: "暂无往期非虚构与书单推荐——从每日管线开始出这两类那天起，这里才会按日期留下来。" });
-          return;
-        }
-        const entries: PastEntry[] = [];
-        for (const d of mine) {
-          try {
-            const r = await fetch(`/api/daily/today?date=${d.date}`);
-            const jj = await r.json();
-            if (!jj.available) continue;
-            const items: DailyItem[] = jj.items ?? [];
-            const nonfic = items.find((i) => i.kind === "nonfic");
-            const bookStory = items.find((i) => i.kind === "bookrec-story");
-            const bookNonfic = items.find((i) => i.kind === "bookrec-nonfic");
-            if (nonfic || bookStory || bookNonfic) entries.push({ date: d.date, nonfic: nonfic?.payload, bookStory: bookStory?.payload, bookNonfic: bookNonfic?.payload });
-          } catch { /* 单日拉取失败就跳过，不拦住其他日期 */ }
-        }
-        setPast({ status: entries.length ? "ready" : "empty", entries, note: entries.length ? undefined : "往期内容拉取失败，稍后再试。" });
-      })
-      .catch(() => setPast({ status: "empty", entries: [], note: "往期接口暂时不可用。" }));
-  };
-
-  // 往期内容在 PastFold 展开、子组件首次挂载时才拉取（PastFold
-  // 只在展开时渲染 children，所以挂载即等于用户点开了折叠）。
-  function PastContent() {
-    useEffect(() => {
-      loadPast();
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-    return (
-      <>
-        {past.status === "idle" && <p className="text-[13px] leading-relaxed text-[var(--dim)]">往期内容加载中…</p>}
-        {past.status === "loading" && <p className="text-[13px] leading-relaxed text-[var(--dim)]">往期内容加载中…</p>}
-        {past.status === "empty" && <p className="text-[13px] leading-relaxed text-[var(--dim)]">{past.note ?? "暂无往期内容。"}</p>}
-        {past.status === "ready" && (
-          <div className="space-y-6">
-            {past.entries.map((e) => (
-              <div key={e.date} className="space-y-3">
-                <p className="text-xs font-black tracking-wide text-[var(--dim)]">{e.date}</p>
-                {e.nonfic && <NonficArticle p={e.nonfic} date={e.date} />}
-                {e.bookStory && <BookCard p={e.bookStory} date={e.date} />}
-                {e.bookNonfic && <BookCard p={e.bookNonfic} date={e.date} />}
-              </div>
-            ))}
-          </div>
-        )}
-      </>
-    );
-  }
-
   return (
     <div className="space-y-8">
       <section>
-        <h3 className="font-serif-d mt-8 text-lg font-black">今日非虚构 · 每日新篇</h3>
         <div className="mt-3">
           {today.status === "loading" && <p className="text-xs text-[var(--dim)]">今日非虚构加载中…</p>}
           {today.status === "ready" && today.nonfic && <NonficArticle p={today.nonfic.payload} date={today.date} />}
@@ -251,7 +182,6 @@ export default function InterestDailyExtras() {
       </section>
 
       <section>
-        <h3 className="font-serif-d mt-8 text-lg font-black">今日书单推荐 · 每日两本</h3>
         <div className="mt-3 space-y-3">
           {today.status === "loading" && <p className="text-xs text-[var(--dim)]">今日书单推荐加载中…</p>}
           {today.status === "ready" && today.bookStory && (
@@ -269,14 +199,6 @@ export default function InterestDailyExtras() {
         </div>
       </section>
 
-      <div>
-        <PastFold
-          title="往期非虚构与书单推荐 · 留痕回顾"
-          headingClassName="font-serif-d text-lg font-black"
-        >
-          <PastContent />
-        </PastFold>
-      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PastFold from "../../components/PastFold";
 
 type Case = {
   id: string;
@@ -207,10 +208,10 @@ export default function CaseStudiesPage() {
         </section>
       </article>
 
-      <div className="space-y-6 mt-6">
+      <div className="mt-6 grid gap-4 lg:grid-cols-3">
         {CASES.map((c) => (
-          <article key={c.id} className="rounded border bg-white p-5">
-            <h2 className="text-lg font-bold">七、案例 {c.id} · {c.title}</h2>
+          <article key={c.id} className="rounded border bg-white p-4">
+            <PastFold title={`七、案例 ${c.id} · ${c.title}`} headingClassName="font-bold text-base">
             <section className="mt-3">
               <h3 className="font-bold">① 发现问题</h3>
               <p className="text-sm text-gray-700 mt-1">{c.problem}</p>
@@ -237,6 +238,7 @@ export default function CaseStudiesPage() {
               <h3 className="font-bold">⑥ 复盘收获</h3>
               <p className="text-sm text-gray-700 mt-1">{c.lesson}</p>
             </section>
+            </PastFold>
           </article>
         ))}
       </div>

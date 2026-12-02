@@ -55,6 +55,30 @@ export default function Nav() {
   // 收起时导航栏只剩站名 logo 与等级+登录；展开后 11 个链接竖着排一列。
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  // 菜单栏改 fixed（2026-12-03 用户要求）：sticky 在用户 iPhone 上不
+  // 跟随，下拉后菜单栏滚走了，玩单词时看不见、版面只剩词团很单调；
+  // fixed 百分百钉在视口顶部，首页和玩一玩玩单词时随时能看见菜单栏。
+  // fixed 脱离文档流，正文会被盖住，所以在 header 后面放一个同高
+  // 占位（实测 nav 高度 + 1px 底边），把正文顶下去。占位只跟收起时
+  // 的导航栏同高；手机下拉菜单展开时面板盖在正文上面（菜单本该如此），
+  // 占位不跟着变。高度用 ResizeObserver 实测，换行、字体落位都自动跟上。
+  const navRef = useRef<HTMLElement | null>(null);
+  const [navH, setNavH] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth >= 1024 ? 84 : 52
+  );
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const measure = () => setNavH(Math.round(el.getBoundingClientRect().height));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
   // 点菜单外面收起（触屏上没有鼠标移开这回事）。
   useEffect(() => {
     const close = (e: PointerEvent) => {
@@ -83,7 +107,8 @@ export default function Nav() {
         : "border-transparent text-gray-700 hover:border-[var(--accent)] hover:text-[var(--accent)]"
     }`;
   return (
-    <header ref={headerRef} className="border-b bg-white sticky top-0 z-40">
+    <>
+    <header ref={headerRef} className="border-b bg-white fixed inset-x-0 top-0 z-40">
       {/* 菜单栏（2026-12-02 用户要求，17:11 定稿）：导航容器自适应
           屏幕，但限宽 1980 以内（max-w-[1980px] mx-auto；用户原话
           “1992 还是 1989 以内”，差 3px，先按 1980 取整，不对请
@@ -101,7 +126,7 @@ export default function Nav() {
           lg:py-7：标题行 28px + 上下各 28px + 底边 1px = 约 85px，
           回到原来两行那个高度；单行布局、链接顺序、登录位置一处不动，
           手机仍是 py-3（手机本来就是换行多行，高度没变过）。 */}
-      <nav className="max-w-[1980px] mx-auto px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap gap-x-3 gap-y-2 items-center">
+      <nav ref={navRef} className="max-w-[1980px] mx-auto px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap gap-x-3 gap-y-2 items-center">
         <Link href="/" className="font-bold text-lg mr-1 shrink-0 whitespace-nowrap">英语学习空间</Link>
         {/* 手机端下拉开关（2026-12-03 用户要求）：只在 lg 以下显示；
             ml-auto 把它和右端的等级+登录一起推到右端，等级+登录仍在最右、
@@ -243,5 +268,8 @@ export default function Nav() {
         </div>
       )}
     </header>
+    {/* fixed 菜单栏的占位：把正文顶下去 nav 高 + 1px 底边，避免被盖住。 */}
+    <div aria-hidden="true" style={{ height: navH + 1 }} />
+    </>
   );
 }

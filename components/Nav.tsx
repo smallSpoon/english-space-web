@@ -125,7 +125,7 @@ export default function Nav() {
                         key={c.href}
                         href={c.href}
                         onClick={() => setOpenMenu(null)}
-                        className={`block px-3 py-1.5 text-[13px] font-bold whitespace-nowrap ${pathname === c.href ? "text-[var(--accent)]" : "text-gray-700 hover:text-[var(--accent)] hover:bg-[#FDF6E3]"}`}
+                        className={`block px-3 py-1.5 text-[13px] font-bold whitespace-nowrap text-center ${pathname === c.href ? "text-[var(--accent)]" : "text-gray-700 hover:text-[var(--accent)] hover:bg-[#FDF6E3]"}`}
                       >
                         {c.label}
                       </Link>

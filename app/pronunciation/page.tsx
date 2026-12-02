@@ -538,7 +538,6 @@ export default function PronunciationPage() {
       </section>
       )}
         </div>
-        </div>
       </div>
 
       {/* 音标弹层：点任意音标卡片后弹出，关掉回到网格。 */}

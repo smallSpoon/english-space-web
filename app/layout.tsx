@@ -20,10 +20,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Nav />
           <main className="max-w-5xl mx-auto px-4 py-6">{children}</main>
           {/* 项目复盘不在菜单栏里，藏在页脚红色小字这里（2026-12-02 用户要求）。 */}
+          {/* 页脚（2026-12-03 用户要求）：删掉“公开动态版 v0.3.0 · 文本内容已迁移、音频待迁移、每日07:30定时生成已接通（未上线实测）”和“登录与保存需 Supabase Email 已启用（Dashboard 手动确认，未核实）”两行；站名、浪叶轩来源、项目复盘、访问人数与运行时间保留。 */}
           <footer className="max-w-5xl mx-auto px-4 pb-8 text-xs text-gray-500">
-            英语学习空间 · 公开动态版 v0.3.0 · 文本内容已迁移、音频待迁移、每日07:30定时生成已接通（未上线实测）。
+            英语学习空间 ·{" "}
             <CreditLine />
-            {" "}登录与保存需 Supabase Email 已启用（Dashboard 手动确认，未核实）。
             {" "}·{" "}
             <Link href="/case-studies" className="text-[var(--accent)] hover:underline">项目复盘</Link>
             {" "}·{" "}

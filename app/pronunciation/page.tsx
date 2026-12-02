@@ -221,8 +221,10 @@ export default function PronunciationPage() {
           位置（2026-12-02 用户要求：页首标题和说明移到绿色框内、
           放在左侧）：桌面端整块右移、与右侧网格左对齐——
           lg:ml-[184px] = 左侧栏 160px + 间距 24px，标题在左、
-          “展开 ↓”仍在右；手机端（<lg）不动，还是顶上通栏。 */}
-      <div className="flex shrink-0 items-center gap-3 flex-wrap lg:ml-[184px]">
+          “展开 ↓”仍在右；手机端（2026-12-03 用户要求）：标题、
+          “展开 ↓”按钮和下面“发音的三个层次”一行都删掉，只留间距，
+          本质两段在手机上保持折叠、不可展开。 */}
+      <div className="hidden lg:flex shrink-0 items-center gap-3 flex-wrap lg:ml-[184px]">
         <h1 className="pron-title text-3xl lg:text-2xl xl:text-xl font-bold">发音篇：本质逻辑</h1>
         <button
           onClick={() => setEssenceOpen(!essenceOpen)}
@@ -232,8 +234,8 @@ export default function PronunciationPage() {
           {essenceOpen ? "收起 ↑" : "展开 ↓"}
         </button>
       </div>
-      {/* 大标题后接着显示的一行：一直显示、不折叠；两段本质文字仍在下面默认折叠。 */}
-      <p className="pron-intro mt-2 lg:mt-1 shrink-0 text-sm lg:text-xs leading-relaxed lg:ml-[184px]">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
+      {/* 大标题后接着显示的一行：桌面端一直显示、不折叠；手机端（2026-12-03 用户要求）整行删掉，只留间距；两段本质文字仍在下面默认折叠。 */}
+      <p className="pron-intro hidden lg:block mt-2 lg:mt-1 shrink-0 text-sm lg:text-xs leading-relaxed lg:ml-[184px]">发音的三个层次：音（音标与拼读决定单个词）、重音（决定词的骨架）、节奏（连读与弱读决定整句话）。</p>
       {/* 先讲本质放在大标题下面、页面最前面，再进三条入口。
           默认收起：点大标题旁的“展开 ↓”才显示，再点“收起 ↑”收回；
           大标题始终留在外面，不跟着藏。内容一字不改，样式原样。 */}

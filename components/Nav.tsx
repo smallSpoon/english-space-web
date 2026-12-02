@@ -54,15 +54,26 @@ export default function Nav() {
   const { user, loading, signOut } = useAuth();
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  // 手机端下拉菜单开关（2026-12-03 用户要求）：只在 lg 以下显示，
+  // 收起时导航栏只剩站名 logo 与等级+登录；展开后 10 个链接竖着排一列。
+  const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   // 点菜单外面收起（触屏上没有鼠标移开这回事）。
   useEffect(() => {
     const close = (e: PointerEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpenMenu(null);
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
     };
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, []);
+  // 进页面后收起手机端下拉菜单（点链接时 onClick 已关，这里是兜底）。
+  useEffect(() => {
+    setMobileOpen(false);
+    setOpenMenu(null);
+  }, [pathname]);
   // 悬浮红色样式按原空间的选中态照搬（App.tsx:1094）：
   // 红色文字 text-[var(--accent)]（#C8432B）+ 3px 红色底边，
   // 悬浮时是这套，当前所在页的菜单项保持这套选中态。
@@ -95,7 +106,22 @@ export default function Nav() {
           手机仍是 py-3（手机本来就是换行多行，高度没变过）。 */}
       <nav className="max-w-[1980px] mx-auto px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap gap-x-3 gap-y-2 items-center">
         <Link href="/" className="font-bold text-lg mr-1 shrink-0 whitespace-nowrap">英语学习空间</Link>
-        <div className="flex flex-1 flex-wrap lg:flex-nowrap justify-evenly gap-y-2 items-center min-w-0">
+        {/* 手机端下拉开关（2026-12-03 用户要求）：只在 lg 以下显示；
+            ml-auto 把它和右端的等级+登录一起推到右端，等级+登录仍在最右、
+            位置不变；桌面端隐藏，桌面布局一处不动。 */}
+        <button
+          type="button"
+          className="lg:hidden ml-auto rounded border px-2 py-0.5 text-sm font-bold text-gray-700 bg-white shrink-0"
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "收起菜单" : "展开菜单"}
+          onClick={() => { setMobileOpen(!mobileOpen); if (mobileOpen) setOpenMenu(null); }}
+        >
+          {mobileOpen ? "✕" : "☰"}
+        </button>
+        {/* 中间栏：桌面端才显示（lg 以下藏进下面下拉菜单里）。
+            桌面端一处不动：10 个链接 flex-1 + justify-evenly 平均分布，
+            悬停子菜单、选中态、高度配色照旧。 */}
+        <div className="hidden lg:flex flex-1 flex-nowrap justify-evenly gap-y-2 items-center min-w-0">
         {NAV_ITEMS.map((item) => {
           const hasChildren = !!item.children?.length;
           const active = pathname === item.href || (item.children?.some((c) => pathname === c.href) ?? false);
@@ -161,6 +187,64 @@ export default function Nav() {
           )}
         </span>
       </nav>
+      {/* 手机端下拉菜单（2026-12-03 用户要求）：只在 lg 以下显示；
+          收起时导航栏只剩站名 logo 与等级+登录；展开后 10 个链接竖着排
+          成一列、每行一个；子菜单（语法篇→长难句、阅读篇→分级阅读/
+          兴趣阅读/每日三篇）点一下展开、再点进页面；点链接进页面后
+          收起、点外面收起。面板挂在 header 下面（不在 nav 的 flex 里），
+          不会被裁掉；配色字号字重沿用导航现有样式。桌面端不用这套。 */}
+      {mobileOpen && (
+        <div className="lg:hidden border-t bg-white">
+          <div className="px-4 py-1 flex flex-col">
+            {NAV_ITEMS.map((item) => {
+              const hasChildren = !!item.children?.length;
+              const active = pathname === item.href || (item.children?.some((c) => pathname === c.href) ?? false);
+              const open = openMenu === item.label;
+              return (
+                <div key={item.href} className="border-b border-gray-100 last:border-b-0">
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    aria-haspopup={hasChildren ? "true" : undefined}
+                    aria-expanded={hasChildren ? open : undefined}
+                    className={`block py-2 text-[13px] font-bold border-b-[3px] whitespace-nowrap ${
+                      active
+                        ? "border-[var(--accent)] text-[var(--accent)]"
+                        : "border-transparent text-gray-700 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    }`}
+                    onClick={(e) => {
+                      if (hasChildren && !open) {
+                        e.preventDefault(); // 点一下先展开子菜单，再点才进页面
+                        setOpenMenu(item.label);
+                      } else {
+                        setOpenMenu(null);
+                        setMobileOpen(false);
+                      }
+                    }}
+                  >
+                    {item.label}
+                    {hasChildren && <span className="ml-0.5 text-[10px]">▾</span>}
+                  </Link>
+                  {hasChildren && open && (
+                    <div className="pl-4 pb-2 flex flex-col">
+                      {item.children!.map((c) => (
+                        <Link
+                          key={c.href}
+                          href={c.href}
+                          onClick={() => { setOpenMenu(null); setMobileOpen(false); }}
+                          className={`block py-1.5 text-[13px] font-bold whitespace-nowrap ${pathname === c.href ? "text-[var(--accent)]" : "text-gray-700 hover:text-[var(--accent)]"}`}
+                        >
+                          {c.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </header>
   );
 }

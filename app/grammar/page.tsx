@@ -1,6 +1,10 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
 import { LONG_SENTENCES_FULL, LONG_DAYS, ANATOMIES, GRAMMAR_STAGES, SOCRATIC, LESSON_LINKS, REVIEW_CATALOG } from "../../lib/content";
 import { weekCycleDay } from "../../lib/week-cycle";
+import { useCenterOnOpen } from "../../lib/use-center-on-open";
 import { PlainReader, HiddenDetails, TappableText } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
 import LongDayHeader from "../../components/LongDayHeader";
@@ -23,6 +27,9 @@ export default function GrammarPage() {
   const grammarPoints = REVIEW_CATALOG.filter((c: any) => c.kind === "grammar");
   // 与 /sentences 同源的 7 天长难句：当天默认展开，其他 6 天默认折叠。
   const todayLongDay = weekCycleDay();
+  // 一打开，句子解剖演示就落在屏幕正中间（2026-12-02 用户要求，分级阅读同款）。
+  const anatomyRef = useRef<HTMLDivElement | null>(null);
+  useCenterOnOpen(anatomyRef);
   return (
     <div>
       <h1 className="text-3xl font-bold">语法篇 · 一词一谓</h1>
@@ -39,9 +46,10 @@ export default function GrammarPage() {
         </p>
       </div>
 
-      <h2 className="text-xl font-bold mt-8">句子解剖演示 · 先看三句怎么拆</h2>
-      <div className="mt-3 space-y-3">
-        {ANATOMIES.map((a: any) => (
+      <div ref={anatomyRef}>
+        <h2 className="text-xl font-bold mt-8">句子解剖演示 · 先看三句怎么拆</h2>
+        <div className="mt-3 space-y-3">
+          {ANATOMIES.map((a: any) => (
           <article key={a.id} className="rounded border bg-white p-4">
             <p className="en text-base leading-8">
               {a.tokens.map((t: any, i: number) => (
@@ -64,6 +72,7 @@ export default function GrammarPage() {
             </p>
           </article>
         ))}
+        </div>
       </div>
 
       <h2 className="text-xl font-bold mt-8">谓语自测 · 4 题找谓语</h2>

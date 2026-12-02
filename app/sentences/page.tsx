@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { LONG_SENTENCES_FULL, LONG_DAYS } from "../../lib/content";
 import { weekCycleDay } from "../../lib/week-cycle";
+import { useCenterOnOpen } from "../../lib/use-center-on-open";
 import { longSegmentsFor } from "../../lib/long-segments";
 import { PlainReader, HiddenDetails, RoleLegendCompact } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
@@ -48,6 +49,9 @@ export default function SentencesPage() {
   const today = weekCycleDay();
   const [day, setDay] = useState<number | "全部">("全部");
   const shown = LONG_DAYS.filter((d: any) => day === "全部" ? d.day === today : d.day === day);
+  // 一打开，今天这天的内容就落在屏幕正中间（2026-12-02 用户要求，分级阅读同款）。
+  const todayRef = useRef<HTMLElement | null>(null);
+  useCenterOnOpen(todayRef);
   return (
     <div>
       <h1 className="text-3xl font-bold">长难句</h1>
@@ -74,7 +78,7 @@ export default function SentencesPage() {
       </div>
       <div className="mt-4 space-y-6">
         {shown.map((d: any) => (
-          <section key={d.day}>
+          <section key={d.day} ref={d.day === today ? todayRef : undefined}>
             <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">{d.day === today ? "今天" : "已选"} · 第 {d.day} 天</p>
             <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
             <div className="space-y-4 mt-3">

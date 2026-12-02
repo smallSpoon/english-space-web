@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef } from "react";
 import { INTEREST_MATERIALS, AO3_WORKS, INTEREST_BOOKS, MATERIAL_FULL_ZH, AO3_NOTES, SOCRATIC } from "../../lib/content";
 import { ArticleReader, PlainReader, HiddenDetails } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
@@ -7,6 +10,7 @@ import InterestDaily from "../../components/InterestDaily";
 import InterestDailyExtras from "../../components/InterestDailyExtras";
 import PastFold from "../../components/PastFold";
 import { interestScheduleFor, shanghaiToday } from "../../lib/interest-daily";
+import { useCenterOnOpen } from "../../lib/use-center-on-open";
 
 function wordCountOfSentences(sentences: any[]): number {
   return (sentences ?? [])
@@ -254,6 +258,9 @@ export default function InterestPage() {
   const bookStoryToday = storyBooks[rotateIdx(storyBooks.length)];
   const bookNonficToday = nonficBooks[rotateIdx(nonficBooks.length)];
   const booksPast = INTEREST_BOOKS.filter((b: any) => b !== bookStoryToday && b !== bookNonficToday);
+  // 一打开，今天这章就落在屏幕正中间（2026-12-02 用户要求，分级阅读同款）。
+  const chapterRef = useRef<HTMLDivElement | null>(null);
+  useCenterOnOpen(chapterRef);
 
   return (
     <div>
@@ -276,12 +283,12 @@ export default function InterestPage() {
       </div>
 
       {currentMaterial && day.current && (
-        <>
+        <div ref={chapterRef}>
           <SectionHead title="今日章节" id="story" />
           <div className="mt-3 space-y-4">
             <StoryArticle m={currentMaterial} work={currentWork} showExcerpt={day.current.chapter === 1} chapter={day.current.chapter} />
           </div>
-        </>
+        </div>
       )}
 
 

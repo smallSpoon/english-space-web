@@ -1,5 +1,9 @@
+"use client";
+
+import { useRef } from "react";
 import { GRADED_ARTICLES, RAZ_LEVELS, ORT_LEVELS, COMMON_GLOSS, RAMP_NOTES, SOCRATIC } from "../../lib/content";
 import { weekCycleDay } from "../../lib/week-cycle";
+import { useCenterOnOpen } from "../../lib/use-center-on-open";
 import { ArticleReader, HiddenDetails } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
 import FeynmanBox from "../../components/FeynmanBox";
@@ -74,6 +78,9 @@ export default function ReadingPage() {
   const sorted = [...GRADED_ARTICLES].sort((a: any, b: any) => dayOf(a) - dayOf(b));
   const todayArticle = sorted.find((a: any) => dayOf(a) === today) ?? null;
   const otherArticles = sorted.filter((a: any) => dayOf(a) !== today);
+  // 一打开，今天这篇就落在屏幕正中间（2026-12-02 用户要求）。
+  const todayRef = useRef<HTMLDivElement | null>(null);
+  useCenterOnOpen(todayRef);
   return (
     <div>
       {/* 页首总纲：照搬原空间 ramp.tsx 的金边大框（p-4、2px 金边、米白底） */}
@@ -152,7 +159,7 @@ export default function ReadingPage() {
       <h3 className="font-serif-d mt-8 text-lg font-black">每日一篇 · 一周示例</h3>
       <div className="mt-3 space-y-4">
         {todayArticle && (
-          <div>
+          <div ref={todayRef}>
             <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">今天 · 第 {today} 天 · {todayArticle.date}</p>
             <div className="mt-1">
               <GradedArticle a={todayArticle} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SAMPLE_WORDS } from "../../lib/data";
 import { IELTS_WORDS, WORD_FRIENDS, FAM_LEVELS } from "../../lib/content";
 import { totalOccurrences } from "../../lib/occurrences";
@@ -11,6 +11,7 @@ import { useAuth } from "../../lib/auth";
 import SpeakButton from "../../components/SpeakButton";
 import { HiddenDetails, TappableText } from "../../components/reader";
 import { SourceCredit } from "../../components/SourceCredit";
+import { useCenterOnOpen } from "../../lib/use-center-on-open";
 
 type Fam = "unfamiliar" | "familiar" | "mastered";
 const FAM_LABEL: Record<Fam, string> = { unfamiliar: "不熟悉", familiar: "熟悉", mastered: "已掌握" };
@@ -28,6 +29,9 @@ export default function WordsPage() {
   const [query, setQuery] = useState("");
   const [theme, setTheme] = useState("全部");
   const [progress, setProgress] = useState<Record<string, Fam>>({});
+  // 一打开，自测卡片就落在屏幕正中间（2026-12-02 用户要求，分级阅读同款）。
+  const quizRef = useRef<HTMLElement | null>(null);
+  useCenterOnOpen(quizRef);
   const [myCards, setMyCards] = useState<(WordCardEntry & { source: "账号" | "本机" })[]>([]);
   const [cardSort, setCardSort] = useState<"added" | "due">("due");
   const [cardMsg, setCardMsg] = useState("");
@@ -154,7 +158,7 @@ export default function WordsPage() {
           </button>
         ))}
       </div>
-      <article className="rounded border bg-white p-4 mt-3">
+      <article ref={quizRef} className="rounded border bg-white p-4 mt-3">
         <div className="flex items-center gap-3 flex-wrap">
           <span className="text-2xl">{mode === "zh-en" || mode === "listen" ? (revealed ? w.word : "？？？") : w.word}</span>
           <SpeakButton text={w.word} label="🔊 发音" />

@@ -28,11 +28,6 @@ export default function Home() {
       <WordGraphPage />
 
       <h1 className="text-3xl font-bold">英语学习空间</h1>
-      <p className="mt-3 text-base leading-relaxed">
-        这不是一个展示站，而是一个随时可以配套学习的系统：随时随地打开就能学（手机/电脑响应式），
-        配套原英语空间体系走（B站温州浪叶轩《真·零基础英语》：语法核心一词一谓，单词认人法），
-        系统学习从零基础逐层到进阶。
-      </p>
       <div className="mt-3">
         <SourceCredit />
       </div>

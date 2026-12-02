@@ -163,7 +163,7 @@ export default function ReadingPage() {
           <PastFold
             key={a.id}
             title={`${a.date} · ${a.title}`}
-            headingClassName="font-bold text-lg"
+            headingClassName="text-sm font-normal text-[var(--dim)]"
           >
             <GradedArticle a={a} />
           </PastFold>

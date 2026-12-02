@@ -10,7 +10,7 @@ const LINKS = [
   { href: "/map", label: "框架地图" },
   { href: "/grammar", label: "语法篇" },
   { href: "/words", label: "单词篇" },
-  { href: "/words/graph", label: "单词关联图" },
+  { href: "/words/graph", label: "玩一玩" },
   { href: "/writing", label: "写作篇" },
   { href: "/pronunciation", label: "发音篇" },
   { href: "/esl", label: "国外体系" },

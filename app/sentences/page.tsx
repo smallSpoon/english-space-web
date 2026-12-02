@@ -1,10 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import { LONG_SENTENCES_FULL, LONG_DAYS } from "../../lib/content";
 import { weekCycleDay } from "../../lib/week-cycle";
 import { longSegmentsFor } from "../../lib/long-segments";
 import { PlainReader, HiddenDetails, RoleLegendCompact } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
 import LongDayHeader from "../../components/LongDayHeader";
-import PastFold from "../../components/PastFold";
 import { SourceCredit } from "../../components/SourceCredit";
 
 function LongItem({ s }: { s: any }) {
@@ -41,8 +43,11 @@ function LongItem({ s }: { s: any }) {
 
 export default function SentencesPage() {
   // 7 天一周循环：今天是第几天（2026-12-02 是第 2 天，12-08 新一周是第 1 天）。
-  // 当天那天默认展开在首屏；其他 6 天默认折叠，复习或超前学习时自己点开。
+  // 跟每日三篇、写作篇一样：不折叠，首屏只显示当天那天；页首加日期按钮，
+  // 点哪天显示哪天，一周走完管线自动生成新内容。样式继承每日三篇那组日期按钮。
   const today = weekCycleDay();
+  const [day, setDay] = useState<number | "全部">("全部");
+  const shown = LONG_DAYS.filter((d: any) => day === "全部" ? d.day === today : d.day === day);
   return (
     <div>
       <h1 className="text-3xl font-bold">长难句</h1>
@@ -54,33 +59,29 @@ export default function SentencesPage() {
       <div className="mt-3">
         <SourceCredit compact />
       </div>
+      <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="按日期回顾">
+        {(["全部", ...LONG_DAYS.map((d: any) => d.day)] as const).map((d) => {
+          const dd = d === "全部" ? null : LONG_DAYS.find((x: any) => x.day === d);
+          return (
+            <button key={String(d)} type="button" aria-pressed={day === d} onClick={() => setDay(d)}
+              className={`rounded-full px-3 py-1.5 text-xs font-bold ${day === d ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}>
+              {d === "全部" ? "全部" : `Day ${d} · ${dd?.date ?? ""}`}
+            </button>
+          );
+        })}
+      </div>
       <div className="mt-4 space-y-6">
-        {LONG_DAYS.map((d: any) =>
-          d.day === today ? (
-            <section key={d.day}>
-              <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">今天 · 第 {d.day} 天</p>
-              <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
-              <div className="space-y-4 mt-3">
-                {LONG_SENTENCES_FULL.filter((s: any) => s.day === d.day).map((s: any) => (
-                  <LongItem key={`${s.day}-${s.index}`} s={s} />
-                ))}
-              </div>
-            </section>
-          ) : (
-            <PastFold
-              key={d.day}
-              title={`第 ${d.day} 天 · ${d.date} · ${d.theme}`}
-              headingClassName="font-bold text-lg"
-            >
-              <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
-              <div className="space-y-4 mt-3">
-                {LONG_SENTENCES_FULL.filter((s: any) => s.day === d.day).map((s: any) => (
-                  <LongItem key={`${s.day}-${s.index}`} s={s} />
-                ))}
-              </div>
-            </PastFold>
-          )
-        )}
+        {shown.map((d: any) => (
+          <section key={d.day}>
+            <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">{d.day === today ? "今天" : "已选"} · 第 {d.day} 天</p>
+            <LongDayHeader day={d.day} date={d.date} theme={d.theme} word={d.word} />
+            <div className="space-y-4 mt-3">
+              {LONG_SENTENCES_FULL.filter((s: any) => s.day === d.day).map((s: any) => (
+                <LongItem key={`${s.day}-${s.index}`} s={s} />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

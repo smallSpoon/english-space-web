@@ -2,30 +2,59 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../lib/auth";
 import WordLevelSelector from "./WordLevelSelector";
 
-const LINKS = [
-  { href: "/", label: "总纲" },
+// 菜单栏（2026-12-02 用户要求）：依次 框架地图、单词篇、语法篇、
+// 写作篇、发音篇、听说篇、阅读篇、复习篇；
+//   - 语法篇的子菜单：长难句（用户只说子菜单里有长难句，未点名
+//     归属；长难句是句子结构分析，暂归语法篇，不对请说一声）；
+//   - 阅读篇的子菜单：分级阅读、兴趣阅读、每日三篇；
+//   - 复习篇直接进 /review（原来叫“复习·错题”）；
+// 不在菜单栏里的：总纲（/，点站名回去）、玩一玩（首页本身就是
+// 词团）、国外体系（/esl 页面还在）、项目复盘（藏在页脚红色小字里）。
+// 子菜单：桌面悬停展开，触屏点一下父项展开、再点一下进页面，
+// 点菜单外面收起。
+type NavChild = { href: string; label: string };
+type NavItem = { href: string; label: string; children?: NavChild[] };
+
+const NAV_ITEMS: NavItem[] = [
   { href: "/map", label: "框架地图" },
-  { href: "/grammar", label: "语法篇" },
   { href: "/words", label: "单词篇" },
-  { href: "/words/graph", label: "玩一玩" },
+  {
+    href: "/grammar",
+    label: "语法篇",
+    children: [{ href: "/sentences", label: "长难句" }],
+  },
   { href: "/writing", label: "写作篇" },
   { href: "/pronunciation", label: "发音篇" },
-  { href: "/esl", label: "国外体系" },
-  { href: "/reading", label: "分级阅读" },
-  { href: "/interest", label: "兴趣阅读" },
-  { href: "/daily", label: "每日三篇" },
-  { href: "/sentences", label: "长难句" },
   { href: "/listening", label: "听说篇" },
-  { href: "/review", label: "复习·错题" },
-  { href: "/case-studies", label: "项目复盘" },
+  {
+    href: "/reading",
+    label: "阅读篇",
+    children: [
+      { href: "/reading", label: "分级阅读" },
+      { href: "/interest", label: "兴趣阅读" },
+      { href: "/daily", label: "每日三篇" },
+    ],
+  },
+  { href: "/review", label: "复习篇" },
 ];
 
 export default function Nav() {
   const { user, loading, signOut } = useAuth();
   const pathname = usePathname();
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
+  // 点菜单外面收起（触屏上没有鼠标移开这回事）。
+  useEffect(() => {
+    const close = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpenMenu(null);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, []);
   // 悬浮红色样式按原空间的选中态照搬（App.tsx:1094）：
   // 红色文字 text-[var(--accent)]（#C8432B）+ 3px 红色底边，
   // 悬浮时是这套，当前所在页的菜单项保持这套选中态。
@@ -38,10 +67,11 @@ export default function Nav() {
         : "border-transparent text-gray-700 hover:border-[var(--accent)] hover:text-[var(--accent)]"
     }`;
   return (
-    <header className="border-b bg-white sticky top-0 z-40">
-      {/* 14 个链接 + 登录必须同处首屏导航第一行、不用换行找：
+    <header ref={headerRef} className="border-b bg-white sticky top-0 z-40">
+      {/* 8 个顶级链接 + 登录必须同处首屏导航第一行、不用换行找：
           导航容器比正文宽（max-w-7xl），链接间距收紧、字号略小，
-          lg 以上单行不换行（不够宽时横向滚动，绝不换到第二行）；
+          lg 以上单行不换行；子菜单是悬浮面板，导航容器不能有
+          overflow-x-auto——不然面板会被裁掉（8 个链接在 lg 上放得下）。
           lg 以下正常换行，全部链接仍在导航区内。配色、字重不变。 */}
       {/* 菜单栏高度：13c246b 把导航从两行换行改成桌面单行（max-w-7xl +
           lg:flex-nowrap），桌面高度从原来两行约 86px 掉到单行约 53px，
@@ -51,13 +81,58 @@ export default function Nav() {
           lg:py-7：标题行 28px + 上下各 28px + 底边 1px = 约 85px，
           回到原来两行那个高度；单行布局、链接顺序、登录位置一处不动，
           手机仍是 py-3（手机本来就是换行多行，高度没变过）。 */}
-      <nav className="max-w-7xl mx-auto px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap lg:overflow-x-auto gap-x-3 gap-y-2 items-center">
+      <nav className="max-w-7xl mx-auto px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap gap-x-3 gap-y-2 items-center">
         <Link href="/" className="font-bold text-lg mr-1 shrink-0 whitespace-nowrap">英语学习空间</Link>
-        {LINKS.slice(1).map((l) => (
-          <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} className={linkClass(pathname === l.href)}>
-            {l.label}
-          </Link>
-        ))}
+        {NAV_ITEMS.map((item) => {
+          const hasChildren = !!item.children?.length;
+          const active = pathname === item.href || (item.children?.some((c) => pathname === c.href) ?? false);
+          const open = openMenu === item.label;
+          return (
+            <div
+              key={item.href}
+              className="relative shrink-0"
+              onMouseEnter={() => { if (hasChildren) setOpenMenu(item.label); }}
+              onMouseLeave={() => setOpenMenu(null)}
+              onFocus={() => { if (hasChildren) setOpenMenu(item.label); }}
+              onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenMenu(null); }}
+            >
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                aria-haspopup={hasChildren ? "true" : undefined}
+                aria-expanded={hasChildren ? open : undefined}
+                className={linkClass(active)}
+                onClick={(e) => {
+                  if (hasChildren && !open) {
+                    e.preventDefault(); // 触屏点一下先展开子菜单，再点才进页面
+                    setOpenMenu(item.label);
+                  } else {
+                    setOpenMenu(null);
+                  }
+                }}
+              >
+                {item.label}
+                {hasChildren && <span className="ml-0.5 text-[10px]">▾</span>}
+              </Link>
+              {hasChildren && open && (
+                <div className="absolute left-0 top-full pt-1 z-50">
+                  <div className="rounded border bg-white shadow-lg py-1 min-w-36">
+                    {item.children!.map((c) => (
+                      <Link
+                        key={c.href}
+                        href={c.href}
+                        onClick={() => setOpenMenu(null)}
+                        className={`block px-3 py-1.5 text-[13px] font-bold whitespace-nowrap ${pathname === c.href ? "text-[var(--accent)]" : "text-gray-700 hover:text-[var(--accent)] hover:bg-[#FDF6E3]"}`}
+                      >
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
         <span className="ml-auto text-sm flex items-center gap-2 shrink-0">
           <WordLevelSelector />
           {loading ? (

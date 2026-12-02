@@ -335,13 +335,13 @@ export default function PronunciationPage() {
                           无衬线体没有 ɔ ə ɪ ʊ ː 等字形，浏览器按字逐个回退到别的字体，
                           同一个 /ɔː/ 里斜杠和字母来自两套字体、字重字高都不一样，
                           看起来就是歪斜变形的。 */}
-                      <span className="ipa-sym en block text-2xl xl:text-sm font-bold not-italic leading-none">/{id}/</span>
+                      <span className="ipa-sym en block text-2xl xl:text-sm not-italic leading-none">/{id}/</span>
                       <span className="ipa-ex mt-0.5 block text-[11px] xl:text-[9px] xl:leading-[1.2] text-[var(--dim)]">
                         {s.kind} · {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
                           <Fragment key={w.w}>
                             {i > 0 && <span> / </span>}
-                            {/* 例词单词本身加粗（原空间例词就是加粗的），其余部分保持辅助样式 */}
-                            <span className="font-bold text-[var(--ink)]">{w.w}</span>
+                            {/* 例词单词本身不加粗（用户 2026-12-02 13:42 要求：音标卡片的单词不要加粗） */}
+                            <span className="text-[var(--ink)]">{w.w}</span>
                           </Fragment>
                         ))}
                       </span>

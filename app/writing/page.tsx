@@ -1,9 +1,9 @@
+import { useState } from "react";
 import { WRITING_CHECKINS } from "../../lib/content";
 import { weekCycleDay } from "../../lib/week-cycle";
 import { PlainReader, HiddenDetails } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
 import FeynmanBox from "../../components/FeynmanBox";
-import PastFold from "../../components/PastFold";
 import { SourceCredit } from "../../components/SourceCredit";
 
 function CheckinArticle({ c }: { c: any }) {
@@ -61,8 +61,11 @@ function CheckinArticle({ c }: { c: any }) {
 
 export default function WritingPage() {
   // 7 天一周循环：今天是第几天（2026-12-02 是第 2 天）。
-  // 当天那篇默认展开在首屏；其他 6 篇默认折叠，复习或超前学习时自己点开。
+  // 跟每日三篇一样：不折叠，首屏只显示当天那篇；往期不另列折叠，
+  // 页首日期按钮点哪天就显示哪天，一周走完管线自动生成新内容。
   const today = weekCycleDay();
+  const [day, setDay] = useState<number | "全部">("全部");
+  const shown = WRITING_CHECKINS.filter((c: any) => day === "全部" ? c.day === today : c.day === day);
   return (
     <div>
       <h1 className="text-3xl font-bold">写作篇</h1>
@@ -75,25 +78,26 @@ export default function WritingPage() {
       <p className="mt-3 text-gray-700">
         每日写作打卡：7 篇，按 A1–C2 分层。范文共 39 句（1 句为切分口径差，正文无缺失）。
       </p>
+      <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="按日期回顾">
+        {(["全部", ...WRITING_CHECKINS.map((c: any) => c.day)] as const).map((d) => {
+          const c = d === "全部" ? null : WRITING_CHECKINS.find((x: any) => x.day === d);
+          return (
+            <button key={String(d)} type="button" aria-pressed={day === d} onClick={() => setDay(d)}
+              className={`rounded-full px-3 py-1.5 text-xs font-bold ${day === d ? "bg-[var(--accent)] text-white" : "border border-[var(--border)]"}`}>
+              {d === "全部" ? "全部" : `Day ${d} · ${c?.date ?? ""}`}
+            </button>
+          );
+        })}
+      </div>
       <div className="space-y-6 mt-4">
-        {WRITING_CHECKINS.map((c: any) =>
-          c.day === today ? (
-            <div key={c.day}>
-              <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">今天 · 第 {c.day} 天</p>
-              <div className="mt-1">
-                <CheckinArticle c={c} />
-              </div>
-            </div>
-          ) : (
-            <PastFold
-              key={c.day}
-              title={`第 ${c.day} 天（${c.date}）· ${c.title}（${c.level}）`}
-              headingClassName="font-bold text-lg"
-            >
+        {shown.map((c: any) => (
+          <div key={c.day}>
+            <p className="text-xs font-black tracking-[0.18em] text-[var(--accent)]">{c.day === today ? "今天" : "已选"} · 第 {c.day} 天</p>
+            <div className="mt-1">
               <CheckinArticle c={c} />
-            </PastFold>
-          )
-        )}
+            </div>
+          </div>
+        ))}
       </div>
       <FeynmanBox refKey="writing" label="写作篇" />
     </div>

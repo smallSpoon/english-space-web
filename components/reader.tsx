@@ -7,6 +7,7 @@ import AudioButton from "./AudioButton";
 import { analyzePlainSentence, hasRoleSegmentation, type PlainSeg } from "../lib/plain-segment";
 import { longTrunkSegments } from "../lib/long-segments";
 import { findOccurrences, findExampleSentence } from "../lib/occurrences";
+import { findCuratedSceneQuote, sceneQuoteSource, type SceneQuote } from "../lib/scene-quotes";
 import { COMMON_GLOSS, GLOBAL_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA, WORD_LEVEL, WORD_ROOT, IELTS_WORDS, type WordRootInfo } from "../lib/content";
 import { speakText } from "../lib/speak";
 import { useWordLevel, isAboveLevel, type WordLevel } from "../lib/word-level";
@@ -455,27 +456,58 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
   const [cardDue, setCardDue] = useState<string | null>(null);
   const [dictEx, setDictEx] = useState<{ text: string; source: string; url: string } | null>(null);
   const [dictState, setDictState] = useState<"idle" | "loading" | "done" | "missing">("idle");
+  const [wikiEx, setWikiEx] = useState<SceneQuote | null>(null);
   const occs = useMemo(() => (active ? findOccurrences(active.key) : []), [active]);
   const scene = useMemo(() => (active ? findExampleSentence(active.key) : null), [active]);
+  // Curated scene line (lib/scene-quotes.ts): a real, verified line
+  // from a real work — instant, no fetch. Only used when the site
+  // itself has no real sentence for this word.
+  const curated = useMemo(() => (active && !scene ? findCuratedSceneQuote(active.key) : null), [active, scene]);
   // Clear messages when a different word is opened.
-  useEffect(() => { setSaveMsg(""); setCardMsg(""); setCardDue(null); setDictEx(null); setDictState("idle"); }, [active?.key]);
-  // Scene example, second source: Free Dictionary API (Wiktionary data)
-  // — only when the site itself has no real sentence for this word.
-  // Fetched live, shown with its source + link; nothing invented.
+  useEffect(() => { setSaveMsg(""); setCardMsg(""); setCardDue(null); setDictEx(null); setWikiEx(null); setDictState("idle"); }, [active?.key]);
+  // Scene example, in priority order (user 2026-12-02: not limited to
+  // sentences that appear on this site — any real work in the world):
+  // 1) site sentence  2) curated verified film/TV/novel line
+  // 3) live Wikiquote lookup via /api/scene-quote (server-side:
+  //    Wikiquote has no CORS, so the browser cannot call it directly)
+  // 4) IELTS verified examples  5) Free Dictionary API (Wiktionary)
+  // — each shown with its source + link; when none of them has a real
+  // sentence, the card says "场景例句待核实". Nothing invented.
   useEffect(() => {
     const a = active;
-    if (!a || scene || a.ieltsExamples?.length) { setDictState(scene || a?.ieltsExamples?.length ? "done" : "idle"); return; }
+    if (!a || scene || curated || a.ieltsExamples?.length) { setDictState(scene || curated || a?.ieltsExamples?.length ? "done" : "idle"); return; }
     let cancelled = false;
     setDictState("loading");
-    fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(a.key)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
+    (async () => {
+      // 3) Live Wikiquote lookup (real film / TV / novel lines).
+      try {
+        const r = await fetch(`/api/scene-quote?word=${encodeURIComponent(a.key)}`);
+        const j = r.ok ? await r.json() : null;
+        if (!cancelled && j?.found && j?.quote?.text) {
+          setWikiEx({
+            words: [a.key],
+            text: j.quote.text,
+            work: j.quote.work,
+            year: j.quote.year ?? 0,
+            kind: j.quote.kind,
+            ...(j.quote.speaker ? { speaker: j.quote.speaker } : {}),
+            url: j.quote.url,
+          });
+          setDictState("done");
+          return;
+        }
+      } catch { /* fall through to the dictionary example */ }
+      if (cancelled) return;
+      // 5) Free Dictionary API (Wiktionary data), exactly as before.
+      try {
+        const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(a.key)}`);
+        const j = r.ok ? await r.json() : null;
         if (cancelled || !j) { setDictState("missing"); return; }
         for (const entry of j ?? []) {
           for (const m of entry?.meanings ?? []) {
-            for (const d of m?.definitions ?? []) {
-              if (d?.example) {
-                setDictEx({ text: d.example, source: "Free Dictionary API（Wiktionary 数据）", url: `https://dictionaryapi.dev/` });
+            for (const def of m?.definitions ?? []) {
+              if (def?.example) {
+                setDictEx({ text: def.example, source: "Free Dictionary API（Wiktionary 数据）", url: `https://dictionaryapi.dev/` });
                 setDictState("done");
                 return;
               }
@@ -483,8 +515,8 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
           }
         }
         setDictState("missing");
-      })
-      .catch(() => { if (!cancelled) setDictState("missing"); });
+      } catch { if (!cancelled) setDictState("missing"); }
+    })();
     return () => { cancelled = true; };
   }, [active?.key]); // eslint-disable-line react-hooks/exhaustive-deps
   // Esc closes the card; the page never scrolls while it is open.
@@ -604,6 +636,13 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
                 来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link>
               </p>
             </div>
+          ) : (curated ?? wikiEx) ? (
+            <div className="mt-1 text-sm">
+              <p className="leading-relaxed">{(curated ?? wikiEx)!.text}</p>
+              <p className="mt-1 text-xs text-gray-500">
+                来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a>
+              </p>
+            </div>
           ) : active.ieltsExamples?.length ? (
             <div className="mt-1 space-y-2 text-sm">
               {active.ieltsExamples.map((e, i) => (
@@ -624,7 +663,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
               </p>
             </div>
           ) : (
-            <p className="mt-1 text-xs text-[var(--dim)]">场景例句待核实——站内原文里没有该词的句子，公开例句来源也查不到现成例句，不编造电影/电视剧/动画/小说台词。</p>
+            <p className="mt-1 text-xs text-[var(--dim)]">场景例句待核实——站内原文里没有该词的句子，Wikiquote（影视 / 小说引文）与 Free Dictionary 公开例句也查不到现成例句，不编造电影/电视剧/动画/小说台词。</p>
           )}
         </div>
         <p className="mt-2">

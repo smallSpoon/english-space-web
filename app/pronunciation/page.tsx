@@ -68,16 +68,9 @@ export default function PronunciationPage() {
   // 自然拼读：点中的卡片（阶段 + 序号）与本次读了什么的说明。
   const [phSelected, setPhSelected] = useState<{ stage: string; idx: number } | null>(null);
   const [phPlayNote, setPhPlayNote] = useState("");
-  // 弹层自动关闭（2026-12-02 用户要求：点小卡片自动发音，读完自动关闭，
-  // 或点任意地方关闭；现在只能点右上角收起，很不方便）：
-  // modalTouchedRef 记用户动没动过弹层里的东西——点过重读/例词就不自动
-  // 关，免得正看被收走；两个 Ref 记当前开的是哪一个，读完只关当初那一个
-  // （连点下一张卡时，上一声被 cancel 触发的 onend 不许关掉新开的弹层）。
-  const modalTouchedRef = useRef(false);
-  const selectedRef = useRef<string | null>(null);
-  const phSelectedRef = useRef<{ stage: string; idx: number } | null>(null);
-  useEffect(() => { selectedRef.current = selected; }, [selected]);
-  useEffect(() => { phSelectedRef.current = phSelected; }, [phSelected]);
+  // 弹层不自动关闭（2026-12-02 用户定：要留时间看清口腔图示部位；读完
+  // 也不关，弹层一直开着慢慢看。关法：点弹层任意地方、点遮罩、点右上
+  // 角收起、按 Esc——都在下面，全部保留）。
   // 悬浮分组：悬停在网格上时，48 个音同时分成 5 组显示；移开恢复干净网格。
   // hoverGroup = 悬停的那一组（高亮），hoverOn = 指针在网格上。
   // 分组开关按钮已按用户要求去掉：分组只靠悬停显示，不靠按钮锁定。
@@ -140,21 +133,16 @@ export default function PronunciationPage() {
 
   // 点自然拼读卡片：有单音近似读法就读组合音本身（/…/），没有（如 /kw/、/ks/
   // 是两个音拼成）就直接读例词，并如实说明——不硬编一个单音读法。
-  // 读完自动收起（没动过弹层才收；弹层里点重读不走这条，见网格卡片那处）。
+  // 弹层打开后不自动关，慢慢看；点任意处 / 收起 / Esc 关。
   const onPhonicsCard = (st: any, idx: number, it: any) => {
     const ipa = phonicsIpa(it);
-    const autoClose = () => {
-      if (modalTouchedRef.current) return;
-      const cur = phSelectedRef.current;
-      if (cur && cur.stage === st.id && cur.idx === idx) setPhSelected(null);
-    };
     let played = "";
     if (ipa) {
-      const r = speakPhoneme(ipa, autoClose);
+      const r = speakPhoneme(ipa);
       if (r.ok) played = `正在读组合音 /${ipa}/ 本身（浏览器语音近似）。`;
     }
     if (!played) {
-      speakText(it.speak, 0.9, autoClose);
+      speakText(it.speak, 0.9);
       played = ipa
         ? `/${ipa}/ 由两个音拼成，浏览器语音没有它的单音近似读法，这次直接读例词 ${it.speak}。`
         : `这次读的是例词 ${it.speak}。`;
@@ -170,18 +158,15 @@ export default function PronunciationPage() {
     setPhPlayNote(String(word).includes(" ") ? `正在读整句：${word}` : `正在读例词 ${word}。`);
   };
 
-  const onSpeakSymbol = (id: string, onEnd?: () => void) => {
-    const r = speakPhoneme(id, onEnd);
+  const onSpeakSymbol = (id: string) => {
+    const r = speakPhoneme(id);
     setSpeakNote(r.note);
   };
 
   // 点卡片：先读该音标本身，再弹出它的口腔图 + 相关单词。
-  // 读完自动收起（没动过弹层才收；点过重读/例词就不自动收）。
+  // 弹层打开后不自动关，慢慢看口腔图；点任意处 / 收起 / Esc 关。
   const openSound = (id: string) => {
-    modalTouchedRef.current = false;
-    onSpeakSymbol(id, () => {
-      if (!modalTouchedRef.current && selectedRef.current === id) setSelected(null);
-    });
+    onSpeakSymbol(id);
     setSelected(id);
   };
   const selectedSound = selected ? PRON_SOUNDS.find((x: any) => x.id === selected) : null;
@@ -420,7 +405,7 @@ export default function PronunciationPage() {
                     return (
                       <button
                         key={i}
-                        onClick={() => { modalTouchedRef.current = false; onPhonicsCard(st, i, it); }}
+                        onClick={() => { onPhonicsCard(st, i, it); }}
                         className={`ph-card-btn h-full flex flex-col items-center justify-between rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
                         aria-label={`自然拼读 ${it.show}，${it.note ?? ""}，点按弹出卡片`}
                       >
@@ -565,7 +550,7 @@ export default function PronunciationPage() {
           <div className="absolute inset-0 bg-black/40" onClick={() => setSelected(null)} aria-hidden="true" />
           {/* 点面板任意地方关闭（重读按钮、例词行会自己 stopPropagation，
               点它们是重读/读词，不关弹层）；点中面板即算动过，不再自动收。 */}
-          <div className="relative w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-3 sm:p-4 shadow-2xl" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }} onPointerDown={() => { modalTouchedRef.current = true; }} onClick={() => setSelected(null)}>
+          <div className="relative w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-3 sm:p-4 shadow-2xl" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }} onClick={() => setSelected(null)}>
             <div className="flex items-start gap-3 flex-wrap">
               <button
                 onClick={(e) => { e.stopPropagation(); onSpeakSymbol(selectedSound.id); }}
@@ -629,7 +614,7 @@ export default function PronunciationPage() {
           <div className="absolute inset-0 bg-black/40" onClick={() => setPhSelected(null)} aria-hidden="true" />
           {/* 点面板任意地方关闭（重读按钮、例词行会自己 stopPropagation，
               点它们是重读/读词，不关弹层）；点中面板即算动过，不再自动收。 */}
-          <div className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-4 shadow-2xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }} onPointerDown={() => { modalTouchedRef.current = true; }} onClick={() => setPhSelected(null)}>
+          <div className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-xl border bg-white p-4 shadow-2xl" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }} onClick={() => setPhSelected(null)}>
             <div className="flex items-start gap-3 flex-wrap">
               <button
                 onClick={(e) => { e.stopPropagation(); onPhonicsCard(phSelectedStage, phSelected!.idx, phSelectedItem); }}

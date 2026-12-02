@@ -76,15 +76,15 @@ export default function Nav() {
     }`;
   return (
     <header ref={headerRef} className="border-b bg-white sticky top-0 z-40">
-      {/* 菜单栏自适应屏幕居中（2026-12-02 用户要求）：导航容器不
-          限宽（w-full）；站名“英语学习空间”是 logo，固定在左端；
-          10 个链接在中间一栏里作为一组居中（flex-1 +
-          justify-center + gap-x-3，链接之间间距相等）；不要把链接
-          全部平均摊满整栏——权重不一样（用户 17:09 指出，f9e6b96
-          的 justify-evenly 已改回）。等级+登录在右端。lg 以上单行
-          不换行；子菜单是悬浮面板，导航容器不能有 overflow-x-auto
-          ——不然面板会被裁掉。lg 以下正常换行，每行各自居中。
-          配色、字重、高度不变。 */}
+      {/* 菜单栏（2026-12-02 用户要求，17:11 定稿）：导航容器自适应
+          屏幕，但限宽 1980 以内（max-w-[1980px] mx-auto；用户原话
+          “1992 还是 1989 以内”，差 3px，先按 1980 取整，不对请
+          说一声）。三段权重不一样：站名“英语学习空间”是 logo，
+          固定在左端；10 个链接在中间一栏里按菜单多少平均分布
+          （flex-1 + justify-evenly）；等级+登录在右端，登录最次要。
+          lg 以上单行不换行；子菜单是悬浮面板，导航容器不能有
+          overflow-x-auto——不然面板会被裁掉。lg 以下正常换行，
+          每行各自平均分布。配色、字重、高度不变。 */}
       {/* 菜单栏高度：13c246b 把导航从两行换行改成桌面单行（max-w-7xl +
           lg:flex-nowrap），桌面高度从原来两行约 86px 掉到单行约 53px，
           就是用户说的“变矮了”那一轮。上一轮 e360a2b 只改了底色
@@ -93,9 +93,9 @@ export default function Nav() {
           lg:py-7：标题行 28px + 上下各 28px + 底边 1px = 约 85px，
           回到原来两行那个高度；单行布局、链接顺序、登录位置一处不动，
           手机仍是 py-3（手机本来就是换行多行，高度没变过）。 */}
-      <nav className="w-full px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap gap-x-3 gap-y-2 items-center">
+      <nav className="max-w-[1980px] mx-auto px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap gap-x-3 gap-y-2 items-center">
         <Link href="/" className="font-bold text-lg mr-1 shrink-0 whitespace-nowrap">英语学习空间</Link>
-        <div className="flex flex-1 flex-wrap lg:flex-nowrap justify-center gap-x-3 gap-y-2 items-center min-w-0">
+        <div className="flex flex-1 flex-wrap lg:flex-nowrap justify-evenly gap-y-2 items-center min-w-0">
         {NAV_ITEMS.map((item) => {
           const hasChildren = !!item.children?.length;
           const active = pathname === item.href || (item.children?.some((c) => pathname === c.href) ?? false);

@@ -327,7 +327,7 @@ export default function PronunciationPage() {
                       onClick={() => openSound(id)}
                       onMouseEnter={() => setHoverGroup(layer.name)}
                       onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
-                      className={`ipa-card-btn w-full h-full flex flex-col items-center justify-center rounded border bg-white p-3 xl:px-1 xl:py-1 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
+                      className={`ipa-card-btn w-full h-full flex flex-col items-center justify-between rounded border bg-white p-3 xl:px-1 xl:py-1 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
                       aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}
                     >
                       {/* 音标符号必须用原空间的正体 IPA 字体 .en（Georgia / Times，
@@ -336,8 +336,10 @@ export default function PronunciationPage() {
                           同一个 /ɔː/ 里斜杠和字母来自两套字体、字重字高都不一样，
                           看起来就是歪斜变形的。 */}
                       <span className="ipa-sym en block text-2xl xl:text-sm text-[var(--gold)] not-italic leading-none">/{id}/</span>
-                      <span className="ipa-ex mt-3 xl:mt-4 block text-[11px] xl:text-[9px] leading-[1.5] xl:leading-[1.4] text-[var(--dim)]">
-                        {s.kind} · {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
+                      {/* 例词行：只有单词，不加粗。类型标签（单元音/双元音/辅音）是
+                          最次要的信息，单独放卡片底部、变小变浅（见下面一行）。 */}
+                      <span className="ipa-ex block text-[11px] xl:text-[9px] leading-[1.5] xl:leading-[1.4] text-[var(--dim)]">
+                        {(s.words ?? []).slice(0, 2).map((w: any, i: number) => (
                           <Fragment key={w.w}>
                             {i > 0 && <span> / </span>}
                             {/* 例词单词本身不加粗（用户 2026-12-02 13:42 要求：音标卡片的单词不要加粗） */}
@@ -345,6 +347,7 @@ export default function PronunciationPage() {
                           </Fragment>
                         ))}
                       </span>
+                      <span className="block text-[8px] xl:text-[9px] leading-none text-gray-400">{s.kind}</span>
                     </button>
                   </article>
                 );

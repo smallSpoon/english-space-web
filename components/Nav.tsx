@@ -68,11 +68,12 @@ export default function Nav() {
     }`;
   return (
     <header ref={headerRef} className="border-b bg-white sticky top-0 z-40">
-      {/* 8 个顶级链接 + 登录必须同处首屏导航第一行、不用换行找：
-          导航容器比正文宽（max-w-7xl），链接间距收紧、字号略小，
-          lg 以上单行不换行；子菜单是悬浮面板，导航容器不能有
-          overflow-x-auto——不然面板会被裁掉（8 个链接在 lg 上放得下）。
-          lg 以下正常换行，全部链接仍在导航区内。配色、字重不变。 */}
+      {/* 菜单栏自适应屏幕居中（2026-12-02 用户要求）：导航容器不再限宽
+          （w-full），整行站名+链接+等级+登录作为一组居中；lg 以上单行
+          不换行；子菜单是悬浮面板，导航容器不能有 overflow-x-auto——
+          不然面板会被裁掉。lg 以下正常换行，每行各自居中。配色、字重、
+          高度不变。等级+登录那组原来用 ml-auto 顶到右端，居中后去掉，
+          不然整组会被它推偏。 */}
       {/* 菜单栏高度：13c246b 把导航从两行换行改成桌面单行（max-w-7xl +
           lg:flex-nowrap），桌面高度从原来两行约 86px 掉到单行约 53px，
           就是用户说的“变矮了”那一轮。上一轮 e360a2b 只改了底色
@@ -81,7 +82,7 @@ export default function Nav() {
           lg:py-7：标题行 28px + 上下各 28px + 底边 1px = 约 85px，
           回到原来两行那个高度；单行布局、链接顺序、登录位置一处不动，
           手机仍是 py-3（手机本来就是换行多行，高度没变过）。 */}
-      <nav className="max-w-7xl mx-auto px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap gap-x-3 gap-y-2 items-center">
+      <nav className="w-full px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap justify-center gap-x-3 gap-y-2 items-center">
         <Link href="/" className="font-bold text-lg mr-1 shrink-0 whitespace-nowrap">英语学习空间</Link>
         {NAV_ITEMS.map((item) => {
           const hasChildren = !!item.children?.length;
@@ -133,7 +134,7 @@ export default function Nav() {
             </div>
           );
         })}
-        <span className="ml-auto text-sm flex items-center gap-2 shrink-0">
+        <span className="text-sm flex items-center gap-2 shrink-0">
           <WordLevelSelector />
           {loading ? (
             <span className="text-gray-400">…</span>

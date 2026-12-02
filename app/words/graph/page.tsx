@@ -1119,6 +1119,24 @@ export default function WordGraphPage() {
   //    点网里的词换卡片（单击只出卡片，网不动）；再点空白收网。
   const netWords = useMemo(() => (netCenter ? [netCenter, ...netEdges.map((ed) => ed.to)] : []), [netCenter, netEdges]);
   const inNet = (word: string) => netWords.includes(word);
+  // 网里每个词的意思（2026-12-03 用户要求：每个单词还是要显示
+  // 对应的意思）：先取词池自带的 zh，没有的用 resolveWord 查站内
+  // 释义，再没有就不显示、不现编。只显示第一义（分号前）。
+  // 显示方式是不盖词的纯文字（不是白底小牌子）：小字、灰色、无
+  // 背景无边框无阴影，正着排在词下面——白底牌子会把下面的词整
+  // 个盖住（2026-12-03 用户反馈），纯文字只是细笔画，不挡词。
+  const netMeanings = useMemo(() => {
+    if (!netCenter) return {} as Record<string, string>;
+    const out: Record<string, string> = {};
+    const byWord = new Map(batch.map((w) => [w.word, w] as const));
+    for (const word of netWords) {
+      const poolZh = (byWord.get(word) as any)?.zh as string | undefined;
+      if (poolZh) { out[word] = String(poolZh).split(/[；;、]/)[0].trim(); continue; }
+      const zh = resolveWord(word, []).zh;
+      if (zh) out[word] = String(zh).split(/[；;、]/)[0].trim();
+    }
+    return out;
+  }, [netCenter, netWords, batch]);
   // 网的信息只放在云外面的固定行里（2026-12-03 用户要求：单词是
   // 主要的，是为了记住单词，任何标签都不能盖住单词）：
   // 云里只留词和细线（虚线蓝色样式），不在云里再写字——线中点的
@@ -1461,8 +1479,12 @@ export default function WordGraphPage() {
                     const b = posOf(ed.to);
                     if (!a || !b) return null;
                     const color = ed.kind === "synonym" ? "#C8432B" : ed.kind === "root" ? "#6B8F57" : "#4E8CA8";
+                    // 蓝虚线（同前缀）细一点、存在感小一点（2026-12-03
+                    // 用户要求）：线宽 1、透明度 0.55，轻轻一根就行；
+                    // 同义词红线、同词根绿线不变（还是 2px、0.85）。
+                    const isPrefix = ed.kind === "prefix";
                     return (
-                      <line key={ed.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={2} strokeDasharray={ed.kind === "prefix" ? "7 4" : undefined} opacity={0.85} />
+                      <line key={ed.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={isPrefix ? 1 : 2} strokeDasharray={isPrefix ? "7 4" : undefined} opacity={isPrefix ? 0.55 : 0.85} />
                     );
                   })}
                 </svg>
@@ -1575,6 +1597,16 @@ export default function WordGraphPage() {
                             </>
                           )}
                     </button>
+                    {/* 网里每个词的意思（2026-12-03 用户要求）：纯文字、
+                        不盖词——小字灰色、无背景无边框无阴影，正着排在
+                        词下面（词本身是斜的，意思要正着才好读）。白底
+                        小牌子会把下面的词整个盖住，不能用。没有意思
+                        的词不显示、不现编。 */}
+                    {inNet(w.word) && netMeanings[w.word] && !fly && (
+                      <span className="pointer-events-none absolute left-1/2 top-full z-45 mt-0.5 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold text-gray-500">
+                        {netMeanings[w.word]}
+                      </span>
+                    )}
                   </div>
                 );
               })}

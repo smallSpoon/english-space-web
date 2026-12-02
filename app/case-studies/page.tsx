@@ -143,7 +143,7 @@ export default function CaseStudiesPage() {
       </article>
 
       <article className="rounded border bg-white p-5 mt-6">
-        <h2 className="text-lg font-bold">四、复盘：面对困难时，我是怎么做事的</h2>
+        <h2 className="text-lg font-bold">四、复盘：面对困难时，怎么克服</h2>
         <section className="mt-3">
           <h3 className="font-bold">定位问题：说得准，才修得准</h3>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">精准描述问题。</span>不说“发音不对”，而是说“错的是第二个长音 /iː/，不是第一个短音 /ɪ/，读成了带疑问上扬的‘疑’，要读成坚定平稳的长音 yi”。位置、对象、错法、要改成的样子，四样一次说清，修起来也清楚一些。</p>

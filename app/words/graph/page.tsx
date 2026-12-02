@@ -61,6 +61,7 @@ import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, type ResolvedWo
 import SpeakButton from "../../../components/SpeakButton";
 import { speakText } from "../../../lib/speak";
 import { playFlyAway } from "../../../lib/sfx";
+import { findRelations, type RelationEdge } from "../../../lib/word-relations";
 import { supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../lib/auth";
 
@@ -490,6 +491,16 @@ export default function WordGraphPage() {
   const [flying, setFlying] = useState<Record<string, FlyParams>>({});
   const flyingRef = useRef<Record<string, FlyParams>>({});
   const [selected, setSelected] = useState<{ w: CloudWord; resolved: ResolvedWord } | null>(null);
+  // 单词网（2026-12-02 用户要求）：点词时，有逻辑关系（同义词 /
+  // 同前缀 / 同词根）的词之间连线织网、线上标关系；拖住网里的词
+  // 拉，跟它连着的词被线拽着跟着动、松手弹回。网出现时卡片照常
+  // 贴词弹出，点网里的词换卡片，再点空白收网。
+  const [netCenter, setNetCenter] = useState<string | null>(null);
+  const [netEdges, setNetEdges] = useState<RelationEdge[]>([]);
+  const [netPos, setNetPos] = useState<Record<string, { x: number; y: number }>>({});
+  const [dragWord, setDragWord] = useState<string | null>(null);
+  const dragRef = useRef<{ word: string; startX: number; startY: number; baseX: number; baseY: number; moved: boolean } | null>(null);
+  const draggedRef = useRef(false); // 刚拖过，压住随后的一次 click（拖不算点）
   const [cardPos, setCardPos] = useState<{ left: number; top: number } | null>(null); // 单词卡贴着被点的词出现的位置
   const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
   const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
@@ -621,6 +632,9 @@ export default function WordGraphPage() {
       flyingRef.current = {};
       setSelected(null);
       setCardPos(null);
+      setNetCenter(null); // 换一批，网也清掉
+      setNetEdges([]);
+      setNetPos({});
       setMsg("");
     } else {
       setBatch((prev) => {
@@ -666,11 +680,19 @@ export default function WordGraphPage() {
     setCardPos({ left: Math.round(left), top: Math.round(top) });
     setSelected({ w, resolved: resolveWord(w.word, []) });
     speakText(w.word, 0.9); // 读一遍发音，顺便听
-  }, []);
+    // 单词网：这批里有关系的词，连线织网；没有就不出网。
+    const edges = findRelations(w.word, batch.map((b) => b.word));
+    setNetCenter(edges.length > 0 ? w.word : null);
+    setNetEdges(edges);
+    setNetPos({});
+  }, [batch]);
 
   const closeOverlay = useCallback(() => {
     setSelected(null);
     setCardPos(null);
+    setNetCenter(null); // 卡片收了，网也一起收
+    setNetEdges([]);
+    setNetPos({});
   }, []);
 
   // 点一下词团：聚拢的一堆向四周放射散开（只重排位置，不换词、不清分、
@@ -679,6 +701,9 @@ export default function WordGraphPage() {
     if (burstRef.current) return;
     setBurst(true);
     burstRef.current = true;
+    setNetCenter(null); // 聚拢态没有网，散开时先清
+    setNetEdges([]);
+    setNetPos({});
     layoutNonceRef.current += 1; // 每次散开都重新随机排一次位置
     setBatch((prev) => placeRadial(prev, layoutSeed(), cloudSize));
   }, [seed, cloudSize]);
@@ -752,6 +777,7 @@ export default function WordGraphPage() {
   // 同一词上就是双击；等不到就按单击走。聚拢态第一击先散开，同时也
   // 等 280ms 看是不是双击——双击同一词直接飞走，不开卡。
   const handleWordClick = useCallback((w: CloudWord, e: { clientX: number; clientY: number }) => {
+    if (draggedRef.current) return; // 刚拖完，压住这次 click——拖不算点
     const cx = e.clientX, cy = e.clientY;
     const pending = clickPending.current;
     if (pending && pending.word === w.word) {
@@ -777,6 +803,55 @@ export default function WordGraphPage() {
       }, 280),
     };
   }, [burstCloud, markKnown, openWord]);
+
+  // —— 单词网的拉扯（2026-12-02 用户要求）：拖住网里的词拉，
+  //    拖的词跟手走，连着的词被线拽着跟 35%（橡皮筋的拉力，靠
+  //    0.65s 过渡慢慢跟）；松手弹回原位。——
+  const netWords = useMemo(() => (netCenter ? [netCenter, ...netEdges.map((ed) => ed.to)] : []), [netCenter, netEdges]);
+  const inNet = (word: string) => netWords.includes(word);
+  const posOf = (word: string) => {
+    const p = netPos[word];
+    if (p) return p;
+    const b = batch.find((x) => x.word === word);
+    return b ? { x: b.x, y: b.y } : null;
+  };
+  const startNetDrag = (e: React.PointerEvent, w: CloudWord) => {
+    if (!inNet(w.word) || flying[w.word]) return;
+    e.stopPropagation();
+    try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* 抓不住就当普通点 */ }
+    dragRef.current = { word: w.word, startX: e.clientX, startY: e.clientY, baseX: w.x, baseY: w.y, moved: false };
+    setDragWord(w.word);
+  };
+  const moveNetDrag = (e: React.PointerEvent) => {
+    const d = dragRef.current;
+    if (!d) return;
+    const dx = e.clientX - d.startX, dy = e.clientY - d.startY;
+    if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true;
+    if (!d.moved) return;
+    const clamp = (v: number) => Math.max(24, Math.min(cloudSize - 24, v));
+    setNetPos(() => {
+      const next: Record<string, { x: number; y: number }> = {};
+      for (const nw of netWords) {
+        const b = batch.find((x) => x.word === nw);
+        if (!b) continue;
+        next[nw] = nw === d.word
+          ? { x: clamp(d.baseX + dx), y: clamp(d.baseY + dy) }
+          : { x: b.x + dx * 0.35, y: b.y + dy * 0.35 };
+      }
+      return next;
+    });
+  };
+  const endNetDrag = () => {
+    const d = dragRef.current;
+    if (!d) return;
+    dragRef.current = null;
+    setDragWord(null);
+    if (d.moved) {
+      draggedRef.current = true;
+      setTimeout(() => { draggedRef.current = false; }, 60);
+      setNetPos({}); // 松手弹回：清掉拖拽位置，过渡把词送回原位
+    }
+  };
 
   const markUnknown = useCallback(async (word: string) => {
     setUnknown((prev) => new Set(prev).add(word));
@@ -808,6 +883,7 @@ export default function WordGraphPage() {
     <div className="relative flex flex-col justify-center lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
       <style>{`
         .cloud-word { transition: left 0.65s cubic-bezier(.22,1,.36,1), top 0.65s cubic-bezier(.22,1,.36,1), opacity 0.45s ease; }
+        .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
         /* 认识飞走，三种方式（2026-12-02 用户要求），每次双击随机一种：
            ① 无头飞机（flying-plane）：整词不拆开，先猛胀一下蓄力，
               再朝随机方向直线横冲，中途猛拐两次、直冲出屏；机身带
@@ -934,6 +1010,28 @@ export default function WordGraphPage() {
             onClick={() => { if (!burstRef.current) burstCloud(); else gatherCloud(); }}
           >
             <div className="absolute inset-0">
+              {/* 单词网：线在词下面画，词盖在线上面，线不挡点词。 */}
+              {netCenter && netEdges.length > 0 && (
+                <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${cloudSize} ${cloudSize}`} aria-hidden>
+                  {netEdges.map((ed) => {
+                    const a = posOf(netCenter);
+                    const b = posOf(ed.to);
+                    if (!a || !b) return null;
+                    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+                    const color = ed.kind === "synonym" ? "#C8432B" : ed.kind === "root" ? "#6B8F57" : "#4E8CA8";
+                    const wdt = ed.label.length * 11 + 14;
+                    return (
+                      <g key={ed.to}>
+                        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={2} strokeDasharray={ed.kind === "prefix" ? "7 4" : undefined} opacity={0.85} />
+                        <g transform={`translate(${mx}, ${my})`}>
+                          <rect x={-wdt / 2} y={-9} width={wdt} height={18} rx={9} fill="#fff" opacity={0.94} stroke={color} strokeWidth={1} />
+                          <text textAnchor="middle" dominantBaseline="central" fontSize={10} fontWeight={700} fill={color}>{ed.label}</text>
+                        </g>
+                      </g>
+                    );
+                  })}
+                </svg>
+              )}
               {batch.map((w) => {
                 const fly = flying[w.word];
                 const isUnknown = unknown.has(w.word);
@@ -941,10 +1039,10 @@ export default function WordGraphPage() {
                 return (
                   <div
                     key={w.word}
-                    className={`cloud-word absolute ${fly ? (fly.mode === "plane" ? "flying-plane" : fly.mode === "fly" ? "flying-fly" : "flying") : ""}`}
+                    className={`cloud-word absolute ${fly ? (fly.mode === "plane" ? "flying-plane" : fly.mode === "fly" ? "flying-fly" : "flying") : ""} ${dragWord === w.word ? "net-dragging" : ""}`}
                     style={{
-                      left: `${w.x}px`,
-                      top: `${w.y}px`,
+                      left: `${netPos[w.word]?.x ?? w.x}px`,
+                      top: `${netPos[w.word]?.y ?? w.y}px`,
                       transform: "translate(-50%, -50%)",
                       ...(fly
                         ? pp
@@ -968,9 +1066,13 @@ export default function WordGraphPage() {
                   >
                     <button
                       onClick={(e) => { e.stopPropagation(); handleWordClick(w, e); }}
+                      onPointerDown={(e) => startNetDrag(e, w)}
+                      onPointerMove={moveNetDrag}
+                      onPointerUp={endNetDrag}
+                      onPointerCancel={endNetDrag}
                       className="inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold hover:bg-[#F5ECD2] hover:underline"
-                      style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)` }}
-                      aria-label={`${w.word}（等级 ${w.level}），单击不认识、双击认识飞走`}
+                      style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)`, cursor: inNet(w.word) ? "grab" : "pointer", touchAction: inNet(w.word) ? "none" : undefined }}
+                      aria-label={`${w.word}（等级 ${w.level}），单击不认识、双击认识飞走${inNet(w.word) ? "，拖住可以拉扯" : ""}`}
                     >
                       {fly && fly.mode === "boom"
                         ? letterBurst(w.word, fly.seed).map((L, i) => (

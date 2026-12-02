@@ -116,14 +116,27 @@ create policy "own progress" on public.progress
 -- 起每日一章，lib/interest-daily)：只记当天 {workId, chapter}，不生成
 -- 文本、不写 content_history、不合成音频。线上库若由旧版 schema 建表，
 -- 须先跑一次迁移再让 cron 写 interest，否则本步写失败（cron 会记进
--- detail.interest、不影响其余四种；页面按日期兜底，阅读不受影响）：
+-- detail.interest、不影响其余七种；页面按日期兜底，阅读不受影响）：
 --   alter table public.daily_content drop constraint daily_content_kind_check;
 --   alter table public.daily_content add constraint daily_content_kind_check
 --     check (kind in ('ramp','daily3','long','writing','interest'));
+-- kind 'nonfic' / 'bookrec-story' / 'bookrec-nonfic' 是 2026-12-02
+-- 新增的每日种类（兴趣阅读里的非虚构和商业写作每天新出一篇，书单
+-- 推荐每天新出两本：一本 BL 小说 + 一本非虚构写作，见
+-- lib/daily-gen/pools.ts 的 NONFIC_POOL / BOOKREC_STORY_POOL /
+-- BOOKREC_NONFIC_POOL）。线上库同样须跑一次迁移再让 cron 写这三类，
+-- 否则写失败、该种当天不发布：
+--   alter table public.daily_content drop constraint daily_content_kind_check;
+--   alter table public.daily_content add constraint daily_content_kind_check
+--     check (kind in ('ramp','daily3','long','writing','interest','nonfic','bookrec-story','bookrec-nonfic'));
+-- 注意：以上两条迁移 SQL 截至 2026-12-02 均未在线上库跑过（线上库
+-- 由旧版 schema 建表）；跑之前 cron 的 interest / nonfic /
+-- bookrec-story / bookrec-nonfic 四步都会写失败、记进 daily_jobs，
+-- 七种里的其余种不受影响。
 create table if not exists public.daily_content (
   id uuid primary key default gen_random_uuid(),
   date date not null,
-  kind text not null check (kind in ('ramp','daily3','long','writing','interest')),
+  kind text not null check (kind in ('ramp','daily3','long','writing','interest','nonfic','bookrec-story','bookrec-nonfic')),
   level text,
   title text,
   payload jsonb not null,

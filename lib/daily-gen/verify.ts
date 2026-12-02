@@ -133,6 +133,25 @@ export async function verifyItem(
   return { kind, ok: errors.length === 0, errors, audio, audioUrls };
 }
 
+/** Field-only acceptance for kinds with no spoken text (bookrec-story
+ *  / bookrec-nonfic): validateGenerated + dedup re-check, no audio
+ *  synthesis and no audio gate — there is nothing to read aloud.
+ *  Returns ok only when both pass; the caller then publishes with
+ *  audio {}. */
+export async function verifyItemFieldsOnly(
+  kind: Kind,
+  item: GeneratedItem,
+  usedAll: UsedSets,
+  wordHist: WordHistory
+): Promise<{ kind: Kind; ok: boolean; errors: string[] }> {
+  const errors: string[] = [];
+  const fieldErrors = validateGenerated(item);
+  if (fieldErrors.length) errors.push(...fieldErrors.map((e) => `fields: ${e}`));
+  const dup = dedupCheckScoped(itemToCandidate(item), kind, usedAll, wordHist);
+  if (dup) errors.push(`dedup: ${dup}`);
+  return { kind, ok: errors.length === 0, errors };
+}
+
 /** Attach verified audio URLs back onto a generated item's shape. */
 export function attachAudio(item: GeneratedItem, audioUrls: (string | null)[]): GeneratedItem {
   if (item.kind === "ramp") {
@@ -153,7 +172,15 @@ export function attachAudio(item: GeneratedItem, audioUrls: (string | null)[]): 
   if (item.kind === "long") {
     return { ...item, sentences: item.sentences.map((s, i) => ({ ...s, audioUrl: audioUrls[i] ?? null })) };
   }
-  return { ...item, sampleAudio: audioUrls };
+  if (item.kind === "nonfic") {
+    return { ...item, sentenceAudio: audioUrls };
+  }
+  if (item.kind === "writing") {
+    return { ...item, sampleAudio: audioUrls };
+  }
+  // bookrec-story / bookrec-nonfic have no spoken text — no audio
+  // to attach.
+  return item;
 }
 
 /** Public URL helper for stored keys (used by the jobs endpoint). */

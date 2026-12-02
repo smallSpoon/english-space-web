@@ -8,6 +8,10 @@
 // Edge TTS → Storage upload → acceptance (fields + dedup re-check +
 // audio; one silent re-synthesis per bad sentence) → publish only the
 // items that pass (daily_content + content_history) → daily_jobs log.
+// Seven kinds since 2026-12-02: ramp / daily3 / long / writing (as before)
+// + nonfic (daily original finance/business essay) + bookrec-story
+// (daily BL novel pick) + bookrec-nonfic (daily non-fiction writing
+// book pick; no audio — field + dedup acceptance only).
 // Plus an interest-chapter record (date-computed chapter, no text
 // generated, no audio, no content_history — see lib/interest-daily).
 // Silent on success: no notification anywhere. A failed kind is simply
@@ -19,7 +23,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getServiceClient, shanghaiDate } from "../../../../lib/daily-gen/supabase-server";
 import { generateDay, itemSentences, itemTitle, itemToCandidate, loadUsedSets, KINDS, type Kind } from "../../../../lib/daily-gen/generate";
 import { ensureItemAudio, AUDIO_VOICE } from "../../../../lib/daily-gen/audio";
-import { attachAudio, verifyItem } from "../../../../lib/daily-gen/verify";
+import { attachAudio, verifyItem, verifyItemFieldsOnly } from "../../../../lib/daily-gen/verify";
 import { dedupCheckScoped, emptyUsed, emptyWordHistory, markUsed, sentenceFingerprint } from "../../../../lib/daily-gen/dedup";
 import type { GeneratedItem } from "../../../../lib/daily-gen/types";
 import { interestScheduleFor } from "../../../../lib/interest-daily";
@@ -96,6 +100,52 @@ export async function GET(req: NextRequest) {
         else (detail.published as string[]).push(`${kind}: ${itemTitle(item)} (dry run — not written)`);
         continue;
       }
+      // bookrec-story / bookrec-nonfic have no spoken text: field +
+      // dedup acceptance only, no audio synthesis, no audio gate
+      // (see verifyItemFieldsOnly). Everything else goes through the
+      // full audio acceptance.
+      if (kind === "bookrec-story" || kind === "bookrec-nonfic") {
+        const crossDup = dedupCheckScoped(itemToCandidate(item), kind, publishedThisRun, emptyWordHistory());
+        if (crossDup) {
+          (detail.failed as string[]).push(`${kind}: dedup vs earlier item today: ${crossDup}`);
+          continue;
+        }
+        const fields = await verifyItemFieldsOnly(kind, item, verifyAll, verifyWords);
+        if (!fields.ok) {
+          (detail.failed as string[]).push(...fields.errors.map((e) => `${kind}: ${e}`));
+          continue;
+        }
+        const cand = itemToCandidate(item);
+        const { error: upErr } = await client.from("daily_content").upsert(
+          {
+            date: dateStr,
+            kind,
+            level: itemLevel(item),
+            title: itemTitle(item),
+            payload: item,
+            audio: {},
+            used_topics: [cand.theme],
+            used_words: cand.targetWords,
+            status: "published",
+          },
+          { onConflict: "date,kind" }
+        );
+        if (upErr) {
+          (detail.failed as string[]).push(`${kind}: daily_content write failed: ${upErr.message}`);
+          continue;
+        }
+        const { error: histErr } = await client.from("content_history").upsert(
+          sentences.map((s) => ({ kind, fingerprint: sentenceFingerprint(s), theme: cand.theme, words: cand.targetWords, date: dateStr })),
+          { onConflict: "fingerprint", ignoreDuplicates: true }
+        );
+        if (histErr) {
+          (detail.failed as string[]).push(`${kind}: content_history write failed: ${histErr.message}`);
+          continue;
+        }
+        markUsed(cand, publishedThisRun);
+        (detail.published as string[]).push(`${kind}: ${itemTitle(item)} (no audio — book recommendation)`);
+        continue;
+      }
       const firstPass = await ensureItemAudio(client, dateStr, kind, sentences);
       // Dedup vs items already published earlier in THIS run: theme +
       // sentence fingerprint only — target words may repeat across
@@ -155,8 +205,8 @@ export async function GET(req: NextRequest) {
     // 未核实（AO3 章节目录此前抓取返回 HTTP 429），所以这里不写
     // content_history、不合成音频，只把当天的 {workId, chapter} 写进
     // daily_content 供核对；页面本身按日期算当天章节，管线没跑过也能显示。
-    // 本步失败只记进 detail.interest，不计入四种的 ok/partial 判定，
-    // 不影响其余四种的发布。
+    // 本步失败只记进 detail.interest，不计入七种的 ok/partial 判定，
+    // 不影响其余七种的发布。
     // 前置条件：线上库 daily_content 的 kind 约束须先加上 'interest'
     //（见 supabase/schema.sql 的迁移注释）；未加之前本步会写失败，
     // 页面按日期兜底，阅读不受影响。
@@ -210,7 +260,7 @@ export async function GET(req: NextRequest) {
 
     const published = detail.published as string[];
     const failed = detail.failed as string[];
-    const status = failed.length === 0 && published.length === 4 ? "ok" : published.length > 0 ? "partial" : "failed";
+    const status = failed.length === 0 && published.length === KINDS.length ? "ok" : published.length > 0 ? "partial" : "failed";
     detail.status = status;
     detail.finishedAt = new Date().toISOString();
     if (!dry) {

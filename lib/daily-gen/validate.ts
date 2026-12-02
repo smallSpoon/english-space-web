@@ -10,10 +10,18 @@
 //    backbone, ≥1 analysis line, ≥1 socratic question
 //  - writing: level/title/task/requirement, 5 words (zh/pos/ph),
 //    ≥1 socratic, ≥3 steps, sample + sampleZh, ≥1 point
+//  - nonfic: title/zh/level/subtype/intro, ≥3 paragraphs each with an
+//    aligned fullZh translation, ≥4 words (zh/pos/ph), ≥1 grammar
+//    point, sourceName; sentences are the paragraphs split for audio
+//  - bookrec: title/zh/author/publisher/year/intro/tip, ≥1 verified
+//    link (http/https, no invented URL), sourceName; NO audio —
+//    there is no spoken text, so the cron route skips audio for it
+//    (see verifyItemFieldsOnly). A book fact may only come from the
+//    hand-verified pool, never from the LLM branch.
 // Missing any required field = generation failure: the item is NOT
 // published and the failure is logged to daily_jobs.
 
-import type { Daily3Pack, GeneratedItem, LongDay, RampItem, WritingItem } from "./types";
+import type { BookrecItem, Daily3Pack, GeneratedItem, LongDay, NonficItem, RampItem, WritingItem } from "./types";
 import { splitSentences } from "../text";
 
 function isNonEmpty(s: unknown): s is string {
@@ -111,6 +119,53 @@ function checkWriting(w: WritingItem, errors: string[]) {
   if (!Array.isArray(w.points) || w.points.length < 1) errors.push("writing: missing points");
 }
 
+function checkNonfic(n: NonficItem, errors: string[]) {
+  if (!isNonEmpty(n.title)) errors.push("nonfic: missing title");
+  if (!isNonEmpty(n.titleZh)) errors.push("nonfic: missing titleZh");
+  if (!isNonEmpty(n.level)) errors.push("nonfic: missing level");
+  if (n.subtype !== "finance" && n.subtype !== "business") errors.push("nonfic: subtype must be finance or business");
+  if (!isNonEmpty(n.intro)) errors.push("nonfic: missing intro");
+  if (!Array.isArray(n.paragraphs) || n.paragraphs.length < 3) errors.push("nonfic: need >=3 paragraphs");
+  (n.paragraphs ?? []).forEach((p, i) => {
+    if (!isNonEmpty(p)) errors.push(`nonfic[${i}]: missing paragraph text`);
+    else if (splitSentences(p).length < 1) errors.push(`nonfic[${i}]: paragraph has no sentence`);
+  });
+  if (!Array.isArray(n.fullZh) || n.fullZh.length !== (n.paragraphs ?? []).length)
+    errors.push(`nonfic: fullZh (${n.fullZh?.length ?? 0}) != paragraphs (${n.paragraphs?.length ?? 0})`);
+  (n.fullZh ?? []).forEach((z, i) => {
+    if (!isNonEmpty(z)) errors.push(`nonfic fullZh[${i}]: missing translation`);
+  });
+  if (!isNonEmpty(n.gist)) errors.push("nonfic: missing gist");
+  if (!Array.isArray(n.words) || n.words.length < 4) errors.push("nonfic: need >=4 words");
+  (n.words ?? []).forEach((w, i) => checkWord(w, errors, `nonfic word[${i}]`));
+  if (!Array.isArray(n.grammar) || n.grammar.length < 1) errors.push("nonfic: need >=1 grammar point");
+  (n.quiz ?? []).forEach((q, i) => {
+    if (!isNonEmpty(q.q) || !Array.isArray(q.options) || q.options.length < 2 || q.answer < 0 || q.answer >= (q.options ?? []).length)
+      errors.push(`nonfic quiz[${i}]: bad question/options/answer`);
+  });
+  if (!isNonEmpty(n.sourceName)) errors.push("nonfic: missing sourceName");
+}
+
+function checkBookrec(b: BookrecItem, errors: string[]) {
+  if (!isNonEmpty(b.title)) errors.push("bookrec: missing title");
+  if (!isNonEmpty(b.titleZh)) errors.push("bookrec: missing titleZh");
+  if (!isNonEmpty(b.author)) errors.push("bookrec: missing author");
+  if (!isNonEmpty(b.publisher)) errors.push("bookrec: missing publisher");
+  if (!isNonEmpty(b.year) || !/^\d{4}$/.test(b.year.trim())) errors.push("bookrec: missing/invalid year");
+  if (!isNonEmpty(b.level)) errors.push("bookrec: missing level");
+  if (b.cat !== "story" && b.cat !== "nonfic") errors.push("bookrec: cat must be story or nonfic");
+  if ((b.kind === "bookrec-story") !== (b.cat === "story")) errors.push("bookrec: kind/cat mismatch (bookrec-story must be cat story, bookrec-nonfic must be cat nonfic)");
+  if (!isNonEmpty(b.rights)) errors.push("bookrec: missing rights note");
+  if (!isNonEmpty(b.intro)) errors.push("bookrec: missing intro");
+  if (!isNonEmpty(b.tip)) errors.push("bookrec: missing tip");
+  if (!Array.isArray(b.links) || b.links.length < 1) errors.push("bookrec: need >=1 link");
+  (b.links ?? []).forEach((l, i) => {
+    if (!isNonEmpty(l.label)) errors.push(`bookrec link[${i}]: missing label`);
+    if (!isNonEmpty(l.url) || !/^https?:\/\//.test(l.url.trim())) errors.push(`bookrec link[${i}]: missing/invalid url`);
+  });
+  if (!isNonEmpty(b.sourceName)) errors.push("bookrec: missing sourceName");
+}
+
 /** Returns [] when the item is publishable, else the list of failures. */
 export function validateGenerated(item: GeneratedItem): string[] {
   const errors: string[] = [];
@@ -118,6 +173,8 @@ export function validateGenerated(item: GeneratedItem): string[] {
   else if (item.kind === "daily3") checkDaily3(item, errors);
   else if (item.kind === "long") checkLong(item, errors);
   else if (item.kind === "writing") checkWriting(item, errors);
+  else if (item.kind === "nonfic") checkNonfic(item, errors);
+  else if (item.kind === "bookrec-story" || item.kind === "bookrec-nonfic") checkBookrec(item, errors);
   else errors.push(`unknown kind: ${(item as any).kind}`);
   return errors;
 }

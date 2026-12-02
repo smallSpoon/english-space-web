@@ -4,6 +4,7 @@ import AudioButton from "../../components/AudioButton";
 import FeynmanBox from "../../components/FeynmanBox";
 import { SourceCredit } from "../../components/SourceCredit";
 import InterestDaily from "../../components/InterestDaily";
+import InterestDailyExtras from "../../components/InterestDailyExtras";
 import PastFold from "../../components/PastFold";
 import { interestScheduleFor, interestPastChapters, ao3ChapterUrl, shanghaiToday } from "../../lib/interest-daily";
 
@@ -243,18 +244,21 @@ export default function InterestPage() {
   );
 
   // 非虚构与书单的当日/往期（过渡方案）：管线每天生成新内容之前，
-  // 现有的 4 篇非虚构按 4 天轮换、7 本书单按 7 天轮换，起始日与全站
-  // 一周循环一致（2026-12-01 为第 1 天），今天这篇/这本展开在模块
-  // 首屏，其余进往期折叠。管线接通后，“今天”改为管线当天生成的
-  // 内容；本轮换只保留作无数据时的回退，不改更新逻辑、不编造内容。
+  // 现有的 4 篇非虚构按 4 天轮换、书单每天 2 本（故事类 4 本按 4 天
+  // 轮换一本 BL、非虚构 3 本按 3 天轮换一本），起始日与全站一周循环
+  // 一致（2026-12-01 为第 1 天），今天这篇/这两本展开在模块首屏，
+  // 其余进往期折叠。管线接通后，“今天”改为管线当天生成的内容；
+  // 本轮换只保留作无数据时的回退，不改更新逻辑、不编造内容。
   const todayStr = shanghaiToday();
   const rotateIdx = (len: number) => ((daysSinceDec1(todayStr) % len) + len) % len;
   const nonficTodayIdx = rotateIdx(nonfic.length);
   const nonficToday = nonfic[nonficTodayIdx];
   const nonficPast = nonfic.filter((_: any, i: number) => i !== nonficTodayIdx);
-  const bookTodayIdx = rotateIdx(INTEREST_BOOKS.length);
-  const bookToday = INTEREST_BOOKS[bookTodayIdx];
-  const booksPast = INTEREST_BOOKS.filter((_: any, i: number) => i !== bookTodayIdx);
+  const storyBooks = INTEREST_BOOKS.filter((b: any) => b.cat === "story");
+  const nonficBooks = INTEREST_BOOKS.filter((b: any) => b.cat === "nonfic");
+  const bookStoryToday = storyBooks[rotateIdx(storyBooks.length)];
+  const bookNonficToday = nonficBooks[rotateIdx(nonficBooks.length)];
+  const booksPast = INTEREST_BOOKS.filter((b: any) => b !== bookStoryToday && b !== bookNonficToday);
 
   return (
     <div>
@@ -382,6 +386,12 @@ export default function InterestPage() {
         </>
       )}
 
+      {/* 每日新内容（管线生成，2026-12-02 接入）：今天的非虚构新篇与
+          书单新推荐在上面，往期按日期折叠留痕。下面的 4 篇 / 7 本是
+          原有静态材料库（锚点 agent 的 4 天 / 7 天轮换过渡方案保留，
+          管线未出内容时它仍是当天的可读内容）。 */}
+      <InterestDailyExtras />
+
       <SectionHead
         title="理财类非虚构 + 商业写作范文"
         id="nonfiction"
@@ -410,14 +420,25 @@ export default function InterestPage() {
         id="booklist"
         note="只附书目信息与购买/借阅入口，不转载受版权保护的全文。"
       />
-      <p className="mt-3 text-xs font-black tracking-wide text-[var(--gold)]">今日 · {todayStr}</p>
+      <p className="mt-3 text-xs font-black tracking-wide text-[var(--gold)]">今日 · {todayStr} · 两本：一本 BL 小说 + 一本非虚构写作</p>
       <div className="mt-3 space-y-3">
-        {bookToday && <BookCard b={bookToday} />}
+        {bookStoryToday && (
+          <div>
+            <p className="mb-2 text-xs font-black tracking-wide text-[var(--gold)]">今日 BL 小说</p>
+            <BookCard b={bookStoryToday} />
+          </div>
+        )}
+        {bookNonficToday && (
+          <div>
+            <p className="mb-2 text-xs font-black tracking-wide text-[var(--gold)]">今日非虚构写作</p>
+            <BookCard b={bookNonficToday} />
+          </div>
+        )}
       </div>
       <div className="mt-8">
         <PastFold
           title="往期 · 书单推荐"
-          note="今天这本在上面；其他书在这里，复习或超前学习时点开看。"
+          note="今天这两本在上面；其他书在这里，复习或超前学习时点开看。"
           headingClassName="font-serif-d text-lg font-black"
         >
           <div className="space-y-3">

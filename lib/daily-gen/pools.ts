@@ -22,7 +22,7 @@
 // ramp articles use 4 focus words — the COMPONENTS and fields are
 // identical, only the counts differ, and the pages render both the same way.
 
-import { seg, type Daily3Pack, type LongDay, type RampItem, type WritingItem } from "./types";
+import { seg, type BookrecItem, type Daily3Pack, type LongDay, type NonficItem, type RampItem, type WritingItem } from "./types";
 
 export const TENSE_ROTATION = [
   "一般现在时 + 简单句",
@@ -1029,5 +1029,606 @@ export const WRITING_POOL: WritingItem[] = [
     sample: "My morning routine is simple. First, I get up at six and brush my teeth. Then I take a quick shower and get ready for school. I never hurry in the morning, because a calm start makes the whole day easy.",
     sampleZh: "我的晨间日常很简单。首先，我六点起床刷牙。然后我快速冲个澡，为上学做好准备。早上我从不匆忙，因为一个平静的开始会让一整天都轻松。",
     points: ["顺序词：first / then 连接动作，先后顺序一目了然。", "because 从句讲原因：because a calm start makes the whole day easy。"],
+  },
+];
+
+// Non-fiction / business-writing pool (kind "nonfic", new 2026-12-02).
+//
+// Audit note (honest): the original space has NO daily mechanism for
+// these two modules — its daily refresh generates only ramp / daily3 /
+// long / writing, while its non-fiction materials (4) and book list (7)
+// are static data. The user has still asked for daily new content for
+// them on the website, so this pool is a NEW website capability, not a
+// copy of a space mechanism: one ORIGINAL short essay per day,
+// alternating finance essay / business-writing sample, authored for
+// the generator (never copied from a published book, never a
+// copyrighted full text). Same 7-day rotation as the other pools;
+// words are disjoint across the 7 items (per-kind dedup), themes and
+// sentences never repeat the static non-fiction materials.
+// CAUTION: splitSentences() splits on every "." — never write decimals
+// like 0.1% in paragraph text; spell them out ("one tenth of one
+// percent") or the sentence/audio alignment breaks.
+
+export const NONFIC_POOL: NonficItem[] = [
+  {
+    kind: "nonfic",
+    title: "Three Months of Calm: Build an Emergency Fund",
+    titleZh: "三个月的平静：建一笔应急基金",
+    level: "B1",
+    subtype: "finance",
+    intro: "工资一断就慌？应急基金就是给生活留一个缓冲：它不是投资，是先让意外伤不到你。",
+    paragraphs: [
+      "An emergency fund is money you keep only for surprises. It is not for a holiday, a new phone, or a sale. It sits in a separate account, and you touch it only when something you did not plan for happens.",
+      "Start small. Save a little from every pay, and put it in its own place. After a few months, you will have one month of living costs. After a year, you may have three. Three months of costs is the usual goal, because it gives you time to find a new job or fix a big problem without panic.",
+      "The fund does not make you rich. It makes you calm. When the car breaks or a bill is bigger than you thought, you pay from the fund, not from a credit card. Then you build it back up again, a little at a time.",
+    ],
+    fullZh: [
+      "应急基金是只为意外准备的钱。它不是用来度假、买新手机或赶打折的。它放在一个单独的账户里，只有在发生你没计划到的事时才动用。",
+      "从小额开始。每发一次工资存一点，放进它自己的地方。几个月后，你就攒够了一个月的生活费。一年后，可能攒够三个月。三个月生活费是通常的目标，因为它给你时间找新工作或解决大问题，而不用慌张。",
+      "这笔基金不会让你变富，它会让你平静。车坏了，或者账单比想的大，你从基金里付，而不是刷信用卡。然后再一点一点把它补回来。",
+    ],
+    gist: "应急基金是只为意外准备的钱：先存够三个月生活费，意外来了不慌、不借债。",
+    words: [
+      { w: "emergency", pos: "n.", zh: "紧急情况；突发事件", ph: "/ɪˈmɜːdʒənsi/", f: "e-mer-gen-cy 四个音节，重音在第二音节；an emergency fund 应急基金。", colloc: ["an emergency fund 应急基金", "in an emergency 在紧急情况下"] },
+      { w: "fund", pos: "n.", zh: "基金；专款", ph: "/fʌnd/", f: "a fund 一笔专款；fund 作动词是“资助”。", colloc: ["an emergency fund 应急基金", "save into the fund 往基金里存钱"] },
+      { w: "cushion", pos: "n.", zh: "缓冲；垫子", ph: "/ˈkʊʃn/", f: "本义是垫子，这里是“缓冲”：a financial cushion 财务缓冲。", colloc: ["a financial cushion 财务缓冲", "a cushion against shocks 抵御冲击的缓冲"] },
+      { w: "surprise", pos: "n.", zh: "意外；惊喜", ph: "/səˈpraɪz/", f: "sur- 读 /sə/；a surprise bill 一笔意外的账单。", colloc: ["a surprise bill 意外的账单", "for surprises 为意外准备"] },
+      { w: "separate", pos: "adj.", zh: "分开的；单独的", ph: "/ˈseprət/", f: "形容词读 /ˈseprət/，动词“分开”读 /ˈsepəreɪt/；a separate account 单独的账户。", colloc: ["a separate account 单独的账户", "keep it separate 单独存放"] },
+    ],
+    grammar: [
+      "一般现在时讲道理：is / sits / makes——讲普遍事实不用过去时。",
+      "only 限定范围：only for surprises 告诉你这笔钱只用来干一件事。",
+    ],
+    concepts: [
+      { term: "emergency fund（应急基金）", plain: "只为意外准备的钱，不是投资，是缓冲。" },
+      { term: "living costs（生活费）", plain: "一个月必须花的钱：房租、吃饭、交通。" },
+    ],
+    quiz: [
+      { q: "What is an emergency fund for?", options: ["Holidays and new phones", "Surprises you did not plan for", "Daily shopping"], answer: 1, explain: "第一段：only for surprises。" },
+    ],
+    sourceName: "每日生成原创短文（非虚构池，第 1 天）",
+    sourceDate: "生成当日",
+    sourceNote: "本篇为每日生成管线原创短文，按 B1 级别编写，非转载。",
+  },
+  {
+    kind: "nonfic",
+    title: "Need or Want? Two Questions Before You Buy",
+    titleZh: "需要还是想要？买之前问两个问题",
+    level: "B1",
+    subtype: "finance",
+    intro: "很多钱不是花在必需品上，是花在“想要”上。两个问题，帮你在付款前分清。",
+    paragraphs: [
+      "A need is something you must have to live well: food, a home, warm clothes, a bus ticket to work. A want is something that makes life nicer: a new game, a fancy coffee, shoes in a third colour. Both are normal. The trouble starts when wants eat the money that needs were waiting for.",
+      "Before you buy, ask two questions. First: if I do not buy this today, will my life get worse? Second: can I wait thirty days and still want it? If the answer to the first is no, and the answer to the second is yes, it is a want. Put the money aside for a month, and see if the want is still there.",
+      "This test does not ban fun. It only moves fun to its right place. When you know your needs are covered, a want you truly love feels better — because you bought it with a calm mind, not with worry.",
+    ],
+    fullZh: [
+      "需要是你过好生活必须有的东西：食物、住所、暖和的衣服、一张上班的公交票。想要是让生活更美好的东西：一个新游戏、一杯花式咖啡、第三双同款鞋。两者都正常。麻烦从“想要”吃掉了“需要”在等的那笔钱开始。",
+      "买之前，问两个问题。第一：如果今天不买，我的生活会变糟吗？第二：我能等三十天还想要它吗？如果第一个答案是否定的，第二个答案是肯定的，那就是“想要”。把钱先放一边一个月，看看那个“想要”还在不在。",
+      "这个测试不是禁止享乐，它只是把享乐放到对的位置上。当你知道需要都已覆盖，你真心喜欢的“想要”会感觉更好——因为你是心平气和地买下它，而不是带着担忧买的。",
+    ],
+    gist: "需要是维持生活的必需，想要是让生活更好的东西；买前问两个问题、等三十天再决定。",
+    words: [
+      { w: "need", pos: "n./v.", zh: "需要；必需品", ph: "/niːd/", f: "a need 一种需要；need sth 需要某物。", colloc: ["a need 一种需要", "meet your needs 满足你的需要"] },
+      { w: "want", pos: "v./n.", zh: "想要；想要的东西", ph: "/wɒnt/", f: "want sth 想要某物；a want 一个“想要”。", colloc: ["want sth 想要某物", "a want 一个想要的东西"] },
+      { w: "pause", pos: "v./n.", zh: "停顿；暂停一下", ph: "/pɔːz/", f: "pause before you buy 买之前停一下；a pause 一次停顿。", colloc: ["pause before you buy 买之前停一下", "take a pause 停一下"] },
+      { w: "impulse", pos: "n.", zh: "冲动；一时兴起", ph: "/ˈɪmpʌls/", f: "an impulse buy 冲动购买；on impulse 凭一时冲动。", colloc: ["an impulse buy 冲动购买", "on impulse 凭一时冲动"] },
+      { w: "essential", pos: "adj.", zh: "必需的；必不可少的", ph: "/ɪˈsenʃl/", f: "essential costs 必需的开支；be essential to 对……必不可少。", colloc: ["essential costs 必需的开支", "be essential to 对……必不可少"] },
+    ],
+    grammar: [
+      "if 从句讲条件：if I do not buy this today…，if 后面是条件，主句是结果。",
+      "比较级：worse 是 bad 的比较级，讲“变得更糟”。",
+    ],
+    concepts: [
+      { term: "need vs want（需要与想要）", plain: "需要是维持生活的必需，想要是让生活更好的东西。" },
+      { term: "the 30-day test（30 天测试）", plain: "想买的东西等 30 天还想要，再买。" },
+    ],
+    quiz: [
+      { q: "What should you do if you can wait thirty days and still want it?", options: ["It is a need, buy it at once", "It is a want — wait, then decide", "Never buy it"], answer: 1, explain: "第二段：等 30 天还想要，再决定。" },
+    ],
+    sourceName: "每日生成原创短文（非虚构池，第 2 天）",
+    sourceDate: "生成当日",
+    sourceNote: "本篇为每日生成管线原创短文，按 B1 级别编写，非转载。",
+  },
+  {
+    kind: "nonfic",
+    title: "Why Your Money Gets Smaller: Inflation in Plain Words",
+    titleZh: "为什么你的钱会变小：用大白话讲通胀",
+    level: "B2",
+    subtype: "finance",
+    intro: "十年前 100 块能买一车东西，现在只够一小袋。不是东西变贵了，是钱的购买力在缩水。",
+    paragraphs: [
+      "Inflation means prices rise over time. Ten years ago, a hundred yuan bought a full bag of food. Today, the same hundred buys much less. The money in your hand did not change, but what it can buy did. That slow shrinking is inflation.",
+      "A little inflation is normal. When prices rise slowly, people spend and invest, and the economy moves. The problem comes when prices rise fast, or when your pay does not rise with them. Then the same work buys less life, and saving in a drawer loses value every year.",
+      "You cannot stop inflation, but you can answer it. Keep only a small part of your money still. Put the rest where it can grow — a savings account that pays interest, or a low-cost index fund. The goal is simple: make your money grow at least as fast as prices do.",
+    ],
+    fullZh: [
+      "通胀就是物价随时间上涨。十年前，一百块能买满满一袋食物。今天，同样的一百块买到的东西少得多。你手里的钱没变，但它能买到的东西变了。这种缓慢的缩水就是通胀。",
+      "一点点通胀是正常的。物价缓慢上涨时，人们花钱、投资，经济在运转。问题出现在物价涨得快，或者你的工资没跟着涨的时候。那时同样的工作换到的生活变少了，放在抽屉里的钱每年都在贬值。",
+      "你阻止不了通胀，但可以回应它。只留一小部分钱不动。把其余的放到能长大的地方——一个付利息的储蓄账户，或者一只低费用的指数基金。目标很简单：让你的钱长得至少和物价一样快。",
+    ],
+    gist: "通胀是钱的购买力慢慢缩水；回应办法是只留小部分钱不动，其余放到能跑赢物价的地方。",
+    words: [
+      { w: "inflation", pos: "n.", zh: "通货膨胀", ph: "/ɪnˈfleɪʃn/", f: "in-fla-tion 三个音节；high inflation 高通胀。", colloc: ["high inflation 高通胀", "fight inflation 对抗通胀"] },
+      { w: "shrink", pos: "v.", zh: "缩小；缩水", ph: "/ʃrɪŋk/", f: "过去式 shrank；your money shrinks 你的钱缩水。", colloc: ["shrink over time 随时间缩水", "a shrinking budget 缩水的预算"] },
+      { w: "power", pos: "n.", zh: "力量；购买力", ph: "/ˈpaʊə/", f: "purchasing power 购买力：同样一笔钱能买多少东西。", colloc: ["purchasing power 购买力", "the power of time 时间的力量"] },
+      { w: "worth", pos: "adj.", zh: "值得的；价值……的", ph: "/wɜːθ/", f: "be worth 值得；worth a hundred yuan 值一百块。", colloc: ["be worth 值得", "worth the wait 值得等待"] },
+      { w: "steady", pos: "adj.", zh: "稳定的；平稳的", ph: "/ˈstedi/", f: "反义词 unsteady（不稳的）；a steady rise 平稳上涨。", colloc: ["a steady rise 平稳上涨", "steady growth 稳定增长"] },
+    ],
+    grammar: [
+      "比较级：much less / faster——比较级讲变化的方向。",
+      "when 从句讲时间与条件：when prices rise fast…，when 后面是一个完整小句。",
+    ],
+    concepts: [
+      { term: "purchasing power（购买力）", plain: "同样一笔钱能买到多少东西。" },
+      { term: "index fund（指数基金）", plain: "跟着整个市场走的基金，费用通常很低。" },
+    ],
+    quiz: [
+      { q: "What does inflation do to money kept in a drawer?", options: ["It grows", "It loses buying power every year", "It stays the same"], answer: 1, explain: "第二段：放在抽屉里的钱每年都在贬值。" },
+    ],
+    sourceName: "每日生成原创短文（非虚构池，第 3 天）",
+    sourceDate: "生成当日",
+    sourceNote: "本篇为每日生成管线原创短文，按 B2 级别编写，非转载。",
+  },
+  {
+    kind: "nonfic",
+    title: "The Small Fee That Eats Your Returns",
+    titleZh: "吃掉你收益的那笔小费用",
+    level: "B2",
+    subtype: "finance",
+    intro: "每年 1% 的费用听起来不多，三十年下来，它可能吃掉你三分之一的收益。费用是看不见的账单。",
+    paragraphs: [
+      "When you buy a fund, you pay a fee every year. A fee of one percent sounds small. On ten thousand yuan, it is only a hundred a year. But fees do not stay small: they take a cut of your money every year, and the money they take can never grow for you.",
+      "Think of two funds. Both grow by seven percent a year before fees. One charges one tenth of one percent, the other charges one and a half percent. After thirty years, the cheap one leaves you with far more money — not because it is smarter, but because less of your growth was eaten along the way. The difference can be a third of your final money.",
+      "Before you buy any fund, look for one number first: the fee. A low-cost index fund often charges less than two tenths of one percent a year, and it buys the whole market at once. You do not need the cheapest fund in the world. You need one whose fee does not quietly eat your future.",
+    ],
+    fullZh: [
+      "买一只基金，每年都要付一笔费用。1% 的费率听起来很小。一万块钱，一年才一百块。但费用不会一直这么小：它每年都从你的钱里抽走一笔，而被抽走的那笔钱永远没法再为你长大。",
+      "想想两只基金。收费前，两只每年都长 7%。一只收 0.1%，另一只收 1.5%。三十年后，便宜的那只给你留下多得多的钱——不是因为它更聪明，而是因为你的增长一路被吃掉的更少。差别可能达到你最终资金的三分之一。",
+      "买任何一只基金之前，先看一个数字：费率。一只低费用的指数基金一年通常收不到 0.2%，而且一次就买下整个市场。你不需要全世界最便宜的基金，你需要一只费用不会悄悄吃掉你未来的基金。",
+    ],
+    gist: "基金费用每年抽走一笔，被抽走的钱永远长不大；买前先看费率，低费用指数基金是通常的选择。",
+    words: [
+      { w: "fee", pos: "n.", zh: "费用；手续费", ph: "/fiː/", f: "a yearly fee 每年的费用；pay a fee 付费。", colloc: ["a yearly fee 每年的费用", "a small fee 一笔小费用"] },
+      { w: "index", pos: "n.", zh: "指数；索引", ph: "/ˈɪndeks/", f: "an index fund 指数基金；复数 indexes / indices。", colloc: ["an index fund 指数基金", "the market index 市场指数"] },
+      { w: "return", pos: "n.", zh: "收益；回报", ph: "/rɪˈtɜːn/", f: "a return on your money 你钱的回报；复数 returns。", colloc: ["a good return 不错的收益", "eat your returns 吃掉你的收益"] },
+      { w: "tiny", pos: "adj.", zh: "极小的；微小的", ph: "/ˈtaɪni/", f: "比 small 更小；a tiny fee 一笔极小的费用。", colloc: ["a tiny fee 一笔极小的费用", "a tiny cut 很小的一刀"] },
+      { w: "investor", pos: "n.", zh: "投资者", ph: "/ɪnˈvestə/", f: "invest（动词，投资）+ -or（人）；a careful investor 谨慎的投资者。", colloc: ["a careful investor 谨慎的投资者", "a new investor 新投资者"] },
+    ],
+    grammar: [
+      "比较级：far more / less——far 加强比较的程度。",
+      "被动语态：was eaten——强调增长被吃掉，发出者不重要。",
+    ],
+    concepts: [
+      { term: "expense ratio（费率）", plain: "基金每年收的费用占你钱的比例。" },
+      { term: "index fund（指数基金）", plain: "跟着整个市场走的基金，费用通常很低。" },
+    ],
+    quiz: [
+      { q: "Why does a one-percent fee matter so much over thirty years?", options: ["It is charged only once", "It takes a cut every year, and that money can never grow", "It makes the fund smarter"], answer: 1, explain: "第一段：费用每年都抽走一笔，被抽走的钱永远没法再长。" },
+    ],
+    sourceName: "每日生成原创短文（非虚构池，第 4 天）",
+    sourceDate: "生成当日",
+    sourceNote: "本篇为每日生成管线原创短文，按 B2 级别编写，非转载。",
+  },
+  {
+    kind: "nonfic",
+    title: "One Email, One Clear Subject Line",
+    titleZh: "一封邮件，一个清楚的主题行",
+    level: "B1",
+    subtype: "business",
+    intro: "好邮件从主题行开始：让对方一眼就知道你要什么、什么时候要，比正文写得长更重要。",
+    paragraphs: [
+      "A busy person reads the subject line first, and the email second. If the subject says only \"Hello\" or \"Question\", your email waits. If it says \"Please approve the budget by Friday\", the reader knows at once what you want and when you want it. A clear subject is a promise: this email will be short, and it will be worth opening.",
+      "Write the subject last, after the body is ready. Then ask: can a stranger tell what I want from these few words? Keep it under ten words. Put the action first — approve, send, confirm, decide — and put the date at the end. \"Approve the budget by Friday\" is better than \"Budget\".",
+      "The first line of the body should do the same job. Say what you need in one sentence, then give the reason. Details go after. When the subject and the first line both answer the question \"what do you want from me\", your email gets answered fast.",
+    ],
+    fullZh: [
+      "忙的人先读主题行，再读邮件。如果主题行只写“你好”或“问题”，你的邮件就得等着。如果它写“请在周五前批准预算”，读者立刻就知道你要什么、什么时候要。一个清楚的主题行就是一个承诺：这封邮件会很短，而且值得打开。",
+      "主题行最后写，等正文写好再写。然后问自己：一个陌生人能从这几个词看出我要什么吗？控制在十个词以内。把动作放前面——批准、发送、确认、决定——把日期放最后。“请在周五前批准预算”比“预算”好得多。",
+      "正文第一行也该做同样的事。用一句话说清你需要什么，再给原因。细节放后面。当主题行和第一行都回答了“你想让我做什么”这个问题，你的邮件就会很快得到回复。",
+    ],
+    gist: "好邮件从主题行开始：动作放前、日期放后、十个词以内；正文第一行先说要什么、再讲原因。",
+    words: [
+      { w: "subject", pos: "n.", zh: "主题；题目", ph: "/ˈsʌbdʒɪkt/", f: "the subject line 主题行；change the subject 换话题。", colloc: ["the subject line 主题行", "a clear subject 一个清楚的主题"] },
+      { w: "clear", pos: "adj.", zh: "清楚的；明确的", ph: "/klɪə/", f: "反义词 unclear（不清楚的）；make it clear 把它说清楚。", colloc: ["a clear subject 清楚的主题", "make it clear 把它说清楚"] },
+      { w: "inbox", pos: "n.", zh: "收件箱", ph: "/ˈɪnbɒks/", f: "in（进）+ box（盒子）：信件进来的盒子；check your inbox 查收件箱。", colloc: ["check your inbox 查收件箱", "in the inbox 在收件箱里"] },
+      { w: "reply", pos: "v./n.", zh: "回复；答复", ph: "/rɪˈplaɪ/", f: "reply to an email 回复一封邮件；a quick reply 快速回复。", colloc: ["reply to an email 回复邮件", "a quick reply 快速回复"] },
+      { w: "urgent", pos: "adj.", zh: "紧急的；急迫的", ph: "/ˈɜːdʒənt/", f: "an urgent call 紧急电话；urgent 比 important 更急。", colloc: ["an urgent call 紧急电话", "it is urgent 这事很急"] },
+    ],
+    grammar: [
+      "祈使句：Keep it under ten words——动词开头，直接提要求。",
+      "if 从句讲条件：If the subject says only \"Hello\"…，if 后面是条件。",
+    ],
+    concepts: [
+      { term: "subject line（主题行）", plain: "邮件标题：让对方一眼看懂你要什么。" },
+      { term: "call to action（行动请求）", plain: "邮件里明确请对方做的事：批准、发送、确认。" },
+    ],
+    quiz: [
+      { q: "Which subject line is best?", options: ["Hello", "Question", "Approve the budget by Friday"], answer: 2, explain: "第一段：好主题行要说清要什么、什么时候要。" },
+    ],
+    sourceName: "每日生成原创短文（非虚构池，第 5 天）",
+    sourceDate: "生成当日",
+    sourceNote: "本篇为每日生成管线原创短文，按 B1 级别编写，非转载。",
+  },
+  {
+    kind: "nonfic",
+    title: "After the Meeting: Notes People Can Actually Use",
+    titleZh: "会后纪要：写别人真的能用的笔记",
+    level: "B2",
+    subtype: "business",
+    intro: "会议纪要不是会议记录：没人会重读两小时的对话。写决定、写负责人、写截止日，才有人看。",
+    paragraphs: [
+      "Most meeting notes fail for one reason: they record what people said, not what they decided. A long record of every opinion helps no one. What people need after a meeting is short: what was decided, who will do it, and by when. If your notes answer those three questions, they will be read.",
+      "Write the notes in the meeting, not after it. Use three lists: Decisions, Actions, and Open questions. Under Actions, every line needs a name and a date — a task with no owner and no deadline is only a wish. Send the notes within one day, while the meeting is still fresh in everyone's mind.",
+      "Keep the notes to one page. If a decision needs background, link to it; do not copy it in. The test is simple: can a person who missed the meeting do their part from your notes alone? If yes, the notes worked. If no, the meeting is not finished yet.",
+    ],
+    fullZh: [
+      "大多数会议纪要失败只有一个原因：它们记录了人们说了什么，而不是决定了什么。把每个人的意见都长篇记录下来，帮不了任何人。会后人们需要的东西很短：决定了什么、谁来做、什么时候做完。如果你的纪要回答了这三个问题，它就会被读。",
+      "在会上写纪要，而不是会后写。用三个清单：决定、行动、未决问题。在“行动”下面，每一行都需要一个名字和一个日期——没有负责人、没有截止日的任务只是一个愿望。在一天之内把纪要发出去，趁会议在每个人脑子里还新鲜。",
+      "把纪要控制在一页以内。如果某个决定需要背景，附上链接就好，不要整段抄进来。检验办法很简单：一个没开会的人，只凭你的纪要能不能做好他那部分？能，纪要就管用了。不能，会议还没真正结束。",
+    ],
+    gist: "会议纪要不记对话、只记决定：决定了什么、谁来做、什么时候做完；每项行动都要有负责人和截止日。",
+    words: [
+      { w: "meeting", pos: "n.", zh: "会议；会面", ph: "/ˈmiːtɪŋ/", f: "a meeting 会议；meet（动词，开会）+ -ing。", colloc: ["a team meeting 团队会议", "after the meeting 会后"] },
+      { w: "notes", pos: "n.", zh: "笔记；纪要", ph: "/nəʊts/", f: "take notes 做笔记；meeting notes 会议纪要。", colloc: ["take notes 做笔记", "meeting notes 会议纪要"] },
+      { w: "decision", pos: "n.", zh: "决定；决策", ph: "/dɪˈsɪʒn/", f: "make a decision 做决定；decide（动词，决定）+ -ion。", colloc: ["make a decision 做决定", "a clear decision 一个明确的决定"] },
+      { w: "owner", pos: "n.", zh: "负责人；所有者", ph: "/ˈəʊnə/", f: "own（动词，拥有）+ -er（人）；the task owner 任务负责人。", colloc: ["the task owner 任务负责人", "every task needs an owner 每个任务都要有负责人"] },
+      { w: "deadline", pos: "n.", zh: "截止日期；期限", ph: "/ˈdedlaɪn/", f: "dead（死的）+ line（线）：过了这条线就“死”了；meet a deadline 赶上截止日。", colloc: ["meet a deadline 赶上截止日", "a clear deadline 明确的截止日"] },
+    ],
+    grammar: [
+      "被动语态：they will be read——强调纪要被读，发出者不重要。",
+      "条件句：If a decision needs background…，if 从句讲条件。",
+    ],
+    concepts: [
+      { term: "action item（行动项）", plain: "会后要做的事，必须带负责人和截止日。" },
+      { term: "open question（未决问题）", plain: "会上没定下来的事，记下来、标好下次再议。" },
+    ],
+    quiz: [
+      { q: "What must every action line have?", options: ["A long quote", "A name and a date", "A joke"], answer: 1, explain: "第二段：每个行动项都要有负责人和截止日。" },
+    ],
+    sourceName: "每日生成原创短文（非虚构池，第 6 天）",
+    sourceDate: "生成当日",
+    sourceNote: "本篇为每日生成管线原创短文，按 B2 级别编写，非转载。",
+  },
+  {
+    kind: "nonfic",
+    title: "Fifteen Minutes a Month: Review Your Money",
+    titleZh: "每月十五分钟：复盘你的钱",
+    level: "B1",
+    subtype: "finance",
+    intro: "记账不是目的，复盘才是。每月花十五分钟看一次钱去哪了，下个月的钱就听话多了。",
+    paragraphs: [
+      "A monthly review is a short meeting with your own money. Once a month, sit down for fifteen minutes and look at three numbers: how much came in, how much went out, and how much is left. Do not judge yourself. You are only looking, the way a doctor looks at a test result.",
+      "Then ask three questions. Where did the most money go? Did any cost surprise me? What is one small change for next month? One change is enough. Spend a little less on takeaway, or move a little more into your emergency fund. Small changes are easy to keep, and they add up.",
+      "Write the review down — one page, or a few lines on your phone. Next month, read last month's note first. You will see a pattern: the same leak, month after month, or a habit that is slowly getting better. That is the whole point of the review: not to feel guilty, but to see clearly.",
+    ],
+    fullZh: [
+      "月度复盘就是和自己的钱开一次短会。每月一次，坐下来十五分钟，看三个数字：进来多少、出去多少、还剩多少。不要评判自己。你只是在看，就像医生看化验单一样。",
+      "然后问三个问题：最多的钱去哪了？有没有哪笔开支让我意外？下个月可以做一个什么小改变？一个改变就够了。外卖少点一点，或者往应急基金里多转一点。小改变容易坚持，而且会越积越多。",
+      "把复盘写下来——一页纸，或者手机上的几行字。下个月，先读上个月的笔记。你会看到一种模式：同一个漏钱口，月复一月；或者一个正在慢慢变好的习惯。这就是复盘的全部意义：不是为了内疚，而是为了看清楚。",
+    ],
+    gist: "每月花十五分钟复盘三个数字、问三个问题、只改一个小地方；写下来，下个月先读上个月的。",
+    words: [
+      { w: "monthly", pos: "adj./adv.", zh: "每月的；每月一次", ph: "/ˈmʌnθli/", f: "month（月）+ -ly；a monthly review 月度复盘。", colloc: ["a monthly review 月度复盘", "once a month 每月一次"] },
+      { w: "review", pos: "n./v.", zh: "复盘；回顾；检查", ph: "/rɪˈvjuː/", f: "re-（再）+ view（看）：再看一遍；review your money 复盘你的钱。", colloc: ["review your money 复盘你的钱", "a monthly review 月度复盘"] },
+      { w: "track", pos: "v.", zh: "追踪；记录", ph: "/træk/", f: "track your spending 追踪你的开支；keep track of 掌握……的情况。", colloc: ["track your spending 追踪开支", "keep track of 掌握情况"] },
+      { w: "habit", pos: "n.", zh: "习惯；习性", ph: "/ˈhæbɪt/", f: "a good habit 好习惯；a bad habit 坏习惯。", colloc: ["a good habit 好习惯", "build a habit 养成习惯"] },
+      { w: "leftover", pos: "n./adj.", zh: "剩余的（钱）；剩下的", ph: "/ˈleftəʊvə/", f: "left（留下）+ over（剩下）；leftover money 剩下的钱。", colloc: ["leftover money 剩下的钱", "what is leftover 还剩什么"] },
+    ],
+    grammar: [
+      "祈使句：Do not judge yourself——don't + 动词，提否定的要求。",
+      "比较级：a little less / a little more——a little 修饰比较级，讲“少一点/多一点”。",
+    ],
+    concepts: [
+      { term: "monthly review（月度复盘）", plain: "每月一次，花十五分钟看钱进多少、出多少、剩多少。" },
+      { term: "money leak（漏钱口）", plain: "每个月悄悄溜走的小开支，加起来不少。" },
+    ],
+    quiz: [
+      { q: "How many changes should you make after a review?", options: ["As many as possible", "One small change is enough", "None, ever"], answer: 1, explain: "第二段：一次改一个小地方就够了。" },
+    ],
+    sourceName: "每日生成原创短文（非虚构池，第 7 天）",
+    sourceDate: "生成当日",
+    sourceNote: "本篇为每日生成管线原创短文，按 B1 级别编写，非转载。",
+  },
+];
+
+// Daily book-recommendation pools (split 2026-12-02: the booklist shows
+// 2 books a day — one BL novel + one non-fiction writing book, so the
+// two kinds below are separate pools, one pick per kind per day).
+//
+// BOOKREC_NONFIC_POOL: 7 real non-fiction books (finance + business /
+// non-fiction writing). BOOKREC_STORY_POOL: 7 real BL novels.
+// Same 7-day rotation as the other pools. Every fact here was verified
+// against a real source on 2026-12-02 (publisher page, Google Books or
+// Open Library); the links below are the exact URLs returned by those
+// searches. The books are all NEW to the site — none of the 7 static
+// booklist books — so a daily pick is genuinely new content on its day,
+// and joins the archive afterwards (留痕). Only the recommendation +
+// lawful purchase/borrow entry is shown; no copyrighted full text.
+// The LLM branch is NEVER used for bookrec: book facts must not be
+// invented at runtime. If a pool exhausts, the kind fails honestly
+// ("pool exhausted") instead of publishing an unverified book.
+
+export const BOOKREC_NONFIC_POOL: BookrecItem[] = [
+  {
+    kind: "bookrec-nonfic",
+    title: "The Simple Path to Wealth",
+    titleZh: "财富的简单之路",
+    author: "J. L. Collins",
+    publisher: "CreateSpace Independent Publishing Platform",
+    year: "2016",
+    level: "B1",
+    cat: "nonfic",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "这本书的建议简单到只有一条主线：花得比挣得少，把差额投进低费用的指数基金，然后别动它。作者写给女儿的一封封信攒成了这本书，所以读起来像长辈在耳边说话，不像教科书。最适合刚开始学理财的人：先把“少花钱、多存钱、买指数基金”这条路走通，再去学更难的东西。",
+    tip: "先读讲 F-You Money（“去你的钱”：存够了就有说不的底气）和指数基金的那几章，再按兴趣补读全书；读完对照本页《应急基金》和《吃掉收益的费用》两篇，把概念对上号。",
+    links: [
+      { label: "书目与购买页（Better World Books，含 ISBN 与版本信息）", url: "https://www.betterworldbooks.com/product/detail/the-simple-path-to-wealth-your-road-map-to-financial-independence-and-a-rich-free-life-9781533667922" },
+    ],
+    sourceName: "书单推荐（每日非虚构池，第 1 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份据 Penn State 大学图书馆目录与 Google Books 核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-nonfic",
+    title: "I Will Teach You to Be Rich",
+    titleZh: "我会教你变富",
+    author: "Ramit Sethi",
+    publisher: "Workman Publishing Company",
+    year: "2019",
+    level: "B1",
+    cat: "nonfic",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "这是一套六周的动手计划，不是讲道理的书：第一周开对账户、第二周把账单自动扣款、第三周谈判降费……每一周都有具体动作，做完才进入下一周。语言直接甚至有点冲，适合不喜欢“慢慢来”、想立刻动手把钱理顺的人。注意：书里有些例子按美国的银行与信用卡写的，读的时候把“开户、自动扣款、谈判”这套动作换成你自己的银行来做。",
+    tip: "按六周计划一周做一步，不要只读不做；重点看自动化（钱一到账就自动分流）和谈判降费两章，读完可以对照本页《每月十五分钟复盘》做一次自己的月度复盘。",
+    links: [
+      { label: "出版社官方页（Hachette / Workman，含版本与 ISBN 信息）", url: "https://www.hachettebookgroup.com/products/meta/9781523507870/" },
+    ],
+    sourceName: "书单推荐（每日非虚构池，第 2 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2019 年修订第二版）据 Google Books 与 Hachette 出版社官方页核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-nonfic",
+    title: "Your Money or Your Life",
+    titleZh: "你的钱还是你的命",
+    author: "Vicki Robin, Joe Dominguez",
+    publisher: "Penguin Books",
+    year: "2018",
+    level: "B2",
+    cat: "nonfic",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "这本书问了一个扎心的问题：你花掉的每一块钱，都是用你的生命时间换来的——算一算，你一小时的生命到底值多少钱？全书是一套九步计划，帮你把“钱”和“命”的账算清楚，再决定什么样的生活才值得。2018 年是全面修订版，加了指数基金、副业、在线记账这些新内容。读起来不轻松，但读完再看自己的开支，视角会不一样。",
+    tip: "先做书里的第一步：算出自己一小时的真实时薪（扣掉通勤、置装、解压消费这些为工作付出的成本），再读下去；读完对照本页《需要还是想要》那篇，把“想要”的账再算一遍。",
+    links: [
+      { label: "出版社官方页（Penguin Random House，含版本与 ISBN 信息）", url: "https://www.penguinrandomhouse.com/books/303637/your-money-or-your-life-by-vicki-robin-and-joe-dominguez-foreword-by-mr-money-mustache/" },
+    ],
+    sourceName: "书单推荐（每日非虚构池，第 3 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2018 年全面修订版，原版 1992 年）据 Penguin Random House 出版社官方页与 WorldCat 核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-nonfic",
+    title: "The Millionaire Next Door",
+    titleZh: "隔壁的百万富翁",
+    author: "Thomas J. Stanley, William D. Danko",
+    publisher: "Taylor Trade Publishing",
+    year: "1996",
+    level: "B2",
+    cat: "nonfic",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "作者花了二十年调查美国真正的百万富翁，发现他们大多不住豪宅、不开豪车、不戴名表——他们只是长期坚持三件事：花得少、存得多、把钱投进自己懂的东西里。书里总结了富人身上反复出现的七个共同点，读起来像一份调查报告，数字多、故事少，但结论很实在。注意：书是 1996 年的，里面的收入与财富数字要按通胀打折再看。",
+    tip: "重点读七个共同点那一章，边读边对自己的生活打勾；读完对照本页《应急基金》和《需要还是想要》，看自己符合几条。",
+    links: [
+      { label: "书目与购买页（Better World Books，含 ISBN 与版本信息）", url: "https://www.betterworldbooks.com/product/detail/The-Millionaire-Next-Door-9781563523304" },
+    ],
+    sourceName: "书单推荐（每日非虚构池，第 4 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份据 Google Books 与 Better World Books 核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-nonfic",
+    title: "On Writing Well",
+    titleZh: "写出好文章",
+    author: "William Zinsser",
+    publisher: "HarperCollins",
+    year: "2006",
+    level: "B2",
+    cat: "nonfic",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "写非虚构最难的不是“写什么”，是“怎么写得清楚”。这本书是耶鲁写作课的讲义攒成的经典：删掉一切多余的词（作者管它们叫 clutter）、一个句子只说一件事、动词要结实、开头别绕弯子。每一章都拿真实文章当例子，告诉你好句子好在哪、坏句子坏在哪。想把理财笔记、读书笔记、邮件报告写清楚的人，读这本比读十篇“写作技巧”都有用。",
+    tip: "先读讲 clutter（多余的词）和“删掉所有不必要的词”那两章，读完立刻拿自己写过的一段话来删——删完再读，意思没少、句子变短了，就是学会了；之后读采访与回忆录那几章，学怎么写人。",
+    links: [
+      { label: "书目页（Open Library，含版本与借阅信息）", url: "https://openlibrary.org/books/OL3430145M/On_Writing_Well" },
+    ],
+    sourceName: "书单推荐（每日非虚构池，第 5 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2006 年 30 周年修订版，原版 1976 年）据 Open Library 与 Google Books 核实；链接为搜索结果给出的完整 URL。",
+    authorNote: "原版 1976 年，本条为 2006 年 30 周年修订版（HarperCollins）。",
+  },
+  {
+    kind: "bookrec-nonfic",
+    title: "Made to Stick",
+    titleZh: "让创意更有黏性",
+    author: "Chip Heath, Dan Heath",
+    publisher: "Random House",
+    year: "2007",
+    level: "B2",
+    cat: "nonfic",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "为什么有的想法一听就记住、有的转头就忘？兄弟俩总结了六个让想法“黏住”的要素：简单、意外、具体、可信、有情绪、会讲故事——城市传说、广告、课堂上的好例子，全是这六条在起作用。这本书本身就是示范：每个原则都配一个真实故事，读完你会开始留意自己每天听到的每一句话“黏不黏”。写邮件、做汇报、讲观点，都用得上。",
+    tip: "重点读六个原则的每一章，读完一个原则就拿它改一句自己说过的话（比如把一句理财建议改得“简单 + 具体 + 有故事”）；读完对照本站商业写作范文那篇，看范文用了哪几条。",
+    links: [
+      { label: "书目页（Open Library，含版本与借阅信息）", url: "https://openlibrary.org/books/OL8363786M/Made_to_Stick" },
+    ],
+    sourceName: "书单推荐（每日非虚构池，第 6 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2007 年 1 月 2 日）据 Wikipedia 与 Open Library 核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-nonfic",
+    title: "Rich Dad Poor Dad",
+    titleZh: "富爸爸，穷爸爸",
+    author: "Robert T. Kiyosaki",
+    publisher: "Plata Publishing",
+    year: "1997",
+    level: "B1",
+    cat: "nonfic",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "作者小时候有两个“爸爸”：一个是亲爸爸，受过高等教育、拿固定工资、总说“好好读书找份好工作”；另一个是朋友的爸爸，没读过多少书，却靠做生意和投资过上了另一种生活。全书就讲这两个爸爸教的东西有什么不一样：富爸爸说“别为钱工作，要让钱为你工作”，关键是分清资产和负债——能把钱放进你口袋的是资产，反过来是负债。语言极简单，是理财入门最常被推荐的第一本书；但书里的说法有争议（比如“房子不是资产”），当一家之言读，不要当标准答案。",
+    tip: "先读资产与负债那一章，读完给自己列一张表：哪些东西每月往口袋里放钱、哪些每月往外掏钱；再读现金流象限那一章，对照本页《应急基金》和《复利的安静力量》，把概念对上号。",
+    links: [
+      { label: "书目与购买页（Better World Books，含 ISBN 与版本信息）", url: "https://www.betterworldbooks.com/product/detail/rich-dad-poor-dad-what-the-rich-teach-their-kids-about-money-that-the-poor-and-middle-class-do-not-9781612681139" },
+    ],
+    sourceName: "书单推荐（每日非虚构池，第 7 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（初版 1997 年）据 Plata Publishing 版权页与 Better World Books 核实；链接为搜索结果给出的完整 URL。",
+    authorNote: "初版 1997 年自费出版，现行版为 Plata Publishing。",
+  },
+];
+
+// Daily BL-novel pool (kind "bookrec-story", split 2026-12-02).
+// 7 real, published BL / gay-romance novels, one per day. Facts
+// verified 2026-12-02 the same way as the non-fiction pool above.
+// Content note: these are published novels, not AO3 fanworks; the
+// recommendation is the book only — no excerpt is reproduced here,
+// full text via the lawful purchase/borrow entry. Call Me by Your
+// Name has adult content and is marked as such in its intro.
+
+export const BOOKREC_STORY_POOL: BookrecItem[] = [
+  {
+    kind: "bookrec-story",
+    title: "Aristotle and Dante Discover the Secrets of the Universe",
+    titleZh: "亚里士多德和但丁发现宇宙的秘密",
+    author: "Benjamin Alire Sáenz",
+    publisher: "Simon & Schuster Books for Young Readers",
+    year: "2012",
+    level: "B2",
+    cat: "story",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "1987 年的夏天，两个十五岁的男孩在游泳池边认识：一个满肚子怒气、哥哥在坐牢；另一个什么都懂一点，看世界的方式有点奇怪。整本书讲的是他们怎么学会把心里的话说出来——关于家庭、友谊和第一次喜欢上一个人。语言干净、句子短，是练“读情绪”的好材料：很多意思不在字面上，在对话停顿的地方。注意：这本书讲的是青少年之间的感情，基调温柔，没有 AO3 那种成人级内容。",
+    tip: "按章读，一章就是一段完整的对话场景；读完一章，用本页费曼模板讲清这一章里 Ari 和 Dante 各自藏住了什么、又说出了什么。",
+    links: [
+      { label: "书目页（Google Books，含版本与购买信息）", url: "https://www.google.com.br/books/edition/Aristotle_and_Dante_Discover_the_Secrets/OVAViCqeKFYC?sa=X&ved=2ahUKEwjUgZfziaaXAxWupIkEHae-IdIQiqUDegQIEBAC" },
+    ],
+    sourceName: "书单推荐（每日 BL 池，第 1 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2012 年 2 月 21 日）据 Google Books 与 Wikipedia 核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-story",
+    title: "Simon vs. the Homo Sapiens Agenda",
+    titleZh: "西蒙对阵智人议程",
+    author: "Becky Albertalli",
+    publisher: "Balzer + Bray",
+    year: "2015",
+    level: "B2",
+    cat: "story",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "十六岁的 Simon 有个秘密：他喜欢一个只在邮件里认识的男孩 Blue。偏偏一封邮件落到了错的人手里，他被人要挟、要在学校里替人跑腿，否则秘密就会公开。整本书就是 Simon 在“被公开”和“自己说出来”之间挣扎的一个学期。邮件往来是全书最好读的部分：短句多、口语多、笑点密，读着读着就练了日常对话。后来拍成了电影《爱你，西蒙》。",
+    tip: "重点读 Simon 和 Blue 的邮件往来：注意口语里的缩写、省略和玩笑话，读完试着用邮件体写三句自己的话；读完可以去看电影版，对照同一段情节书和电影讲得有什么不一样。",
+    links: [
+      { label: "书目页（Open Library，含版本与借阅信息）", url: "https://openlibrary.org/books/OL25935278M/Simon_vs._the_Homo_Sapiens_Agenda" },
+    ],
+    sourceName: "书单推荐（每日 BL 池，第 2 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2015 年 4 月 7 日）据 Wikipedia 与 Open Library 核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-story",
+    title: "Call Me by Your Name",
+    titleZh: "请以你的名字呼唤我",
+    author: "André Aciman",
+    publisher: "Farrar, Straus and Giroux",
+    year: "2007",
+    level: "C1",
+    cat: "story",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "1983 年的夏天，十七岁的 Elio 在意大利乡下的别墅里遇见了来家里做客的年轻学者 Oliver。六个星期的故事，写的是两个人在说出口之前、心里已经翻江倒海的那种喜欢。语言是这本书的门槛也是它的奖励：句子长、意象密、回忆的口吻一层一层叠上来，适合 B2 往上、想挑战文学英语的人。注意：这本书有成人内容，未成年请跳过。",
+    tip: "不要赶进度，每天读十页，读完一段停下来问一句“这句到底在说什么”；难句用本页长难句的拆法：先找主干，再挂修饰。读完可以去看 2017 年的电影版，对照同一场戏。",
+    links: [
+      { label: "书目页（Open Library，含版本与借阅信息）", url: "https://openlibrary.org/books/OL28184073M/Call_Me_by_Your_Name" },
+    ],
+    sourceName: "书单推荐（每日 BL 池，第 3 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2007 年 1 月 23 日）据 Open Library 与 Google Books 核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-story",
+    title: "They Both Die at the End",
+    titleZh: "他们最后都死了",
+    author: "Adam Silvera",
+    publisher: "HarperTeen",
+    year: "2017",
+    level: "B2",
+    cat: "story",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "9 月 5 日凌晨，死亡预告公司 Death-Cast 打来电话：Mateo 和 Rufus，今天是你们生命的最后一天。两个互不认识的少年通过“最后的朋友”App 找到了彼此，决定把最后一天过成真正活过的一天：去看没看过的风景、做没敢做的事、把没说出口的话说出来。书名已经剧透了结局，悬念不在“会不会死”，在“最后一天怎么活”。语言是现在时、短句多，读起来快、情绪密，适合练“跟着情节走”的整本阅读。",
+    tip: "注意全书的现在时和倒计时结构：每章开头都有时间标记，读的时候留意“还剩多少时间”怎么推着情节走；读完试着用现在时写一段“如果今天是最后一天，我会……”的英文短文。",
+    links: [
+      { label: "书目页（Open Library，含版本与借阅信息）", url: "https://openlibrary.org/books/OL32623457M/They_Both_Die_at_the_End" },
+    ],
+    sourceName: "书单推荐（每日 BL 池，第 4 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2017 年 9 月 5 日）据 Wikipedia 与 Open Library 核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-story",
+    title: "Cemetery Boys",
+    titleZh: "墓园男孩",
+    author: "Aiden Thomas",
+    publisher: "Swoon Reads",
+    year: "2020",
+    level: "B2",
+    cat: "story",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "16 岁的 Yadriel 是个跨性别男孩，想成为家族里的 brujo（男巫），可家族的传统仪式只认“女孩成为女巫、男孩成为男巫”的老规矩。他瞒着家人给自己办了仪式，结果意外召唤出了一个死去少年的鬼魂 Julian——一个嘴硬心软、死得不明不白的男生。两个人一边查 Julian 的死因，一边在亡灵节前后的墓园里越走越近。这是奇幻 + 悬疑 + 恋爱的混搭，拉丁裔文化细节很多（亡灵节、家庭聚会、西班牙语词自然地嵌在英文里），读起来像在过节。",
+    tip: "留意书里自然出现的西班牙语词（比如 brujx、Día de los Muertos）：先靠上下文猜意思，再去查；读完一章，讲清 Yadriel 和 Julian 各自的目标是什么、又是怎么互相帮上忙的。",
+    links: [
+      { label: "书目页（Open Library，含版本与借阅信息）", url: "https://openlibrary.org/books/OL28087436M/Cemetery_Boys" },
+    ],
+    sourceName: "书单推荐（每日 BL 池，第 5 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2020 年 9 月 1 日）据 Open Library 与 Publishers Weekly 核实；链接为搜索结果给出的完整 URL。",
+  },
+  {
+    kind: "bookrec-story",
+    title: "The Song of Achilles",
+    titleZh: "阿喀琉斯之歌",
+    author: "Madeline Miller",
+    publisher: "Ecco Press",
+    year: "2011",
+    level: "B2",
+    cat: "story",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "这是《伊利亚特》的重讲，但主角不是战争，是阿喀琉斯和帕特罗克洛斯两个人：从少年时代一起长大、一起训练，到特洛伊战场上一个为另一个去死。作者是古典学出身，神话细节扎实，语言却像现代小说一样顺滑——神、预言、荣誉这些大词，最后都落到一句很简单的问题上：你要名声，还是要这个人？读完再去读《伊利亚特》的节选，会发现很多句子一下子就懂了。",
+    tip: "每天读两三章，留意叙述者帕特罗克洛斯的口吻：他总在“看”阿喀琉斯，读的时候把“他看到的阿喀琉斯”和“阿喀琉斯自己说的”分开记；难句用长难句的拆法，先找主干。",
+    links: [
+      { label: "书目页（Open Library，含版本与借阅信息）", url: "https://openlibrary.org/books/OL34853209M/The_Song_of_Achilles" },
+    ],
+    sourceName: "书单推荐（每日 BL 池，第 6 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2011 年 9 月 20 日）据 Wikipedia 与 Open Library 核实；链接为搜索结果给出的完整 URL。",
+    authorNote: "2012 年获橘子文学奖（Orange Prize，现女性小说奖 Women's Prize for Fiction）。",
+  },
+  {
+    kind: "bookrec-story",
+    title: "Less",
+    titleZh: "莱斯",
+    author: "Andrew Sean Greer",
+    publisher: "Little, Brown and Company",
+    year: "2017",
+    level: "B2",
+    cat: "story",
+    rights: "版权期内 · 只给购买/借阅入口",
+    intro: "49 岁的二流小说家 Arthur Less 快过五十岁生日了，前男友要结婚了，邀请函就摆在桌上。他想了个办法：把世界各地文学活动的邀请全接下来，跑一圈回来，婚礼就结束了——于是一场从纽约到墨西哥、意大利、德国、摩洛哥、印度、日本的环球逃亡开始了，每一站都闹笑话，每一站也都让他更诚实一点。这本书拿了普利策奖，幽默底下是句很认真的话：逃跑逃到最后，逃不掉的只有自己。",
+    tip: "这本书的笑点多在“误会 + 文化差异”上，读的时候留意每一站的误会是怎么发生的；读完一站，讲清 Less 在这一站学会了什么、又逃掉了什么。",
+    links: [
+      { label: "书目页（Open Library，含版本与借阅信息）", url: "https://openlibrary.org/books/OL26923946M/Less" },
+    ],
+    sourceName: "书单推荐（每日 BL 池，第 7 天）",
+    sourceDate: "2026-12-02 核实",
+    sourceNote: "作者、出版社、年份（2017 年 7 月 18 日）据 Wikipedia 与 Open Library 核实；链接为搜索结果给出的完整 URL。",
+    authorNote: "2018 年普利策小说奖得主。",
   },
 ];

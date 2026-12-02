@@ -22,15 +22,19 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { dedupCheckScoped, emptyUsed, emptyWordHistory, markUsed, markWordHistory, MAX_RETRIES, type DedupCandidate, type UsedSets, type WordHistory } from "./dedup";
 import { validateGenerated } from "./validate";
-import { DAILY3_POOL, LONG_POOL, RAMP_POOL, WRITING_POOL, TENSE_ROTATION, LEVEL_ROTATION } from "./pools";
+import { DAILY3_POOL, LONG_POOL, NONFIC_POOL, BOOKREC_NONFIC_POOL, BOOKREC_STORY_POOL, RAMP_POOL, WRITING_POOL, TENSE_ROTATION, LEVEL_ROTATION } from "./pools";
 import { daysSinceEpoch } from "./supabase-server";
 import { llmEnabled, llmGenerateOne } from "./llm";
 import { splitSentences } from "../text";
-import type { Daily3Pack, GeneratedItem, LongDay, RampItem, WritingItem } from "./types";
-import { DAILY_PACKS, GRADED_ARTICLES, LONG_DAYS, LONG_SENTENCES_FULL, WRITING_CHECKINS, GENERATED_1201_ITEMS } from "../content";
+import type { BookrecItem, Daily3Pack, GeneratedItem, LongDay, NonficItem, RampItem, WritingItem } from "./types";
+import { DAILY_PACKS, GRADED_ARTICLES, INTEREST_BOOKS, INTEREST_MATERIALS, LONG_DAYS, LONG_SENTENCES_FULL, WRITING_CHECKINS, GENERATED_1201_ITEMS } from "../content";
 
-export type Kind = "ramp" | "daily3" | "long" | "writing";
-export const KINDS: Kind[] = ["ramp", "daily3", "long", "writing"];
+export type Kind = "ramp" | "daily3" | "long" | "writing" | "nonfic" | "bookrec-story" | "bookrec-nonfic";
+export const KINDS: Kind[] = ["ramp", "daily3", "long", "writing", "nonfic", "bookrec-story", "bookrec-nonfic"];
+/** Kinds the LLM branch may author. bookrec-story / bookrec-nonfic are
+ *  NEVER LLM-generated: book facts must come from the hand-verified
+ *  pools only. */
+const LLM_KINDS: Kind[] = ["ramp", "daily3", "long", "writing", "nonfic"];
 
 export function itemToCandidate(item: GeneratedItem): DedupCandidate {
   if (item.kind === "ramp")
@@ -43,7 +47,13 @@ export function itemToCandidate(item: GeneratedItem): DedupCandidate {
     };
   if (item.kind === "long")
     return { theme: item.theme, targetWords: [item.word.w], sentences: item.sentences.map((s) => s.text) };
-  return { theme: item.title, targetWords: item.words.map((w) => w.w), sentences: splitSentences(item.sample) };
+  if (item.kind === "nonfic")
+    return { theme: item.title, targetWords: item.words.map((w) => w.w), sentences: item.paragraphs.flatMap((p) => splitSentences(p)) };
+  if (item.kind === "bookrec-story" || item.kind === "bookrec-nonfic")
+    return { theme: item.title, targetWords: [], sentences: [item.title] };
+  if (item.kind === "writing")
+    return { theme: item.title, targetWords: item.words.map((w) => w.w), sentences: splitSentences(item.sample) };
+  throw new Error(`itemToCandidate: unhandled kind ${(item as any).kind}`);
 }
 
 export function itemTitle(item: GeneratedItem): string {
@@ -114,6 +124,20 @@ export function staticUsedSets(): { used: UsedSets; sources: Record<string, numb
     });
     sources.generated_1201 = GENERATED_1201_ITEMS.length;
   } catch { sources.generated_1201 = 0; }
+  try {
+    // Static interest-reading archive: the 4 non-fiction materials
+    // (titles + paragraph sentences) and the 7 booklist titles, so a
+    // generated nonfic essay or book pick can never repeat them.
+    INTEREST_MATERIALS.filter((m: any) => m.cat !== "story").forEach((m: any) =>
+      add({
+        theme: String(m.title ?? ""),
+        targetWords: (m.words ?? []).map((w: any) => String(w.w ?? "")),
+        sentences: (m.paragraphs ?? []).flatMap((p: any) => splitSentences(String(p ?? ""))),
+      })
+    );
+    INTEREST_BOOKS.forEach((b: any) => add({ theme: String(b.title ?? ""), targetWords: [], sentences: [] }));
+    sources.interest_static = INTEREST_MATERIALS.filter((m: any) => m.cat !== "story").length + INTEREST_BOOKS.length;
+  } catch { sources.interest_static = 0; }
   return { used, sources };
 }
 
@@ -159,6 +183,9 @@ function poolFor(kind: Kind): GeneratedItem[] {
   if (kind === "ramp") return RAMP_POOL as GeneratedItem[];
   if (kind === "daily3") return DAILY3_POOL as GeneratedItem[];
   if (kind === "long") return LONG_POOL as GeneratedItem[];
+  if (kind === "nonfic") return NONFIC_POOL as GeneratedItem[];
+  if (kind === "bookrec-story") return BOOKREC_STORY_POOL as GeneratedItem[];
+  if (kind === "bookrec-nonfic") return BOOKREC_NONFIC_POOL as GeneratedItem[];
   return WRITING_POOL as GeneratedItem[];
 }
 
@@ -205,9 +232,9 @@ export async function generateDay(dateStr: string, usedAll: UsedSets, wordHist: 
   const failures: string[] = [];
   const attempts: Record<string, string[]> = {};
 
-  // Within-day rule (see dedup.ts): all four kinds are picked against
+  // Within-day rule (see dedup.ts): all six kinds are picked against
   // the PRE-DAY snapshots, so a word shared by two kinds on the same
-  // day does not block either. Only after all four are picked are
+  // day does not block either. Only after all six are picked are
   // they marked used in the live sets.
   const snapAll: UsedSets = { themes: new Set(usedAll.themes), words: new Set(usedAll.words), fingerprints: new Set(usedAll.fingerprints) };
   const snapWords: WordHistory = {};
@@ -216,8 +243,10 @@ export async function generateDay(dateStr: string, usedAll: UsedSets, wordHist: 
   for (const kind of KINDS) {
     const log: string[] = [];
     let picked: GeneratedItem | null = null;
-    // 1) LLM branch (only when a key is configured).
-    if (llmEnabled()) {
+    // 1) LLM branch (only when a key is configured, and never for
+    // bookrec-story / bookrec-nonfic — book facts come from the
+    // verified pools only).
+    if (llmEnabled() && LLM_KINDS.includes(kind)) {
       for (let a = 0; a < 2 && !picked; a++) {
         const res = await llmGenerateOne(kind, rotation.level, "", rotation.tense);
         if (!res || !res.item) {
@@ -264,5 +293,8 @@ export function itemSentences(item: GeneratedItem): string[] {
   if (item.kind === "ramp") return item.sentences.map((s) => s.text);
   if (item.kind === "daily3") return item.passages.flatMap((p) => splitSentences(p.text));
   if (item.kind === "long") return item.sentences.map((s) => s.text);
-  return splitSentences(item.sample);
+  if (item.kind === "nonfic") return item.paragraphs.flatMap((p) => splitSentences(p));
+  if (item.kind === "bookrec-story" || item.kind === "bookrec-nonfic") return [item.title];
+  if (item.kind === "writing") return splitSentences(item.sample);
+  throw new Error(`itemSentences: unhandled kind ${(item as any).kind}`);
 }

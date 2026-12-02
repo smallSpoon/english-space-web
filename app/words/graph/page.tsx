@@ -1,26 +1,29 @@
 "use client";
 
-// 单词关联图 · 复习小游戏
+// 单词关联图 · 复习小游戏（复杂玩法，2026-12-02 用户要求，不紧急）：
 // 打开就是一团词霸占屏幕：页首没有标题、没有说明文字，词团是页面的
-// 绝对主体，尽可能大、聚在屏幕中间；左边一条竖向等级小按钮（全部 /
-// A1–C2），点哪个选哪个等级，竖条上下可滑、不贴页首。词团静止不动，
-// 不转；每个词带一个固定的随机倾斜角（向左歪、向右歪、向上、向下，
-// 360° 都有可能），定在那个角度上不动。词有大有小、颜色有深有浅，
-// 等级越高字越大、颜色越深。点一个词先自己想意思，想起来再揭晓；
-// 卡片上点“认识”这个词就从团里飞走，点“不认识”它留下来、并进
-// 艾宾浩斯复习。
+// 绝对主体，尽可能大、聚在屏幕中间。上面所有选择集中到最上面、2 排
+// 字显示：第 1 排等级筛选（全部 / A1–C2）+ 记分 + 换一批，第 2 排
+// 词库来源（六档）。词团静止不动，不转；每个词带一个固定的随机倾斜
+// 角（向左歪、向右歪、向上、向下，360° 都有可能），定在那个角度上
+// 不动；旋转和换一批保留。
+//
+// 两段玩法：点前是一堆叠着的词——叠加聚拢、乱七八糟、有疏有密，点
+// 一下词团，整团向四周放射散开；散开后点一个词先自己想意思，想起来
+// 再揭晓；卡片上点“认识”这个词就从团里飞走消失，点“不认识”它留
+// 下来、并进艾宾浩斯复习。换一批 / 换等级 / 换来源 = 新的一堆。
+//
+// 选等级出一批随机词：所选等级占六成、其他等级随机混入四成，全部等
+// 级都可能出现——云是五颜六色、大小不一、深浅不一（每级一个颜色，
+// 等级越高字越大）。
 //
 // 一打开词团就落在屏幕正中间（2026-12-02 用户要求，游戏篇同理，
 // 与分级阅读 / 兴趣阅读 / 单词篇 / 长难句 / 语法篇同款，共用
-// lib/use-center-on-open.ts）：
-//  - 记分行与提示行放在词团上方、词库来源放在词团下方，上下两头
-//    的重量大致相当，词团自然落在屏幕正中间；词团尺寸按“居中”
-//    反推（视口扣掉导航、上下两块控制区、页脚），而不是先占满再
-//    顶在导航下面。换一批、换等级只换词不换尺寸，词团一直在中间。
-//  - 桌面端页面基本一屏放得下，居中靠布局本身；手机端页面略长，
-//    再由 useCenterOnOpen 在打开时滚一下，把词团送到屏幕正中间。
-//  - 记分行本来就在词团上方（7a6fc52 原版就是这样），这次是恢复
-//    原来的上下位置，不是新发明的布局。
+// lib/use-center-on-open.ts）：词团尺寸按“居中”反推（视口扣掉导
+// 航、顶部两排控制、下方说明、页脚），而不是先占满再顶在导航下面。
+// 换一批、换等级只换词不换尺寸，词团一直在中间。桌面端页面基本一屏
+// 放得下，居中靠布局本身；手机端页面略长，再由 useCenterOnOpen 在
+// 打开时滚一下，把词团送到屏幕正中间。
 //
 // 词库来源（六档，来源选择器里都列出来，默认“本网站出现的单词”）：
 //  - 本网站出现的单词：站内已有数据（lib/content.ts WORD_LEVEL，
@@ -67,16 +70,16 @@ const SOURCE_LABEL: Record<SourceId, string> = {
 
 // 等级越高字越大（px，另加随机抖动，要有明显的大小差别）。
 const LEVEL_SIZE: Record<string, number> = { A1: 14, A2: 18, B1: 22, B2: 27, C1: 33, C2: 39 };
-// 等级颜色：同一金色系、随等级加深（2026-12-02 用户要求：等级越高字越
-// 大、颜色越深）。原来 A1–B1 是灰黑、B2 金、C1 红，色相跳变、看不出等级
-// 深浅（B2 的金比 B1 的黑还浅），现改成 A1 浅金 → C2 深褐单色渐变。
+// 等级颜色：每级一个颜色，五颜六色（2026-12-02 用户要求：选等级出
+// 随机混级的一批，全部等级都可能出现，云是五颜六色、大小不一、
+// 深浅不一）。字号仍按等级：等级越高字越大。
 const LEVEL_COLOR: Record<string, string> = {
-  A1: "#C8A93B",
-  A2: "#B3921F",
-  B1: "#9A7414",
-  B2: "#7E5E0D",
-  C1: "#634A08",
-  C2: "#453304",
+  A1: "#6B8F57", // 绿
+  A2: "#4E8CA8", // 蓝
+  B1: "#C9A227", // 金
+  B2: "#D97B29", // 橙
+  C1: "#C8432B", // 红
+  C2: "#7C3A9E", // 紫
 };
 
 type PoolWord = { word: string; level: string; source: string; zh?: string; ph?: string };
@@ -126,7 +129,9 @@ const measureWidth = (word: string, fs: number): number => {
   }
 };
 
-function scatter(pool: PoolWord[], seed: number, size: number, countOverride?: number): CloudWord[] {
+// 选词 + 定字号 / 倾斜角（不排位置）：一批词固定下来，聚拢 / 放射两
+// 种排法共用同一批词、同一字号、同一倾斜角，只换位置。
+function pickItems(pool: PoolWord[], seed: number, size: number, countOverride?: number): CloudWord[] {
   const rand = mulberry32(seed);
   const arr = [...pool];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -145,10 +150,8 @@ function scatter(pool: PoolWord[], seed: number, size: number, countOverride?: n
   const scale = Math.max(0.55, Math.min(2, size / 680));
   const sized = (w: PoolWord): CloudWord => {
     // 字号按词团实际尺寸缩放（大屏词团大、字跟着放大，小屏等比缩小），
-    // 等级越高字越大，另加随机抖动。抖动放宽到 ×(0.70–1.35)：默认视图
-    // 是单等级（跟用户等级走），级内大小落差只能靠抖动撑出来。
-    // 同级内小幅抖动（±12%），保留“有大有小”的云感，但等级的字号顺序不
-    // 被打乱（原来 ±35%，B1 的大词会比 B2 的小词还大，等级看不出来）。
+    // 等级越高字越大，另加小幅随机抖动（±12%）：保留“有大有小”的云感，
+    // 但等级的字号顺序不被打乱（原来 ±35%，B1 的大词会比 B2 的小词还大）。
     let s = (LEVEL_SIZE[w.level] ?? 22) * scale * (0.88 + rand() * 0.24);
     if (w.word.length > 8) s *= 0.9; // 长词略收一点，少撞在一起
     return { ...w, x: 0, y: 0, size: Math.round(Math.max(11, Math.min(76, s))), tilt: rand() * Math.PI * 2 };
@@ -168,6 +171,47 @@ function scatter(pool: PoolWord[], seed: number, size: number, countOverride?: n
       area += a;
     }
   }
+  return items;
+}
+
+// 聚拢排法（点前状态）：词叠着堆在中心附近，有疏有密、乱七八糟——
+// 位置纯随机，允许重叠。六成词挤在中心小圈里（密），四成散到外圈
+// （疏）；字太大塞不下就先收小一档，词要完整留在团里。
+function placePile(items: CloudWord[], seed: number, size: number): CloudWord[] {
+  const rand = mulberry32(seed ^ 0x51f7);
+  const out = items.map((w) => ({ ...w }));
+  const cx = size / 2, cy = size / 2;
+  for (const it of out) {
+    const core = rand() < 0.6;
+    const R = (core ? 0.16 : 0.36) * size;
+    const r = R * Math.pow(rand(), 0.7);
+    const ang = rand() * Math.PI * 2;
+    let w = measureWidth(it.word, it.size);
+    let h = it.size * 1.4 + 4;
+    while (it.size > 11 && (w > size - 8 || h > size - 8)) {
+      it.size = Math.max(11, Math.round(it.size * 0.85));
+      w = measureWidth(it.word, it.size);
+      h = it.size * 1.4 + 4;
+    }
+    const cos = Math.cos(it.tilt), sin = Math.sin(it.tilt);
+    const aw = (w / 2 * Math.abs(cos) + h / 2 * Math.abs(sin)) * 2;
+    const ah = (w / 2 * Math.abs(sin) + h / 2 * Math.abs(cos)) * 2;
+    const x0 = cx + r * Math.cos(ang);
+    const y0 = cy + r * Math.sin(ang);
+    const loX = aw / 2 + 4, hiX = size - aw / 2 - 4;
+    const loY = ah / 2 + 4, hiY = size - ah / 2 - 4;
+    it.x = Math.min(Math.max(x0, loX), Math.max(loX, hiX));
+    it.y = Math.min(Math.max(y0, loY), Math.max(loY, hiY));
+  }
+  return out;
+}
+
+// 放射排法（点后状态）：词与词不叠，从中心一圈圈向外找位——点一下
+// 整团向四周放射散开，排好就能一个一个点着复习。入参是已定好词、
+// 字号、倾斜角的一批，只重排位置，不换词、不改字号（兜底收小除外）。
+function placeRadial(items: CloudWord[], seed: number, size: number): CloudWord[] {
+  const rand = mulberry32(seed ^ 0x2ad1);
+  const out = items.map((w) => ({ ...w }));
   // 大词先放：按实测词宽从宽到窄排，逐个在容器里找不撞的位置（拒绝采样，
   // 按字号估算词的宽高盒）；找不到就把字号缩小一档重试，最小不小于
   // 11px，不丢词、不叠词。排布走阿基米德螺旋：从中心一圈圈向外找第一
@@ -211,7 +255,7 @@ function scatter(pool: PoolWord[], seed: number, size: number, countOverride?: n
     return !placed.some((p) => rectsHit(r, p));
   };
   const maxStep = Math.ceil((size * 0.75) / 0.3); // 螺旋步数：臂距约 7.5px，盖满整个容器
-  for (const it of [...items].sort((a, b) => measureWidth(b.word, b.size) - measureWidth(a.word, a.size))) {
+  for (const it of [...out].sort((a, b) => measureWidth(b.word, b.size) - measureWidth(a.word, a.size))) {
     let placedOk = false;
     for (let attempt = 0; attempt < 5 && !placedOk; attempt++) {
       const scaleDown = Math.pow(0.85, attempt);
@@ -306,7 +350,7 @@ function scatter(pool: PoolWord[], seed: number, size: number, countOverride?: n
       } else { it.x = cx; it.y = cy; }
     }
   }
-  return items;
+  return out;
 }
 
 export default function WordGraphPage() {
@@ -332,10 +376,9 @@ export default function WordGraphPage() {
   const [msg, setMsg] = useState("");
   const goneTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const levelInit = useRef(false);
-  const areaRef = useRef<HTMLDivElement | null>(null); // 词团区：竖条 + 词团
-  const barRef = useRef<HTMLDivElement | null>(null); // 左边竖向等级小按钮
-  const aboveRef = useRef<HTMLDivElement | null>(null); // 词团上方的记分、提示
-  const belowRef = useRef<HTMLDivElement | null>(null); // 词团下方的“复习完了”、词库来源
+  const areaRef = useRef<HTMLDivElement | null>(null); // 词团区：只放词团
+  const topRef = useRef<HTMLDivElement | null>(null); // 顶部两排控制：等级 + 记分换一批 / 词库来源
+  const belowRef = useRef<HTMLDivElement | null>(null); // 词团下方的“复习完了”、词库说明
   const cloudRef = useRef<HTMLDivElement | null>(null); // 词团本身：打开时落到屏幕正中间
   // 一打开，词团就落在屏幕正中间（与其他五处同款，见页首注释）。
   useCenterOnOpen(cloudRef);
@@ -379,13 +422,23 @@ export default function WordGraphPage() {
   }, [source]);
 
   const pool: PoolWord[] = source === "site" ? sitePool : (tierPool ?? []);
-  const filtered = useMemo(
-    () => (levelFilter === "全部" ? pool : pool.filter((w) => w.level === levelFilter)),
-    [pool, levelFilter]
-  );
+  // 选等级出一批随机词：所选等级占六成、其他等级随机混入四成，全部
+  // 等级都可能出现——云是五颜六色、大小不一、深浅不一（2026-12-02
+  // 用户要求）。“全部”就是全池随机。顺序在 pickItems 里还会再洗
+  // 一次，这里只定组成比例。
+  const filtered = useMemo(() => {
+    if (levelFilter === "全部") return pool;
+    const rand = mulberry32(seed * 31 + 7);
+    const picked = [...pool.filter((w) => w.level === levelFilter)];
+    const others = [...pool.filter((w) => w.level !== levelFilter)];
+    for (let i = picked.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [picked[i], picked[j]] = [picked[j], picked[i]]; }
+    for (let i = others.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [others[i], others[j]] = [others[j], others[i]]; }
+    const otherCount = Math.round((picked.length * 2) / 3);
+    return [...picked, ...others.slice(0, otherCount)];
+  }, [pool, levelFilter, seed]);
 
-  // 实测词团尺寸：宽取词团区扣掉竖条后的宽度，高按“居中”反推——
-  // 视口高 − 导航 − 主区上下边距 − 词团上方记分区 − 词团下方控制区
+  // 实测词团尺寸：宽取词团区宽度，高按“居中”反推——
+  // 视口高 − 导航 − 主区上下边距 − 顶部两排控制 − 词团下方说明区
   // − 两处 12px 间距 − 页脚，剩下的才是词团的高度；上下两头重量
   // 相当，词团自然落在屏幕正中间。不能拿词团区自己的高度来算——
   // 那是循环的：词团多大、区就多高，永远缩不下来。
@@ -397,13 +450,12 @@ export default function WordGraphPage() {
     const el = areaRef.current;
     if (!el) return;
     const update = () => {
-      const barW = barRef.current?.offsetWidth ?? 76;
-      const availW = el.clientWidth - barW - 12;
+      const availW = el.clientWidth;
       const navH = document.querySelector("nav")?.getBoundingClientRect().height ?? 84;
       const footerH = document.querySelector("footer")?.getBoundingClientRect().height ?? 64;
-      const aboveH = aboveRef.current?.offsetHeight ?? 64;
-      const belowH = belowRef.current?.offsetHeight ?? 54;
-      const availH = window.innerHeight - navH - 48 - aboveH - 12 - belowH - 12 - footerH;
+      const topH = topRef.current?.offsetHeight ?? 96;
+      const belowH = belowRef.current?.offsetHeight ?? 24;
+      const availH = window.innerHeight - navH - 48 - topH - 12 - belowH - 12 - footerH;
       const next = Math.max(240, Math.min(availW, availH, 1000));
       setCloudSize((prev) => (Math.abs(prev - next) < 2 ? prev : next));
       setPageMinH(Math.max(320, window.innerHeight - navH - footerH - 48));
@@ -412,8 +464,7 @@ export default function WordGraphPage() {
     const t = window.setTimeout(update, 500);
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    if (barRef.current) ro.observe(barRef.current);
-    if (aboveRef.current) ro.observe(aboveRef.current);
+    if (topRef.current) ro.observe(topRef.current);
     if (belowRef.current) ro.observe(belowRef.current);
     window.addEventListener("resize", update);
     return () => { window.clearTimeout(t); ro.disconnect(); window.removeEventListener("resize", update); };
@@ -426,12 +477,20 @@ export default function WordGraphPage() {
   // 变大了补几个新词，变小了只裁没碰过的词，已复习的一个不裁。
   const batchKey = `${seed}|${source}|${levelFilter}|${source === "site" ? "site" : tierPool ? "ready" : "loading"}`;
   const batchKeyRef = useRef("");
+  // 聚拢 / 放射两种状态（2026-12-02 用户要求，复杂玩法）：新一批先是
+  // 聚拢的一堆（点前，叠着、乱七八糟），点一下词团才放射散开（点后）；
+  // 换一批 / 换等级 / 换来源 = 新的一堆。尺寸变化重排时保持当前状态，
+  // 不回聚拢、不清分。burstRef 是给 effect 里读的，burst 是给界面读的。
+  const [burst, setBurst] = useState(false);
+  const burstRef = useRef(false);
   useEffect(() => {
     if (source !== "site" && tierPool === null) return; // 外部词表还在加载，等它
     const keyChanged = batchKeyRef.current !== batchKey;
     batchKeyRef.current = batchKey;
     if (keyChanged) {
-      const next = scatter(filtered, seed, cloudSize);
+      setBurst(false);
+      burstRef.current = false;
+      const next = placePile(pickItems(filtered, seed, cloudSize), seed, cloudSize);
       setBatch(next);
       setBatchTotal(next.length);
       setKnown(new Set());
@@ -453,7 +512,8 @@ export default function WordGraphPage() {
           const have = new Set(prev.map((w) => w.word));
           words = [...prev, ...filtered.filter((w) => !have.has(w.word)).slice(0, target - prev.length)];
         }
-        return scatter(words, seed, cloudSize, words.length);
+        const items = pickItems(words, seed, cloudSize, words.length);
+        return burstRef.current ? placeRadial(items, seed, cloudSize) : placePile(items, seed, cloudSize);
       });
     }
   }, [filtered, seed, source, tierPool, cloudSize, batchKey]);
@@ -472,6 +532,20 @@ export default function WordGraphPage() {
   const closeOverlay = useCallback(() => {
     setSelected(null);
   }, []);
+
+  // 点一下词团：聚拢的一堆向四周放射散开（只重排位置，不换词、不清分、
+  // 不开卡）。聚拢时点词只散开；散开后点词才开复习卡。
+  const burstCloud = useCallback(() => {
+    if (burstRef.current) return;
+    setBurst(true);
+    burstRef.current = true;
+    setBatch((prev) => placeRadial(prev, seed, cloudSize));
+  }, [seed, cloudSize]);
+
+  const handleWordClick = useCallback((w: CloudWord) => {
+    if (!burstRef.current) { burstCloud(); return; }
+    openWord(w);
+  }, [burstCloud, openWord]);
 
   const markKnown = useCallback(async (word: string) => {
     setKnown((prev) => new Set(prev).add(word));
@@ -528,54 +602,57 @@ export default function WordGraphPage() {
   return (
     <div className="flex flex-col lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
       <style>{`
-        .cloud-word { transition: opacity 0.45s ease; }
+        .cloud-word { transition: left 0.65s cubic-bezier(.22,1,.36,1), top 0.65s cubic-bezier(.22,1,.36,1), opacity 0.45s ease; }
         .cloud-word.gone { opacity: 0; }
+        @keyframes cloud-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        .cloud-pile { animation: cloud-breathe 2.6s ease-in-out infinite; }
       `}</style>
 
-      {/* 词团上方的记分与提示：和下方词库来源重量相当，词团自然落
-          在屏幕正中间；记分本来就在词团上方（7a6fc52 原版），这里是
-          恢复原来的上下位置。提示行一直占着一行，出现/消失不撑布局，
-          词团尺寸不跟着变。 */}
-      <div ref={aboveRef}>
+      {/* 顶部两排控制（2026-12-02 用户要求：左边竖条、下面词库、上方记分
+          全部集中到最上面，2 排字显示；旋转（词自带倾斜角）和换一批保留）。
+          第 1 排：等级筛选 + 记分 + 换一批；第 2 排：词库来源。 */}
+      <div ref={topRef}>
         <div className="flex flex-wrap items-center gap-2 text-sm">
+          {(["全部", ...WORD_LEVELS] as const).map((lv) => (
+            <button
+              key={lv}
+              onClick={() => setLevelFilter(lv)}
+              className={`rounded-full border px-3 py-1.5 text-xs ${levelFilter === lv ? "bg-black text-white" : "bg-white"}`}
+            >
+              {lv === "全部" ? `全部（${pool.length.toLocaleString()}）` : `${lv}（${counts[lv] ?? 0}）`}
+            </button>
+          ))}
           <span className="rounded-full bg-white border px-3 py-1">这批 {batchTotal} 个 · 已复习 {reviewed} · 认识 {known.size} · 不认识 {unknown.size}</span>
           <button onClick={() => setSeed(Math.floor(Math.random() * 1e9))} className="rounded-full bg-black text-white px-4 py-1.5 font-bold">换一批 ↻</button>
         </div>
-        <p className="mt-2 text-sm text-green-700 min-h-[20px]">{msg}</p>
+        <div className="mt-2 flex flex-wrap gap-2 text-sm">
+          {(["site", ...EXTERNAL_TIERS.map((t) => t.id)] as SourceId[]).map((id) => (
+            <button
+              key={id}
+              onClick={() => setSource(id)}
+              className={`rounded-full border px-3 py-1.5 ${source === id ? "bg-black text-white" : "bg-white"}`}
+            >
+              {SOURCE_LABEL[id]}（{sourceCounts[id].toLocaleString()}）
+            </button>
+          ))}
+        </div>
       </div>
 
       {tierLoading ? (
         <p className="mt-6 text-sm text-gray-500">正在加载{SOURCE_LABEL[source]}词表…</p>
       ) : (
-        <div ref={areaRef} className="mt-3 flex flex-1 items-center gap-3">
-          {/* 左边一条竖向等级小按钮：竖向排列、上下可滑、不贴页首；
-              按钮要小，词团才是主角。点哪个选哪个等级。 */}
-          <div
-            ref={barRef}
-            className="flex w-14 shrink-0 flex-col gap-1 overflow-y-auto rounded-lg py-1 lg:w-[76px]"
-            style={{ maxHeight: Math.round(cloudSize * 0.6) }}
-            role="group"
-            aria-label="按等级筛选"
-          >
-            {(["全部", ...WORD_LEVELS] as const).map((lv) => (
-              <button
-                key={lv}
-                onClick={() => setLevelFilter(lv)}
-                className={`rounded-full border px-1 py-1 text-center text-xs ${levelFilter === lv ? "bg-black text-white" : "bg-white"}`}
-              >
-                {lv === "全部" ? `全部（${pool.length.toLocaleString()}）` : `${lv}（${counts[lv] ?? 0}）`}
-              </button>
-            ))}
-          </div>
-
-          {/* 词团静止不动：每个词自带固定的随机倾斜角（见按钮上的 rotate）。
-              ref 给 useCenterOnOpen：打开时词团落在屏幕正中间。 */}
+        <div ref={areaRef} className="mt-3 flex flex-1 items-center justify-center">
+          {/* 词团：点前是叠着的一堆（聚拢），点一下向四周放射散开；每个词
+              自带固定的随机倾斜角（见按钮上的 rotate），旋转保留。聚拢时
+              整团轻轻呼吸，提示可以点；ref 给 useCenterOnOpen：打开时词
+              团落在屏幕正中间。 */}
           <div
             ref={cloudRef}
-            className="relative mx-auto shrink-0 select-none"
+            className={`relative shrink-0 select-none ${burst ? "" : "cloud-pile"}`}
             style={{ width: cloudSize, height: cloudSize }}
             role="group"
-            aria-label="单词云，点一个词开始复习"
+            aria-label={burst ? "单词云，点一个词开始复习" : "单词云，点一下散开"}
+            onClick={() => { if (!burstRef.current) burstCloud(); }}
           >
             <div className="absolute inset-0">
               {batch.map((w) => {
@@ -588,7 +665,7 @@ export default function WordGraphPage() {
                     style={{ left: `${w.x}px`, top: `${w.y}px`, transform: "translate(-50%, -50%)" }}
                   >
                     <button
-                      onClick={() => openWord(w)}
+                      onClick={() => handleWordClick(w)}
                       className="inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold hover:bg-[#F5ECD2] hover:underline"
                       style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)` }}
                       aria-label={`${w.word}（等级 ${w.level}），点开复习`}
@@ -616,26 +693,20 @@ export default function WordGraphPage() {
           </div>
         )}
 
-        {/* 词库来源：六档 */}
-        <div>
-          <div className="flex flex-wrap gap-2 text-sm">
-            {(["site", ...EXTERNAL_TIERS.map((t) => t.id)] as SourceId[]).map((id) => (
-              <button
-                key={id}
-                onClick={() => setSource(id)}
-                className={`rounded-full border px-3 py-1.5 ${source === id ? "bg-black text-white" : "bg-white"}`}
-              >
-                {SOURCE_LABEL[id]}（{sourceCounts[id].toLocaleString()}）
-              </button>
-            ))}
-          </div>
-          <p className="mt-1 text-xs text-gray-500">
-            {source === "site"
-              ? `本网站出现的单词：站内已核实等级的 ${sitePool.length} 个词，复习的就是本站学过、出现过的词，针对性复习。`
-              : `${SOURCE_LABEL[source]}词表：ECDICT 开源英汉词典（MIT）按 ${source} 考试标签筛选，共 ${sourceCounts[source].toLocaleString()} 词；标签是“考纲相关词”，不是官方考试大纲原文。等级按词频对照估计，仅用于筛选。`}
-          </p>
-        </div>
+        {/* 词库说明：原来在词库按钮下面的小字，按钮搬到顶部后说明留在这里 */}
+        <p className="text-xs text-gray-500">
+          {source === "site"
+            ? `本网站出现的单词：站内已核实等级的 ${sitePool.length} 个词，复习的就是本站学过、出现过的词，针对性复习。`
+            : `${SOURCE_LABEL[source]}词表：ECDICT 开源英汉词典（MIT）按 ${source} 考试标签筛选，共 ${sourceCounts[source].toLocaleString()} 词；标签是“考纲相关词”，不是官方考试大纲原文。等级按词频对照估计，仅用于筛选。`}
+        </p>
       </div>
+
+      {/* 提示行：浮在底部中央，不占布局（原来在上方占一行，会把顶部撑成三排） */}
+      {msg && (
+        <div className="pointer-events-none fixed bottom-4 left-1/2 z-30 max-w-[92vw] -translate-x-1/2 rounded-full bg-black/85 px-4 py-2 text-center text-sm text-white shadow-lg">
+          {msg}
+        </div>
+      )}
 
       {/* 点词后的小游戏卡片：先想、再揭晓、再选认识/不认识 */}
       {selected && (

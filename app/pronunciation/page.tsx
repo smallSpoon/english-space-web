@@ -406,9 +406,10 @@ export default function PronunciationPage() {
                   {(st.items ?? []).map((it: any, i: number) => {
                     const long = String(it.show ?? "").length > 12;
                     const noteSplit = noteWordSplit(it);
-                    // 第 1 阶段的 show 是 "字母 /音标/"（如 a /æ/）：拆成两行——
-                    // 字母大金字一行、音标小一行，全部居中，绝不在音标中间断行。
-                    // 其他阶段的 show 是整词/整句（如 cat、The cat is on the mat.），不拆。
+                    // 第 1 阶段的 show 是 "字母 /音标/"（如 a /æ/）：字母在音标
+                    // 前面——小一号、黑色；音标是重点——大金字、占 6 成；例词
+                    // 在下、占 4 成（2026-12-02 用户定）。其他阶段的 show 是
+                    // 整词/整句（如 cat、The cat is on the mat.），不拆。
                     const phShow = (() => {
                       const s = String(it.show ?? "");
                       const cut = s.indexOf(" /");
@@ -421,20 +422,23 @@ export default function PronunciationPage() {
                         className={`ph-card-btn h-full flex flex-col items-center rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
                         aria-label={`自然拼读 ${it.show}，${it.note ?? ""}，点按弹出卡片`}
                       >
-                        {/* 展示区占 6 成、注文区占 4 成，跟 48 音标卡同一套 6:4：
-                            字母组合本身是重点，金色、加大、不加粗；音标行是第二层。 */}
+                        {/* 展示区占 6 成、注文区占 4 成，跟 48 音标卡同一套 6:4。
+                            第 1 阶段：小黑字母在前 + 大金音标在后，同一行、同一
+                            基线、居中，永不换行；整词/整句不拆，原样居中。 */}
                         <div className="flex-[6] w-full flex flex-col items-center justify-center">
                           {phShow ? (
-                            <>
-                              <span className="ph-show en block text-lg lg:text-base text-[var(--gold)] not-italic leading-none whitespace-nowrap">{phShow.head}</span>
-                              <span className="ph-phoneme en block text-[var(--gold)] not-italic leading-[1.2] whitespace-nowrap mt-1">{phShow.phoneme}</span>
-                            </>
+                            <span className="whitespace-nowrap">
+                              <span className="ph-letter en text-[var(--ink)] not-italic leading-none">{phShow.head}</span>{" "}
+                              <span className="ph-show en text-lg lg:text-base text-[var(--gold)] not-italic leading-none">{phShow.phoneme}</span>
+                            </span>
                           ) : (
                             <span className="ph-show en block text-lg lg:text-base text-[var(--gold)] not-italic leading-snug">{it.show}</span>
                           )}
                         </div>
                         <div className="flex-[4] w-full flex flex-col items-center justify-end">
-                          <span className="ph-note mt-2 block min-h-[2.75em] lg:min-h-[2.2em] w-full text-[11px] lg:text-[10px] font-normal leading-[1.5] lg:leading-[1.4] text-[var(--dim)]">
+                          {/* 注文区固定 3 行高：单行、双行、三行注文的首行都落在同一
+                              高度，卡片内部对齐（之前 q 的 3 行注文首行比别人高）。 */}
+                          <span className="ph-note mt-2 block min-h-[4.5em] lg:min-h-[4.2em] w-full text-[11px] lg:text-[10px] font-normal leading-[1.5] lg:leading-[1.4] text-[var(--dim)]">
                             {noteSplit ? (
                               <>
                                 <span className="text-[var(--ink)]">{noteSplit.word}</span>{" "}

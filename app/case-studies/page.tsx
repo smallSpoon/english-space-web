@@ -113,11 +113,7 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">做判断时用的方法</h3>
-          <p className="text-sm text-gray-700 mt-1">专业的事交给专业工具，判断还是自己做：代码让 AI 写，/iː/ 的音高和共振峰让 Praat 测——但“读成 ai、带疑问的‘疑’，要读成坚定平稳的长音 yi”，是我耳朵听出来的；难易度说明的标准，是我对照原空间找出来的。工具给执行和证据，方向和标准是我的。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">为什么这就是优点</h3>
-          <p className="text-sm text-gray-700 mt-1">这个项目长成这样，靠三样东西合在一起：不懂代码，就不纠结实现细节，只看做出来对不对；有底层结构，每个改动都有依据；把控得严，实测不过就再修一轮，亲眼看到才算过。成品跟 AI 一键生成的模板不一样，也合我自己的使用习惯和需求——因为它从头到尾都是按我的判断长出来的。</p>
+          <p className="text-sm text-gray-700 mt-1">专业的事交给专业工具，判断还是自己做：代码让 AI 写，音高和共振峰让 Praat 测，但“要读成坚定平稳的长音 yi”是我耳朵听出来的；难易度说明的标准，是我对照原空间找出来的（见下面案例一、案例三）。工具给执行和证据，方向和标准是我的。</p>
         </section>
       </article>
 
@@ -137,7 +133,7 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">对视觉和阅读的要求</h3>
-          <p className="text-sm text-gray-700 mt-1">正文干净，符合文字阅读习惯；重点词不加粗、正常字重、浅金色，点亮变红；日期括号变小变灰，主题英文变红；全站删掉“点这里、点卡片”这类点击说明，靠视觉让人一看就知道能点；发音篇大标题后接“发音的三个层次”那一行，大标题才不突兀。阅读材料里重点词和谓语要有可见标记，让注意力有落点，但不能全是无差别的单词——点开词卡密密麻麻，会引起畏难情绪。视觉要求就一条：干净、有层级、注意力有落点，不给学习增加负担。</p>
+          <p className="text-sm text-gray-700 mt-1">正文干净，符合文字阅读习惯；发音篇大标题后接“发音的三个层次”那一行，大标题才不突兀。视觉要求就一条：干净、有层级、注意力有落点，不给学习增加负担。重点词和谓语为什么要有标记，见上面「出发点」；具体尺寸和标准，见下面案例三。</p>
         </section>
       </article>
 
@@ -146,7 +142,7 @@ export default function CaseStudiesPage() {
         <section className="mt-3">
           <h3 className="font-bold">定位问题：说得准，才修得准</h3>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">精准描述问题。</span>不说“发音不对”，而是说“错的是第二个长音 /iː/，不是第一个短音 /ɪ/，读成了带疑问上扬的‘疑’，要读成坚定平稳的长音 yi”。位置、对象、错法、要改成的样子，四样一次说清，修起来也清楚一些。</p>
-          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">拿真实数据和原空间当标准对照。</span>单词卡释义覆盖率 17.4% 是算出来的，不是凭感觉——全站可点单词里只有 17.4% 有释义，近七成点开是“暂无释义”；修完回到 73.6%（按词）、90.4%（按出现次数），只出现一次的 512 个词还是显示暂无释义，没现编意思。改没改好，看数字就知道。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">拿真实数据和原空间当标准对照。</span>单词卡释义覆盖率 17.4% 是算出来的，不是凭感觉——全站可点单词里只有 17.4% 有释义，近七成点开是“暂无释义”；修完的数字见下面案例三。改没改好，看数字就知道。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">动手修复：只改点名处，修不好就再修一轮</h3>
@@ -156,13 +152,13 @@ export default function CaseStudiesPage() {
         <section className="mt-3">
           <h3 className="font-bold">收尾把控：耐心，和对成品的最终把控</h3>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">耐心。</span>调到凌晨 03:38 还在改，说的是“弄好再睡”，不是“明天再说”。一轮一轮地改、测、再改，靠的就是不赶时间、不跳步骤。</p>
-          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">对成品的最终把控。</span>验收标准在自己手里：本质块默认折叠、左右顶部对齐，每一项都要在真机实测里亲眼看到才算过，构建通过不等于做完了。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">对成品的最终把控。</span>验收标准在自己手里：每一项都要在真机实测里亲眼看到才算过，四层验收见六、五点补充「验证闭环」。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">判断的来源：审美、知识结构，和内容取舍</h3>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">审美和知识结构完整。</span>判断不是凭感觉。每个改动后面，都有重点、次重点、辅助资料的层级撑着；分不清层级，样式再多也是乱的。</p>
           <p className="text-sm text-gray-700 mt-1"><span className="font-bold">内容取舍。</span>来源标注、缺口标注、学习方法文字保留；兴趣阅读导读回到第一次出现时的信息量，扩写版不必要的细节太多就砍掉。删什么、留什么，都是判断。</p>
-          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">做出符合个人使用习惯和需求的作品。</span>网站定位是随时配套学习的系统性工具，不是展示站；单词卡桌面在词旁边、手机在词的上方或下方屏内自适应，都是按自己怎么用顺手来定的。成品和 AI 一键生成的模板不太一样，因为它从头到尾都是按我的判断长出来的。</p>
+          <p className="text-sm text-gray-700 mt-1"><span className="font-bold">做出符合个人使用习惯和需求的作品。</span>网站定位和单词卡放哪，都是按自己怎么用顺手来定的（定位见三、从个人出发「清晰的目标」）。成品和 AI 一键生成的模板不太一样，因为它从头到尾都是按我的判断长出来的。</p>
         </section>
       </article>
 
@@ -190,11 +186,11 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">诚实标注未验证、未完成：没做完的，就写没做完</h3>
-          <p className="text-sm text-gray-700 mt-1">三件事还没做完，就写没做完，不说成做完了。<span className="font-bold">一是历史音频还没迁移</span>：网站现在用浏览器语音，原空间的内置录音还没搬过来，页脚写的是“音频待迁移”。<span className="font-bold">二是每日 07:30 管道还没真正跑过</span>：定时生成的代码接上了，但还没在生产环境里真正跑过一轮，页脚写的是“每日 07:30 定时生成已接通（未上线实测）”。<span className="font-bold">三是登录和真实保存还没用真账号测过</span>：登录页和保存代码写好了，但还没拿真实账号注册、登录、写过一条数据。没验证就是没验证，写清楚，别人一看就知道下一步该验什么。</p>
+          <p className="text-sm text-gray-700 mt-1">三件事还没做完，就写没做完，不说成做完了：每日 07:30、历史音频、登录实测，见下面「下一步」。没验证就是没验证，写清楚，别人一看就知道下一步该验什么。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">AI 协作边界：AI 做执行，人做判断</h3>
-          <p className="text-sm text-gray-700 mt-1">代码让 AI 写，检测让工具做，判断在我手里。前期让 AI 有发挥余地，后期收口靠自己的判断——沟通要按专业把话说精准，比如“错的是第二个长音 /iː/，要读成坚定平稳的长音 yi”，而不是一句“发音不对”。实测不过就再修一轮，修完再测，过了就是过了，没过就是没过。AI 给执行和证据，方向和标准是我的。</p>
+          <p className="text-sm text-gray-700 mt-1">代码让 AI 写，检测让工具做，判断在我手里。前期让 AI 有发挥余地，后期收口靠自己的判断——沟通要按专业把话说精准，比如 /iː/ 那句，见下面案例一——要说清错的是哪个音、错成什么样、要改成什么样，而不是一句“发音不对”。实测不过就再修一轮，修完再测，过了就是过了，没过就是没过。AI 给执行和证据，方向和标准是我的。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">可复用的方法论：六步，就是简历里要讲的解决思路</h3>
@@ -246,15 +242,15 @@ export default function CaseStudiesPage() {
         <p className="text-sm text-gray-700 mt-1">总结起来，这个项目就是一句话：<span className="font-bold">大胆试错，先完成再完美，先动手做出垃圾，在错误中迭代学习。</span></p>
         <section className="mt-3">
           <h3 className="font-bold">先完成，再完美</h3>
-          <p className="text-sm text-gray-700 mt-1">先搭骨架，再全量迁移：骨架搭好就先推上线，让网站先能打开、能点、能用，再把 42 组每日三篇、21 句长难句、7 篇写作打卡这些血肉一层一层填进去。第一版不是成品，是一个能动手改的起点；等它立住了，再一轮一轮修。</p>
+          <p className="text-sm text-gray-700 mt-1">先搭骨架，再全量迁移：骨架搭好就先推上线，让网站先能打开、能点、能用，再把血肉一层一层填进去（清单见三、从个人出发「框架搭好后」）。第一版不是成品，是一个能动手改的起点；等它立住了，再一轮一轮修。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">先动手做出垃圾，在错误中迭代</h3>
-          <p className="text-sm text-gray-700 mt-1">第一版里有不少错：发音篇吸顶修了一轮又一轮，上一轮算式的前提全是猜的数字，两个都错了；每日三篇照搬原空间也修了两轮，第一版把难易度说明塞进标题里，红色和字号全丢了；单词卡释义覆盖率一开始只有 17.4%，近七成点开是“暂无释义”。这些错没藏起来，是一个一个找出来、修掉，修完再测，过了就是过了，没过就是没过。覆盖率从 17.4% 到 73.6%，就是这样一轮一轮修出来的。</p>
+          <p className="text-sm text-gray-700 mt-1">第一版里有不少错：发音篇吸顶修了一轮又一轮，上一轮算式的前提全是猜的数字（见下面案例二）；每日三篇照搬原空间也修了两轮（见下面案例三）；单词卡释义覆盖率一开始只有 17.4%（见下面案例三）。这些错没藏起来，是一个一个找出来、修掉，修完再测，过了就是过了，没过就是没过。覆盖率从 17.4% 到 73.6%，就是这样一轮一轮修出来的。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">资料素材的收集很重要</h3>
-          <p className="text-sm text-gray-700 mt-1">没有好的资料素材，框架就是空的，血肉填不进去。这个项目的资料素材是一块一块收集来的：浪叶轩的体系、42 组每日三篇、21 句长难句、7 篇写作打卡、58 个雅思词、7 篇分级阅读、6 篇听说、48 个音标、92 张自然拼读卡、3 篇 AO3 兴趣阅读、复习错题 75 项。每一块都要核对来源，不能编造，也不能直接抓受版权保护的全文——能用的才用，用了的写清从哪来，缺的就写缺着。收集得越扎实，后面动手改的时候手里才有东西可改。</p>
+          <p className="text-sm text-gray-700 mt-1">没有好的资料素材，框架就是空的，血肉填不进去。这个项目的资料素材是一块一块收集来的（清单见三、从个人出发「框架搭好后」）。每一块都要核对来源，不能编造，也不能直接抓受版权保护的全文——能用的才用，用了的写清从哪来，缺的就写缺着（版权只用能用的，见下面「版权的来源」）。收集得越扎实，后面动手改的时候手里才有东西可改。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">版权的来源：只用能用的，写清从哪来</h3>
@@ -266,15 +262,7 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">错误是最好的老师</h3>
-          <p className="text-sm text-gray-700 mt-1">每一轮错都没白错：部署没生效，知道了推完要等一分钟再测；吸顶吸不住，知道了不猜数字、先量出来再定；样式不统一，知道了拿原空间当标准逐项对照。先动手，错了再改，改了再测——这个项目就是这么走过来的，现在也还在这么走：每日 07:30、历史音频、登录实测这三件事还没做完，继续按这个办法往下做。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">手机端适配主流手机模型</h3>
-          <p className="text-sm text-gray-700 mt-1">手机端不适配的地方很多，下一步按主流手机模型逐项适配：iPhone 14 / 15 / 16、主流安卓 6.1–6.8 英寸，375px、390px、412px、430px 宽。每个页面都要在手机上实测，菜单、音标卡、单词卡、长难句色块、每日三篇、项目复盘折叠，都要在手机上能点、能看、不被切、不遮挡。这件事还没做完，只写下一步要做，不说成已经适配完了。</p>
-        </section>
-        <section className="mt-3">
-          <h3 className="font-bold">电脑端一样自适应适配主流浏览器</h3>
-          <p className="text-sm text-gray-700 mt-1">电脑端也一样，按主流浏览器逐项适配：Chrome、Edge、Safari、Firefox。不同浏览器下菜单、音标卡、单词卡、长难句色块、每日三篇、项目复盘折叠，都要能点、能看、不被切、不遮挡；1920px、1440px、1280px 宽屏都要实测，越宽越不对称、吸顶吸不住、卡片被切这些问题，不要在电脑端再出现。这件事也还没做完，只写下一步要做，不说成已经适配完了。</p>
+          <p className="text-sm text-gray-700 mt-1">每一轮错都没白错：部署没生效那次，见六、五点补充「验证闭环」；吸顶那次，见下面案例二；样式那次，见下面案例三。先动手，错了再改，改了再测——这个项目就是这么走过来的，现在也还在这么走：没做完的三件事见六、五点补充「下一步」，继续按这个办法往下做。</p>
         </section>
       </article>
 
@@ -291,7 +279,7 @@ export default function CaseStudiesPage() {
         </div>
         {analysisOpen && (
         <div>
-        <p className="text-sm text-gray-700 mt-1">这节不讲感受，只按从一开始建空间到部署网站的过程写：三个最主要的困难是怎么解决的。</p>
+        <p className="text-sm text-gray-700 mt-1">这节不讲感受，只按从一开始建空间到部署网站的过程写：三个最主要的困难是怎么解决的。每个困难的完整经过——怎么定位、怎么修、怎么验——见下面三个案例，这里只写要点。</p>
         <section className="mt-3">
           <h3 className="font-bold">六种综合性能力</h3>
           <p className="text-sm text-gray-700 mt-1">学习、内容、产品、审美、工程判断、AI 协作，六种合在一起用，不是只会一个点。下面只写三个最主要的困难是怎么解决的。</p>
@@ -302,43 +290,43 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">二、标准感</h3>
-          <p className="text-sm text-gray-700 mt-1">心里有一把尺子，什么是对的、什么是错的、什么是原空间的标准、什么是发明的，一清二楚。长难句日期括号 14px 灰色、主题英文红色大写、重点词不加粗、正常字重、浅金色、点亮变红，全站删掉点击说明，靠视觉让人一看就知道能点，这些标准都是定的，AI 只是执行。</p>
+          <p className="text-sm text-gray-700 mt-1">心里有一把尺子，什么是对的、什么是错的、什么是原空间的标准、什么是发明的，一清二楚。具体标准见下面案例三，这些标准都是定的，AI 只是执行。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">三、耐心和毅力</h3>
-          <p className="text-sm text-gray-700 mt-1">发音篇吸顶修了三四轮、每日三篇照搬原空间修了两轮、单词卡从 17.4% 修到 73.6%，凌晨 03:00 多还在测，测完才睡，没有一次说“算了”。不停的调试需要耐心和对成品的最终把控。</p>
+          <p className="text-sm text-gray-700 mt-1">发音篇吸顶修了三四轮、每日三篇照搬原空间修了两轮（见下面案例二、案例三），测完才睡，没有一次说“算了”。不停的调试需要耐心和对成品的最终把控。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">四、诚实和严谨</h3>
-          <p className="text-sm text-gray-700 mt-1">AO3 章节标题拿不到，是 HTTP 429，不是编出来的；音频文件数 9,680 与 1,936 不一致，如实写待核对、不搬运；每日 07:30 管道、登录和真实保存没用真账号测过，如实写未验证、不说成已经做完了；单词卡 512 个一次词仍如实显示暂无释义，不编造。说错要及时纠正，不确定要如实标注，不编造、不夸大。</p>
+          <p className="text-sm text-gray-700 mt-1">AO3 章节标题拿不到，是 HTTP 429，不是编出来的；音频文件数对不上，见总结「音频抓取上」；没做完的三件事，见六、五点补充「下一步」；单词卡 512 个一次词，见下面案例三。说错要及时纠正，不确定要如实标注，不编造、不夸大。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">五、学习能力</h3>
-          <p className="text-sm text-gray-700 mt-1">零基础起步，自己找老师、找体系，浪叶轩一词一谓加认人法，分辨哪套教程匹配自己的思维模式，再按框架地图从零到进阶一层一层搭。知识结构不是一上来就完整、丰富的，是不停的找、不停的学、不停地产生痛点，一层一层建起来的。</p>
+          <p className="text-sm text-gray-700 mt-1">零基础起步，自己找老师、找体系，浪叶轩一词一谓加认人法，分辨哪套教程匹配自己的思维模式，再按框架地图从零到进阶一层一层搭。知识结构怎么一层一层建起来的，见二、复盘「知识结构不是一上来就完整的」。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">六、沟通能力</h3>
-          <p className="text-sm text-gray-700 mt-1">前期指令保留空间和余地，后期更改指令精准、清晰、明确，沟通能根据专业给出精准的描述。不是说“这里不好看”，而是说“第二个长音 /iː/ 错了，读成 ai、带疑问上扬，要读平稳肯定的长音”“菜单栏高度咋变矮了”“左右侧都需要向下”，每个问题都有具体位置、具体标准，AI 不用猜，直接就能改。</p>
+          <p className="text-sm text-gray-700 mt-1">前期指令保留空间和余地，后期更改指令精准、清晰、明确，沟通能根据专业给出精准的描述。不是说“这里不好看”，而是每个问题都有具体位置、具体标准，AI 不用猜，直接就能改。例子见下面案例一、案例二。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">七、内容把控能力</h3>
-          <p className="text-sm text-gray-700 mt-1">资料素材一块一块收集、筛选、把控，每一块核对来源，不能编造，不能直接抓取受版权保护的全文，能用的才用，用了的写清从哪来，缺的如实写缺着。隐藏的知识结构就是对项目内容的专业了解深浅程度和项目需求的选取，也就是对内容的筛选和把控，是人的审美。</p>
+          <p className="text-sm text-gray-700 mt-1">资料素材一块一块收集、筛选、把控，每一块核对来源，不能编造，不能直接抓取受版权保护的全文，能用的才用，用了的写清从哪来，缺的如实写缺着。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">八、产品思维</h3>
-          <p className="text-sm text-gray-700 mt-1">从个人思维、学习习惯和弱点出发，先定框架、再填血肉；目标是随时可以配套学习、系统性的学习工具，不是展示站。用户视角，点单词就显示意思、词性、音标和读音，全站删掉点击说明，靠视觉让人一看就知道能点。</p>
+          <p className="text-sm text-gray-700 mt-1">从个人思维、学习习惯和弱点出发，先定框架、再填血肉（目标见三、从个人出发「清晰的目标」）。用户视角，点单词就显示意思、词性、音标和读音，靠视觉让人一看就知道能点（见下面案例三）。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">九、AI 协作能力</h3>
-          <p className="text-sm text-gray-700 mt-1">AI 做执行、人做判断，发现问题、定位原因、提出方案、动手修复、验证结果、复盘收获，六步走完才算过；构建通过、预渲染核对、设备浏览器实测、手机上再验，四层都过才算过。</p>
+          <p className="text-sm text-gray-700 mt-1">AI 做执行、人做判断，六步走完才算过（六步见六、五点补充「可复用的方法论」）；四层验收都过才算过（见六、五点补充「验证闭环」）。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">十、抗压能力</h3>
-          <p className="text-sm text-gray-700 mt-1">经常凌晨 03:00 多还在改，改完测、测完改，改错了恢复、改对了继续，没有崩、没有放弃，靠的是对成品的最终把控，不是靠运气。</p>
+          <p className="text-sm text-gray-700 mt-1">改完测、测完改，改错了恢复、改对了继续，没有崩、没有放弃，靠的是对成品的最终把控，不是靠运气。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">让 AI 交付结果质量把控，不做无用功</h3>
-          <p className="text-sm text-gray-700 mt-1">每一次改动都要有明确的目标、明确的标准、明确的验收方法：改什么、按原空间的哪条标准改、改完怎么验，三样先说清再动手。改完要构建通过、预渲染核对、设备浏览器实测、手机上再验，四层都过才算过。不要重复改同一个地方、不要改没点名的地方、不要做没有验收的改动。发现问题先定位原因、再提方案、再动手修，修完验证、验证完复盘，不做无用功。</p>
+          <p className="text-sm text-gray-700 mt-1">每一次改动都要有明确的目标、明确的标准、明确的验收方法：改什么、按原空间的哪条标准改、改完怎么验，三样先说清再动手。四层验收见六、五点补充「验证闭环」。不要重复改同一个地方、不要改没点名的地方、不要做没有验收的改动。发现问题先定位原因、再提方案、再动手修，修完验证、验证完复盘，不做无用功。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">不足一：一开始对技术实现没有概念</h3>
@@ -346,7 +334,7 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">不足二：初期对“完整”的期待偏高</h3>
-          <p className="text-sm text-gray-700 mt-1">第一版只有 12 个页面、漏了兴趣阅读和发音口腔图，单词卡释义覆盖率只有 17.4%，不是一上来就能做到完整、丰富，是后来一层一层补起来的。改进：先接受第一版不完美，先完成再完美。</p>
+          <p className="text-sm text-gray-700 mt-1">第一版缺模块、缺内容（见下面案例三），不是一上来就能做到完整、丰富，是后来一层一层补起来的。改进：先接受第一版不完美，先完成再完美。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">不足三：时间管理偏紧</h3>
@@ -354,18 +342,15 @@ export default function CaseStudiesPage() {
         </section>
         <section className="mt-3">
           <h3 className="font-bold">困难一：发音准确性</h3>
-          <p className="text-sm text-gray-700 mt-1">/iː/ 被读成 ai、带疑问上扬的“疑”，bed 的 /e/ 图音同步错了，整句读音是机械的女生。</p>
-          <p className="text-sm text-gray-700 mt-1">怎么解决的：用 Praat 测，原 /iː/ 共振峰 F1 约 859 到 810、F2 约 1162 到 1346，音高 93 到 156Hz 疑问上扬；换成 0.66 秒单次发声、恒定 125Hz，复测 F1 约 210 到 320、F2 约 2200 到 2300。整句读音换成自然男生 Helio、正常语速，2026-12-01 的内容补录了 880 个录音。</p>
+          <p className="text-sm text-gray-700 mt-1">/iː/ 被读成 ai、带疑问上扬的“疑”，bed 的 /e/ 图音同步错了，整句读音是机械的女生。解决：Praat 一测，原 /iː/ 的共振峰和音高都落在 ai 和疑问语调的范围；换成 0.66 秒单次发声、恒定 125Hz，复测落回 /iː/ 的范围。整句读音换成自然男生 Helio、正常语速，2026-12-01 的内容补录了 880 个录音。怎么定位、每一步的数字，见下面案例一。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">困难二：部署到网站后、更高屏幕不匹配</h3>
-          <p className="text-sm text-gray-700 mt-1">菜单栏从两行改单行后高度从约 86px 掉到约 53px；发音篇在 1920px 下左侧栏贴左边缘 0px、右侧留白 240px、越宽越不对称；吸顶容器在宽屏下根本没吸住，页面只能滚 81px、却要滚 113px 才吸住；/ʃ/、/ʒ/ 卡在自由滑动时被切。</p>
-          <p className="text-sm text-gray-700 mt-1">怎么解决的：先量出来再定，不猜数字。菜单栏用 lg:py-7 回到约 85px，只差原来两行 1px、还是单行；发音篇改成 920px 居中块，左右各 260px 对称；吸顶彻底去掉，整页不再产生页面滚动，唯一能滚的是右侧内部滚动区，再加滚动吸附。03:41 到 03:48 实测，/ʃ/、/ʒ/ 大号符号完整、标题完整、左右顶部约 y=260 对齐。还有一处没修干净：分组标题“辅音 · 塞擦/鼻音/近音 · 14 个音……”在多个停位上仍只剩下面一半字形、被右侧滚动区上沿半切，顶部边缘的裁切在标题处还没修好。</p>
+          <p className="text-sm text-gray-700 mt-1">部署到网站后，1920px 宽屏处处不匹配：菜单栏变矮，左右留白不对称，吸顶根本没吸住，/ʃ/、/ʒ/ 卡被切。解决：不猜数字，先量出来再定——菜单栏回到约 85px，发音篇收成 920px 居中块，吸顶去掉、只留右侧内部滚动区加吸附，03:41 到 03:48 实测全过。分组标题半切那处还没修好。量出来的数字和每一步的定位，见下面案例二。</p>
         </section>
         <section className="mt-3">
           <h3 className="font-bold">困难三：内容完整性和样式统一</h3>
-          <p className="text-sm text-gray-700 mt-1">网站第一版只有 12 个页面，漏了兴趣阅读和发音口腔图；每日三篇难易度说明丢了红色和字号；分级阅读和兴趣阅读被改成发明的层级；单词卡释义覆盖率只有 17.4%，近七成点开是“暂无释义”；历史音频没迁移、每日 07:30 管道没真正跑过。</p>
-          <p className="text-sm text-gray-700 mt-1">怎么解决的：拿原空间当标准，逐项对照。兴趣阅读补成第 13 个模块，AO3 只放 3 篇作品的中文导读加英文节选，完整版走 AO3 原文入口；发音口腔图补上，每个音标配可旋转缩放、分步骤动的 360 度透视图。每日三篇照搬原空间，难易度说明改回 11px 加粗红色 pill，42 组 × 3 篇 = 126 个，词组卡补回、全文翻译改回隐形入口。单词卡建了 GLOBAL_GLOSS 803 条加 extra-gloss 395 条加不规则变化表，覆盖率修到 73.6%、90.4%，512 个一次词还是显示暂无释义，没现编意思。没做完的，写在页脚和复盘里，不说成做完了。</p>
+          <p className="text-sm text-gray-700 mt-1">第一版只有 12 个页面，漏了兴趣阅读和发音口腔图；每日三篇难易度说明丢了红色和字号；分级阅读和兴趣阅读被改成自己发明的层级；单词卡释义覆盖率只有 17.4%。解决：拿原空间当标准逐项对照补回来——兴趣阅读补成第 13 个模块，难易度说明改回 11px 加粗红色 pill，单词卡建了 GLOBAL_GLOSS 803 条加 extra-gloss 395 条加不规则变化表，覆盖率修到 73.6%、90.4%，512 个一次词还是显示暂无释义，没现编意思。逐项对照的过程见下面案例三；历史音频和每日 07:30 这两件没做完的，见六、五点补充「下一步」。</p>
         </section>
         </div>
         )}

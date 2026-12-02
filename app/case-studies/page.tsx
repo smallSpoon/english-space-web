@@ -297,6 +297,62 @@ export default function CaseStudiesPage() {
           <p className="text-sm text-gray-700 mt-1">学习、内容、产品、审美、工程判断、AI 协作，六种合在一起用，不是只会一个点。下面只写三个最主要的困难是怎么解决的。</p>
         </section>
         <section className="mt-3">
+          <h3 className="font-bold">一、判断力</h3>
+          <p className="text-sm text-gray-700 mt-1">不是会写代码，是会做判断。发音 /iː/ 读错了，一听就知道是读成 ai、带疑问上扬，要读平稳肯定的长音；每日三篇难易度说明丢了红色和字号，一眼就看出来；分级阅读和兴趣阅读被改成发明的层级，马上要求照搬原空间恢复。这些判断，AI 给不出，是靠审美和知识结构做出来的。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">二、标准感</h3>
+          <p className="text-sm text-gray-700 mt-1">心里有一把尺子，什么是对的、什么是错的、什么是原空间的标准、什么是发明的，一清二楚。长难句日期括号 14px 灰色、主题英文红色大写、重点词不加粗、正常字重、浅金色、点亮变红，全站删掉点击说明，靠视觉让人一看就知道能点，这些标准都是定的，AI 只是执行。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">三、耐心和毅力</h3>
+          <p className="text-sm text-gray-700 mt-1">发音篇吸顶修了三四轮、每日三篇照搬原空间修了两轮、单词卡从 17.4% 修到 73.6%，凌晨 03:00 多还在测，测完才睡，没有一次说“算了”。不停的调试需要耐心和对成品的最终把控。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">四、诚实和严谨</h3>
+          <p className="text-sm text-gray-700 mt-1">AO3 章节标题拿不到，是 HTTP 429，不是编出来的；音频文件数 9,680 与 1,936 不一致，如实写待核对、不搬运；每日 07:30 管道、登录和真实保存没用真账号测过，如实写未验证、不说成已经做完了；单词卡 512 个一次词仍如实显示暂无释义，不编造。说错要及时纠正，不确定要如实标注，不编造、不夸大。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">五、学习能力</h3>
+          <p className="text-sm text-gray-700 mt-1">零基础起步，自己找老师、找体系，浪叶轩一词一谓加认人法，分辨哪套教程匹配自己的思维模式，再按框架地图从零到进阶一层一层搭。知识结构不是一上来就完整、丰富的，是不停的找、不停的学、不停地产生痛点，一层一层建起来的。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">六、沟通能力</h3>
+          <p className="text-sm text-gray-700 mt-1">前期指令保留空间和余地，后期更改指令精准、清晰、明确，沟通能根据专业给出精准的描述。不是说“这里不好看”，而是说“第二个长音 /iː/ 错了，读成 ai、带疑问上扬，要读平稳肯定的长音”“菜单栏高度咋变矮了”“左右侧都需要向下”，每个问题都有具体位置、具体标准，AI 不用猜，直接就能改。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">七、内容把控能力</h3>
+          <p className="text-sm text-gray-700 mt-1">资料素材一块一块收集、筛选、把控，每一块核对来源，不能编造，不能直接抓取受版权保护的全文，能用的才用，用了的写清从哪来，缺的如实写缺着。隐藏的知识结构就是对项目内容的专业了解深浅程度和项目需求的选取，也就是对内容的筛选和把控，是人的审美。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">八、产品思维</h3>
+          <p className="text-sm text-gray-700 mt-1">从个人思维、学习习惯和弱点出发，先定框架、再填血肉；目标是随时可以配套学习、系统性的学习工具，不是展示站。用户视角，点单词就显示意思、词性、音标和读音，全站删掉点击说明，靠视觉让人一看就知道能点。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">九、AI 协作能力</h3>
+          <p className="text-sm text-gray-700 mt-1">AI 做执行、人做判断，发现问题、定位原因、提出方案、动手修复、验证结果、复盘收获，六步走完才算过；构建通过、预渲染核对、设备浏览器实测、手机上再验，四层都过才算过。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">十、抗压能力</h3>
+          <p className="text-sm text-gray-700 mt-1">经常凌晨 03:00 多还在改，改完测、测完改，改错了恢复、改对了继续，没有崩、没有放弃，靠的是对成品的最终把控，不是靠运气。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">让 AI 交付结果质量把控，不做无用功</h3>
+          <p className="text-sm text-gray-700 mt-1">每一次改动都要有明确的目标、明确的标准、明确的验收方法：改什么、按原空间的哪条标准改、改完怎么验，三样先说清再动手。改完要构建通过、预渲染核对、设备浏览器实测、手机上再验，四层都过才算过。不要重复改同一个地方、不要改没点名的地方、不要做没有验收的改动。发现问题先定位原因、再提方案、再动手修，修完验证、验证完复盘，不做无用功。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">不足一：一开始对技术实现没有概念</h3>
+          <p className="text-sm text-gray-700 mt-1">不知道部署、不知道音频迁移、不知道每日 07:30 管道要怎么跑，靠一轮一轮试错才摸清，是非专业人士的正常起点，但前期会多走弯路。改进：下次先问清楚技术路线、再动手。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">不足二：初期对“完整”的期待偏高</h3>
+          <p className="text-sm text-gray-700 mt-1">第一版只有 12 个页面、漏了兴趣阅读和发音口腔图，单词卡释义覆盖率只有 17.4%，不是一上来就能做到完整、丰富，是后来一层一层补起来的。改进：先接受第一版不完美，先完成再完美。</p>
+        </section>
+        <section className="mt-3">
+          <h3 className="font-bold">不足三：时间管理偏紧</h3>
+          <p className="text-sm text-gray-700 mt-1">经常凌晨 03:00 多还在测，测完才睡，靠耐心和毅力扛下来了，但长期这样对身体不好。改进：下次把验证拆到白天做，不要熬夜。</p>
+        </section>
+        <section className="mt-3">
           <h3 className="font-bold">困难一：发音准确性</h3>
           <p className="text-sm text-gray-700 mt-1">/iː/ 被读成 ai、带疑问上扬的“疑”，bed 的 /e/ 图音同步错了，整句读音是机械的女生。</p>
           <p className="text-sm text-gray-700 mt-1">怎么解决的：用 Praat 测，原 /iː/ 共振峰 F1 约 859 到 810、F2 约 1162 到 1346，音高 93 到 156Hz 疑问上扬；换成 0.66 秒单次发声、恒定 125Hz，复测 F1 约 210 到 320、F2 约 2200 到 2300。整句读音换成自然男生 Helio、正常语速，2026-12-01 的内容补录了 880 个录音。</p>

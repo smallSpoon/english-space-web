@@ -710,6 +710,15 @@ export default function WordGraphPage() {
   const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
   const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
   const [msg, setMsg] = useState("");
+  // 黑条提示 4 秒后自动消失（2026-12-03 用户要求）：原来一直停在
+  // 页面上，点也关不掉（pointer-events-none，点穿过去了）。现在
+  // 4 秒自动清掉，点一下也能立刻关掉（见下方的 pointer-events-auto
+  // + onClick）。msg 一换就重新计时，旧计时器清掉不串。
+  useEffect(() => {
+    if (!msg) return;
+    const t = window.setTimeout(() => setMsg(""), 4000);
+    return () => window.clearTimeout(t);
+  }, [msg]);
   const flyTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   // 单击/双击的 500ms 判别窗：第一击先记下来，第二击落在同一词上
   // 就是双击（认识飞走），否则第一击按单击走。卡片只在计时器走完、
@@ -1540,7 +1549,7 @@ export default function WordGraphPage() {
 
       {/* 提示行：浮在底部中央，不占布局（原来在上方占一行，会把顶部撑成三排） */}
       {msg && (
-        <div key={msg} className="toast-pop pointer-events-none fixed bottom-4 left-1/2 z-30 max-w-[92vw] -translate-x-1/2 rounded-full bg-black/85 px-4 py-2 text-center text-sm text-white shadow-lg">
+        <div key={msg} onClick={() => setMsg("")} className="toast-pop pointer-events-auto fixed bottom-4 left-1/2 z-30 max-w-[92vw] -translate-x-1/2 cursor-pointer rounded-full bg-black/85 px-4 py-2 text-center text-sm text-white shadow-lg">
           {msg}
         </div>
       )}

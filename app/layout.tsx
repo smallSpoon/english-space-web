@@ -2,6 +2,7 @@ import "./globals.css";
 import Link from "next/link";
 import Nav from "../components/Nav";
 import BackToTop from "../components/BackToTop";
+import SiteStats from "../components/SiteStats";
 import { AuthProvider } from "../lib/auth";
 import { CreditLine } from "../components/SourceCredit";
 import type { ReactNode } from "react";
@@ -25,6 +26,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {" "}登录与保存需 Supabase Email 已启用（Dashboard 手动确认，未核实）。
             {" "}·{" "}
             <Link href="/case-studies" className="text-[var(--accent)] hover:underline">项目复盘</Link>
+            {" "}·{" "}
+            <SiteStats />
           </footer>
           <BackToTop />
         </AuthProvider>

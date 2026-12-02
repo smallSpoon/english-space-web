@@ -1,0 +1,66 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+// 页脚：访问人数 + 空间启动运行时间（2026-12-02 用户要求）。
+// 运行时间：从网站首次上线 2026-12-01 23:18（Vercel 生产部署成功，
+// 北京时间）起算，纯前端每秒算，不用数据库，SQL 没跑也能显示。
+// 访问人数：Supabase site_stats 累计（见 supabase/site-stats.sql，
+// 须在 Supabase SQL Editor 里跑一次才有数；没跑时这里显示 —）。
+// 计数口径：每台设备每天只算一次（localStorage 按本地日期记），
+// 所以是“人数”不是原始页面浏览量；刷新、当天重复打开不重复算。
+const LAUNCH = new Date("2026-12-01T23:18:00+08:00").getTime();
+
+function formatUptime(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return `${d} 天 ${h} 小时 ${m} 分钟 ${sec} 秒`;
+}
+
+export default function SiteStats() {
+  const [uptime, setUptime] = useState("");
+  const [visits, setVisits] = useState<number | null>(null);
+
+  useEffect(() => {
+    const tick = () => setUptime(formatUptime(Date.now() - LAUNCH));
+    tick();
+    const t = setInterval(tick, 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const now = new Date();
+        const key = `site_visited_${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        if (!localStorage.getItem(key)) {
+          const r = await fetch("/api/visit", { method: "POST" });
+          const j = await r.json().catch(() => null);
+          if (!cancelled && j && typeof j.visits === "number") {
+            setVisits(j.visits);
+            localStorage.setItem(key, "1");
+            return;
+          }
+        }
+        const r = await fetch("/api/visit");
+        const j = await r.json().catch(() => null);
+        if (!cancelled && j && typeof j.visits === "number") setVisits(j.visits);
+      } catch {
+        // 统计不可用时只留“—”，不影响页脚其他内容。
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return (
+    <span>
+      访问人数 {visits === null ? "…" : visits} · 本站已运行 {uptime || "…"}
+    </span>
+  );
+}

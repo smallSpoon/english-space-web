@@ -110,6 +110,9 @@ h1, h2 { font-family: var(--serif); }
   /* 自然拼读卡片同款放大（字号/内边距与音标卡同一套变量）。 */
   .pron-page .ph-card-btn { padding: var(--ipa-pad); }
   .pron-page .ph-show { font-size: var(--ipa-sym); }
+  /* 第 1 阶段拆行后的音标行：金色不变、字号是字母的一半，只做第二层，
+     字母和音标各一行居中，绝不在音标中间断行（2026-12-02 用户：统一对齐居中）。 */
+  .pron-page .ph-phoneme { font-size: calc(var(--ipa-sym) * 0.5); }
   .pron-page .ph-note { font-size: var(--ipa-name); }
   @media (min-width: 1920px) {
     .pron-page { --ipa-row-h: 14cqh; }

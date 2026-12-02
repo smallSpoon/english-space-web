@@ -402,25 +402,45 @@ export default function PronunciationPage() {
                   {(st.items ?? []).map((it: any, i: number) => {
                     const long = String(it.show ?? "").length > 12;
                     const noteSplit = noteWordSplit(it);
+                    // 第 1 阶段的 show 是 "字母 /音标/"（如 a /æ/）：拆成两行——
+                    // 字母大金字一行、音标小一行，全部居中，绝不在音标中间断行。
+                    // 其他阶段的 show 是整词/整句（如 cat、The cat is on the mat.），不拆。
+                    const phShow = (() => {
+                      const s = String(it.show ?? "");
+                      const cut = s.indexOf(" /");
+                      return cut < 0 ? null : { head: s.slice(0, cut), phoneme: s.slice(cut + 1) };
+                    })();
                     return (
                       <button
                         key={i}
                         onClick={() => { onPhonicsCard(st, i, it); }}
-                        className={`ph-card-btn h-full flex flex-col items-center justify-between rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
+                        className={`ph-card-btn h-full flex flex-col items-center rounded border bg-white p-3 lg:p-2 xl:p-1.5 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${long ? "col-span-3" : ""}`}
                         aria-label={`自然拼读 ${it.show}，${it.note ?? ""}，点按弹出卡片`}
                       >
-                        {/* 字母组合本身是重点：跟 48 音标卡一样，金色、加大、不加粗 */}
-                        <span className="ph-show en block text-lg lg:text-base text-[var(--gold)] not-italic leading-snug">{it.show}</span>
-                        <span className="ph-note mt-2 block min-h-[2.75em] lg:min-h-[2.2em] w-full text-[11px] lg:text-[10px] font-normal leading-[1.5] lg:leading-[1.4] text-[var(--dim)]">
-                          {noteSplit ? (
+                        {/* 展示区占 6 成、注文区占 4 成，跟 48 音标卡同一套 6:4：
+                            字母组合本身是重点，金色、加大、不加粗；音标行是第二层。 */}
+                        <div className="flex-[6] w-full flex flex-col items-center justify-center">
+                          {phShow ? (
                             <>
-                              <span className="text-[var(--ink)]">{noteSplit.word}</span>{" "}
-                              {noteSplit.rest}
+                              <span className="ph-show en block text-lg lg:text-base text-[var(--gold)] not-italic leading-none whitespace-nowrap">{phShow.head}</span>
+                              <span className="ph-phoneme en block text-[var(--gold)] not-italic leading-[1.2] whitespace-nowrap mt-1">{phShow.phoneme}</span>
                             </>
                           ) : (
-                            it.note
+                            <span className="ph-show en block text-lg lg:text-base text-[var(--gold)] not-italic leading-snug">{it.show}</span>
                           )}
-                        </span>
+                        </div>
+                        <div className="flex-[4] w-full flex flex-col items-center justify-end">
+                          <span className="ph-note mt-2 block min-h-[2.75em] lg:min-h-[2.2em] w-full text-[11px] lg:text-[10px] font-normal leading-[1.5] lg:leading-[1.4] text-[var(--dim)]">
+                            {noteSplit ? (
+                              <>
+                                <span className="text-[var(--ink)]">{noteSplit.word}</span>{" "}
+                                {noteSplit.rest}
+                              </>
+                            ) : (
+                              it.note
+                            )}
+                          </span>
+                        </div>
                       </button>
                     );
                   })}

@@ -6,8 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../lib/auth";
 import WordLevelSelector from "./WordLevelSelector";
 
-// 菜单栏（2026-12-02 用户要求）：依次 框架地图、单词篇、语法篇、
-// 写作篇、发音篇、国外体系、听说篇、阅读篇、复习篇；
+// 菜单栏（2026-12-02 用户要求）：依次 框架地图、单词篇、玩一玩、
+// 语法篇、写作篇、发音篇、国外体系、听说篇、阅读篇、复习篇；
+//   - 玩一玩（/words/graph）本来不在菜单栏里（首页本身就是词团），
+//     用户 16:54 说菜单栏还要保留一个玩一玩，加回来，放单词篇
+//     后面——玩一玩本来就是单词篇那个词团；点它进 /words/graph，
+//     和首页那团是同一份代码，不对请说一声；
 //   - 国外体系（/esl）本来不在菜单栏里，用户 16:53 说菜单栏
 //     还要一个国外体系，加回来，放发音篇后面、听说篇前面，
 //     跟以前 15 项菜单里的位置一样，不对请说一声；
@@ -15,8 +19,7 @@ import WordLevelSelector from "./WordLevelSelector";
 //     归属；长难句是句子结构分析，暂归语法篇，不对请说一声）；
 //   - 阅读篇的子菜单：分级阅读、兴趣阅读、每日三篇；
 //   - 复习篇直接进 /review（原来叫“复习·错题”）；
-// 不在菜单栏里的：总纲（/，点站名回去）、玩一玩（首页本身就是
-// 词团）、项目复盘（藏在页脚红色小字里）。
+// 不在菜单栏里的：总纲（/，点站名回去）、项目复盘（藏在页脚红色小字里）。
 // 子菜单：桌面悬停展开，触屏点一下父项展开、再点一下进页面，
 // 点菜单外面收起。
 type NavChild = { href: string; label: string };
@@ -25,6 +28,7 @@ type NavItem = { href: string; label: string; children?: NavChild[] };
 const NAV_ITEMS: NavItem[] = [
   { href: "/map", label: "框架地图" },
   { href: "/words", label: "单词篇" },
+  { href: "/words/graph", label: "玩一玩" },
   {
     href: "/grammar",
     label: "语法篇",

@@ -1183,7 +1183,7 @@ export default function WordGraphPage() {
     const res = await addWordCard(word, user?.id ?? null);
     setMsg(res.savedTo === "account"
       ? `“${word}”不认识，已加入单词卡，下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}（艾宾浩斯）。它留在团里，下一批还会遇见。`
-      : `“${word}”不认识，已加入单词卡（仅本机，未登录），下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}。它留在团里，下一批还会遇见。`);
+      : `“${word}”不认识，已加入单词卡，下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}。它留在团里，下一批还会遇见。`);
     closeOverlay();
   }, [user, closeOverlay]);
 

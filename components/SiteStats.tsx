@@ -11,21 +11,28 @@ import { useEffect, useState } from "react";
 // 所以是“人数”不是原始页面浏览量；刷新、当天重复打开不重复算。
 const LAUNCH = new Date("2026-12-01T23:18:00+08:00").getTime();
 
-function formatUptime(ms: number): string {
+function uptimeParts(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000));
-  const d = Math.floor(s / 86400);
-  const h = Math.floor((s % 86400) / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
-  return `${d} 天 ${h} 小时 ${m} 分钟 ${sec} 秒`;
+  return {
+    d: Math.floor(s / 86400),
+    h: Math.floor((s % 86400) / 3600),
+    m: Math.floor((s % 3600) / 60),
+    sec: s % 60,
+  };
+}
+
+// 页脚数字（访问人数、运行时间的天/时/分/秒）黑色加粗（2026-12-03 用户要求），
+// 其余文字（访问人数、本站已运行、天、小时、分钟、秒）保持灰色细体不变。
+function N({ children }: { children: React.ReactNode }) {
+  return <span className="font-bold text-black">{children}</span>;
 }
 
 export default function SiteStats() {
-  const [uptime, setUptime] = useState("");
+  const [uptime, setUptime] = useState<ReturnType<typeof uptimeParts> | null>(null);
   const [visits, setVisits] = useState<number | null>(null);
 
   useEffect(() => {
-    const tick = () => setUptime(formatUptime(Date.now() - LAUNCH));
+    const tick = () => setUptime(uptimeParts(Date.now() - LAUNCH));
     tick();
     const t = setInterval(tick, 1000);
     return () => clearInterval(t);
@@ -60,7 +67,9 @@ export default function SiteStats() {
 
   return (
     <span>
-      访问人数 {visits === null ? "…" : visits} · 本站已运行 {uptime || "…"}
+      访问人数 <N>{visits === null ? "…" : visits}</N> · 本站已运行{" "}
+      <N>{uptime === null ? "…" : uptime.d}</N> 天 <N>{uptime === null ? "…" : uptime.h}</N> 小时{" "}
+      <N>{uptime === null ? "…" : uptime.m}</N> 分钟 <N>{uptime === null ? "…" : uptime.sec}</N> 秒
     </span>
   );
 }

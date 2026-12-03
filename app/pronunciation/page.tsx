@@ -510,10 +510,13 @@ export default function PronunciationPage() {
       </section>
       )}
       {/* 第三入口：辅助资料——和音标线、拼读线并排在左侧栏里，点一下
-          只显示本区，音标和拼读都收起；内容一处不改（6 个折叠入口，本质已移到页首）。 */}
+          只显示本区，音标和拼读都收起；内容一处不改（6 个折叠入口，本质已移到页首）。
+          2026-12-03 用户要求：标题“辅助资料”和“读音说明”只在手机端不显示，
+          桌面端原样保留——两处都用 hidden lg:block 藏在手机端，不删内容。 */}
       {view === "aux" && (
       <section aria-label="辅助资料" className="lg:my-auto">
-        <h2 className="aux-title text-xl lg:text-lg font-bold">辅助资料</h2>
+        <h2 className="aux-title hidden text-xl lg:block lg:text-lg font-bold">辅助资料</h2>
+      <div className="hidden lg:block">
       <Step open={openStep === "note"} onToggle={() => toggleStep("note")} title="读音说明" sub="现在用什么声音读 · /iː/ 和 bed 的 /e/ 怎么读">
         <div className="rounded border bg-white p-4 text-sm leading-relaxed">
           <p>
@@ -523,6 +526,7 @@ export default function PronunciationPage() {
           <p className="mt-2">/iː/ 请读平稳肯定的长音；bed 的 /e/ 以本页 /e/ 卡片的图音为准（舌面中部抬起、嘴半开），TTS 近似读法不能替代内置录音复核。</p>
         </div>
       </Step>
+      </div>
 
       <Step open={openStep === "layers"} onToggle={() => toggleStep("layers")} title="5 层分组讲解" sub="前元音 → 后元音与中央元音 → 双元音 → 辅音清浊对 → 塞擦鼻音近音">
         <div className="space-y-4">

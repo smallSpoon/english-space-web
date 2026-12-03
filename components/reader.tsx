@@ -675,6 +675,10 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
   const [saveMsg, setSaveMsg] = useState("");
   const [cardMsg, setCardMsg] = useState("");
   const [cardDue, setCardDue] = useState<string | null>(null);
+  // 已加入单词卡（用户 2026-12-03：点黑色的“加入单词卡”，按钮变红、
+  // 字仍显示“加入单词卡”）：点完即红，表示这词已进卡；换一个词重开
+  // 卡时清掉（见下面 active?.key 变化的 effect）。
+  const [cardAdded, setCardAdded] = useState(false);
   const [dictEx, setDictEx] = useState<{ text: string; source: string; url: string } | null>(null);
   const [dictState, setDictState] = useState<"idle" | "loading" | "done" | "missing">("idle");
   const [wikiEx, setWikiEx] = useState<SceneQuote | null>(null);
@@ -705,7 +709,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
   // Wiktionary batch examples for this word (shown after IELTS examples).
   const jsonEx = extra?.examples?.length ? extra.examples : null;
   // Clear messages when a different word is opened.
-  useEffect(() => { setSaveMsg(""); setCardMsg(""); setCardDue(null); setDictEx(null); setWikiEx(null); setDictState("idle"); setExtraMap(null); }, [active?.key]);
+  useEffect(() => { setSaveMsg(""); setCardMsg(""); setCardDue(null); setCardAdded(false); setDictEx(null); setWikiEx(null); setDictState("idle"); setExtraMap(null); }, [active?.key]);
   // Load the Wiktionary batch map (cached after the first load).
   useEffect(() => {
     if (!active) return;
@@ -817,6 +821,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
     setCardMsg("");
     const res = await addWordCard(active.key, user?.id ?? null);
     setCardDue(new Date(res.entry.dueAt).toLocaleDateString("zh-CN"));
+    setCardAdded(true); // 点完按钮变红（用户 2026-12-03），字仍显示“加入单词卡”
     setCardMsg(res.savedTo === "account"
       ? `已加入单词卡，下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}（艾宾浩斯，单词篇·我的单词卡里到期可复习）。`
       : `已加入单词卡（仅本机，未登录），下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}。单词篇·我的单词卡里到期可复习；登录后可同步到账号。`);
@@ -875,14 +880,14 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
         <div className="mt-2">
           <p className="text-[13px] font-bold">词根记忆</p>
           {hasRoot ? (
-            <div className="mt-1 space-y-1 text-sm text-gray-600">
+            <div className="mt-1 space-y-1 text-sm font-bold text-gray-700">
               {breakdown && <p>{breakdown}</p>}
               {extra?.rootMeaning && <p>{extra.rootMeaning}</p>}
               {active.root?.etymology && <p>词源：{active.root.etymology}</p>}
               {active.root?.mnemonic && <p>记忆法：{active.root.mnemonic}</p>}
               {sameRoot.length > 0 && <p>同类词：{sameRoot.join("、")}</p>}
               {antonyms.length > 0 && <p>反义词：{antonyms.join("、")}</p>}
-              {rootSources.length > 0 && <p className="text-xs text-gray-400">来源：{rootSources.join(" · ")}。</p>}
+              {rootSources.length > 0 && <p className="text-xs font-normal text-gray-400">来源：{rootSources.join(" · ")}。</p>}
             </div>
           ) : active.f && /词根|词缀|来自|构成/.test(active.f) ? (
             <p className="mt-1 text-sm text-gray-600">{active.f}</p>
@@ -899,31 +904,31 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
           {(curated ?? wikiEx) ? (
             <div className="mt-1 text-sm">
               {/* 例句来源直接跟在句子后面（用户 2026-12-03）：不另取一排，简单。 */}
-              <p className="leading-relaxed">{(curated ?? wikiEx)!.text} <span className="text-xs text-gray-500">来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a></span></p>
+              <p className="font-bold leading-relaxed">{highlightTarget((curated ?? wikiEx)!.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a></span></p>
             </div>
           ) : jsonEx ? (
             <div className="mt-1 space-y-2 text-sm">
               {jsonEx.slice(0, 2).map((e, i) => (
                 <div key={i}>
-                  <p className="leading-relaxed">{e.text} <span className="text-xs text-gray-500">来源：{e.source}{e.url ? <> · <a href={e.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></> : null}</span></p>
+                  <p className="font-bold leading-relaxed">{highlightTarget(e.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{e.source}{e.url ? <> · <a href={e.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></> : null}</span></p>
                 </div>
               ))}
             </div>
           ) : dictEx ? (
             <div className="mt-1 text-sm">
-              <p className="leading-relaxed">{dictEx.text} <span className="text-xs text-gray-500">来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></span></p>
+              <p className="font-bold leading-relaxed">{highlightTarget(dictEx.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></span></p>
             </div>
           ) : dictState === "loading" || dictState === "idle" ? (
             <p className="mt-1 text-xs text-[var(--dim)]">正在查公开例句来源…</p>
           ) : scene ? (
             <div className="mt-1 text-sm">
-              <p className="leading-relaxed">{scene.text} <span className="text-xs text-gray-500">来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link></span></p>
+              <p className="font-bold leading-relaxed">{highlightTarget(scene.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link></span></p>
             </div>
           ) : active.ieltsExamples?.length ? (
             <div className="mt-1 space-y-2 text-sm">
               {active.ieltsExamples.map((e, i, arr) => (
                 <div key={i}>
-                  <p className="leading-relaxed">{e.en}</p>
+                  <p className="font-bold leading-relaxed">{highlightTarget(e.en, active.key)}</p>
                   <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}{i === arr.length - 1 ? <span className="text-xs text-gray-400"> 来源：雅思单词空间已核实例句（学术/学习语境）。</span> : null}</p>
                 </div>
               ))}
@@ -933,7 +938,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
           )}
         </div>
         <p className="mt-2">
-          <button onClick={addToWordCards} className="rounded-full bg-[var(--ink)] px-4 py-1.5 text-xs font-bold text-[var(--bg)]">加入单词卡</button>
+          <button onClick={addToWordCards} className={`rounded-full px-4 py-1.5 text-xs font-bold text-[var(--bg)] ${cardAdded ? "bg-[#C8432B]" : "bg-[var(--ink)]"}`}>加入单词卡</button>
           {cardMsg && <span className="ml-2 text-xs text-gray-600">{cardMsg}</span>}
           {cardDue && <span className="ml-2 text-xs text-gray-600">下次复习：{cardDue}</span>}
         </p>
@@ -1147,6 +1152,20 @@ function wordForms(word: string): Set<string> {
   if (b.endsWith("e")) { const st = b.slice(0, -1); s.add(st + "ing"); s.add(st + "d"); s.add(st + "ed"); }
   if (b.endsWith("y")) { const st = b.slice(0, -1); s.add(st + "ies"); s.add(st + "ied"); }
   return s;
+}
+/* 例句里把目标词标红（用户 2026-12-03：例子加粗、例子中使用的该单词
+   标红）：按 wordForms 的全部词形、整词、忽略大小写匹配；标红的是
+   句子中实际出现的那个词形（含屈折），其余文字不动。 */
+function highlightTarget(text: string, word: string): ReactNode {
+  const forms = wordForms(word);
+  const parts = text.split(/([A-Za-z]+)/g);
+  return parts.map((p, i) =>
+    p && forms.has(p.toLowerCase()) ? (
+      <span key={i} className="font-bold text-[#C8432B]">{p}</span>
+    ) : (
+      <span key={i}>{p}</span>
+    )
+  );
 }
 export function countWords(word: string, texts: string[]): number {
   const forms = wordForms(word);

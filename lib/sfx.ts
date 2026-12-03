@@ -351,33 +351,35 @@ export async function playFlyAway(dur = 0.6, level = "B1", mode: FlySoundMode = 
   }
 }
 
-// 玻璃弹珠弹一下的“叮”声（玩一玩拖词弹回原位专用）：基音用纯正弦
+// 玻璃球弹一下的声音（玩一玩拖词弹回原位专用）：基音用纯正弦
 // （像铃铛/玻璃一样干净、不刺耳），再加一个 2.76 倍频的泛音
-// （铃/玻璃的非谐泛音，玻璃感就靠它），余音 0.15 秒、圆润可爱；
+// （铃/玻璃的非谐泛音，玻璃感就靠它），余音 0.22 秒、圆润饱满；
 // 高通噪声的脆响只留一点点缀。音量 vol、基频 freq 由调用方按弹的
-// 次序递减（第一下最响最亮）。用户 2026-12-03 21:05 反馈：之前
-// 三角波 2600Hz 听着像电子蜂鸣、不像弹珠可爱有趣，改成这版。
+// 次序递减（第一下最响最亮）。用户 2026-12-03 21:19 纠正：是玻璃球
+// 不是玻璃弹珠——球比弹珠大、有分量，所以基频比弹珠版（2000Hz 起）
+// 再低一档（1200Hz 起），余音更长、声音更厚实圆润；之前三角波
+// 2600Hz 听着像电子蜂鸣、不像玻璃球可爱有趣。
 function playMarbleTink(ac: AudioContext, t0: number, vol: number, freq: number): void {
   const osc = ac.createOscillator();
   osc.type = "sine";
   osc.frequency.setValueAtTime(freq, t0);
   const g = ac.createGain();
   g.gain.setValueAtTime(vol, t0);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
   osc.connect(g).connect(ac.destination);
   osc.start(t0);
-  osc.stop(t0 + 0.17);
+  osc.stop(t0 + 0.24);
 
-  // 玻璃泛音：2.76 倍频，音量只有基音的三分之一，叮声更脆更透。
+  // 玻璃泛音：2.76 倍频，音量是基音的四成，声音更脆更透更饱满。
   const harm = ac.createOscillator();
   harm.type = "sine";
   harm.frequency.setValueAtTime(freq * 2.76, t0);
   const hg = ac.createGain();
-  hg.gain.setValueAtTime(vol * 0.33, t0);
-  hg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.1);
+  hg.gain.setValueAtTime(vol * 0.4, t0);
+  hg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
   harm.connect(hg).connect(ac.destination);
   harm.start(t0);
-  harm.stop(t0 + 0.12);
+  harm.stop(t0 + 0.17);
 
   const src = ac.createBufferSource();
   src.buffer = getNoise(ac);
@@ -392,8 +394,8 @@ function playMarbleTink(ac: AudioContext, t0: number, vol: number, freq: number)
   src.stop(t0 + 0.035);
 }
 
-// 弹珠回弹声（用户 2026-12-03 20:58：玩一玩长按拖词松手，词像彩色
-// 玻璃弹珠一样 360 度弹着回原位，要配强有力的弹跳声）。4 下“叮”，
+// 玻璃球回弹声（用户 2026-12-03 20:58、21:19：玩一玩长按拖词松手，
+// 词像玻璃球一样 360 度弹着回原位，要配强有力的弹跳声）。4 下，
 // 时间卡在弹回动画的弹点上（0.6s 的 18/36/54/72% 处），音量与音调
 // 随弹的幅度递减。失败静默，不影响游戏。
 export async function playMarbleBounce(): Promise<void> {
@@ -408,7 +410,7 @@ export async function playMarbleBounce(): Promise<void> {
     const t0 = ac.currentTime;
     const dur = 0.6;
     const vols = [0.9, 0.65, 0.45, 0.3];
-    const freqs = [2000, 1750, 1500, 1300];
+    const freqs = [1200, 1050, 900, 750];
     const fracs = [0.18, 0.36, 0.54, 0.72];
     fracs.forEach((f, i) => playMarbleTink(ac, t0 + dur * f, vols[i], freqs[i]));
   } catch {

@@ -18,8 +18,8 @@
 // 不齐、像炸开的一样）；再点一下又聚回来，每次散开和回归的位置都
 // 重新随机排、不重复。散开后（2026-12-03 重设计，单击与长按分开）：
 //  - 单击一个词 = 不认识：意思直接在词旁边的卡片里弹出来，点
-//    “不认识，加入单词卡”进艾宾浩斯复习，词留在团里；单击只出卡片，
-//    不出网（以前是卡片+连线一起出，功能没做出区别）；
+//    “不认识”进艾宾浩斯复习、按钮变“已加入单词卡”，词留在团里；
+//    单击只出卡片，不出网（以前是卡片+连线一起出，功能没做出区别）；
 //  - 双击一个词 = 认识：消失有三种方式，每次双击随机一种，记分认识 +1：
 //    ① 无头飞机——整词不拆开，任意方向直线横冲、撞 4 下（每撞一震、弹回、咚一声），唰的风声；
 //    ② 爆炸——boom！！！瞬间的，词一胀就炸成字母，字母四处散开、越飞越大、存在感越来越强、冲到脸上，boom 一声；
@@ -705,6 +705,11 @@ export default function WordGraphPage() {
   const [flying, setFlying] = useState<Record<string, FlyParams>>({});
   const flyingRef = useRef<Record<string, FlyParams>>({});
   const [selected, setSelected] = useState<{ w: CloudWord; resolved: ResolvedWord } | null>(null);
+  // 快卡“不认识”按钮点后变“已加入单词卡”（用户 2026-12-03 19:53）：
+  // 按钮默认只写“不认识”（短，不撑布局）；点后变“已加入单词卡”当确认，
+  // 卡片不立刻关、让用户看见这行字；换一个词重开卡时复位。
+  const [quickAdded, setQuickAdded] = useState(false);
+  useEffect(() => { setQuickAdded(false); }, [selected]);
   // 卡片里这次发音的来源（2026-12-03）：有真人录音署名，没有写“合成语音 · 暂无真人录音”。
   const [cardSpeak, setCardSpeak] = useState<{ word: string; isRecording: boolean; entry?: { author: string; license: string; source: string } } | null>(null);
   // 单词网（2026-12-02 用户要求）：点词时，有逻辑关系（同义词 /
@@ -1374,8 +1379,10 @@ export default function WordGraphPage() {
     // 打x；之前 61d55dd 删掉了这条提示，新逻辑把它改回极简版）。
     await addWordCard(word, user?.id ?? null);
     setMsg(`“${word}” ✗`);
-    closeOverlay();
-  }, [user, closeOverlay]);
+    // 点后按钮变“已加入单词卡”（用户 2026-12-03 19:53），卡片不立刻关、
+    // 让用户看见这行字；想关点“收起 ✕”或点卡片外面。
+    setQuickAdded(true);
+  }, [user]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -1398,6 +1405,13 @@ export default function WordGraphPage() {
     <div className="relative flex flex-col justify-center lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
       <style>{`
         .cloud-word { transition: left 0.6s cubic-bezier(.34,1.56,.64,1), top 0.6s cubic-bezier(.34,1.56,.64,1), opacity 0.45s ease; } /* 散开像炸开一样：词冲过目标点再弹回来一点，有冲击感 */
+        /* 词的悬停淡黄底 + 下划线，只给真正能悬停的指针（鼠标）：
+           触屏点一下也会触发 :hover、手指拿开后没“移开”可清，黄底就粘住
+           不走（2026-12-03 用户：手机和网页双击都出黄底）。hover:hover 只在
+           鼠标设备上成立，手机上点词不再出黄底和下划线，桌面鼠标悬停照常。 */
+        @media (hover: hover) {
+          .cloud-word button:hover { background-color: #F5ECD2; text-decoration: underline; }
+        }
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
         /* 认识飞走，三种方式（2026-12-02 用户要求），每次双击随机一种：
            ① 无头飞机（flying-plane）：整词不拆开，先猛胀一下蓄力，
@@ -1701,7 +1715,7 @@ export default function WordGraphPage() {
                       onPointerMove={pressMove}
                       onPointerUp={pressEnd}
                       onPointerCancel={pressEnd}
-                      className="inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold hover:bg-[#F5ECD2] hover:underline"
+                      className="inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold"
                       style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)`, cursor: inNet(w.word) ? "grab" : "pointer", touchAction: "none" }}
                       aria-label={`${w.word}（等级 ${w.level}），单击看意思、双击认识飞走，长按看有没有关联词、拖着走${inNet(w.word) ? "（网里，拖住可以拉扯）" : ""}`}
                     >
@@ -1874,11 +1888,17 @@ export default function WordGraphPage() {
               {selected.resolved.f && <p className="text-gray-600">{selected.resolved.f}</p>}
               {selected.resolved.colloc && selected.resolved.colloc.length > 0 && <p className="text-gray-600">搭配：{selected.resolved.colloc.join("；")}</p>}
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button onClick={() => markUnknown(selected.w.word)} className="rounded-full bg-[#C8432B] text-white px-3 py-1.5 text-xs font-bold">不认识，加入单词卡</button>
+            {/* 两个按钮并排一行（用户 2026-12-03 19:51：手机上原来裂成两排、
+                影响观感）。容器不换行、两钮同款小尺寸 + 不折行，保证手机上
+                也能并排；桌面端同款，视觉一致。 */}
+            <div className="mt-4 flex flex-nowrap gap-2">
+              {/* 不认识按钮（用户 2026-12-03 19:53：默认只写“不认识”，
+                  文字短、不撑布局；点后同时变“已加入单词卡”当确认，
+                  卡片不立刻关）。 */}
+              <button onClick={() => markUnknown(selected.w.word)} className="shrink-0 whitespace-nowrap rounded-full bg-[#C8432B] text-white px-3 py-1.5 text-xs font-bold">{quickAdded ? "已加入单词卡" : "不认识"}</button>
               <button
                 onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined, level: selected.w.level }), 0); }}
-                className="rounded-full border px-4 py-2 text-sm font-bold bg-white"
+                className="shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold bg-white"
               >
                 看完整单词卡 →
               </button>

@@ -1531,13 +1531,20 @@ export default function WordGraphPage() {
              读一遍发音（发音走 JS 的 onMouseEnter，带 120ms 防抖，扫过
              不读、停下才读）。只给鼠标设备，触屏不翻（hover: hover）。
              翻转走里层 span（preserve-3d + backface 隐藏），按钮本身
-             的 rotate(tilt) 不动，两者不打架；飞走中的词没有翻转层。 */
+             的 rotate(tilt) 不动，两者不打架；飞走中的词没有翻转层。
+             背面是一块实色色块（用户 2026-12-03 22:15：不是单词转过来
+             再叠加意思——那会和单词重叠、看不清；一面是单词、一面是
+             色块）：等级色底 + 白字 + 圆角，盖住单词、不透出来。 */
           .cloud-word button.word-flip { perspective: 700px; }
           .cloud-word button.word-flip .word-flip-inner { display: inline-block; position: relative; transform-style: preserve-3d; transition: transform 0.45s ease; }
           .cloud-word button.word-flip:hover .word-flip-inner { transform: rotateY(180deg); }
           .cloud-word button.word-flip .word-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
           .cloud-word button.word-flip .word-flip-back { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateY(180deg); white-space: nowrap; }
         }
+        /* 单击出卡时，卡对应的词加下划线（用户 2026-12-03 22:13）：点哪个词、
+           哪个词就划线，卡关掉线就消失；和悬停的下划线一样，只划线、不加底色。
+           不放进 hover:hover——手机点一下也要划线。 */
+        .cloud-word button.card-open { text-decoration: underline; }
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
         /* 弹珠随机跳（用户 2026-12-03 21:58：原来是沿原路来回摆，
            没有用力跳的感觉；现在改成松手后先跳到屏幕的任意其他地方
@@ -1875,7 +1882,7 @@ export default function WordGraphPage() {
                       onPointerCancel={pressEnd}
                       onMouseEnter={() => onWordHover(w)}
                       onMouseLeave={onWordLeave}
-                      className="word-flip inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold"
+                      className={`word-flip inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold${activeWord && activeWord.display.toLowerCase() === w.word.toLowerCase() ? " card-open" : ""}`}
                       style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)`, cursor: inNet(w.word) ? "grab" : "pointer", touchAction: "none" }}
                       aria-label={`${w.word}（等级 ${w.level}），鼠标经过自动发音并翻出词性中文，单击发音并看完整单词卡、双击认识飞走，长按看有没有关联词、拖着走${inNet(w.word) ? "（网里，拖住可以拉扯）" : ""}`}
                     >
@@ -1923,7 +1930,13 @@ export default function WordGraphPage() {
                               </span>
                               <span
                                 className="word-flip-face word-flip-back"
-                                style={{ fontSize: `${Math.min(28, Math.max(12, w.size * 0.45))}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937" }}
+                                style={{
+                                  fontSize: `${Math.min(28, Math.max(12, w.size * 0.45))}px`,
+                                  backgroundColor: LEVEL_COLOR[w.level] ?? "#1f2937",
+                                  color: "#fff",
+                                  padding: "2px 10px",
+                                  borderRadius: "6px",
+                                }}
                               >
                                 {flipBack(hoverInfo.get(w.word))}
                               </span>

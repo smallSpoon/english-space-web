@@ -408,10 +408,11 @@ export async function playMarbleBounce(): Promise<void> {
 }
 
 // 摇晃豆子（用户 2026-12-03 21:56：倒豆子时豆子在容器里哗啦哗啦的
-// 声音）。做法：一堆极短的带通噪声碎粒（15–40ms），中心频率随机
-// 700–2600Hz、声像随机，像很多小硬物互相碰撞；密度前密后疏
-// （刚倒出来最密，落定了变稀）；后半段再加几声豆子落地的轻“笃”
-// （低频短促的闷响）。失败静默，不影响游戏。
+// 声音；22:15：再强烈 5 倍）。做法：一堆极短的带通噪声碎粒（15–40ms），
+// 中心频率随机 700–2600Hz、声像随机，像很多小硬物互相碰撞；密度前密
+// 后疏（刚倒出来最密，落定了变稀）；后半段再加几声豆子落地的轻“笃”
+// （低频短促的闷响）。音量是最初的 5 倍（碎粒峰值 0.3–0.95、
+// “笃”0.5–0.8）。失败静默，不影响游戏。
 export async function playBeanShake(durMs = 1400): Promise<void> {
   try {
     await unlockAudio();
@@ -424,12 +425,13 @@ export async function playBeanShake(durMs = 1400): Promise<void> {
     const dur = Math.max(0.3, durMs / 1000);
     const t0 = ac.currentTime + 0.02;
     const noise = getNoise(ac);
-    // 碎粒：不规律的间隔，越往后越稀。
+    // 碎粒：不规律的间隔，越往后越稀。音量 5 倍（用户 2026-12-03
+    // 22:15：豆子音效再强烈 5 倍），峰值封顶 0.95 防削波。
     let t = t0;
     while (t < t0 + dur) {
       const frac = (t - t0) / dur; // 0→1
       const gap = 0.012 + Math.random() * 0.035 * (1 + frac * 1.5);
-      const peak = (0.06 + Math.random() * 0.14) * (1 - frac * 0.45);
+      const peak = Math.min(0.95, (0.06 + Math.random() * 0.14) * (1 - frac * 0.45) * 5);
       const src = ac.createBufferSource();
       src.buffer = noise;
       src.playbackRate.value = 0.8 + Math.random() * 0.6;
@@ -452,6 +454,7 @@ export async function playBeanShake(durMs = 1400): Promise<void> {
       t += gap;
     }
     // 落地轻“笃”：后半段，豆子砸到地上/豆子堆的闷响，低频短促。
+    // 音量同样 5 倍（用户 2026-12-03 22:15）。
     const thuds = 6;
     for (let i = 0; i < thuds; i++) {
       const tt = t0 + dur * (0.45 + Math.random() * 0.5);
@@ -461,7 +464,7 @@ export async function playBeanShake(durMs = 1400): Promise<void> {
       o.frequency.exponentialRampToValueAtTime(90, tt + 0.07);
       const og = ac.createGain();
       og.gain.setValueAtTime(0.0001, tt);
-      og.gain.exponentialRampToValueAtTime(0.1 + Math.random() * 0.06, tt + 0.005);
+      og.gain.exponentialRampToValueAtTime((0.1 + Math.random() * 0.06) * 5, tt + 0.005);
       og.gain.exponentialRampToValueAtTime(0.0001, tt + 0.09);
       o.connect(og).connect(ac.destination);
       o.start(tt);

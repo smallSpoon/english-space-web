@@ -415,7 +415,7 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
     // 词是斜着放的旋转矩形，SAT 按词本身判碰、比包围盒省地方，
     // 0.55 的圆面积预算 + 排位兜底，叠的词能压到几乎没有。
     const circleR = Math.min(w, h) / 2;
-    const budget = Math.PI * circleR * circleR * 0.55;
+    const budget = Math.PI * circleR * circleR * 0.45;
     let area = 0;
     for (const w2 of arr) {
       if (items.length >= cap) break;
@@ -543,8 +543,8 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
   const sprayPoint = (ray: { ang: number; maxR: number }, farOnly: boolean) => {
     const u = rand();
     const frac = farOnly ? 0.65 + rand() * 0.35
-      : u < 0.15 ? rand() * 0.4
-      : u < 0.5 ? 0.4 + rand() * 0.3
+      : u < 0.05 ? rand() * 0.4
+      : u < 0.45 ? 0.4 + rand() * 0.3
       : 0.7 + rand() * 0.3;
     const rr = ray.maxR * frac;
     const ang = ray.ang + (rand() - 0.5) * 0.2;

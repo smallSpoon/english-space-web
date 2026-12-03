@@ -355,6 +355,8 @@ type CardPlacement = {
   width: number;
   maxH: number;
   placement: "right" | "left" | "below" | "above" | "center";
+  /** 手机端：卡片居中、宽度固定（不按内容宽），见 placeWordCard。 */
+  fixed?: boolean;
 };
 
 /**
@@ -377,6 +379,15 @@ function placeWordCard(anchor: WordAnchor | null): CardPlacement {
   }
   const vw = window.innerWidth;
   const vh = window.innerHeight;
+  // 手机端（2026-12-03 用户要求）：单词卡一律居于屏幕中间显示、
+  // 宽度固定（不按内容宽、不贴着单词）。固定宽 320px（窄屏自适应
+  // 收小），水平居中；纵向按一张约 420px 的卡居中，顶边不低于边距。
+  if (vw < 768) {
+    const width = Math.min(320, vw - CARD_MARGIN * 2);
+    const left = Math.round((vw - width) / 2);
+    const top = Math.max(CARD_MARGIN, Math.round(vh / 2 - 210));
+    return { left, top, width, maxH: Math.max(200, vh - top - CARD_MARGIN), placement: "center", fixed: true };
+  }
   const width = Math.min(vw - CARD_MARGIN * 2, 360);
   const clampX = (x: number) => Math.max(CARD_MARGIN, Math.min(x, vw - width - CARD_MARGIN));
   // 阅读视觉中心：卡片顶边不低于视口 42%（屏幕中上位置）。
@@ -823,7 +834,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
       <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
       <div
         className="fixed z-50"
-        style={{ left: place.left, right: place.right, top: place.top, width: "fit-content", minWidth: Math.min(280, place.width), maxWidth: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
+        style={{ left: place.left, right: place.right, top: place.top, width: place.fixed ? place.width : "fit-content", minWidth: place.fixed ? place.width : Math.min(280, place.width), maxWidth: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
         role="dialog"
         aria-label={`单词卡：${active.display}`}
         data-testid="word-card"
@@ -986,7 +997,7 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
       <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
       <div
         className="fixed z-50"
-        style={{ left: place.left, right: place.right, top: place.top, width: "fit-content", minWidth: Math.min(280, place.width), maxWidth: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
+        style={{ left: place.left, right: place.right, top: place.top, width: place.fixed ? place.width : "fit-content", minWidth: place.fixed ? place.width : Math.min(280, place.width), maxWidth: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
         role="dialog"
         aria-label={`单词提示：${tip.display}`}
         data-testid="word-tip"

@@ -93,17 +93,15 @@ const SOURCE_LABEL: Record<SourceId, string> = {
 // 等级越高字越大（px，另加随机抖动，要有明显的大小差别；单词是
 // 重点，字要够大、铺得够满，2026-12-02 用户要求再放大、多放词）。
 const LEVEL_SIZE: Record<string, number> = { A1: 16, A2: 21, B1: 26, B2: 31, C1: 38, C2: 46 };
-// 自然大小分布（2026-12-03 用户要求）：一轮里有大有小、过渡自然，
-// 不是全大也不是全小。三个均匀随机数相加得近似正态（钟形），大多
-// 在中间、少数大、少数小；等级只给轻微倾斜（A1 0.92x ～ C2 1.12x），
-// 随机分布占主导——哪怕只筛 C2，一轮里也有大有小。颜色才是等级的
-// 标志。每次点散开/聚拢都重抽一次，所以每点一次大小都重新随机。
-function drawCloudSize(level: string, wordLen: number, scale: number, isDesktop: boolean, fontCap: number, rand: () => number): number {
+// 自然大小分布（2026-12-03 用户要求）：玩一玩的大小不按等级，纯随
+// 机。一轮里有大有小、过渡自然，不是全大也不是全小。三个均匀随机
+// 数相加得近似正态（钟形），大多在中间、少数大、少数小；等级只用
+// 颜色表示，不影响大小。每次点散开/聚拢都重抽一次，所以每点一次
+// 大小都重新随机。
+function drawCloudSize(wordLen: number, scale: number, isDesktop: boolean, fontCap: number, rand: () => number): number {
   const bell = (rand() + rand() + rand()) / 3; // 0..1，钟形，中心 0.5
   const lo = isDesktop ? 20 : 12, hi = isDesktop ? 56 : 32;
   let s = (lo + (hi - lo) * bell) * scale;
-  const lv = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5 }[level] ?? 2;
-  s *= 0.92 + lv * 0.04;
   if (wordLen > 8) s *= 0.92; // 长词略收一点，少撞在一起
   return Math.round(Math.max(11, Math.min(fontCap, s)));
 }
@@ -358,7 +356,7 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
   const scale = Math.max(0.55, Math.min(2, h / 680)) * (isDesktop ? 1.3 : 1);
   const fontCap = isDesktop ? 96 : 76;
   const sized = (w2: PoolWord): CloudWord => {
-    const s = drawCloudSize(w2.level, w2.word.length, scale, isDesktop, fontCap, rand);
+    const s = drawCloudSize(w2.word.length, scale, isDesktop, fontCap, rand);
     return { ...w2, x: 0, y: 0, size: s, tilt: rand() * Math.PI * 2 };
   };
   const items: CloudWord[] = [];
@@ -394,21 +392,21 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
 }
 
 // 聚拢排法（点前状态）：词叠着堆在中心附近，有疏有密、乱七八糟——
-// 位置纯随机，允许重叠。长方形版面用椭圆半径（横向按宽、纵向按高），
-// 词可以铺到绿框的左右边，不只挤在中间一个圆里。
+// 位置纯随机，允许重叠。堆也是隐形的圆形（2026-12-03 用户纠正：
+// 是放射状，那就是隐形的圆形），半径取宽高里小的那一半，词可以
+// 铺到圆边，不只挤在中间一个小点里。
 function placePile(items: CloudWord[], seed: number, cw: number, ch: number): CloudWord[] {
   const rand = mulberry32(seed ^ 0x51f7);
   const out = items.map((w) => ({ ...w }));
   const cx = cw / 2, cy = ch / 2;
-  // 浏览器端（宽版面，cw ≥ 700）聚拢也铺得开：核心圈横向 0.30*宽、
-  // 纵向 0.30*高，外圈 0.48*宽/高；手机端用原来的小圈。
-  // （2026-12-03 用户要求：玩一玩整个版面铺满绿框。）
+  // 浏览器端（宽版面，cw ≥ 700）聚拢也铺得开：核心圈 0.30*小边、
+  // 外圈 0.48*小边；手机端用原来的小圈。
   const isDesktop = cw >= 700;
   const coreF = isDesktop ? 0.3 : 0.18, outerF = isDesktop ? 0.48 : 0.42;
   for (const it of out) {
     const core = rand() < 0.6;
     const frac = core ? coreF : outerF;
-    const Rx = frac * cw, Ry = frac * ch;
+    const Rp = frac * Math.min(cw, ch);
     const u = Math.pow(rand(), 0.7); // 0..1，近处密、远处疏
     const ang = rand() * Math.PI * 2;
     let w = measureWidth(it.word, it.size);
@@ -421,8 +419,8 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
     const cos = Math.cos(it.tilt), sin = Math.sin(it.tilt);
     const aw = (w / 2 * Math.abs(cos) + h / 2 * Math.abs(sin)) * 2;
     const ah = (w / 2 * Math.abs(sin) + h / 2 * Math.abs(cos)) * 2;
-    const x0 = cx + u * Rx * Math.cos(ang);
-    const y0 = cy + u * Ry * Math.sin(ang);
+    const x0 = cx + u * Rp * Math.cos(ang);
+    const y0 = cy + u * Rp * Math.sin(ang);
     const loX = aw / 2 + 4, hiX = cw - aw / 2 - 4;
     const loY = ah / 2 + 4, hiY = ch - ah / 2 - 4;
     it.x = Math.min(Math.max(x0, loX), Math.max(loX, hiX));
@@ -434,10 +432,10 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
 // 放射排法（点后状态）：词与词不叠，从中心向四面八方无规则放射
 // 散开——点一下整团像炸开一样散出去，排好就能一个一个点着复习。
 // 入参是已定好词、字号、倾斜角的一批，只重排位置，不换词、不改
-// 字号（兜底收小除外）。是放射状、不是长方形铺满（2026-12-03
+// 字号（兜底收小除外）。是放射状、就是隐形的圆形（2026-12-03
 // 用户纠正 + 漫画集中线参考图）：词沿射线从中心向外炸，整体是
-// 个横着的椭圆形爆发团；射线按方向算到椭圆边的距离，横向能喷得
-// 更远、直抵框边。不要规矩的圆（2026-12-02 用户要求）：位置是
+// 个圆形的爆发团，射线到圆边都是同一个距离；里面密、外面疏，
+// 越到外层越疏。不要规矩的圆圈排布（2026-12-02 用户要求）：位置是
 // 随机撒点、不是螺旋一圈圈填——每个方向扇区一个随机的最远半径
 // （有的方向喷得远、有的近），距离分布不均匀（近处密、远处疏），
 // 边缘自然参差不齐、有疏有密，像炸开的一样。
@@ -453,16 +451,13 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
   // 快满了再放它，100px 的直槽根本找不到，只能叠在别人身上；先放它，
   // 小词再围着填空。
   const cx = cw / 2, cy = ch / 2;
-  // 椭圆半轴（留 4px 边距）；射线最远到椭圆边。不是长方形铺满，
-  // 是放射状（2026-12-03 用户纠正）：词沿射线从中心向外炸，整体
-  // 是个椭圆形的爆发团，不是填满长方形的均匀散布。
-  const Rx = cw / 2 - 4, Ry = ch / 2 - 4;
-  // 某方向到椭圆边的距离（从中心出发）：横向远、纵向近，射线才
-  // 能横着喷满绿框。椭圆极径公式：1/sqrt((cos/Rx)^2+(sin/Ry)^2)。
-  const edgeDist = (ang: number) => {
-    const c = Math.cos(ang) / Rx, s = Math.sin(ang) / Ry;
-    return 1 / Math.sqrt(c * c + s * s);
-  };
+  // 隐形的圆（2026-12-03 用户纠正：是放射状，那就是隐形的圆形）。
+  // 圆的半径取宽高里小的那一半（留 4px 边距），射线到圆边都是同
+  // 一个距离，词沿射线从中心向外炸，整体是个圆形的爆发团——不
+  // 是长方形、也不是横着的椭圆。
+  const R = Math.min(cw, ch) / 2 - 4;
+  // 某方向到圆边的距离：圆上各方向都一样，就是半径 R。
+  const edgeDist = (_ang: number) => R;
   const rays = Array.from({ length: 8 + Math.floor(rand() * 6) }, () => {
     const ang = rand() * Math.PI * 2;
     return {
@@ -521,22 +516,16 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     }
     return true;
   };
-  // 椭圆约束：词的旋转矩形包围盒整个收进椭圆里（包围盒四角都在
-  // 椭圆内，椭圆是凸的、整盒就都在里面），角不伸出椭圆外，散开的
-  // 团自然成椭圆形的爆发团、横着铺满绿框。
-  const inEllipse = (r: RRect) => {
+  // 圆约束：词的旋转矩形包围盒整个收进圆里（中心到词中心的距离
+  // 加包围盒半对角线不超过半径 R），角不伸出圆外，散开的团自然
+  // 成圆形爆发团。
+  const inCircle = (r: RRect) => {
     const { aw, ah } = aabbOf(r);
-    const hw = aw / 2, hh = ah / 2;
-    return (
-      ((r.x - hw - cx) / Rx) ** 2 + ((r.y - hh - cy) / Ry) ** 2 <= 1 &&
-      ((r.x + hw - cx) / Rx) ** 2 + ((r.y - hh - cy) / Ry) ** 2 <= 1 &&
-      ((r.x - hw - cx) / Rx) ** 2 + ((r.y + hh - cy) / Ry) ** 2 <= 1 &&
-      ((r.x + hw - cx) / Rx) ** 2 + ((r.y + hh - cy) / Ry) ** 2 <= 1
-    );
+    return Math.hypot(r.x - cx, r.y - cy) + Math.hypot(aw / 2, ah / 2) <= R;
   };
   const placed: RRect[] = [];
   const fits = (r: RRect) => {
-    if (!inEllipse(r)) return false;
+    if (!inCircle(r)) return false;
     return !placed.some((p) => rectsHit(r, p));
   };
   for (const it of [...out].sort((a, b) => measureWidth(b.word, b.size) - measureWidth(a.word, a.size))) {
@@ -578,7 +567,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
           for (let t = 0; t < 120 && !placedOk; t++) {
             const ang = rand() * Math.PI * 2;
             const u = Math.sqrt(rand()); // 椭圆内面积均匀撒点
-            const rect = toRect(cx + u * Rx * Math.cos(ang), cy + u * Ry * Math.sin(ang), w, h, tilt2);
+            const rect = toRect(cx + u * R * Math.cos(ang), cy + u * R * Math.sin(ang), w, h, tilt2);
             if (fits(rect)) {
               placed.push(rect);
               it.x = rect.x; it.y = rect.y; it.size = fs; it.tilt = tilt2;
@@ -608,11 +597,11 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
           for (let t = 0; t < 500; t++) {
             const ang = rand() * Math.PI * 2;
             const u = Math.pow(rand(), 1.6); // 椭圆内点：指数 >1 偏向中心（里面密、外面疏）
-            const x = cx + u * 0.94 * Rx * Math.cos(ang);
-            const y = cy + u * 0.94 * Ry * Math.sin(ang);
+            const x = cx + u * 0.94 * R * Math.cos(ang);
+            const y = cy + u * 0.94 * R * Math.sin(ang);
             const rect = toRect(x, y, w, h, tilt);
             const { aw, ah } = aabbOf(rect);
-            if (!inEllipse(rect)) continue;
+            if (!inCircle(rect)) continue;
             const hits = placed.filter((p) => rectsHit(rect, p)).length;
             let area = 0;
             for (const p of placed) {
@@ -653,10 +642,10 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
             for (let t = 0; t < 500; t++) {
               const ang = rand() * Math.PI * 2;
               const u = Math.pow(rand(), 1.6); // 椭圆内点：指数 >1 偏向中心（里面密、外面疏）
-              const x = cx + u * 0.94 * Rx * Math.cos(ang);
-              const y = cy + u * 0.94 * Ry * Math.sin(ang);
+              const x = cx + u * 0.94 * R * Math.cos(ang);
+              const y = cy + u * 0.94 * R * Math.sin(ang);
               const rect = toRect(x, y, w, h, tilt);
-              if (!inEllipse(rect)) continue;
+              if (!inCircle(rect)) continue;
               const hits = placed.filter((p) => rectsHit(rect, p)).length;
               if (hits === 0) {
                 bestBox.current = { x, y, score: 0, rect, tilt, size: fs, hits: 0, area: 0 };
@@ -693,15 +682,15 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
         for (let t = 0; t < 200 && !done; t++) {
           const ang = rand() * Math.PI * 2;
           const u = Math.sqrt(rand()); // 椭圆内面积均匀撒点
-          const rect = toRect(cx + u * Rx * Math.cos(ang), cy + u * Ry * Math.sin(ang), wMin, hMin, it.tilt);
-          if (inEllipse(rect)) {
+          const rect = toRect(cx + u * R * Math.cos(ang), cy + u * R * Math.sin(ang), wMin, hMin, it.tilt);
+          if (inCircle(rect)) {
             placed.push(rect);
             it.x = rect.x; it.y = rect.y; it.size = fsMin;
             done = true;
           }
         }
         if (!done) {
-          const rect = toRect(cx + Rx * 0.3, cy, wMin, hMin, it.tilt);
+          const rect = toRect(cx + R * 0.3, cy, wMin, hMin, it.tilt);
           placed.push(rect);
           it.x = rect.x; it.y = rect.y; it.size = fsMin;
         }
@@ -765,7 +754,7 @@ export default function WordGraphPage() {
   const pressRef = useRef<{ word: string; startX: number; startY: number; moved: boolean } | null>(null);
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressedRef = useRef(false); // 这次按是长按，压住随后的一次 click（长按不出卡）
-  const [cardPos, setCardPos] = useState<{ left: number; top: number; x: string } | null>(null); // 单词卡贴着被点的词出现的位置；x 是横向偏移（放左边时 -100% 让右沿贴词）
+  const [cardPos, setCardPos] = useState<{ left: number; top: number; x: string; fixed?: boolean } | null>(null); // 单词卡贴着被点的词出现的位置；x 是横向偏移（放左边时 -100% 让右沿贴词）；fixed = 手机端居中固定宽
   const [wordAnchor, setWordAnchor] = useState<WordAnchor | null>(null); // 被点单词的点坐标锚点：完整卡贴着词弹出来（词在屏幕中间，卡也在屏幕中间）
   const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
   const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
@@ -790,10 +779,10 @@ export default function WordGraphPage() {
   const cloudRef = useRef<HTMLDivElement | null>(null); // 词团本身：打开时落到屏幕正中间
   // 一打开，词团就落在屏幕正中间（与其他五处同款，见页首注释）。
   useCenterOnOpen(cloudRef);
-  // 词团容器是宽的（2026-12-03 用户要求 + 漫画集中线参考图：
-  // 玩一玩整个版面，单词要布满绿框、可以出现在框内任意位置），
-  // 但词的排布是放射状、不是长方形铺满——词沿射线从中心向外炸，
-  // 整体是个横着的椭圆形爆发团。宽 = 词团区实测宽，高 = 视口反推。
+  // 词团容器是宽的（2026-12-03 用户要求：玩一玩整个版面，单词要
+  // 布满绿框、可以出现在框内任意位置），但词的排布是放射状、就是
+  // 隐形的圆形——词沿射线从中心向外炸，整体是个圆形的爆发团，
+  // 圆的直径取宽高里小的那一边。宽 = 词团区实测宽，高 = 视口反推。
   const [cloudW, setCloudW] = useState(680);
   const [cloudH, setCloudH] = useState(680);
   const [pageMinH, setPageMinH] = useState(600); // 页根最小高，实测后按视口算
@@ -1021,6 +1010,18 @@ export default function WordGraphPage() {
   // 以前 openWord 是卡片+网一起出，单击就卡片连线全出来了。）
   const openCard = useCallback((w: CloudWord, cx: number, cy: number) => {
     const vw = window.innerWidth, vh = window.innerHeight;
+    // 手机端（2026-12-03 用户要求）：单词卡一律居于屏幕中间显示、
+    // 宽度固定 320px（窄屏自适应收小），不贴着单词。
+    if (vw < 768) {
+      setCardPos({ left: Math.round(vw / 2), top: Math.max(8, Math.round(vh / 2 - 170)), x: "-50%", fixed: true });
+      setWordAnchor({ top: cy, left: cx, right: cx, bottom: cy, width: 0, height: 0 });
+      setSelected({ w, resolved: resolveWord(w.word, []) });
+      const r = speakWord(w.word, undefined, 0.9, undefined, () => {
+        setCardSpeak((prev) => (prev && prev.word === w.word ? { word: w.word, isRecording: false } : prev));
+      });
+      setCardSpeak(r.isRecording && r.entry ? { word: w.word, isRecording: true, entry: { author: r.entry.author, license: r.entry.license, source: r.entry.source } } : { word: w.word, isRecording: false });
+      return;
+    }
     const cardW = Math.min(420, vw * 0.92); // 最大宽，只用来判断左右放不放得下；实际宽度由内容决定
     const cardH = 340; // 估算卡高，只用来上下限位
     const top = Math.max(8, Math.min(cy - 140, vh - cardH - 8));
@@ -1082,7 +1083,7 @@ export default function WordGraphPage() {
     const isD = cloudW >= 700;
     const sc = Math.max(0.55, Math.min(2, cloudH / 680)) * (isD ? 1.3 : 1);
     const cap = isD ? 96 : 76;
-    return items.map((it) => ({ ...it, size: drawCloudSize(it.level, it.word.length, sc, isD, cap, r) }));
+    return items.map((it) => ({ ...it, size: drawCloudSize(it.word.length, sc, isD, cap, r) }));
   };
 
   const burstCloud = useCallback(() => {
@@ -1811,7 +1812,7 @@ export default function WordGraphPage() {
           {selected && (
           <div
             className="fixed z-50 max-h-[80vh] w-fit min-w-[min(280px,92vw)] max-w-[min(92vw,420px)] overflow-y-auto rounded-2xl border bg-white p-5 shadow-2xl"
-            style={{ left: cardPos?.left ?? "50%", top: cardPos?.top ?? "50%", transform: cardPos ? `translateX(${cardPos.x})` : "translateX(-50%)" }}
+            style={{ left: cardPos?.left ?? "50%", top: cardPos?.top ?? "50%", transform: cardPos ? `translateX(${cardPos.x})` : "translateX(-50%)", ...(cardPos?.fixed ? { width: Math.min(320, window.innerWidth - 16), minWidth: Math.min(320, window.innerWidth - 16), maxWidth: Math.min(320, window.innerWidth - 16) } : {}) }}
             role="dialog"
             aria-label={`复习：${selected.w.word}`}
           >

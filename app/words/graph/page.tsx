@@ -404,8 +404,10 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
     // 按长方形面积算——长方形预算会把圆塞爆、只能叠。填 0.55：
     // 词是斜着放的旋转矩形，SAT 按词本身判碰、比包围盒省地方，
     // 0.55 的圆面积预算 + 排位兜底，叠的词能压到几乎没有。
+    // （2026-12-03 18:39 用户：电脑端屏幕大、每次多铺一些单词——
+    // 桌面端预算 0.45→0.65，只加桌面；手机端保持 0.45 不动。）
     const circleR = Math.min(w, h) / 2;
-    const budget = Math.PI * circleR * circleR * 0.45;
+    const budget = Math.PI * circleR * circleR * (isDesktop ? 0.65 : 0.45);
     let area = 0;
     for (const w2 of arr) {
       if (items.length >= cap) break;
@@ -884,7 +886,15 @@ export default function WordGraphPage() {
       const availW = window.innerWidth >= 1024 ? window.innerWidth - 48 : el.clientWidth;
       const navH = document.querySelector("nav")?.getBoundingClientRect().height ?? 84;
       const footerH = document.querySelector("footer")?.getBoundingClientRect().height ?? 64;
-      const availH = window.innerHeight - navH - footerH - 48 - 24 - 28;
+      // 桌面端散开范围更大（2026-12-03 18:41 用户：增加了单词，
+      // 散开相应的范围就要大一些）：词团高改用整屏高度（只扣导航），
+      // 不再扣页脚和多余边距——页脚本来就在一屏之外，云高 = 页高，
+      // 隐形圆半径跟着变大，散开的范围更大、装得下更多词。手机端
+      // 保持原算法不动。桌面再多留 16px 顶边（实测散开后最上方
+      // 的词会顶到导航栏底边 3–11px，留出余量不压导航）。
+      const availH = window.innerWidth >= 1024
+        ? window.innerHeight - navH - 40
+        : window.innerHeight - navH - footerH - 48 - 24 - 28;
       const nextW = Math.max(240, Math.min(availW, 1800));
       const nextH = Math.max(240, Math.min(availH, 1000));
       setCloudW((prev) => (Math.abs(prev - nextW) < 2 ? prev : nextW));

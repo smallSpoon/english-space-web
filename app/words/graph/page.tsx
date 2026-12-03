@@ -21,7 +21,7 @@
 //    “不认识”进艾宾浩斯复习、按钮变“已加入单词卡”，词留在团里；
 //    单击只出卡片，不出网（以前是卡片+连线一起出，功能没做出区别）；
 //  - 双击一个词 = 认识：消失有三种方式，每次双击随机一种，记分认识 +1：
-//    ① 无头飞机——整词不拆开，任意方向直线横冲、撞 4 下（每撞一震、弹回、咚一声），唰的风声；
+//    ① 无头飞机——整词不拆开，任意方向直线横冲、撞 4 下（每撞一震、弹回），只剩唰的风声；
 //    ② 爆炸——boom！！！瞬间的，词一胀就炸成字母，字母四处散开、越飞越大、存在感越来越强、冲到脸上，boom 一声；
 //    ③ 苍蝇——字母绕圈飞走，多绕一圈，嗡嗡嗡在耳边、更惹人讨厌。
 //  - 长按一个词（按住 500ms 不动）= 看有没有关联：出网——这批里
@@ -224,7 +224,7 @@ function letterSpiral(word: string, seed: number) {
 
 // 无头飞机（plane）的直线横冲路径：先朝随机方向直冲，撞 4 下
 // （2026-12-02 用户要求：飞机消失撞 4 下）——每次撞上东西就猛
-// 地一震、往回弹一下、咚一声，再朝另一个随机方向横冲；撞完第 4
+// 地一震、往回弹一下，再朝另一个随机方向横冲；撞完第 4
 // 下直冲出屏。五段都是直线，不带弯。
 function planePath(seed: number) {
   const rand = mulberry32((seed ^ 0x1a2b) >>> 0);
@@ -1223,8 +1223,9 @@ export default function WordGraphPage() {
   // 双击一个词 = 认识（2026-12-02 用户要求）：消失有三种方式，
   // 每次双击随机一种，记分认识 +1：
   //   ① 无头飞机：整词不拆开，任意方向直线横冲，撞 4 下——每撞
-  //      一次猛地一震、往回弹一下、咚一声，再拐向另一个方向横冲，
-  //      撞完第 4 下直冲出屏；唰的风声 + 俯冲哨音 + 4 声咚，
+  //      一次猛地一震、往回弹一下，再拐向另一个方向横冲，
+  //      撞完第 4 下直冲出屏；只有唰的风声（2026-12-03 22:44 用户：
+  //      飞机消失只要一声嗖，不要踢踢踢的咚声与俯冲哨音），
   //      0.75–0.95 秒；
   //   ② 爆炸：boom！！！瞬间的——词猛地一胀、炸出一圈淡淡的冲击环，
   //      字母立刻四处散开，每片各飞各的随机方向，字母放射状越飞越大
@@ -1565,20 +1566,15 @@ export default function WordGraphPage() {
              背面是一块实色色块（用户 2026-12-03 22:15：不是单词转过来
              再叠加意思——那会和单词重叠、看不清；一面是单词、一面是
              色块）：等级色底 + 白字 + 圆角，盖住单词、不透出来。
-             只有 :hover 触发翻转留在 hover:hover 里；下面的结构样式
-             （骨架、藏背面）必须放外面——不然手机端（hover: none）
-             背面不藏不定位，直接跟在单词尾巴后头显示“词 + 词性意思”
-             （用户 2026-12-03 22:33：手机端单词不翻转、尾部自带词性
-             加意思，和网页端不一样）。 */
+             翻转整套样式只在 hover:hover 里（用户 2026-12-03 22:47：
+             手机端不翻转单词，单词尾部自带词性加意思，就像刚才那样的——
+             手机上背面就是个普通 inline 元素，直接跟在单词尾巴后头）。 */
+          .cloud-word button.word-flip { perspective: 700px; }
+          .cloud-word button.word-flip .word-flip-inner { display: inline-block; position: relative; transform-style: preserve-3d; transition: transform 0.45s ease; }
+          .cloud-word button.word-flip .word-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+          .cloud-word button.word-flip .word-flip-back { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateY(180deg); white-space: nowrap; }
           .cloud-word button.word-flip:hover .word-flip-inner { transform: rotateY(180deg); }
         }
-        /* 翻转骨架（全设备都生效）：里层 preserve-3d、两面 backface 藏、
-           背面绝对定位居中 + 预先转 180° 藏起来；手机上不触发翻转，但
-           背面必须先藏好，不然词性意思会露在单词尾巴上。 */
-        .cloud-word button.word-flip { perspective: 700px; }
-        .cloud-word button.word-flip .word-flip-inner { display: inline-block; position: relative; transform-style: preserve-3d; transition: transform 0.45s ease; }
-        .cloud-word button.word-flip .word-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-        .cloud-word button.word-flip .word-flip-back { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateY(180deg); white-space: nowrap; }
         /* 单击出卡时，卡对应的词加下划线（用户 2026-12-03 22:13）：点哪个词、
            哪个词就划线，卡关掉线就消失；和悬停的下划线一样，只划线、不加底色。
            不放进 hover:hover——手机点一下也要划线。 */
@@ -1642,7 +1638,8 @@ export default function WordGraphPage() {
         .cloud-word.flying-plane { animation: fly-plane var(--fdur, 0.85s) cubic-bezier(.55,.06,.68,.19) forwards, fly-thicken var(--fdur, 0.85s) ease-out forwards; pointer-events: none; }
         @keyframes fly-plane {
           /* 撞 4 下：20/38/56/74% 是撞点，撞完各弹回 3%（23/41/59/77%），
-             每次撞都咚一声（声音见 lib/sfx.ts playFlyAway，同一时间点）。 */
+             撞击只有视觉一震、没有声音（2026-12-03 22:44 用户：飞机消失
+             只要一声嗖，咚声已从 lib/sfx.ts playFlyAway 里去掉）。 */
           0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; animation-timing-function: ease-out; }
           8% { transform: translate(-50%, -50%) scale(1.25) rotate(var(--prot0, 0deg)); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.4); }
           20% { transform: translate(calc(-50% + var(--pdx1, 0px)), calc(-50% + var(--pdy1, 0px))) scale(1) rotate(var(--prot1, 15deg)); opacity: 1; animation-timing-function: cubic-bezier(.2,.7,.3,1); }

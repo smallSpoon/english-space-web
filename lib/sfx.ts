@@ -118,44 +118,6 @@ function playBoom(ac: AudioContext, t0: number, base: number): void {
 // 撞一下的咚声（无头飞机方式）：低频正弦下坠 + 一点闷响噪声，短促有力。
 // （2026-12-03 用户要求：三个音效再增强）咚声更重：主音更响，
 // 再加开头一下短促的撞击脆响，每撞一下都结结实实。
-function playThud(ac: AudioContext, t0: number, base: number): void {
-  const osc = ac.createOscillator();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(base, t0);
-  osc.frequency.exponentialRampToValueAtTime(45, t0 + 0.11);
-  const g = ac.createGain();
-  g.gain.setValueAtTime(0.8, t0);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
-  osc.connect(g).connect(ac.destination);
-  osc.start(t0);
-  osc.stop(t0 + 0.17);
-
-  const src = ac.createBufferSource();
-  src.buffer = getNoise(ac);
-  const bp = ac.createBiquadFilter();
-  bp.type = "bandpass";
-  bp.frequency.value = 320;
-  const ng = ac.createGain();
-  ng.gain.setValueAtTime(0.35, t0);
-  ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.06);
-  src.connect(bp).connect(ng).connect(ac.destination);
-  src.start(t0);
-  src.stop(t0 + 0.08);
-
-  // 撞击脆响：撞上的那一下先“啪”一声，再“咚”。
-  const snap = ac.createBufferSource();
-  snap.buffer = getNoise(ac);
-  const hp = ac.createBiquadFilter();
-  hp.type = "highpass";
-  hp.frequency.value = 900;
-  const sng = ac.createGain();
-  sng.gain.setValueAtTime(0.4, t0);
-  sng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.04);
-  snap.connect(hp).connect(sng).connect(ac.destination);
-  snap.start(t0);
-  snap.stop(t0 + 0.06);
-}
-
 // 唰的风声（无头飞机方式）：白噪声过带通滤波器、频率从 f0 扫到 f1，先轻后响。
 // （2026-12-03 用户要求：三个音效再增强）风声更猛：扫得更宽、
 // 响得更足，再加一层高八度的风声，空气感更强。
@@ -192,23 +154,6 @@ function playWhoosh(ac: AudioContext, t0: number, dur: number, f0: number, f1: n
   src2.connect(bp2).connect(g2).connect(ac.destination);
   src2.start(t0);
   src2.stop(t0 + dur);
-}
-
-// 俯冲哨音（无头飞机方式）：正弦从高往低掉，像飞机俯冲。
-// （2026-12-03 用户要求：三个音效再增强）哨音更响、掉得更狠：
-// 起音更高、落音更低，俯冲感更强。
-function playWhistle(ac: AudioContext, t0: number, dur: number, f0: number): void {
-  const osc = ac.createOscillator();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(f0, t0);
-  osc.frequency.exponentialRampToValueAtTime(180, t0 + dur);
-  const g = ac.createGain();
-  g.gain.setValueAtTime(0.0001, t0);
-  g.gain.exponentialRampToValueAtTime(0.28, t0 + dur * 0.25);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  osc.connect(g).connect(ac.destination);
-  osc.start(t0);
-  osc.stop(t0 + dur);
 }
 
 // 苍蝇嗡嗡声（苍蝇方式专用）：锯齿波嗡嗡声；音高每 20–50ms 随机
@@ -337,10 +282,9 @@ export async function playFlyAway(dur = 0.6, level = "B1", mode: FlySoundMode = 
     const idx = levelIndex(level);
     const t0 = ac.currentTime;
     if (mode === "plane") {
+      // 飞机消失只要一声“嗖”（用户 2026-12-03 22:44：不要三次踢踢踢
+      // 的声音）。撞 4 下的咚声和俯冲哨音都不要了，只留 whoosh 一层。
       playWhoosh(ac, t0, dur, 350 + idx * 90, 2200 + idx * 500);
-      playWhistle(ac, t0, dur, 1100 + idx * 180);
-      // 撞 4 下：咚声卡在动画的撞点上（20/38/56/74% 处）。
-      for (const f of [0.2, 0.38, 0.56, 0.74]) playThud(ac, t0 + dur * f, 130 + idx * 12);
     } else if (mode === "boom") {
       playBoom(ac, t0, 130 + idx * 12);
     } else {

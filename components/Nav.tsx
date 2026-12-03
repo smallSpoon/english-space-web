@@ -55,12 +55,11 @@ export default function Nav() {
   // 收起时导航栏只剩站名 logo 与等级+登录；展开后 11 个链接竖着排一列。
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
-  // 菜单栏先是 sticky（2026-12-03）：在用户 iPhone 上不跟随，下拉后
-  // 菜单栏滚走了，玩单词时看不见、版面只剩词团很单调；改成 fixed
-  // 后又太死板（用户 2026-12-03：不是想要固定死的效果）。改成
-  // “滑动浮现”（用户 2026-12-03 选的方案①）：定位仍是 fixed
-  // （iOS 上可靠），但平时藏起来，滑一下（上滑或下滑都行）就浮现，
-  // 停 2 秒没再滑自动收回去，顶部一定显示（见 showNav）。
+  // 菜单栏（2026-12-03 用户定）：电脑端固定常显（就和以前的电脑端
+  // 一样，固定就好了）；手机端“滑动浮现”（用户 2026-12-03 选的
+  // 方案①）。电脑端滑动浮现会在不同屏幕上盖住下面的内容，所以
+  // 电脑端不自动收。定位仍是 fixed（iOS 上可靠，sticky 在用户
+  // iPhone 上不跟随）。
   // fixed 脱离文档流，正文会被盖住，所以在 header 后面放一个同高
   // 占位（实测 nav 高度 + 1px 底边），把正文顶下去。占位只跟收起时
   // 的导航栏同高；手机下拉菜单展开时面板盖在正文上面（菜单本该如此），
@@ -69,19 +68,23 @@ export default function Nav() {
   const [navH, setNavH] = useState(() =>
     typeof window !== "undefined" && window.innerWidth >= 1024 ? 84 : 52
   );
-  // 菜单栏“滑动浮现”（2026-12-03 用户选的方案①）：平时藏起来，
-  // 滑一下（上滑或下滑都行）菜单浮现，停 2 秒没再滑自动收回去。
-  // 顶部（scrollY ≤ 8）一定显示；手机下拉菜单展开时也一定显示，
-  // 免得点着菜单它自己收走。定位仍是 fixed（iOS 上可靠，sticky
-  // 在用户 iPhone 上不跟随），只是可见性跟着滑动走，用 transform
-  // 平滑滑动；正文不回流、不跳动。
+  // 菜单栏可见性：电脑端常显（见上面）；手机端“滑动浮现”
+  // （2026-12-03 用户选的方案①）：平时藏起来，滑一下（上滑或
+  // 下滑都行）菜单浮现，停 2 秒没再滑自动收回去。顶部
+  // （scrollY ≤ 8）一定显示；手机下拉菜单展开时也一定显示，
+  // 免得点着菜单它自己收走。定位仍是 fixed（iOS 上可靠），
+  // 可见性用 transform 平滑滑动；正文不回流、不跳动。
   const [showNav, setShowNav] = useState(true);
   // 手机下拉菜单开着时不自动收（用 ref，定时器里读最新值）。
   const mobileOpenRef = useRef(mobileOpen);
   useEffect(() => { mobileOpenRef.current = mobileOpen; }, [mobileOpen]);
   const hideTimer = useRef<number | null>(null);
+  // 电脑端（≥1024px，lg 断点）菜单栏固定常显，不自动收；
+  // 手机端才走“滑动浮现”。换窗口大小跨过断点时也跟着切。
+  const isDesktop = () => window.innerWidth >= 1024;
   useEffect(() => {
     const scheduleHide = () => {
+      if (isDesktop()) return; // 电脑端不自动收，固定常显
       if (hideTimer.current) window.clearTimeout(hideTimer.current);
       hideTimer.current = window.setTimeout(() => {
         if (window.scrollY > 8 && !mobileOpenRef.current) setShowNav(false);
@@ -89,12 +92,22 @@ export default function Nav() {
     };
     const onScroll = () => {
       setShowNav(true); // 只要在滑就浮现，上滑下滑都行
-      scheduleHide(); // 停 2 秒没再滑就收回去
+      scheduleHide(); // 停 2 秒没再滑就收回去（电脑端不收）
+    };
+    const onResize = () => {
+      if (isDesktop()) {
+        if (hideTimer.current) window.clearTimeout(hideTimer.current);
+        setShowNav(true); // 换到电脑端就常显
+      } else {
+        scheduleHide(); // 换到手机端按滑动浮现走
+      }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    scheduleHide(); // 刚进页面时若已在下面（恢复滚动位置），2 秒后也收
+    window.addEventListener("resize", onResize);
+    scheduleHide(); // 刚进页面时若已在下面（恢复滚动位置），2 秒后也收（电脑端不收）
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
       if (hideTimer.current) window.clearTimeout(hideTimer.current);
     };
   }, []);

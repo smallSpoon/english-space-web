@@ -658,15 +658,10 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             收起 ✕
           </button>
         </div>
-        {/* 单词本身。 */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="en text-lg font-bold">{active.display}</span>
-        </div>
-        {/* 读音（用户 2026-12-03）：音标包斜线 /…/ + 小喇叭 + 等级色块
-            （等级色块在读音后面、跟在小喇叭后面同一行）。有真人录音
-            就署名，没有不说明（不写“暂无真人录音”）。这一行在词性+
-            翻译前面（顺序：音标 → 小喇叭 → 等级色块 → 词性 → 红色翻译）。 */}
-        <p className="mt-1 flex items-center gap-2 flex-wrap text-sm">
+        {/* 顶行（用户 2026-12-03）：单词 + 音标 + 小喇叭 + 等级 + 词性，
+            一排，和简单版一模一样。单词 text-2xl 加粗，意思 text-base。 */}
+        <div className="mt-2 flex items-center gap-2 flex-wrap">
+          <span className="en text-2xl font-bold">{active.display}</span>
           {active.phonetic ? (
             <span className="text-[var(--dim)]">{slashPhonetic(active.phonetic)}</span>
           ) : (
@@ -677,20 +672,22 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
           {active.wordLevel && LEVEL_COLOR[active.wordLevel] && (
             <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[active.wordLevel] }}>{active.wordLevel}</span>
           )}
-          {active.speakOk !== false && active.speakIsRecording && active.speakEntry && (
-            <span className="text-xs text-[var(--dim)]">
-              真人录音：{active.speakEntry.author}（{active.speakEntry.license}）·{" "}
-              <a href={active.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
-            </span>
-          )}
-        </p>
-        {/* 意思行（用户 2026-12-03）：词性 + 红色中文意思，后面不加别的。
-            翻译是红色（为了醒目、一眼看到是什么意思），不是按钮是红色
-            ——“加入单词卡”按钮仍是黑色（默认样式）。意思只变红、不加粗
-            ——这张卡的排版权重（字重层级）本来就很好，粗细颜色都要保持
-            （用户 2026-12-03 14:13）。等级色块已挪到读音行（小喇叭后面）。 */}
-        <p className="mt-1 text-sm">
-          {active.pos && <span className="text-[var(--dim)]">{active.pos} </span>}
+          {active.pos && <span className="text-[var(--dim)]">{active.pos}</span>}
+        </div>
+        {/* 录音署名：有真人录音就署名，没有不说明（不写“暂无真人录音”）。
+            另起小字一行，不挤顶行。 */}
+        {active.speakOk !== false && active.speakIsRecording && active.speakEntry && (
+          <p className="mt-1 text-xs text-[var(--dim)]">
+            真人录音：{active.speakEntry.author}（{active.speakEntry.license}）·{" "}
+            <a href={active.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
+          </p>
+        )}
+        {/* 意思行（用户 2026-12-03）：红色中文意思（全角括号），词性已在
+            顶行，不重复。翻译是红色（为了醒目、一眼看到是什么意思），
+            不是按钮是红色——“加入单词卡”按钮仍是黑色（默认样式）。
+            意思只变红、不加粗——这张卡的排版权重（字重层级）本来就
+            很好，粗细颜色都要保持（用户 2026-12-03 14:13）。 */}
+        <p className="mt-1 text-base">
           <span className="text-[#C8432B]">（{active.hasGloss && active.zh ? active.zh : "暂无释义"}）</span>
         </p>
         {active.speakOk === false && (

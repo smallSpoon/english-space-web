@@ -243,7 +243,10 @@ function mulberry32(seed: number) {
 // 真正取多少还看下面 scatter 里的墨水面积预算——等级越高字越大、
 // 词越长，同一档里 B1 刚好、C2 能把团撑爆。
 function countForSize(size: number): number {
-  return size < 340 ? 20 : size < 420 ? 40 : size < 560 ? 48 : size < 700 ? 58 : size < 900 ? 64 : BATCH_SIZE;
+  // 浏览器端（大词团，size ≥ 700）多放词：700–900 档 72 个、900 档以上
+  // 88 个；手机端档位不动（2026-12-03 用户要求：浏览器端多放词、
+  // 和手机端不同）。
+  return size < 340 ? 20 : size < 420 ? 40 : size < 560 ? 48 : size < 700 ? 58 : size < 900 ? 72 : 88;
 }
 
 // 量真实渲染宽：画布按按钮实际字体（粗体 + 页面字体）量词宽，比按字元
@@ -332,20 +335,27 @@ function pickItems(pool: PoolWord[], seed: number, size: number, countOverride?:
   // 8 个，团不至于太空。countOverride（尺寸变化重排）不走预算，
   // 原样重排当前这批词。
   const cap = countOverride ?? countForSize(size);
-  const scale = Math.max(0.55, Math.min(2, size / 680));
+  // 浏览器端（大词团，size ≥ 700）字再放大一档、墨水预算也放宽，
+  // 才有视觉冲击力；手机端不动（2026-12-03 用户要求：浏览器端字
+  // 大、铺满，和手机端不同）。scale 本来就随词团尺寸走（大屏字大），
+  // 这里再 ×1.3；字号上限 76→96，不然大词顶到上限放不大。预算
+  // 0.35→0.50：字大了每词占的墨水多，预算不跟上批数反而变少。
+  const isDesktop = size >= 700;
+  const scale = Math.max(0.55, Math.min(2, size / 680)) * (isDesktop ? 1.3 : 1);
+  const fontCap = isDesktop ? 96 : 76;
   const sized = (w: PoolWord): CloudWord => {
     // 字号按词团实际尺寸缩放（大屏词团大、字跟着放大，小屏等比缩小），
     // 等级越高字越大，另加小幅随机抖动（±12%）：保留“有大有小”的云感，
     // 但等级的字号顺序不被打乱（原来 ±35%，B1 的大词会比 B2 的小词还大）。
     let s = (LEVEL_SIZE[w.level] ?? 22) * scale * (0.88 + rand() * 0.24);
     if (w.word.length > 8) s *= 0.9; // 长词略收一点，少撞在一起
-    return { ...w, x: 0, y: 0, size: Math.round(Math.max(11, Math.min(76, s))), tilt: rand() * Math.PI * 2 };
+    return { ...w, x: 0, y: 0, size: Math.round(Math.max(11, Math.min(fontCap, s))), tilt: rand() * Math.PI * 2 };
   };
   const items: CloudWord[] = [];
   if (countOverride !== undefined) {
     for (const w of arr.slice(0, cap)) items.push(sized(w));
   } else {
-    const budget = size * size * 0.35;
+    const budget = size * size * (isDesktop ? 0.5 : 0.35);
     let area = 0;
     for (const w of arr) {
       if (items.length >= cap) break;
@@ -380,9 +390,13 @@ function placePile(items: CloudWord[], seed: number, size: number): CloudWord[] 
   const rand = mulberry32(seed ^ 0x51f7);
   const out = items.map((w) => ({ ...w }));
   const cx = size / 2, cy = size / 2;
+  // 浏览器端（大词团，size ≥ 700）聚拢也铺得开一点，不然一打开全挤
+  // 在中间一小团、没冲击力；手机端不动（2026-12-03 用户要求）。
+  const isDesktop = size >= 700;
+  const coreR = isDesktop ? 0.3 : 0.18, outerR = isDesktop ? 0.48 : 0.42;
   for (const it of out) {
     const core = rand() < 0.6;
-    const R = (core ? 0.18 : 0.42) * size;
+    const R = (core ? coreR : outerR) * size;
     const r = R * Math.pow(rand(), 0.7);
     const ang = rand() * Math.PI * 2;
     let w = measureWidth(it.word, it.size);

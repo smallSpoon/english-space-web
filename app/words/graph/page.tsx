@@ -980,10 +980,10 @@ export default function WordGraphPage() {
   }, []);
 
   // 开网：只出网（连线+关系标签），不开卡。长按走这里。
-  // 有关系才出网；没关系不出网、给一句提示（表示这词在这批里没关联词，
-  // 长按就是用来看有没有联系的）。返回有没有出网。
-  // quiet=true 时没关系也不给提示（按住就拖的场景：拖不是在查关系，
-  // 提示会干扰，只拖这一个词走）。
+  // 有关系才出网；没关系不出网、也不给提示（2026-12-03 用户：
+  // 长按没关联词不用提示；按住就拖的场景也不提示，提示会干扰）。
+  // 返回有没有出网。quiet 参数保留：quiet=false 时没关系给一句
+  // 提示（目前两个调用方都传 quiet=true）。
   const openNet = useCallback((w: CloudWord, quiet = false) => {
     const edges = findRelations(w.word, batch.map((b) => b.word));
     if (edges.length === 0) {
@@ -1212,7 +1212,7 @@ export default function WordGraphPage() {
       // 在长按进行中弹出来（单击和长按就没分开）。双击不受影响——
       // 长按走完 handleWordClick 会被 longPressedRef 压住，不会飞走。
       if (clickPending.current) { clearTimeout(clickPending.current.timer); clickPending.current = null; }
-      openNet(w); // 没关系也不出网、只给提示；有关系才出线
+      openNet(w, true); // 没关系也不出网、不给提示（2026-12-03 用户：长按没关联词不用提示）；有关系才出线
       dragRef.current = { word: w.word, startX: p.startX, startY: p.startY, baseX: w.x, baseY: w.y, moved: false };
       setDragWord(w.word);
     }, LONG_PRESS_MS);
@@ -1404,9 +1404,13 @@ export default function WordGraphPage() {
           免得只有贴着导航才触发；不挡词，最上排选项再往上贴近顶边），
           两排面板绝对定位在感应条下面、悬浮在词团上方；面板是外层
           的子元素，鼠标从感应条滑进面板不触发收回。触屏点一下感应
-          条也可以开关。 */}
+          条也可以开关。2026-12-03 用户报滚下去后筛选栏被词云盖住点
+          不到：以前外层是 absolute、跟着页面滚走了；改成 fixed、
+          top 取菜单栏实测高度（--nav-h，Nav.tsx 里写），滚到哪都
+          能点到筛选栏。 */}
       <div
-        className="absolute inset-x-0 top-0 z-40 h-12"
+        className="fixed inset-x-0 z-40 h-12"
+        style={{ top: "var(--nav-h, 84px)" }}
         onMouseEnter={() => setShowChrome(true)}
         onMouseLeave={() => setShowChrome(false)}
       >

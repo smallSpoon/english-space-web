@@ -114,7 +114,15 @@ export default function Nav() {
   useEffect(() => {
     const el = navRef.current;
     if (!el) return;
-    const measure = () => setNavH(Math.round(el.getBoundingClientRect().height));
+    // 菜单栏高度同时写进 --nav-h（供玩一玩顶部的筛选栏用：筛选栏
+    // fixed 在菜单栏下面，top 就取这个实测高度；2026-12-03 用户报
+    // 滚下去后筛选栏被词云盖住点不到——原因是筛选栏 absolute 跟着
+    // 页面滚走了，改成 fixed 后 top 必须跟实测菜单栏高走）。
+    const measure = () => {
+      const h = Math.round(el.getBoundingClientRect().height);
+      setNavH(h);
+      document.documentElement.style.setProperty("--nav-h", `${h}px`);
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);

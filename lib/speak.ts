@@ -177,6 +177,91 @@ export function speakPhoneme(id: string, onEnd?: () => void): { ok: boolean; not
   return speakPhonemeTTS(id, onEnd);
 }
 
+// —— 单词真人录音（2026-12-03）：Wikimedia Commons / Lingua Libre 的
+// 英式（en-GB）真人录音，转 MP3、响度归一化后存在 Supabase Storage
+// 公开 audio 桶（words/<slug>.mp3），清单见 lib/content/word-audio.ts。
+// 读词时优先播录音，没有录音才回落到浏览器语音（男声 en-GB 标准，
+// 见 speakText），并标注“合成语音 · 暂无真人录音”。和音标一样：点得
+// 快时先停掉上一条，不叠音；录音和浏览器语音也不叠在一起。
+import { getWordRecording } from "./content/word-audio";
+
+let currentWordAudio: HTMLAudioElement | null = null;
+
+/** 播某个单词的真人录音（有录音才返回 ok:true，entry 带作者/许可证/
+    来源页，供调用方在卡片里署名）。播不出来（如文件缺失）时返回
+    ok:false，调用方回落到浏览器语音。
+    onFallback：录音文件本身播失败时（清单里有、桶里没有，或网络问题），
+    内部会立刻回落到浏览器语音；这时调 onFallback，让调用方把卡片里
+    的“真人录音”署名改成“合成语音 · 暂无真人录音”，不误导。 */
+export function playWordRecording(
+  word: string,
+  onEnd?: () => void,
+  onFallback?: () => void
+): { ok: boolean; note: string; entry?: import("./content/word-audio").WordAudioEntry } {
+  const entry = getWordRecording(word);
+  if (!entry || typeof window === "undefined") return { ok: false, note: "" };
+  try {
+    if (currentWordAudio) {
+      currentWordAudio.pause();
+      currentWordAudio = null;
+    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    const audio = new Audio(entry.file);
+    currentWordAudio = audio;
+    if (onEnd) audio.onended = () => onEnd();
+    // 文件还没上传到 Supabase 时（清单里有、桶里没有），播会失败——
+    // 这时不要静默：立刻回落到浏览器语音读这个词，保证总有声音。
+    // （上传完成后文件都在，这个回落就不会触发；和音标录音同一做法，
+    //  只是音标文件在站内、不存在的概率低。）只回落一次（error 和
+    // play() 拒绝可能同时触发，speakText 会 cancel 再读，避免读两遍）。
+    let fellBack = false;
+    const fallbackToTTS = () => {
+      if (fellBack) return;
+      fellBack = true;
+      if (currentWordAudio === audio) currentWordAudio = null;
+      speakText(word, 0.9);
+      if (onFallback) onFallback();
+    };
+    audio.onerror = fallbackToTTS;
+    const p = audio.play();
+    if (p && typeof (p as Promise<void>).catch === "function") {
+      (p as Promise<void>).catch(fallbackToTTS);
+    }
+    return {
+      ok: true,
+      note: `正在播放真人录音“${word}”（${entry.author}，${entry.license}）。`,
+      entry,
+    };
+  } catch {
+    return { ok: false, note: "" };
+  }
+}
+
+/** 读某个单词：有真人录音就播录音，没有才用浏览器语音读（男声 en-GB
+    标准），并在 note 里如实标注“合成语音 · 暂无真人录音”。
+    display 是词在文本里的原形（可能带词形变化/大小写），baseKey 是
+    它的词典原形（小写，用于查录音清单，如 analysed -> analyse）；
+    不传 baseKey 时直接用 display 查。 */
+export function speakWord(
+  display: string,
+  baseKey?: string,
+  rate = 0.9,
+  onEnd?: () => void,
+  onFallback?: () => void
+): { ok: boolean; note: string; isRecording: boolean; entry?: import("./content/word-audio").WordAudioEntry } {
+  const key = (baseKey ?? display).toLowerCase();
+  const rec = playWordRecording(key, onEnd, onFallback);
+  if (rec.ok) return { ok: true, note: rec.note, isRecording: true, entry: rec.entry };
+  const ok = speakText(display, rate, onEnd);
+  return {
+    ok,
+    note: ok
+      ? `正在用浏览器语音读 ${display}（合成语音 · 暂无真人录音）。`
+      : "当前浏览器不支持语音朗读。",
+    isRecording: false,
+  };
+}
+
 export function speakText(text: string, rate = 0.9, onEnd?: () => void): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
   window.speechSynthesis.cancel();

@@ -9,7 +9,7 @@ import { longTrunkSegments } from "../lib/long-segments";
 import { findOccurrences, findExampleSentence } from "../lib/occurrences";
 import { findCuratedSceneQuote, sceneQuoteSource, type SceneQuote } from "../lib/scene-quotes";
 import { COMMON_GLOSS, GLOBAL_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA, WORD_LEVEL, WORD_ROOT, IELTS_WORDS, type WordRootInfo } from "../lib/content";
-import { speakText } from "../lib/speak";
+import { speakWord } from "../lib/speak";
 import { useWordLevel, isAboveLevel, type WordLevel } from "../lib/word-level";
 import { addWordCard, loadLocalWordCards, type WordCardEntry } from "../lib/word-cards";
 import { supabase } from "../lib/supabase";
@@ -171,7 +171,10 @@ export type ResolvedWord = {
   isFocus: boolean;
   hasGloss: boolean;
   baseForm?: string; // present when display is an inflected form of key
-  speakOk?: boolean; // set by the tap handler after calling speakText
+  speakOk?: boolean; // set by the tap handler after calling speakWord
+  speakNote?: string; // 播放说明（真人录音 / 合成语音 · 暂无真人录音）
+  speakIsRecording?: boolean; // 这次播的是不是真人录音
+  speakEntry?: { author: string; license: string; source: string }; // 录音署名（有录音时）
 };
 
 /** Irregular inflections attested in the site's articles (past / participle
@@ -596,11 +599,21 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-black">词等级待核对（站内无等级数据，按高于处理）</span>
           )}
           {active.baseForm && <span className="text-xs text-gray-400">（{active.display} 是 {active.baseForm} 的词形变化）</span>}
-          <SpeakButton text={active.display} label="🔊 读音" />
+          <SpeakButton text={active.display} label="🔊 读音" wordKey={active.key} />
         </div>
         {active.speakOk === false && (
           <p className="mt-1 text-xs text-[#C8432B]">当前浏览器不支持语音朗读，所以这次没能自动发音。</p>
         )}
+        {/* 发音来源（2026-12-03）：有真人录音就署名（录音者 + 许可证 +
+            来源页），没有录音如实写“合成语音 · 暂无真人录音”，不假装。 */}
+        {active.speakOk !== false && active.speakIsRecording && active.speakEntry ? (
+          <p className="mt-1 text-xs text-[var(--dim)]">
+            真人录音：{active.speakEntry.author}（{active.speakEntry.license}）·{" "}
+            <a href={active.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
+          </p>
+        ) : active.speakOk !== false && active.speakNote ? (
+          <p className="mt-1 text-xs text-[var(--dim)]">合成语音 · 暂无真人录音。</p>
+        ) : null}
         {active.hasGloss && active.zh ? (
           <p className="mt-1 text-sm">{active.zh}</p>
         ) : (
@@ -707,7 +720,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
 /** Minimal tip for a word at or below the user's level (already mastered
  * level): word + IPA + one Chinese meaning, and pronunciation — no full
  * card. The full card is reserved for words above the user's level. */
-export type MinimalWordTipData = { display: string; phonetic?: string; zh?: string; pos?: string; wordLevel?: string };
+export type MinimalWordTipData = { display: string; key?: string; phonetic?: string; zh?: string; pos?: string; wordLevel?: string };
 export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipData | null; anchor?: WordAnchor | null; onClose: () => void }) {
   useEffect(() => {
     if (!tip) return;
@@ -731,7 +744,7 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
             {tip.phonetic ? <span className="text-[var(--dim)]">{tip.phonetic}</span> : <span className="text-xs text-[var(--dim)]">音标待核对</span>}
             {tip.pos && <span className="text-[var(--dim)]">{tip.pos}</span>}
             {tip.wordLevel && <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-black">词等级 {tip.wordLevel}</span>}
-            <SpeakButton text={tip.display} label="🔊 读音" />
+            <SpeakButton text={tip.display} label="🔊 读音" wordKey={tip.key} />
           </div>
           {tip.zh ? <p className="mt-1 text-sm">{tip.zh}</p> : <p className="mt-1 text-xs text-[var(--dim)]">暂无释义。</p>}
         </div>
@@ -761,15 +774,22 @@ export function useWordTap(words: FocusWord[]) {
     if ((activeWord && activeWord.key === resolved.key) || (minimalTip && minimalTip.display.toLowerCase() === resolved.key)) {
       setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return;
     }
-    const ok = speakText(resolved.display, 0.9);
+    // 读一遍发音：有真人录音播录音，没有才用浏览器语音。录音文件若播失败
+    // （清单里有、桶里还没有），内部回落到浏览器语音，onFallback 把卡片里
+    // 的署名改成“合成语音 · 暂无真人录音”；只改当前这个词的卡片。
+    const r = speakWord(resolved.display, resolved.key, 0.9, undefined, () => {
+      setActiveWord((prev) => (prev && prev.key === resolved.key
+        ? { ...prev, speakIsRecording: false, speakNote: "合成语音 · 暂无真人录音。", speakEntry: undefined }
+        : prev));
+    });
     if (anchorEl) { anchorElRef.current = anchorEl; setAnchor(readAnchor(anchorEl)); }
     else { anchorElRef.current = null; setAnchor(null); }
     if (isAboveLevel(resolved.wordLevel, userLevel)) {
       setMinimalTip(null);
-      setActiveWord({ ...resolved, speakOk: ok });
+      setActiveWord({ ...resolved, speakOk: r.ok, speakNote: r.note, speakIsRecording: r.isRecording, speakEntry: r.entry ? { author: r.entry.author, license: r.entry.license, source: r.entry.source } : undefined });
     } else {
       setActiveWord(null);
-      setMinimalTip({ display: resolved.display, phonetic: resolved.phonetic, zh: resolved.zh, pos: resolved.pos, wordLevel: resolved.wordLevel });
+      setMinimalTip({ display: resolved.display, key: resolved.key, phonetic: resolved.phonetic, zh: resolved.zh, pos: resolved.pos, wordLevel: resolved.wordLevel });
     }
   }, [words, activeWord, minimalTip, userLevel, readAnchor]);
   // 单词卡就近弹出：页面滚动 / 窗口大小变化时跟着被点单词走，始终贴在它旁边。

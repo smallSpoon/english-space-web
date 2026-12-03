@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, Fragment, type ReactNode } from "react";
 import { PRON_SOUNDS, PRON_LAYERS, PHONICS_STAGES, TONGUE_PRESETS, WORD_IPA, PRON_STAGES, SOCRATIC, LESSON_LINKS, COMMON_GLOSS } from "../../lib/content";
 import MouthDiagram from "../../components/MouthDiagram";
-import { speakPhoneme, speakText } from "../../lib/speak";
+import { speakPhoneme, speakWord } from "../../lib/speak";
 import { PHONEME_AUDIO } from "../../lib/content/phoneme-audio";
 import { HiddenDetails, TappableText } from "../../components/reader";
 import LessonList from "../../components/LessonList";
@@ -143,10 +143,11 @@ export default function PronunciationPage() {
       if (r.ok) played = `正在读组合音 /${ipa}/ 本身（浏览器语音近似）。`;
     }
     if (!played) {
-      speakText(it.speak, 0.9);
+      // 例词是单个词：有真人录音播录音，没有才用浏览器语音，并如实说明。
+      const r = speakWord(it.speak);
       played = ipa
-        ? `/${ipa}/ 由两个音拼成，浏览器语音没有它的单音近似读法，这次直接读例词 ${it.speak}。`
-        : `这次读的是例词 ${it.speak}。`;
+        ? `/${ipa}/ 由两个音拼成，浏览器语音没有它的单音近似读法，这次直接读例词 ${it.speak}${r.isRecording ? "（真人录音）。" : "（合成语音 · 暂无真人录音）。"}`
+        : `这次读的是例词 ${it.speak}${r.isRecording ? "（真人录音）。" : "（合成语音 · 暂无真人录音）。"}`;
     }
     setPhSelected({ stage: st.id, idx });
     setPhPlayNote(played);
@@ -155,8 +156,9 @@ export default function PronunciationPage() {
   // 点详情里的例词：读的是例词本身（不是组合音），状态文字必须跟着
   // 改——之前点例词 apple 后仍显示“正在读组合音 /æ/ 本身”。
   const onExampleWord = (word: string) => {
-    speakText(word);
-    setPhPlayNote(String(word).includes(" ") ? `正在读整句：${word}` : `正在读例词 ${word}。`);
+    // 例词是单个词：有真人录音播录音，没有才用浏览器语音，并如实说明。
+    const r = speakWord(word);
+    setPhPlayNote(String(word).includes(" ") ? `正在读整句：${word}` : `正在读例词 ${word}${r.isRecording ? "（真人录音）。" : "（合成语音 · 暂无真人录音）。"}`);
   };
 
   const onSpeakSymbol = (id: string) => {

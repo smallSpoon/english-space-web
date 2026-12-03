@@ -69,7 +69,7 @@ import { EXTERNAL_TIERS, frqToLevel, loadTier, type ExternalTierId } from "../..
 import { addWordCard } from "../../../lib/word-cards";
 import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, type ResolvedWord } from "../../../components/reader";
 import SpeakButton from "../../../components/SpeakButton";
-import { speakText } from "../../../lib/speak";
+import { speakWord } from "../../../lib/speak";
 import { playFlyAway, unlockAudio } from "../../../lib/sfx";
 import { findRelations, wordsWithRelations, type RelationEdge } from "../../../lib/word-relations";
 import { supabase } from "../../../lib/supabase";
@@ -700,6 +700,8 @@ export default function WordGraphPage() {
   const [flying, setFlying] = useState<Record<string, FlyParams>>({});
   const flyingRef = useRef<Record<string, FlyParams>>({});
   const [selected, setSelected] = useState<{ w: CloudWord; resolved: ResolvedWord } | null>(null);
+  // 卡片里这次发音的来源（2026-12-03）：有真人录音署名，没有写“合成语音 · 暂无真人录音”。
+  const [cardSpeak, setCardSpeak] = useState<{ word: string; isRecording: boolean; entry?: { author: string; license: string; source: string } } | null>(null);
   // 单词网（2026-12-02 用户要求）：点词时，有逻辑关系（同义词 /
   // 同前缀 / 同词根）的词之间连线织网、线上标关系；拖住网里的词
   // 拉，跟它连着的词被线拽着跟着动、松手弹回。网出现时卡片照常
@@ -966,7 +968,13 @@ export default function WordGraphPage() {
     const top = Math.max(8, Math.min(cy - 140, vh - cardH - 8));
     setCardPos({ left: Math.round(left), top: Math.round(top) });
     setSelected({ w, resolved: resolveWord(w.word, []) });
-    speakText(w.word, 0.9); // 读一遍发音，顺便听
+    // 读一遍发音，顺便听：有真人录音播录音，没有才用浏览器语音。
+    // 录音文件若播失败（清单里有、桶里还没有），内部回落到浏览器语音，
+    // onFallback 把卡片里的署名改成“合成语音 · 暂无真人录音”；只改当前这个词的卡片。
+    const r = speakWord(w.word, undefined, 0.9, undefined, () => {
+      setCardSpeak((prev) => (prev && prev.word === w.word ? { word: w.word, isRecording: false } : prev));
+    });
+    setCardSpeak(r.isRecording && r.entry ? { word: w.word, isRecording: true, entry: { author: r.entry.author, license: r.entry.license, source: r.entry.source } } : { word: w.word, isRecording: false });
   }, []);
 
   // 开网：只出网（连线+关系标签），不开卡。长按走这里。
@@ -1690,11 +1698,20 @@ export default function WordGraphPage() {
             </div>
             <div className="mt-2 flex items-center gap-2 flex-wrap">
               <span className="text-2xl font-bold">{selected.w.word}</span>
-              <SpeakButton text={selected.w.word} label="🔊 读音" />
+              <SpeakButton text={selected.w.word} label="🔊 读音" wordKey={selected.w.word} />
               <span className="rounded-full bg-[#F5ECD2] px-2 py-0.5 text-[11px] font-bold text-[#9A7414]">等级 {selected.w.level}（{selected.w.source}）</span>
               {(selected.w.ph ?? selected.resolved.phonetic) && <span className="text-gray-500">{selected.w.ph ?? selected.resolved.phonetic}</span>}
               {selected.resolved.pos && <span className="text-gray-500">{selected.resolved.pos}</span>}
             </div>
+            {/* 发音来源（2026-12-03）：有真人录音就署名，没有如实写“合成语音 · 暂无真人录音”。 */}
+            {cardSpeak?.isRecording && cardSpeak.entry ? (
+              <p className="mt-1 text-xs text-gray-500">
+                真人录音：{cardSpeak.entry.author}（{cardSpeak.entry.license}）·{" "}
+                <a href={cardSpeak.entry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
+              </p>
+            ) : cardSpeak ? (
+              <p className="mt-1 text-xs text-gray-500">合成语音 · 暂无真人录音。</p>
+            ) : null}
             <div className="mt-3 text-sm space-y-1">
               {(selected.w.zh ?? selected.resolved.zh) ? (
                 <p className="text-base">{selected.w.zh ?? selected.resolved.zh}</p>

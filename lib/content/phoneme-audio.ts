@@ -225,11 +225,11 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
   },
   "k": {
     file: "/audio/phonemes/k.mp3",
-    source: "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-key.wav",
+    source: "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cold.wav",
     author: "Grendelkhan (Lingua Libre)",
     license: "CC0",
     accent: "en-GB",
-    note: "纯音标音 [kʰ]：从 Lingua Libre 英式单词 key 词首剪出爆破+送气段（0.235–0.330s，VOT 约 90ms），无元音、无单词；频谱核实无元音、无声带振动。2026-12-03 复查：原 Karmosin [kə] 是不送气的 [k]、VOT 仅约 20ms，和 /ɡ/ 不好分，已换成送气的 [kʰ]",
+    note: "纯音标音 [kʰ]：从 Lingua Libre 英式单词 cold 词首剪出爆破+送气段（0.185–0.245s，VOT 约 60ms），无元音、无单词；频谱核实无元音、无声带振动。2026-12-03 复查：上一版取自 key（/kiː/），送气被后接的 /i/ 染色、3000–3500Hz 有尖峰，听着像 ki，已换成 cold（后接 /əʊ/，中性）；另做轻度动态提升，RMS 0.054→0.099，比原来清楚",
   },
   "ɡ": {
     file: "/audio/phonemes/g.mp3",

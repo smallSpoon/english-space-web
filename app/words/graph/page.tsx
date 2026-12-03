@@ -1068,13 +1068,15 @@ export default function WordGraphPage() {
         { user_id: user.id, word, familiarity: "mastered" },
         { onConflict: "user_id,word" }
       );
-      setMsg(error ? `“${word}”已记为认识，但保存失败：${error.message}` : `“${word}”认识 ✓ 已记为已掌握。`);
+      // 小黑框只显示“单词”✓（2026-12-03 用户重说逻辑：认识显示“单词”
+      // 打勾；保存失败才报一句错，成功不带“已记为已掌握。”）。
+      setMsg(error ? `“${word}”已记为认识，但保存失败：${error.message}` : `“${word}” ✓`);
     } else {
       try {
         const cur = JSON.parse(localStorage.getItem(LOCAL_PROGRESS_KEY) ?? "{}");
         cur[word] = "mastered";
         localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(cur));
-        setMsg(`“${word}”认识 ✓ 已记为已掌握。`);
+        setMsg(`“${word}” ✓`);
       } catch { setMsg(`“${word}”认识 ✓（本机保存失败）。`); }
     }
     flyingRef.current = { ...flyingRef.current, [word]: params };
@@ -1294,8 +1296,10 @@ export default function WordGraphPage() {
     setUnknown((prev) => new Set(prev).add(word));
     setKnown((prev) => { const n = new Set(prev); n.delete(word); return n; });
     // 不认识：进艾宾浩斯复习（review_items，step 0 当天到期），和“加入单词卡”同一个入口。
-    // 直接加入就行，不用提示（2026-12-03 用户：删掉黑色框提示）。
+    // 小黑框只显示“单词”✗（2026-12-03 用户重说逻辑：不认识显示“单词”
+    // 打x；之前 61d55dd 删掉了这条提示，新逻辑把它改回极简版）。
     await addWordCard(word, user?.id ?? null);
+    setMsg(`“${word}” ✗`);
     closeOverlay();
   }, [user, closeOverlay]);
 
@@ -1713,9 +1717,11 @@ export default function WordGraphPage() {
         </div>
       )}
 
-      {/* 提示行：浮在底部中央，不占布局（原来在上方占一行，会把顶部撑成三排） */}
+      {/* 提示行：浮在底部中央，不占布局（原来在上方占一行，会把顶部撑成三排）。
+          小黑框手机端再小一点（2026-12-03 用户）：手机上 text-xs + px-3 py-1，
+          桌面 sm 起 text-sm + px-4 py-2；宽度自适应内容（圆角药丸，max-w 92vw）。 */}
       {msg && (
-        <div key={msg} onClick={() => setMsg("")} className="toast-pop pointer-events-auto fixed bottom-4 left-1/2 z-30 max-w-[92vw] -translate-x-1/2 cursor-pointer rounded-full bg-black/85 px-4 py-2 text-center text-sm text-white shadow-lg">
+        <div key={msg} onClick={() => setMsg("")} className="toast-pop pointer-events-auto fixed bottom-4 left-1/2 z-30 max-w-[92vw] -translate-x-1/2 cursor-pointer rounded-full bg-black/85 px-3 py-1 text-center text-xs text-white shadow-lg sm:px-4 sm:py-2 sm:text-sm">
           {msg}
         </div>
       )}

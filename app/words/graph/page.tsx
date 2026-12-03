@@ -365,7 +365,13 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
   if (countOverride !== undefined) {
     for (const w2 of arr.slice(0, cap)) items.push(sized(w2));
   } else {
-    const budget = w * h * (isDesktop ? 0.5 : 0.35);
+    // 墨水预算（2026-12-03 用户：散开不重叠、或重叠概率低于 5%）：
+    // 散开是隐形圆，预算按圆面积算（π·R²，R = 短边一半），不是
+    // 按长方形面积算——长方形预算会把圆塞爆、只能叠。填 0.8：
+    // 词是斜着放的旋转矩形，SAT 按词本身判碰、比包围盒省地方，
+    // 0.8 的圆面积预算 + 排位兜底，叠的词能控制在 5% 以内。
+    const circleR = Math.min(w, h) / 2;
+    const budget = Math.PI * circleR * circleR * 0.8;
     let area = 0;
     for (const w2 of arr) {
       if (items.length >= cap) break;
@@ -467,11 +473,15 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     const j = Math.floor(rand() * (i + 1));
     [out[i], out[j]] = [out[j], out[i]];
   }
-  // 射线：8–13 条，角度随机；每条线一个最远半径（25%–100%）和权重
-  // （0.15–1.6），有的线喷得远、有的近，有的线词多、有的少——
-  // 夸张的放射状，长短反差大。
-  const rays = Array.from({ length: 8 + Math.floor(rand() * 6) }, () => {
-    const ang = rand() * Math.PI * 2;
+  // 射线：8–13 条。底角均分一圈（保证八个方向都有线，不会挤成
+  // 一条对角带、看着像锥形），再加抖动（±半个间隔），野性不丢、
+  // 方向不缺。每条线一个最远半径（25%–100%）和权重（0.15–1.6），
+  // 有的线喷得远、有的近，有的线词多、有的少——夸张的放射状，
+  // 长短反差大，冲击力强。
+  const rayCount = 8 + Math.floor(rand() * 6);
+  const rays = Array.from({ length: rayCount }, (_, i) => {
+    const base = (i / rayCount) * Math.PI * 2;
+    const ang = base + (rand() - 0.5) * (Math.PI * 2 / rayCount);
     return { ang, maxR: R * (0.25 + rand() * 0.75), w: 0.15 + rand() * 1.45 };
   }).sort((a, b) => a.ang - b.ang);
   const totalW = rays.reduce((s, r) => s + r.w, 0);
@@ -480,14 +490,19 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     for (const r of rays) { u -= r.w; if (u <= 0) return r; }
     return rays[rays.length - 1];
   };
-  // 沿射线喷点：里面密、外面疏。65% 落在中心 0–30%，25% 在 30–65%，
-  // 只有 10% 喷到 65–100% 的线头。角度抖 0.2 弧度、左右抖，线是毛的。
+  // 沿射线喷点：里面密、外面疏，但核不能挤成一团（2026-12-03
+  // 用户：散开为了看清点词消失，要尽量不重叠；又不想过于均衡
+  // 分布，所以是“尽量不重叠”、不是均匀排布）。核放宽一点：
+  // 50% 落在中心 0–40%（原来 65% 挤在 0–30%，只有 9% 的面积，
+  // 中心 10 个词叠成一团、看不清），30% 在 40–70%，20% 喷到
+  // 70–100% 的线头——核还是密、边还是疏，但核里有地方落脚，
+  // 词与词能错开、不叠在一起。角度抖 0.2 弧度、左右抖，线是毛的。
   const sprayPoint = (ray: { ang: number; maxR: number }, farOnly: boolean) => {
     const u = rand();
     const frac = farOnly ? 0.65 + rand() * 0.35
-      : u < 0.65 ? rand() * 0.3
-      : u < 0.9 ? 0.3 + rand() * 0.35
-      : 0.65 + rand() * 0.35;
+      : u < 0.5 ? rand() * 0.4
+      : u < 0.8 ? 0.4 + rand() * 0.3
+      : 0.7 + rand() * 0.3;
     const rr = ray.maxR * frac;
     const ang = ray.ang + (rand() - 0.5) * 0.2;
     const perp = (rand() - 0.5) * Math.min(120, 30 + rr * 0.4);

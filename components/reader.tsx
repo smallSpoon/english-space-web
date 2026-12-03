@@ -346,12 +346,10 @@ export type WordSelect = (w: string | null, anchorEl?: HTMLElement | WordAnchor 
 const CARD_GAP = 8;
 const CARD_MARGIN = 8;
 const CARD_EST_H = 300;
-const CARD_MIN_VISIBLE_H = 140;
 
 type CardPlacement = {
   left: number;
-  top?: number;
-  bottom?: number;
+  top: number;
   width: number;
   maxH: number;
   placement: "right" | "left" | "below" | "above" | "center";
@@ -364,6 +362,10 @@ type CardPlacement = {
  * - 单词在屏幕边缘或底部、上下都放不下完整卡片时：仍贴在单词下方，
  *   高度只取下方剩余空间、卡片内部滚动，绝不超出屏幕、不被边沿切掉。
  * 宽度按屏幕自适应（最大 360px，最小留 8px 边距），一屏内能看全。
+ * 阅读视觉中心（用户 2026-12-03）：卡片顶边默认落在屏幕中上位置
+ * （不低于视口高度的 42%），单词很低时卡片不会跟着沉到底部；卡片
+ * 本身可拖拽，用户可自行挪到任意角落。定位一律用 top（不用 bottom），
+ * 拖拽时好算。
  */
 function placeWordCard(anchor: WordAnchor | null): CardPlacement {
   if (typeof window === "undefined" || !anchor) {
@@ -373,26 +375,140 @@ function placeWordCard(anchor: WordAnchor | null): CardPlacement {
   const vh = window.innerHeight;
   const width = Math.min(vw - CARD_MARGIN * 2, 360);
   const clampX = (x: number) => Math.max(CARD_MARGIN, Math.min(x, vw - width - CARD_MARGIN));
-  if (vw >= 768) {
-    if (anchor.right + CARD_GAP + width <= vw - CARD_MARGIN) {
-      const top = Math.max(CARD_MARGIN, Math.min(anchor.top, vh - CARD_MIN_VISIBLE_H));
-      return { left: anchor.right + CARD_GAP, top, width, maxH: Math.max(200, vh - top - CARD_MARGIN), placement: "right" };
+  // 阅读视觉中心：卡片顶边不低于视口 42%（屏幕中上位置）。
+  const topMax = Math.round(vh * 0.42);
+  const clampTop = (t: number) => Math.max(CARD_MARGIN, Math.min(t, topMax));
+  const maxHFor = (top: number) => Math.max(200, vh - top - CARD_MARGIN);
+
+  // 横向：桌面优先单词右侧，其次左侧；手机（或两侧都放不下）与单词左对齐。
+  let left: number;
+  let placement: CardPlacement["placement"];
+  if (vw >= 768 && anchor.right + CARD_GAP + width <= vw - CARD_MARGIN) {
+    left = anchor.right + CARD_GAP;
+    placement = "right";
+  } else if (vw >= 768 && anchor.left - CARD_GAP - width >= CARD_MARGIN) {
+    left = anchor.left - CARD_GAP - width;
+    placement = "left";
+  } else {
+    left = clampX(anchor.left);
+    placement = "below";
+  }
+
+  // 纵向：贴着单词，但顶边夹到阅读视觉中心（屏幕中上），单词很低时
+  // 卡片不跟着沉到底部。下面放不下就放上面，都放不下仍放下面、卡片
+  // 内部滚动。
+  let top: number;
+  if (placement === "below") {
+    const belowTop = anchor.bottom + CARD_GAP;
+    const aboveTop = anchor.top - CARD_GAP - CARD_EST_H;
+    if (belowTop + CARD_EST_H <= vh - CARD_MARGIN) {
+      top = belowTop;
+    } else if (anchor.top - CARD_GAP - CARD_MARGIN >= 200) {
+      top = aboveTop;
+      placement = "above";
+    } else {
+      top = belowTop;
     }
-    if (anchor.left - CARD_GAP - width >= CARD_MARGIN) {
-      const top = Math.max(CARD_MARGIN, Math.min(anchor.top, vh - CARD_MIN_VISIBLE_H));
-      return { left: anchor.left - CARD_GAP - width, top, width, maxH: Math.max(200, vh - top - CARD_MARGIN), placement: "left" };
+  } else {
+    top = anchor.top;
+  }
+  top = clampTop(top);
+  return { left, top, width, maxH: maxHFor(top), placement };
+}
+
+// 单词卡拖拽（用户 2026-12-03）：全站弹出的单词卡都可拖拽，点卡片上
+// 任意地方（按钮/链接/输入框除外）按住拖动，可挪到屏幕任意角落。
+// 点一下（移动 < 8px）不算拖拽，走原来的“点卡片任意地方关闭”；拖完
+// 抬手后的那次点击会被吞掉，不会一拖完就把卡片关掉。卡片被夹住，顶边
+// 始终留在屏幕内、至少留 200px（短卡整张）在屏内，拖不出去、找不回来。
+// 新开一张卡时偏移清零，回到单词旁的默认位置。
+function useCardDrag(resetKey: string | null) {
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const offsetRef = useRef(offset);
+  offsetRef.current = offset;
+  const dragRef = useRef<{
+    startX: number; startY: number; startOffsetX: number; startOffsetY: number; dragging: boolean; el: HTMLElement;
+  } | null>(null);
+  const suppressClickRef = useRef(false);
+  const suppressTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setOffset({ x: 0, y: 0 });
+    offsetRef.current = { x: 0, y: 0 };
+  }, [resetKey]);
+
+  useEffect(() => () => {
+    if (suppressTimerRef.current !== null) window.clearTimeout(suppressTimerRef.current);
+  }, []);
+
+  const onPointerDown = useCallback((e: React.PointerEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest("button, a, input, select, textarea, summary, [role='button']")) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragRef.current = {
+      startX: e.clientX, startY: e.clientY,
+      startOffsetX: offsetRef.current.x, startOffsetY: offsetRef.current.y,
+      dragging: false, el: e.currentTarget,
+    };
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* 抓不到就随它去 */ }
+  }, []);
+
+  const onPointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
+    const d = dragRef.current;
+    if (!d) return;
+    const totalDx = e.clientX - d.startX;
+    const totalDy = e.clientY - d.startY;
+    if (!d.dragging && Math.abs(totalDx) + Math.abs(totalDy) < 8) return;
+    d.dragging = true;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const rect = d.el.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    const baseLeft = rect.left - offsetRef.current.x;
+    const baseTop = rect.top - offsetRef.current.y;
+    // 夹住：左右至少留 120px 在屏内，上下顶边在屏内、底部至少留
+    // min(h, 200)px 可见，卡片拖不出去。
+    const minLeft = CARD_MARGIN - w + 120;
+    const maxLeft = vw - 120;
+    const minTop = CARD_MARGIN;
+    const maxTop = vh - Math.min(h, 200) - CARD_MARGIN;
+    const desiredLeft = baseLeft + d.startOffsetX + totalDx;
+    const desiredTop = baseTop + d.startOffsetY + totalDy;
+    const clampedLeft = Math.max(minLeft, Math.min(desiredLeft, maxLeft));
+    const clampedTop = Math.max(minTop, Math.min(desiredTop, Math.max(minTop, maxTop)));
+    const next = { x: clampedLeft - baseLeft, y: clampedTop - baseTop };
+    offsetRef.current = next;
+    setOffset(next);
+  }, []);
+
+  const endDrag = useCallback((dragged: boolean) => {
+    dragRef.current = null;
+    if (!dragged) return;
+    // 拖完抬手会跟一次点击，吞掉它，卡片不会一拖完就关掉；300ms 后
+    // 万一没来点击也自动放行，不影响下一次正常点按。
+    suppressClickRef.current = true;
+    if (suppressTimerRef.current !== null) window.clearTimeout(suppressTimerRef.current);
+    suppressTimerRef.current = window.setTimeout(() => { suppressClickRef.current = false; }, 300);
+  }, []);
+
+  const onPointerUp = useCallback(() => {
+    endDrag(Boolean(dragRef.current?.dragging));
+  }, [endDrag]);
+
+  const onPointerCancel = useCallback(() => {
+    // 浏览器接管了手势（比如竖滑滚内容），拖拽作废，不吞点击。
+    dragRef.current = null;
+  }, []);
+
+  const onClickCapture = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      e.stopPropagation();
+      e.preventDefault();
     }
-  }
-  const left = clampX(anchor.left);
-  if (anchor.bottom + CARD_GAP + CARD_EST_H <= vh - CARD_MARGIN) {
-    return { left, top: anchor.bottom + CARD_GAP, width, maxH: Math.max(200, vh - anchor.bottom - CARD_GAP - CARD_MARGIN), placement: "below" };
-  }
-  const aboveH = anchor.top - CARD_GAP - CARD_MARGIN;
-  if (aboveH >= 200) {
-    return { left, bottom: vh - anchor.top + CARD_GAP, width, maxH: aboveH, placement: "above" };
-  }
-  const top = anchor.bottom + CARD_GAP;
-  return { left, top, width, maxH: Math.max(CARD_MIN_VISIBLE_H, vh - top - CARD_MARGIN), placement: "below" };
+  }, []);
+
+  return { offset, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onClickCapture };
 }
 
 /** Tokenise keeping punctuation/spaces; every English word becomes one token. */
@@ -493,6 +609,8 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
   const [dictEx, setDictEx] = useState<{ text: string; source: string; url: string } | null>(null);
   const [dictState, setDictState] = useState<"idle" | "loading" | "done" | "missing">("idle");
   const [wikiEx, setWikiEx] = useState<SceneQuote | null>(null);
+  // 可拖拽（用户 2026-12-03）：新开一张卡时回到单词旁的默认位置。
+  const drag = useCardDrag(active?.key ?? null);
   // Wiktionary batch data (lib/word-extra.ts): roots / examples /
   // antonyms for the whole pool, loaded lazily on first card open.
   // The 58 IELTS words' hand-verified data always wins over it.
@@ -642,17 +760,24 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
       <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
       <div
         className="fixed z-50"
-        style={{ left: place.left, top: place.top, bottom: place.bottom, width: place.width }}
+        style={{ left: place.left, top: place.top, width: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
         role="dialog"
         aria-label={`单词卡：${active.display}`}
         data-testid="word-card"
         data-placement={place.placement}
+        // 可拖拽（用户 2026-12-03）：点卡片任意地方（按钮/链接除外）按住
+        // 拖动，可挪到屏幕任意角落；点一下（没拖动）照常关闭。
+        onPointerDown={drag.onPointerDown}
+        onPointerMove={drag.onPointerMove}
+        onPointerUp={drag.onPointerUp}
+        onPointerCancel={drag.onPointerCancel}
+        onClickCapture={drag.onClickCapture}
         // 点卡片任意地方都可以关闭（2026-12-03 用户要求）：卡片上的按钮/链接/
         // 展开项照常点（做它们自己的事、卡片不关），点卡片其他任何地方就关掉。
         onClick={(e) => { if ((e.target as HTMLElement).closest("button, a, summary, input, select, textarea, [role='button']")) return; onClose(); }}
       >
         <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
-        <div className="mb-1.5 flex items-center justify-between gap-2">
+        <div className="mb-1.5 flex cursor-grab items-center justify-between gap-2 active:cursor-grabbing" style={{ touchAction: "none" }}>
           <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡</span>
           <button onClick={onClose} className="min-h-[44px] lg:min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起单词卡">
             收起 ✕
@@ -799,6 +924,8 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
  * the user's level. With level "全部", every word opens the full card. */
 export type MinimalWordTipData = { display: string; key?: string; phonetic?: string; zh?: string; pos?: string; wordLevel?: string; speakIsRecording?: boolean; speakEntry?: { author: string; license: string; source: string } };
 export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipData | null; anchor?: WordAnchor | null; onClose: () => void }) {
+  // 可拖拽（用户 2026-12-03）：新开一张卡时回到单词旁的默认位置。
+  const drag = useCardDrag(tip?.key ?? tip?.display ?? null);
   useEffect(() => {
     if (!tip) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -812,10 +939,17 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
       <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
       <div
         className="fixed z-50"
-        style={{ left: place.left, top: place.top, bottom: place.bottom, width: place.width }}
+        style={{ left: place.left, top: place.top, width: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
         role="dialog"
         aria-label={`单词提示：${tip.display}`}
         data-testid="word-tip"
+        // 可拖拽（用户 2026-12-03）：点卡片任意地方（按钮/链接除外）按住
+        // 拖动，可挪到屏幕任意角落；点一下（没拖动）照常关闭。
+        onPointerDown={drag.onPointerDown}
+        onPointerMove={drag.onPointerMove}
+        onPointerUp={drag.onPointerUp}
+        onPointerCancel={drag.onPointerCancel}
+        onClickCapture={drag.onClickCapture}
         // 点卡片任意地方都可以关闭（2026-12-03 用户要求）：卡片上的按钮照常点，
         // 点卡片其他任何地方就关掉。
         onClick={(e) => { if ((e.target as HTMLElement).closest("button, a, summary, input, select, textarea, [role='button']")) return; onClose(); }}
@@ -826,7 +960,7 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
               意思在下面、大一号。只比完整版少 f 讲解句、搭配、词根记忆、
               例句、加入单词卡、展开更多。截图里 see 没有注音（那张本身
               没显示音标），有音标的词照常显示 /…/。 */}
-          <div className="mb-1.5 flex items-center justify-between gap-2">
+          <div className="mb-1.5 flex cursor-grab items-center justify-between gap-2 active:cursor-grabbing" style={{ touchAction: "none" }}>
             <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡</span>
             <button onClick={onClose} className="min-h-[44px] lg:min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起提示">收起 ✕</button>
           </div>

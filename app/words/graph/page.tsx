@@ -67,7 +67,7 @@ import { WORD_LEVELS, readStoredLevel, type WordLevel } from "../../../lib/word-
 import { useCenterOnOpen } from "../../../lib/use-center-on-open";
 import { EXTERNAL_TIERS, frqToLevel, loadTier, type ExternalTierId } from "../../../lib/wordlists";
 import { addWordCard } from "../../../lib/word-cards";
-import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, type ResolvedWord, type WordAnchor } from "../../../components/reader";
+import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, slashPhonetic, type ResolvedWord, type WordAnchor } from "../../../components/reader";
 import SpeakButton from "../../../components/SpeakButton";
 import { speakWord } from "../../../lib/speak";
 import { playFlyAway, unlockAudio } from "../../../lib/sfx";
@@ -1748,11 +1748,14 @@ export default function WordGraphPage() {
                 等级后面不写来源（不写“初中词表”）；没有真人录音不说明。 */}
             <div className="mt-2 flex items-center gap-2 flex-wrap">
               <span className="text-2xl font-bold">{selected.w.word}</span>
-              {(selected.w.ph ?? selected.resolved.phonetic) ? (
-                <span className="text-gray-500">{selected.w.ph ?? selected.resolved.phonetic}</span>
-              ) : (
-                <span className="text-xs text-gray-500">音标待核对</span>
-              )}
+              {(() => {
+                const ph = selected.w.ph ?? selected.resolved.phonetic;
+                return ph ? (
+                  <span className="text-gray-500">{slashPhonetic(ph)}</span>
+                ) : (
+                  <span className="text-xs text-gray-500">音标待核对</span>
+                );
+              })()}
               <SpeakButton text={selected.w.word} label="🔊 读音" wordKey={selected.w.word} />
               {selected.w.level && LEVEL_COLOR[selected.w.level] && (
                 <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[selected.w.level] }}>{selected.w.level}</span>

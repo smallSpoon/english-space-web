@@ -6,7 +6,7 @@ import { shanghaiToday } from "../lib/interest-daily";
 import { PRACTICE_SETS, type PracticeQuestion } from "../lib/content/practice-questions";
 import { IELTS_WORDS } from "../lib/content";
 import { loadLocalWordCards, type WordCardEntry } from "../lib/word-cards";
-import { resolveWord } from "./reader";
+import { resolveWord, slashPhonetic } from "./reader";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import AudioButton from "./AudioButton";
@@ -166,7 +166,7 @@ export default function DailyPractice() {
               {it.kind === "word" ? (
                 <div className="flex items-center gap-3 flex-wrap mt-2">
                   <span className="text-xl font-bold">{it.stem}</span>
-                  {it.phonetic && <span className="text-gray-500">{it.phonetic}</span>}
+                  {it.phonetic && <span className="text-gray-500">{slashPhonetic(it.phonetic)}</span>}
                   <SpeakButton text={it.stem} label="🔊 发音" />
                 </div>
               ) : (

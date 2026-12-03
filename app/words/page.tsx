@@ -6,7 +6,7 @@ import { IELTS_WORDS, WORD_FRIENDS, FAM_LEVELS, WORD_LEVEL } from "../../lib/con
 import { EXTERNAL_TIERS, frqToLevel, loadTier } from "../../lib/wordlists";
 import { totalOccurrences } from "../../lib/occurrences";
 import { answerWordCard, loadLocalWordCards, type WordCardEntry } from "../../lib/word-cards";
-import { resolveWord } from "../../components/reader";
+import { resolveWord, slashPhonetic } from "../../components/reader";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import SpeakButton from "../../components/SpeakButton";
@@ -690,7 +690,7 @@ export default function WordsPage() {
             return (
               <article key={c.word} className="rounded border bg-white p-3 flex flex-wrap items-center gap-3">
                 <span className="text-lg font-bold"><TappableText text={c.word} /></span>
-                {r.phonetic && <span className="text-sm text-gray-500">{r.phonetic}</span>}
+                {r.phonetic && <span className="text-sm text-gray-500">{slashPhonetic(r.phonetic)}</span>}
                 {r.zh && <span className="text-sm">{r.zh}</span>}
                 <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${isDue ? "bg-[#C8432B] text-white" : "bg-[#F5ECD2] text-[#9A7414]"}`}>
                   {isDue ? "今天到期" : `下次复习 ${due.toLocaleDateString("zh-CN")}`}

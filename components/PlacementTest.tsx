@@ -18,6 +18,9 @@ const ROUTES: Record<string, string> = {
 
 export function PlacementTest() {
   const { user } = useAuth();
+  // 自测模块默认折叠（2026-12-03 用户要求）：复习篇里它最长，不天天做，
+  // 收起来只留标题，需要时再展开。
+  const [open, setOpen] = useState(false);
   const [picks, setPicks] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -62,8 +65,20 @@ export function PlacementTest() {
 
   return (
     <div className="rounded border bg-white p-4">
-      <p className="text-xs font-bold tracking-widest text-[#9A7414]">定级测试 · CEFR A1–C2 自测</p>
-      <h3 className="mt-1 font-bold text-lg">先给自己定级，再往下学</h3>
+      <div className="flex items-start gap-3 flex-wrap">
+        <div>
+          <p className="text-xs font-bold tracking-widest text-[#9A7414]">定级测试 · CEFR A1–C2 自测</p>
+          <h3 className="mt-1 font-bold text-lg">先给自己定级，再往下学</h3>
+        </div>
+        <button onClick={() => setOpen(!open)} className="ml-auto rounded-full border px-3 py-1 text-xs bg-white shrink-0">
+          {open ? "收起 ↑" : "展开 ↓"}
+        </button>
+      </div>
+      {!open && (
+        <p className="mt-1 text-sm text-gray-600">共 18 题（A1–C2 每级 3 题），点开做题，估计级别取连续过关的最高级。</p>
+      )}
+      {open && (
+        <>
       <p className="mt-1 text-sm text-gray-600">
         共 18 题（A1–C2 每级 3 题：语法/词汇/阅读）。每级答对 2 题以上才算过关，估计级别取连续过关的最高级。
         这是自测，不是官方考试，级别只用来选材料（分级阅读、每日三篇的级别就按它选）。
@@ -128,6 +143,8 @@ export function PlacementTest() {
           {msg && <p className="mt-1 text-green-700">{msg}</p>}
           {err && <p className="mt-1 text-red-700" role="alert">{err}</p>}
         </div>
+      )}
+        </>
       )}
     </div>
   );

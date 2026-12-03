@@ -6,6 +6,7 @@ import { REVIEW_CATALOG, catalogItemType, GRAMMAR_STAGES, PRON_STAGES, ESL_STAGE
 import { supabase, isSupabaseConfigured } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import { PlacementTest, StatsSection } from "../../components/PlacementTest";
+import DailyPractice from "../../components/DailyPractice";
 import { SourceCredit } from "../../components/SourceCredit";
 
 type ReviewItem = {
@@ -209,7 +210,13 @@ export default function ReviewPage() {
               })}
             </div>
           </div>
+        </>
+      )}
 
+      <DailyPractice />
+
+      {user && (
+        <>
           <div className="rounded border bg-white p-4 mt-4">
             <h2 className="text-xl font-bold">错题本（{mistakes.length} 条）</h2>
             <div className="mt-3 space-y-2">

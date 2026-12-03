@@ -743,10 +743,10 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             </div>
           ) : active.ieltsExamples?.length ? (
             <div className="mt-1 space-y-2 text-sm">
-              {active.ieltsExamples.map((e, i) => (
+              {active.ieltsExamples.map((e, i, arr) => (
                 <div key={i}>
                   <p className="leading-relaxed">{e.en}</p>
-                  <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}{i === active.ieltsExamples.length - 1 ? <span className="text-xs text-gray-400"> 来源：雅思单词空间已核实例句（学术/学习语境）。</span> : null}</p>
+                  <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}{i === arr.length - 1 ? <span className="text-xs text-gray-400"> 来源：雅思单词空间已核实例句（学术/学习语境）。</span> : null}</p>
                 </div>
               ))}
             </div>

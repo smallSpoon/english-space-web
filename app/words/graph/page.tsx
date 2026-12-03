@@ -67,7 +67,7 @@ import { WORD_LEVELS, readStoredLevel, type WordLevel } from "../../../lib/word-
 import { useCenterOnOpen } from "../../../lib/use-center-on-open";
 import { EXTERNAL_TIERS, frqToLevel, loadTier, type ExternalTierId } from "../../../lib/wordlists";
 import { addWordCard } from "../../../lib/word-cards";
-import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, slashPhonetic, type ResolvedWord, type WordAnchor } from "../../../components/reader";
+import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, slashPhonetic, stripOuterParens, parseTierZh, type ResolvedWord, type WordAnchor } from "../../../components/reader";
 import SpeakButton from "../../../components/SpeakButton";
 import { speakWord } from "../../../lib/speak";
 import { playFlyAway, unlockAudio } from "../../../lib/sfx";
@@ -1747,8 +1747,9 @@ export default function WordGraphPage() {
               <span className="text-[11px] font-black tracking-[0.14em] text-gray-500">不认识 · 看意思</span>
               <button onClick={closeOverlay} className="rounded-full border px-3 py-1 text-xs font-bold" aria-label="关闭">收起 ✕</button>
             </div>
-            {/* 卡片顶行（用户 2026-12-03）：单词 + 音标 + 读音 + 等级色块。
-                等级后面不写来源（不写“初中词表”）；没有真人录音不说明。 */}
+            {/* 卡片顶行（用户 2026-12-03 定稿，和完整卡同一排版）：
+                单词 + 音标 + 读音 + 等级色块 + 词性，一行；
+                第二排只剩中文意思，加粗变红，不用括号。 */}
             <div className="mt-2 flex items-center gap-2 flex-wrap">
               <span className="text-2xl font-bold">{selected.w.word}</span>
               {(() => {
@@ -1763,6 +1764,10 @@ export default function WordGraphPage() {
               {selected.w.level && LEVEL_COLOR[selected.w.level] && (
                 <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[selected.w.level] }}>{selected.w.level}</span>
               )}
+              {(() => {
+                const pos = selected.resolved.pos ?? (selected.w.zh ? parseTierZh(selected.w.zh).pos : "");
+                return pos ? <span className="text-gray-500">{pos}</span> : null;
+              })()}
             </div>
             {cardSpeak?.isRecording && cardSpeak.entry && (
               <p className="mt-1 text-xs text-gray-500">
@@ -1771,11 +1776,20 @@ export default function WordGraphPage() {
               </p>
             )}
             <div className="mt-3 text-sm space-y-1">
-              {(selected.w.zh ?? selected.resolved.zh) ? (
-                <p className="text-base">{selected.w.zh ?? selected.resolved.zh}</p>
-              ) : (
-                <p className="text-gray-500">暂无释义——这个词不在已提取的释义表里，没有现编意思。</p>
-              )}
+              {(() => {
+                // 意思只剩中文，加粗变红，不用括号（用户 2026-12-03 定稿）。
+                // 词性已挪到顶行；站内释义优先，词表 zh 自带“n. …”前缀时
+                // 只去掉前缀、意思全文保留（不只取第一义）。
+                const raw = selected.resolved.zh
+                  ? selected.resolved.zh
+                  : (selected.w.zh ? selected.w.zh.replace(/^[a-zA-Z]+\.\s*/, "") : "");
+                const meaning = raw ? stripOuterParens(raw) : "";
+                return meaning ? (
+                  <p className="text-base"><span className="font-bold text-[#C8432B]">{meaning}</span></p>
+                ) : (
+                  <p className="text-gray-500">暂无释义——这个词不在已提取的释义表里，没有现编意思。</p>
+                );
+              })()}
               {selected.resolved.f && <p className="text-gray-600">{selected.resolved.f}</p>}
               {selected.resolved.colloc && selected.resolved.colloc.length > 0 && <p className="text-gray-600">搭配：{selected.resolved.colloc.join("；")}</p>}
             </div>

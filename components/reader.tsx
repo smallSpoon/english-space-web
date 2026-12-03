@@ -608,6 +608,62 @@ export function slashPhonetic(ph: string): string {
   return `/${s}/`;
 }
 
+/** 去掉中文意思最外层的一对括号（用户 2026-12-03：意思不用括号，
+ * 如数据里的“（分析）”显示成“分析”）。只去包住整句的那一对，
+ * 意思里本来的括号不动。 */
+export function stripOuterParens(s: string): string {
+  const t = String(s ?? "").trim();
+  if (t.length >= 2) {
+    const first = t[0], last = t[t.length - 1];
+    if ((first === "（" && last === "）") || (first === "(" && last === ")")) return t.slice(1, -1).trim();
+  }
+  return t;
+}
+
+/** 单词卡顶部（完整卡与简单提示共用，2026-12-03 用户定稿；一处改、
+ * 两处同改，免得两张卡再各改各的走偏）：
+ * 第一排（一行）：单词 + 音标（/…/）+ 🔊 读音 + 等级色块 + 词性；
+ * 录音署名：有真人录音才另起小字一行，没有不说明；
+ * 第二排：只剩中文意思，加粗变红，不用括号。 */
+export function WordCardTop(props: {
+  display: string;
+  phonetic?: string;
+  wordKey?: string;
+  wordLevel?: string;
+  pos?: string;
+  meaning: string | null;
+  speakIsRecording?: boolean;
+  speakEntry?: { author: string; license: string; source: string };
+}) {
+  const { display, phonetic, wordKey, wordLevel, pos, meaning, speakIsRecording, speakEntry } = props;
+  return (
+    <>
+      <div className="mt-2 flex items-center gap-2 flex-wrap">
+        <span className="en text-2xl font-bold">{display}</span>
+        {phonetic ? (
+          <span className="text-[var(--dim)]">{slashPhonetic(phonetic)}</span>
+        ) : (
+          <span className="text-xs text-[var(--dim)]">音标待核对</span>
+        )}
+        <SpeakButton text={display} label="🔊 读音" wordKey={wordKey} />
+        {wordLevel && LEVEL_COLOR[wordLevel] && (
+          <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[wordLevel] }}>{wordLevel}</span>
+        )}
+        {pos && <span className="text-[var(--dim)]">{pos}</span>}
+      </div>
+      {speakIsRecording && speakEntry && (
+        <p className="mt-1 text-xs text-[var(--dim)]">
+          真人录音：{speakEntry.author}（{speakEntry.license}）·{" "}
+          <a href={speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
+        </p>
+      )}
+      <p className="mt-1 text-base">
+        <span className="font-bold text-[#C8432B]">{meaning ?? "暂无释义"}</span>
+      </p>
+    </>
+  );
+}
+
 export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWord | null; anchor?: WordAnchor | null; onClose: () => void }) {
   const { user } = useAuth();
   const [saveMsg, setSaveMsg] = useState("");
@@ -790,35 +846,19 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             收起 ✕
           </button>
         </div>
-        {/* 顶行（用户 2026-12-03）：单词 + 音标 + 小喇叭 + 等级，
-            一排，和简单版一模一样。单词 text-2xl 加粗，意思 text-base。 */}
-        <div className="mt-2 flex items-center gap-2 flex-wrap">
-          <span className="en text-2xl font-bold">{active.display}</span>
-          {active.phonetic ? (
-            <span className="text-[var(--dim)]">{slashPhonetic(active.phonetic)}</span>
-          ) : (
-            <span className="text-xs text-[var(--dim)]">音标待核对</span>
-          )}
-          <SpeakButton text={active.display} label="🔊 读音" wordKey={active.key} />
-          {/* 等级色块在读音后面（用户 2026-12-03）：跟在小喇叭后面、同一行。 */}
-          {active.wordLevel && LEVEL_COLOR[active.wordLevel] && (
-            <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[active.wordLevel] }}>{active.wordLevel}</span>
-          )}
-        </div>
-        {/* 录音署名：有真人录音就署名，没有不说明（不写“暂无真人录音”）。
-            另起小字一行，不挤顶行。 */}
-        {active.speakOk !== false && active.speakIsRecording && active.speakEntry && (
-          <p className="mt-1 text-xs text-[var(--dim)]">
-            真人录音：{active.speakEntry.author}（{active.speakEntry.license}）·{" "}
-            <a href={active.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
-          </p>
-        )}
-        {/* 意思行（用户 2026-12-03）：词性和中文意思在第二排，中文意思
-            加粗变红，不用括号。词性是淡色小标签，意思加粗红、一眼看到。 */}
-        <p className="mt-1 text-base">
-          {active.pos && <span className="text-[var(--dim)]">{active.pos} </span>}
-          <span className="font-bold text-[#C8432B]">{active.hasGloss && active.zh ? active.zh : "暂无释义"}</span>
-        </p>
+        {/* 顶部（2026-12-03 用户定稿，完整卡与简单提示共用 WordCardTop）：
+            第一排一行：单词 + 音标 + 🔊 读音 + 等级色块 + 词性；
+            第二排只剩中文意思，加粗变红，不用括号。 */}
+        <WordCardTop
+          display={active.display}
+          phonetic={active.phonetic}
+          wordKey={active.key}
+          wordLevel={active.wordLevel}
+          pos={active.pos}
+          meaning={active.hasGloss && active.zh ? stripOuterParens(active.zh) : null}
+          speakIsRecording={active.speakOk !== false && active.speakIsRecording}
+          speakEntry={active.speakEntry}
+        />
         {active.speakOk === false && (
           <p className="mt-1 text-xs text-[#C8432B]">当前浏览器不支持语音朗读，所以这次没能自动发音。</p>
         )}
@@ -971,28 +1011,19 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
             <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡</span>
             <button onClick={onClose} className="min-h-[44px] lg:min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起提示">收起 ✕</button>
           </div>
-          <div className="mt-2 flex items-center gap-2 flex-wrap">
-            <span className="en text-2xl font-bold">{tip.display}</span>
-            {tip.phonetic ? (
-              <span className="text-[var(--dim)]">{slashPhonetic(tip.phonetic)}</span>
-            ) : (
-              <span className="text-xs text-[var(--dim)]">音标待核对</span>
-            )}
-            <SpeakButton text={tip.display} label="🔊 读音" wordKey={tip.key} />
-            {tip.wordLevel && LEVEL_COLOR[tip.wordLevel] && (
-              <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[tip.wordLevel] }}>{tip.wordLevel}</span>
-            )}
-          </div>
-          {tip.speakIsRecording && tip.speakEntry && (
-            <p className="mt-1 text-xs text-[var(--dim)]">
-              真人录音：{tip.speakEntry.author}（{tip.speakEntry.license}）·{" "}
-              <a href={tip.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
-            </p>
-          )}
-          <p className="mt-1 text-base">
-            {tip.pos && <span className="text-[var(--dim)]">{tip.pos} </span>}
-            <span className="font-bold text-[#C8432B]">{tip.zh ? tip.zh : "暂无释义"}</span>
-          </p>
+          {/* 顶部（2026-12-03 用户定稿，和完整版共用 WordCardTop，
+              大小粗细一模一样，只比完整版少下面的 f 讲解句、搭配、
+              词根记忆、例句、加入单词卡、展开更多）。 */}
+          <WordCardTop
+            display={tip.display}
+            phonetic={tip.phonetic}
+            wordKey={tip.key}
+            wordLevel={tip.wordLevel}
+            pos={tip.pos}
+            meaning={tip.zh ? stripOuterParens(tip.zh) : null}
+            speakIsRecording={tip.speakIsRecording}
+            speakEntry={tip.speakEntry}
+          />
         </div>
       </div>
     </>

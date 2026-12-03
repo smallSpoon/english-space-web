@@ -103,13 +103,13 @@ function drawCloudSize(wordLen: number, scale: number, isDesktop: boolean, fontC
   // 手机端冲击力（2026-12-03 用户要求：手机端玩一玩冲击力再强
   // 一些，改字体大小和聚散幅度）：手机字号范围 18–48（原来 12–32），
   // 比原来大一档，词更大更醒目；桌面端 20–56 不动。
-  // 小词下限（2026-12-03 用户报：点到最后剩下的全是小的、看不清）：
-  // 钟形的小头抬高——桌面 20→24、手机 18→22，再加最小 15px 的兜底，
-  // 剩到最后的小词也看得清。
-  const lo = isDesktop ? 24 : 22, hi = isDesktop ? 56 : 48;
+  // 小词下限（2026-12-03 用户报：点到最后剩下的全是小的、看不清；
+  // 多几轮聚散后单词越来越小）：钟形的小头再抬高——桌面 24→28、
+  // 手机 22→26，再加最小 20px 的兜底，词不会越收越小、收到看不清。
+  const lo = isDesktop ? 28 : 26, hi = isDesktop ? 56 : 48;
   let s = (lo + (hi - lo) * bell) * scale;
   if (wordLen > 8) s *= 0.92; // 长词略收一点，少撞在一起
-  return Math.round(Math.max(15, Math.min(fontCap, s)));
+  return Math.round(Math.max(20, Math.min(fontCap, s)));
 }
 // 等级颜色：每级一个颜色，五颜六色（2026-12-02 用户要求：选等级出
 // 随机混级的一批，全部等级都可能出现，云是五颜六色、大小不一、
@@ -424,8 +424,8 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
     const ang = rand() * Math.PI * 2;
     let w = measureWidth(it.word, it.size);
     let h = it.size * 1.4 + 4;
-    while (it.size > 11 && (w > cw - 8 || h > ch - 8)) {
-      it.size = Math.max(15, Math.round(it.size * 0.85));
+    while (it.size > 20 && (w > cw - 8 || h > ch - 8)) {
+      it.size = Math.max(20, Math.round(it.size * 0.85));
       w = measureWidth(it.word, it.size);
       h = it.size * 1.4 + 4;
     }
@@ -560,9 +560,9 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
   };
   for (const it of [...out].sort((a, b) => measureWidth(b.word, b.size) - measureWidth(a.word, a.size))) {
     let placedOk = false;
-    for (let attempt = 0; attempt < 5 && !placedOk; attempt++) {
+    for (let attempt = 0; attempt < 3 && !placedOk; attempt++) {
       const scaleDown = Math.pow(0.85, attempt);
-      const fs = Math.max(15, Math.round(it.size * scaleDown));
+      const fs = Math.max(20, Math.round(it.size * scaleDown));
       const w = measureWidth(it.word, fs); // 画布实测宽，见 measureWidth
       const h = fs * 1.4 + 4; // 实测按钮高约 1.4 倍字号，多留 4px 余量
       // 沿射线喷：先在整条线上随机撒，撞上了就往线头滑——爆开的力
@@ -591,7 +591,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
       for (let rt = 0; rt < 6 && !placedOk; rt++) {
         const tilt2 = rand() * Math.PI * 2;
         for (let attempt = 0; attempt < 2 && !placedOk; attempt++) {
-          const fs = Math.max(15, Math.round(it.size * Math.pow(0.85, attempt)));
+          const fs = Math.max(20, Math.round(it.size * Math.pow(0.85, attempt)));
           const w = measureWidth(it.word, fs);
           const h = fs * 1.4 + 4;
           for (let t = 0; t < 120 && !placedOk; t++) {
@@ -608,19 +608,21 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
       }
     }
     if (!placedOk) {
-      // 实在找不到干净位置也不叠在正中间：字号一档档往下收（0.6 →
-      // 0.5 → 0.4 → 0.32，最小 11px），每档换几个倾斜角、多试些随机
+      // 实在找不到干净位置也不叠在正中间：字号一档档往下收（0.7 →
+      // 0.6 → 0.5，最小 20px），每档换几个倾斜角、多试些随机
       // 点，先找干净位置；实在没有才挑撞上最少、包围盒重叠最小的那个
       // 放下，不丢词。长词（darting-rabbit 这类 14 字母的）在满团里
       // 原尺寸根本塞不下，收小一档常常就找到干净空位——以前兜底只用
       // 0.6 档，比螺旋最后一档（0.52）还大，干净点找得到才怪。
+      // 收得别太狠（2026-12-03 用户报：多几轮聚散后单词越来越小）：
+      // 兜底不低于 0.5 倍、不低于 20px，词不会越收越小、收到看不清。
       // 兜底收紧（2026-12-03）：重叠只接受“少量叠”（撞 1 个且包围盒
       // 重叠不超自身两成）；撞得多的在最小字号上多换几个倾斜角再找
       // 一轮，实在没有才接受撞得最少的。圆心不再丢词。
       type BestSpot = { x: number; y: number; score: number; rect: RRect; tilt: number; size: number; hits: number; area: number } | null;
       const bestBox: { current: BestSpot } = { current: null };
-      for (const f of [0.6, 0.5, 0.4, 0.32]) {
-        const fs = Math.max(15, Math.round(it.size * f));
+      for (const f of [0.7, 0.6, 0.5]) {
+        const fs = Math.max(20, Math.round(it.size * f));
         const w = measureWidth(it.word, fs);
         const h = fs * 1.4 + 4;
         const tryTilt = (tilt: number): boolean => {
@@ -665,7 +667,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
         const bb = aabbOf(best.rect);
         const small = best.hits === 1 && best.area <= 0.2 * bb.aw * bb.ah;
         if (!small) {
-          const fs = Math.max(15, Math.round(it.size * 0.32));
+          const fs = Math.max(20, Math.round(it.size * 0.5));
           const w = measureWidth(it.word, fs);
           const h = fs * 1.4 + 4;
           const tryTilt2 = (tilt: number): boolean => {

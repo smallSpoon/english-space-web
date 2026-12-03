@@ -102,19 +102,24 @@ const LEVEL_SIZE: Record<string, number> = { A1: 16, A2: 21, B1: 26, B2: 31, C1:
 // 之前均匀分布看着几乎都大）。每档一个区间、一个概率。大小不分
 // 等级、纯随机；一轮内定死，重启一轮（换一批）才重抽。
 // 桌面：超小 22–32（25%）、中小 33–48（35%）、大 49–64（25%）、
-// 超大 65–80（15%）。手机：超小 18–26、中小 27–40、大 41–54、
+// 单词大小六档（2026-12-03 用户：再多加一个更小的、和一个中小的，
+// 共 6 档）。桌面：迷你 14–21（12%）、超小 22–31（20%）、小 32–41
+// （25%）、中小 42–52（20%）、大 53–64（15%）、超大 65–80（8%）。
+// 手机：迷你 12–17、超小 18–25、小 26–33、中小 34–44、大 45–54、
 // 超大 55–68，概率同桌面。
 const SIZE_TIERS = (isDesktop: boolean) =>
   isDesktop
-    ? [{ lo: 22, hi: 32, p: 0.25 }, { lo: 33, hi: 48, p: 0.35 }, { lo: 49, hi: 64, p: 0.25 }, { lo: 65, hi: 80, p: 0.15 }]
-    : [{ lo: 18, hi: 26, p: 0.25 }, { lo: 27, hi: 40, p: 0.35 }, { lo: 41, hi: 54, p: 0.25 }, { lo: 55, hi: 68, p: 0.15 }];
+    ? [{ lo: 14, hi: 21, p: 0.12 }, { lo: 22, hi: 31, p: 0.20 }, { lo: 32, hi: 41, p: 0.25 }, { lo: 42, hi: 52, p: 0.20 }, { lo: 53, hi: 64, p: 0.15 }, { lo: 65, hi: 80, p: 0.08 }]
+    : [{ lo: 12, hi: 17, p: 0.12 }, { lo: 18, hi: 25, p: 0.20 }, { lo: 26, hi: 33, p: 0.25 }, { lo: 34, hi: 44, p: 0.20 }, { lo: 45, hi: 54, p: 0.15 }, { lo: 55, hi: 68, p: 0.08 }];
 // 消失时笔画加粗分档（2026-12-03 用户：超大消失时笔画太粗了，
 // 按档设等级——从小到大、从细到粗消失）。描边/字重按档递增，
 // 超大封顶 0.06em（原来 fly-big 一律 0.08em，超大词糊成一团）。
 const TIER_THICKEN = [
-  { stroke: "0.015em", weight: 500 }, // 超小：几乎不加粗，细着消失
-  { stroke: "0.03em", weight: 700 },  // 中小
-  { stroke: "0.045em", weight: 800 }, // 大
+  { stroke: "0.01em", weight: 500 },  // 迷你：几乎不加粗，细着消失
+  { stroke: "0.015em", weight: 500 }, // 超小
+  { stroke: "0.03em", weight: 600 },  // 小
+  { stroke: "0.04em", weight: 700 },  // 中小
+  { stroke: "0.05em", weight: 800 },  // 大
   { stroke: "0.06em", weight: 900 },  // 超大：封顶，不糊
 ];
 function sizeTierIndex(size: number, isDesktop: boolean): number {
@@ -124,6 +129,18 @@ function sizeTierIndex(size: number, isDesktop: boolean): number {
   }
   return tiers.length - 1;
 }
+// 同一个单词永远同一个大小（用户 2026-12-03 18:10 明确：
+// “固定同一个单词同一个大小”）：大小由词本身的哈希决定，不随
+// 批次重抽；换一批再见到同一个词，大小不变。倾斜角仍每批随机。
+function wordHash(s: string): number {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function wordSize(word: string, isDesktop: boolean): number {
+  return drawSize(mulberry32(wordHash(word)), isDesktop);
+}
+
 function drawSize(rand: () => number, isDesktop: boolean): number {
   const tiers = SIZE_TIERS(isDesktop);
   const u = rand();
@@ -384,20 +401,21 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
   // （弹窗）字号不动。
   const isDesktop = w >= 700;
   const sized = (w2: PoolWord): CloudWord => {
-    const s = drawSize(rand, isDesktop);
+    const s = wordSize(w2.word, isDesktop); // 大小由词本身定（见 wordSize）
     return { ...w2, x: 0, y: 0, size: s, tilt: rand() * Math.PI * 2 };
   };
   const items: CloudWord[] = [];
   if (countOverride !== undefined) {
     for (const w2 of arr.slice(0, cap)) items.push(sized(w2));
   } else {
-    // 墨水预算（2026-12-03 用户：散开不重叠、或重叠概率低于 5%）：
+    // 墨水预算（2026-12-03 用户：散开不重叠、或重叠概率低于 5%；
+    // 2026-12-03 18:07 用户再要求“散开范围再大一点、几乎不重叠”）：
     // 散开是隐形圆，预算按圆面积算（π·R²，R = 短边一半），不是
-    // 按长方形面积算——长方形预算会把圆塞爆、只能叠。填 0.8：
+    // 按长方形面积算——长方形预算会把圆塞爆、只能叠。填 0.55：
     // 词是斜着放的旋转矩形，SAT 按词本身判碰、比包围盒省地方，
-    // 0.8 的圆面积预算 + 排位兜底，叠的词能控制在 5% 以内。
+    // 0.55 的圆面积预算 + 排位兜底，叠的词能压到几乎没有。
     const circleR = Math.min(w, h) / 2;
-    const budget = Math.PI * circleR * circleR * 0.8;
+    const budget = Math.PI * circleR * circleR * 0.55;
     let area = 0;
     for (const w2 of arr) {
       if (items.length >= cap) break;
@@ -526,8 +544,8 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
   const sprayPoint = (ray: { ang: number; maxR: number }, farOnly: boolean) => {
     const u = rand();
     const frac = farOnly ? 0.65 + rand() * 0.35
-      : u < 0.5 ? rand() * 0.4
-      : u < 0.8 ? 0.4 + rand() * 0.3
+      : u < 0.25 ? rand() * 0.4
+      : u < 0.6 ? 0.4 + rand() * 0.3
       : 0.7 + rand() * 0.3;
     const rr = ray.maxR * frac;
     const ang = ray.ang + (rand() - 0.5) * 0.2;
@@ -669,6 +687,23 @@ export default function WordGraphPage() {
   const unknownRef = useRef(unknown);
   knownRef.current = known;
   unknownRef.current = unknown;
+  // 认识过的全部词（跨批累计，见 knownAll)：新一批要排除它们，
+  // 不然刚认识完的词下一轮又出现。来源：本机 localStorage 里
+  // 已记为 mastered 的词 + 本次会话里新认识的词（markKnown 里加）。
+  // 登录用户还以 Supabase 为准（markKnown 已写库），这里只用本机
+  // 的做排除——本机没记的、登录后认识的词，本次会话里也会进这个集合。
+  const knownAllRef = useRef<Set<string> | null>(null);
+  const knownAll = (): Set<string> => {
+    if (!knownAllRef.current) {
+      const s = new Set<string>();
+      try {
+        const cur = JSON.parse(localStorage.getItem(LOCAL_PROGRESS_KEY) ?? "{}");
+        for (const [w, v] of Object.entries(cur)) if (v === "mastered") s.add(w);
+      } catch { /* 本机没有记录 */ }
+      knownAllRef.current = s;
+    }
+    return knownAllRef.current;
+  };
   // 正在乱飞走的词：词 → 本次乱飞的随机路径参数（见 markKnown）。
   // 飞完才从团里拿掉，飞的时候词还在 DOM 里跑动画。
   const [flying, setFlying] = useState<Record<string, FlyParams>>({});
@@ -895,7 +930,12 @@ export default function WordGraphPage() {
       layoutNonceRef.current = 0;
       setBurst(false);
       burstRef.current = false;
-      const next = placePile(pickItems(filtered, seed, cloudW, cloudH, undefined, onlyRelated), seed, cloudW, cloudH);
+      // 新一批排除认识过的词（knownAll)：刚认识完的词下一轮不
+      // 再出现；要是排除后一个不剩（这等级的词全认识了），就用
+      // 全量再出一批——总比空团好。
+      const fresh = filtered.filter((w) => !knownAll().has(w.word));
+      const pool = fresh.length > 0 ? fresh : filtered;
+      const next = placePile(pickItems(pool, seed, cloudW, cloudH, undefined, onlyRelated), seed, cloudW, cloudH);
       setBatch(next);
       setBatchTotal(next.length);
       setKnown(new Set());
@@ -942,6 +982,15 @@ export default function WordGraphPage() {
 
   const reviewed = known.size + unknown.size;
   const done = batchTotal > 0 && batch.length === 0; // 团里一个不剩 = 全认识了
+  // 玩完一批自动出新一轮（用户 2026-12-03 18:07：所有单词消失后
+  // 自动开启新一轮，不需要提醒点击卡片）：done 一变真，等 600ms
+  // （让最后一个飞走动画落定）就换一个新 seed，新一批自己出来。
+  // 不出“复习完了”横幅、不等用户点。
+  useEffect(() => {
+    if (!done) return;
+    const t = window.setTimeout(() => setSeed(Math.floor(Math.random() * 1e9)), 600);
+    return () => window.clearTimeout(t);
+  }, [done]);
 
   // 单击一个词 = 不认识：卡片就贴着这个词弹出来（2026-12-02 用户要求，
   // 不要出现在浏览区最左上角）。意思直接显示——单击就已经是“不认识”
@@ -1055,6 +1104,7 @@ export default function WordGraphPage() {
     if (flyingRef.current[word]) return; // 已经在飞了，别重复记
     setKnown((prev) => new Set(prev).add(word));
     setUnknown((prev) => { const n = new Set(prev); n.delete(word); return n; });
+    knownAll().add(word); // 认识过的词进累计集合，新一批不再出
     // 先定好本次消失方式并放声音，再做网络保存：声音不要等保存
     // （await 会脱离点击手势，iOS 就不解锁音频了）。
     const MODES: FlyMode[] = ["plane", "boom", "fly"];
@@ -1698,24 +1748,16 @@ export default function WordGraphPage() {
         </div>
       )}
 
-      {/* “复习完了”横幅：照常显示，不跟着藏。 */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 px-3 pb-2">
-        {done && (
-          <div className="pointer-events-auto rounded border-2 border-[#9A7414] bg-[#F5ECD2] p-4 text-center">
-            <p className="font-bold">这批复习完了 🎉 认识 {known.size}/{batchTotal} 个</p>
-            <p className="mt-1 text-sm text-gray-600">不认识的已经进了艾宾浩斯复习，明天再见。想继续就换一批新的。</p>
-            <button onClick={() => setSeed(Math.floor(Math.random() * 1e9))} className="mt-3 rounded-full bg-black text-white px-4 py-2 text-sm font-bold">换一批新的 ↻</button>
-          </div>
-        )}
-      </div>
+      {/* “复习完了”横幅已删（用户 2026-12-03 18:07：玩完一批自动出
+          新一轮，不需要提醒点击卡片）：done 一变真就自动换 seed，
+          新一批自己出来，不出横幅、不等用户点。 */}
 
       {/* 底部小字说明（2026-12-02 用户要求）：和上面两排可选项一样
           悬浮隐藏——平时藏起，鼠标移到最底部才浮现，移开收回去、
           重点还给单词。外层是 48px 高的命中区（下 24px 感应条 +
           上 24px 空白带，移到最底部附近就浮现；不挡词），说明面
-          板绝对定位在感应条上面；触屏点一下感应条也可以开关。
-          复习完了时不显示说明，只留横幅。 */}
-      {!done && (
+          板绝对定位在感应条上面；触屏点一下感应条也可以开关。 */}
+      {(
         <div
           className="absolute inset-x-0 bottom-0 z-30 flex h-12 flex-col justify-end"
           onMouseEnter={() => setShowNote(true)}

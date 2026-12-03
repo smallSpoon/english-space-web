@@ -1299,24 +1299,32 @@ export default function WordGraphPage() {
       return;
     }
     if (pending) { clearTimeout(pending.timer); clickPending.current = null; }
-    // 单击：立刻读一遍发音（用户 2026-12-03 21:46；不用等 500ms 判别，
-    // 读早一点耳朵跟得上；双击时第一击也会读一声，是正常的）。
-    speakWord(w.word, undefined, 0.9);
+    // 发音不在第一击就读，改到 500ms 判别窗确认是单击之后再读
+    // （用户 2026-12-03 23:12：双击时不发音，因为有消失的音效了）。
+    // 之前是第一击立刻读（21:46 定“读早一点耳朵跟得上”），但第一击
+    // 读了、第二击又双击飞走，就会发音和消失音效叠在一起；改成等
+    // 500ms 确认不是双击再读，双击直接飞走、只留消失音效，不发音。
+    // 代价是单击的发音晚 500ms，但卡片本来也是 500ms 后才弹，
+    // 发音和卡片一起到，正好对上。
     if (!burstRef.current) {
       burstCloud(); // 聚拢时点词只散开，不开卡（不变）
       clickPending.current = {
         word: w.word,
-        timer: setTimeout(() => { clickPending.current = null; }, 500),
+        timer: setTimeout(() => {
+          clickPending.current = null;
+          speakWord(w.word, undefined, 0.9);
+        }, 500),
       };
       return;
     }
-    // 散开状态：等 500ms 确认不是双击，再弹完整版单词卡
+    // 散开状态：等 500ms 确认不是双击，再读发音、弹完整版单词卡
     // （简单版单词卡已取消，用户 2026-12-03 21:46；forceFull=true
     // 不走等级分流，任何词都出完整卡；锚点就是被点的词本身）。
     clickPending.current = {
       word: w.word,
       timer: setTimeout(() => {
         clickPending.current = null;
+        speakWord(w.word, undefined, 0.9);
         const r = resolveWord(w.word, []);
         handleSelect(w.word, { top: cy, left: cx, right: cx, bottom: cy, width: 0, height: 0 }, { zh: r.zh, phonetic: r.phonetic ? `/${r.phonetic}/` : undefined, level: r.wordLevel }, true);
       }, 500),

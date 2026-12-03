@@ -1566,13 +1566,6 @@ export default function WordGraphPage() {
            哪个词就划线，卡关掉线就消失；和悬停的下划线一样，只划线、不加底色。
            不放进 hover:hover——手机点一下也要划线。 */
         .cloud-word button.card-open { text-decoration: underline; }
-        /* 手机端（hover: none）词尾不加色块、直接显示单词的等级色
-           （用户 2026-12-03 22:58）。背面 inline 样式写了等级色底 + 白字，
-           这里用 !important 盖掉：底色变透明、字色继承按钮的等级色、
-           只留 2px 间距。桌面端（hover: hover）不动，仍是色块白字。 */
-        @media (hover: none) {
-          .cloud-word button .word-flip-back { background-color: transparent !important; color: inherit !important; padding: 0 2px !important; }
-        }
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
         /* 弹珠随机跳（用户 2026-12-03 21:58：原来是沿原路来回摆，
            没有用力跳的感觉；现在改成松手后先跳到屏幕的任意其他地方
@@ -1965,10 +1958,11 @@ export default function WordGraphPage() {
                                   // 词尾的词性 + 第一义，字体很小（用户 2026-12-03 22:51）：
                                   // 词号的 0.3 倍、封顶 16px、保底 10px；之前是 0.45 倍、封顶 28px，太大。
                                   fontSize: `${Math.min(16, Math.max(10, w.size * 0.3))}px`,
-                                  backgroundColor: LEVEL_COLOR[w.level] ?? "#1f2937",
-                                  color: "#fff",
-                                  padding: "2px 10px",
-                                  borderRadius: "6px",
+                                  // 不加色块（用户 2026-12-03 23:08：网页端尾部也是不带色块；
+                                  // 手机端 22:58 已定不加色块）：直接显示单词的等级色，底色透明，
+                                  // 只留 2px 间距。桌面端和手机端一样。
+                                  color: LEVEL_COLOR[w.level] ?? "#1f2937",
+                                  padding: "0 2px",
                                 }}
                               >
                                 {flipBack(hoverInfo.get(w.word))}

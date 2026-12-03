@@ -680,7 +680,7 @@ export function WordCardTop(props: {
         )}
         <SpeakButton text={display} label="🔊 读音" wordKey={wordKey} />
         {wordLevel && LEVEL_COLOR[wordLevel] && (
-          <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[wordLevel] }}>{wordLevel}</span>
+          <span className="rounded-full px-2 py-0.5 text-[11px] font-black leading-normal text-white" style={{ backgroundColor: LEVEL_COLOR[wordLevel] }}>{wordLevel}</span>
         )}
       </div>
       {speakIsRecording && speakEntry && (

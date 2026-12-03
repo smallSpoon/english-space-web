@@ -100,7 +100,10 @@ const LEVEL_SIZE: Record<string, number> = { A1: 16, A2: 21, B1: 26, B2: 31, C1:
 // 批里聚散只换位置、不换大小（一个词在聚合和散开时是同一个大小）。
 function drawCloudSize(wordLen: number, scale: number, isDesktop: boolean, fontCap: number, rand: () => number): number {
   const bell = (rand() + rand() + rand()) / 3; // 0..1，钟形，中心 0.5
-  const lo = isDesktop ? 20 : 12, hi = isDesktop ? 56 : 32;
+  // 手机端冲击力（2026-12-03 用户要求：手机端玩一玩冲击力再强
+  // 一些，改字体大小和聚散幅度）：手机字号范围 18–48（原来 12–32），
+  // 比原来大一档，词更大更醒目；桌面端 20–56 不动。
+  const lo = isDesktop ? 20 : 18, hi = isDesktop ? 56 : 48;
   let s = (lo + (hi - lo) * bell) * scale;
   if (wordLen > 8) s *= 0.92; // 长词略收一点，少撞在一起
   return Math.round(Math.max(11, Math.min(fontCap, s)));
@@ -350,11 +353,12 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
   // 浏览器端（宽版面，w ≥ 700）：字放大一档（2026-12-03 用户要求：
   // 玩一玩铺开的单词多一些、同时放大字体），上限 76→96；墨水预算
   // 放宽到 0.5，预算全给词数。大小用钟形自然分布（drawCloudSize），
-  // 一轮里有大有小、过渡自然。手机端不动。
-  // 注意：放大的只是词团里的单词，单词卡（弹窗）字号不动。
+  // 一轮里有大有小、过渡自然。手机端冲击力（2026-12-03 用户要求）：
+  // 字号系数 1→1.2、上限 76→96，词更大；注意：放大的只是词团里
+  // 的单词，单词卡（弹窗）字号不动。
   const isDesktop = w >= 700;
-  const scale = Math.max(0.55, Math.min(2, h / 680)) * (isDesktop ? 1.3 : 1);
-  const fontCap = isDesktop ? 96 : 76;
+  const scale = Math.max(0.55, Math.min(2, h / 680)) * (isDesktop ? 1.3 : 1.2);
+  const fontCap = isDesktop ? 96 : 96;
   const sized = (w2: PoolWord): CloudWord => {
     const s = drawCloudSize(w2.word.length, scale, isDesktop, fontCap, rand);
     return { ...w2, x: 0, y: 0, size: s, tilt: rand() * Math.PI * 2 };
@@ -392,19 +396,23 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
 }
 
 // 聚拢排法（点前状态）：词叠着堆在中心附近，有疏有密、乱七八糟——
-// 位置纯随机，允许重叠。堆也是隐形的圆形（2026-12-03 用户纠正：
-// 是放射状，那就是隐形的圆形），半径取宽高里小的那一半，词可以
-// 铺到圆边，不只挤在中间一个小点里。
+// 位置纯随机，允许重叠。堆也是放射状的一团（2026-12-03 用户澄清：
+// “隐形的圆”说的是放射的感觉、不是真的圆形，提它只是怕改成方
+// 的长方形铺满），半径取宽高里小的那一半，词可以铺到圆边，不只
+// 挤在中间一个小点里。
 function placePile(items: CloudWord[], seed: number, cw: number, ch: number): CloudWord[] {
   const rand = mulberry32(seed ^ 0x51f7);
   const out = items.map((w) => ({ ...w }));
   const cx = cw / 2, cy = ch / 2;
   // 浏览器端（宽版面，cw ≥ 700）聚拢也铺得开：核心圈 0.38*小边、
-  // 外圈 0.55*小边；手机端用原来的小圈。摊开一点，聚合时大小层次
-  // 才看得见——堆得太死，小词全被大词盖住，看着就全是大的、没层次
+  // 外圈 0.55*小边。手机端冲击力（2026-12-03 用户要求：聚散幅度
+  // 拉大）：手机聚拢收得更紧（核心圈 0.12、外圈 0.30，原来 0.18/
+  // 0.42），词团缩成一颗密实的球，点一下再炸开铺满整屏，聚和散
+  // 的反差越大、冲击力越强。摊开一点，聚合时大小层次才看得见——
+  // 堆得太死，小词全被大词盖住，看着就全是大的、没层次
   // （2026-12-03 用户问：聚合的没有层次、都是很大的）。
   const isDesktop = cw >= 700;
-  const coreF = isDesktop ? 0.38 : 0.18, outerF = isDesktop ? 0.55 : 0.42;
+  const coreF = isDesktop ? 0.38 : 0.12, outerF = isDesktop ? 0.55 : 0.30;
   for (const it of out) {
     const core = rand() < 0.6;
     const frac = core ? coreF : outerF;
@@ -434,13 +442,13 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
 // 放射排法（点后状态）：词与词不叠，从中心向四面八方无规则放射
 // 散开——点一下整团像炸开一样散出去，排好就能一个一个点着复习。
 // 入参是已定好词、字号、倾斜角的一批，只重排位置，不换词、不改
-// 字号（兜底收小除外）。是放射状、就是隐形的圆形（2026-12-03
-// 用户纠正 + 漫画集中线参考图）：词沿射线从中心向外炸，整体是
-// 个圆形的爆发团，射线到圆边都是同一个距离；里面密、外面疏，
-// 越到外层越疏。不要规矩的圆圈排布（2026-12-02 用户要求）：位置是
-// 随机撒点、不是螺旋一圈圈填——每个方向扇区一个随机的最远半径
-// （有的方向喷得远、有的近），距离分布不均匀（近处密、远处疏），
-// 边缘自然参差不齐、有疏有密，像炸开的一样。
+// 字号（兜底收小除外）。是放射状、呈现一种隐形的圆（2026-12-03
+// 用户澄清 + 漫画集中线参考图）：词沿射线从中心向外炸，里面密、
+// 外面疏，越到外层越疏；“圆”说的是放射的感觉、不是真的圆形，提
+// 它只是怕改成方的（长方形铺满）。不要规矩的圆圈排布（2026-12-02
+// 用户要求）：位置是随机撒点、不是螺旋一圈圈填——每个方向扇区一
+// 个随机的最远半径（有的方向喷得远、有的近），距离分布不均匀
+// （近处密、远处疏），边缘自然参差不齐、有疏有密，像炸开的一样。
 function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): CloudWord[] {
   const rand = mulberry32(seed ^ 0x2ad1);
   const out = items.map((w) => ({ ...w }));
@@ -453,19 +461,31 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
   // 快满了再放它，100px 的直槽根本找不到，只能叠在别人身上；先放它，
   // 小词再围着填空。
   const cx = cw / 2, cy = ch / 2;
-  // 隐形的圆（2026-12-03 用户纠正：是放射状，那就是隐形的圆形）。
-  // 圆的半径取宽高里小的那一半（留 4px 边距），射线到圆边都是同
-  // 一个距离，词沿射线从中心向外炸，整体是个圆形的爆发团——不
-  // 是长方形、也不是横着的椭圆。
-  const R = Math.min(cw, ch) / 2 - 4;
-  // 某方向到圆边的距离：圆上各方向都一样，就是半径 R。
-  const edgeDist = (_ang: number) => R;
+  // 放射状的爆发团（2026-12-03 用户纠正：“圆形我并不需要真的
+  // 圆形”——圆形说的是放射的感觉：从中心向四面八方炸、里面密
+  // 外面疏，不是一个几何圆）。所以不把爆发团收进一个以短边为准
+  // 的小圆里，而是让它铺满整个版面：横半轴 Rx = 宽的一半、纵半
+  // 轴 Ry = 高的一半（各留 4px 边距），手机上竖着铺满整屏、电脑
+  // 上横着铺满整屏，冲击力才够。放射的感觉靠射线和密度梯度（里面
+  // 密、外面疏），不是靠圆边界。
+  const Rx = cw / 2 - 4, Ry = ch / 2 - 4;
+  // 某方向到椭圆边的距离：极坐标下的椭圆半径
+  // R(θ) = Rx·Ry / sqrt((Ry·cosθ)² + (Rx·sinθ)²)。
+  const edgeDist = (ang: number) => {
+    const cos = Math.cos(ang), sin = Math.sin(ang);
+    return (Rx * Ry) / Math.sqrt((Ry * cos) ** 2 + (Rx * sin) ** 2);
+  };
   const rays = Array.from({ length: 8 + Math.floor(rand() * 6) }, () => {
     const ang = rand() * Math.PI * 2;
     return {
       ang,
-      maxR: edgeDist(ang) * (0.45 + rand() * 0.55),
-      w: 0.3 + rand() * 0.7, // 线的权重：有的线词多、有的线词少
+      // 夸张的放射状（2026-12-03 用户要求：不是真的圆、不需要规矩，
+      // 要夸张的放射状）：射线长短拉得更开——有的线只喷到 25% 就
+      // 停、有的线直冲到边（0.25–1.0，原来 0.45–1.0），长短反差大；
+      // 线的权重也拉得更开（0.15–1.6，原来 0.3–1.0），有的线词很
+      // 多、有的线几乎没词，爆开的感觉更野、更不规矩。
+      maxR: edgeDist(ang) * (0.25 + rand() * 0.75),
+      w: 0.15 + rand() * 1.45, // 线的权重：有的线词多、有的线词少
     };
   }).sort((a, b) => a.ang - b.ang);
   const totalW = rays.reduce((s, r) => s + r.w, 0);
@@ -475,19 +495,20 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     return rays[rays.length - 1];
   };
   // 沿一条射线喷一个点：里面密、外面疏（2026-12-03 用户要求：
-  // 放射状越到外层越疏、里面越密）。55% 的词落在中心 0–35%（密
-  // 集的核），30% 落在 35–70%（中层），只有 15% 喷到 70–100%
-  // 的线头（稀疏的外层长线）。线上位置左右抖——线是毛的、不是
-  // 直杠杠。
+  // 放射状越到外层越疏、里面越密）。夸张的放射状：65% 的词落在
+  // 中心 0–30%（更密集的核），25% 落在 30–65%（中层），只有 10%
+  // 喷到 65–100% 的线头（更稀疏的外层长线）——核更密、边更疏，
+  // 反差更大。线上位置左右抖——线是毛的、不是直杠杠；角度抖也
+  // 放大一点（0.12→0.2 弧度），射线更散、更不规矩。
   const sprayPoint = (ray: { ang: number; maxR: number }, farOnly: boolean) => {
     const u = rand();
-    const frac = farOnly ? 0.7 + rand() * 0.3
-      : u < 0.55 ? rand() * 0.35
-      : u < 0.85 ? 0.35 + rand() * 0.35
-      : 0.7 + rand() * 0.3;
+    const frac = farOnly ? 0.65 + rand() * 0.35
+      : u < 0.65 ? rand() * 0.3
+      : u < 0.9 ? 0.3 + rand() * 0.35
+      : 0.65 + rand() * 0.35;
     const rr = ray.maxR * frac;
-    const ang = ray.ang + (rand() - 0.5) * 0.12;
-    const perp = (rand() - 0.5) * Math.min(110, 30 + rr * 0.35);
+    const ang = ray.ang + (rand() - 0.5) * 0.2;
+    const perp = (rand() - 0.5) * Math.min(120, 30 + rr * 0.4);
     return {
       x: cx + rr * Math.cos(ang) - perp * Math.sin(ang),
       y: cy + rr * Math.sin(ang) + perp * Math.cos(ang),
@@ -518,16 +539,20 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     }
     return true;
   };
-  // 圆约束：词的旋转矩形包围盒整个收进圆里（中心到词中心的距离
-  // 加包围盒半对角线不超过半径 R），角不伸出圆外，散开的团自然
-  // 成圆形爆发团。
-  const inCircle = (r: RRect) => {
+  // 椭圆约束：词的旋转矩形包围盒整个收进椭圆里（归一化中心距
+  // 离加归一化包围盒半对角线不超过 1），角不伸出椭圆外，散开的
+  // 团自然成放射状爆发团。放射的感觉靠射线和密度梯度（里面密、
+  // 外面疏），边界是椭圆不是圆——用户 2026-12-03 澄清：圆形不
+  // 需要真的圆形，提“隐形的圆”只是怕改成方的（长方形铺满）。
+  const inEllipse = (r: RRect) => {
     const { aw, ah } = aabbOf(r);
-    return Math.hypot(r.x - cx, r.y - cy) + Math.hypot(aw / 2, ah / 2) <= R;
+    const dx = (r.x - cx) / Rx, dy = (r.y - cy) / Ry;
+    const halfDiag = Math.hypot((aw / 2) / Rx, (ah / 2) / Ry);
+    return Math.hypot(dx, dy) + halfDiag <= 1;
   };
   const placed: RRect[] = [];
   const fits = (r: RRect) => {
-    if (!inCircle(r)) return false;
+    if (!inEllipse(r)) return false;
     return !placed.some((p) => rectsHit(r, p));
   };
   for (const it of [...out].sort((a, b) => measureWidth(b.word, b.size) - measureWidth(a.word, a.size))) {
@@ -569,7 +594,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
           for (let t = 0; t < 120 && !placedOk; t++) {
             const ang = rand() * Math.PI * 2;
             const u = Math.sqrt(rand()); // 椭圆内面积均匀撒点
-            const rect = toRect(cx + u * R * Math.cos(ang), cy + u * R * Math.sin(ang), w, h, tilt2);
+            const rect = toRect(cx + u * Rx * Math.cos(ang), cy + u * Ry * Math.sin(ang), w, h, tilt2);
             if (fits(rect)) {
               placed.push(rect);
               it.x = rect.x; it.y = rect.y; it.size = fs; it.tilt = tilt2;
@@ -598,12 +623,12 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
         const tryTilt = (tilt: number): boolean => {
           for (let t = 0; t < 500; t++) {
             const ang = rand() * Math.PI * 2;
-            const u = Math.pow(rand(), 1.6); // 椭圆内点：指数 >1 偏向中心（里面密、外面疏）
-            const x = cx + u * 0.94 * R * Math.cos(ang);
-            const y = cy + u * 0.94 * R * Math.sin(ang);
+            const u = Math.pow(rand(), 2.0); // 椭圆内点：指数越大越偏向中心（夸张的放射状，核更密）
+            const x = cx + u * 0.94 * Rx * Math.cos(ang);
+            const y = cy + u * 0.94 * Ry * Math.sin(ang);
             const rect = toRect(x, y, w, h, tilt);
             const { aw, ah } = aabbOf(rect);
-            if (!inCircle(rect)) continue;
+            if (!inEllipse(rect)) continue;
             const hits = placed.filter((p) => rectsHit(rect, p)).length;
             let area = 0;
             for (const p of placed) {
@@ -643,11 +668,11 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
           const tryTilt2 = (tilt: number): boolean => {
             for (let t = 0; t < 500; t++) {
               const ang = rand() * Math.PI * 2;
-              const u = Math.pow(rand(), 1.6); // 椭圆内点：指数 >1 偏向中心（里面密、外面疏）
-              const x = cx + u * 0.94 * R * Math.cos(ang);
-              const y = cy + u * 0.94 * R * Math.sin(ang);
+              const u = Math.pow(rand(), 2.0); // 椭圆内点：指数越大越偏向中心（夸张的放射状，核更密）
+              const x = cx + u * 0.94 * Rx * Math.cos(ang);
+              const y = cy + u * 0.94 * Ry * Math.sin(ang);
               const rect = toRect(x, y, w, h, tilt);
-              if (!inCircle(rect)) continue;
+              if (!inEllipse(rect)) continue;
               const hits = placed.filter((p) => rectsHit(rect, p)).length;
               if (hits === 0) {
                 bestBox.current = { x, y, score: 0, rect, tilt, size: fs, hits: 0, area: 0 };
@@ -684,15 +709,15 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
         for (let t = 0; t < 200 && !done; t++) {
           const ang = rand() * Math.PI * 2;
           const u = Math.sqrt(rand()); // 椭圆内面积均匀撒点
-          const rect = toRect(cx + u * R * Math.cos(ang), cy + u * R * Math.sin(ang), wMin, hMin, it.tilt);
-          if (inCircle(rect)) {
+          const rect = toRect(cx + u * Rx * Math.cos(ang), cy + u * Ry * Math.sin(ang), wMin, hMin, it.tilt);
+          if (inEllipse(rect)) {
             placed.push(rect);
             it.x = rect.x; it.y = rect.y; it.size = fsMin;
             done = true;
           }
         }
         if (!done) {
-          const rect = toRect(cx + R * 0.3, cy, wMin, hMin, it.tilt);
+          const rect = toRect(cx + Rx * 0.3, cy, wMin, hMin, it.tilt);
           placed.push(rect);
           it.x = rect.x; it.y = rect.y; it.size = fsMin;
         }

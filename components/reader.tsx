@@ -662,10 +662,10 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
         <div className="flex items-center gap-2 flex-wrap">
           <span className="en text-lg font-bold">{active.display}</span>
         </div>
-        {/* 读音（用户 2026-12-03）：音标包斜线 /…/ + 小喇叭。有真人录音
+        {/* 读音（用户 2026-12-03）：音标包斜线 /…/ + 小喇叭 + 等级色块
+            （等级色块在读音后面、跟在小喇叭后面同一行）。有真人录音
             就署名，没有不说明（不写“暂无真人录音”）。这一行在词性+
-            翻译前面（用户 2026-12-03 定的顺序：音标 → 小喇叭 → 词性 →
-            红色翻译 → 等级色块）。 */}
+            翻译前面（顺序：音标 → 小喇叭 → 等级色块 → 词性 → 红色翻译）。 */}
         <p className="mt-1 flex items-center gap-2 flex-wrap text-sm">
           {active.phonetic ? (
             <span className="text-[var(--dim)]">{slashPhonetic(active.phonetic)}</span>
@@ -673,6 +673,10 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             <span className="text-xs text-[var(--dim)]">音标待核对</span>
           )}
           <SpeakButton text={active.display} label="🔊 读音" wordKey={active.key} />
+          {/* 等级色块在读音后面（用户 2026-12-03）：跟在小喇叭后面、同一行。 */}
+          {active.wordLevel && LEVEL_COLOR[active.wordLevel] && (
+            <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[active.wordLevel] }}>{active.wordLevel}</span>
+          )}
           {active.speakOk !== false && active.speakIsRecording && active.speakEntry && (
             <span className="text-xs text-[var(--dim)]">
               真人录音：{active.speakEntry.author}（{active.speakEntry.license}）·{" "}
@@ -680,17 +684,14 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             </span>
           )}
         </p>
-        {/* 意思行（用户 2026-12-03）：词性 + 红色中文意思 + 等级色块，
-            后面不加别的。翻译是红色（为了醒目、一眼看到是什么意思），
-            不是按钮是红色——“加入单词卡”按钮仍是黑色（默认样式）。
-            意思只变红、不加粗——这张卡的排版权重（字重层级）本来就
-            很好，粗细颜色都要保持（用户 2026-12-03 14:13）。等级保留。 */}
+        {/* 意思行（用户 2026-12-03）：词性 + 红色中文意思，后面不加别的。
+            翻译是红色（为了醒目、一眼看到是什么意思），不是按钮是红色
+            ——“加入单词卡”按钮仍是黑色（默认样式）。意思只变红、不加粗
+            ——这张卡的排版权重（字重层级）本来就很好，粗细颜色都要保持
+            （用户 2026-12-03 14:13）。等级色块已挪到读音行（小喇叭后面）。 */}
         <p className="mt-1 text-sm">
           {active.pos && <span className="text-[var(--dim)]">{active.pos} </span>}
           <span className="text-[#C8432B]">（{active.hasGloss && active.zh ? active.zh : "暂无释义"}）</span>
-          {active.wordLevel && LEVEL_COLOR[active.wordLevel] && (
-            <span className="ml-2 rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[active.wordLevel] }}>{active.wordLevel}</span>
-          )}
         </p>
         {active.speakOk === false && (
           <p className="mt-1 text-xs text-[#C8432B]">当前浏览器不支持语音朗读，所以这次没能自动发音。</p>

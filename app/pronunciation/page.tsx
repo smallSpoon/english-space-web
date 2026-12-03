@@ -72,13 +72,12 @@ export default function PronunciationPage() {
   // 弹层不自动关闭（2026-12-02 用户定：要留时间看清口腔图示部位；读完
   // 也不关，弹层一直开着慢慢看。关法：点弹层任意地方、点遮罩、点右上
   // 角收起、按 Esc——都在下面，全部保留）。
-  // 悬浮分组：悬停在网格上时，48 个音同时分成 5 组显示；移开恢复干净网格。
-  // hoverGroup = 悬停的那一组（高亮），hoverOn = 指针在网格上。
-  // 分组开关按钮已按用户要求去掉：分组只靠悬停显示，不靠按钮锁定。
-  // 手机上没有悬停：用户 2026-12-03 11:01 定，手机打开就是 48 张放一起、
-  // 不分组——触屏时 showGroups 恒为假，分组只在桌面鼠标悬停时出现。
-  // （之前 93f1220 走反了：让触屏默认一直显示分组，用户说打开还是分开的，
-  // 已按这次的选择改回来。）
+  // 分组规则（用户 2026-12-03 11:01、11:03 定）：
+  // 打开就是 48 张放一起、不分组；点一张卡片才分组（弹出口腔图的那一组
+  // 高亮、其余组变淡）；关掉口腔图就恢复回放一起的状态。
+  // 桌面仍保留鼠标悬停分组（没说的默认不动）；手机没有悬停，分组只靠点卡片。
+  // hoverGroup = 高亮的那一组，hoverOn = 指针在网格上。
+  // （之前 93f1220 走反了：让触屏默认一直显示分组，已按用户选择改回来。）
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
   const [hoverOn, setHoverOn] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
@@ -129,11 +128,12 @@ export default function PronunciationPage() {
       }),
     []
   );
-  // 分组只靠桌面鼠标悬停：触屏（hover: none）上 showGroups 恒为假，
-  // 打开就是 48 张连续排在一起，不出现分组标题；桌面仍是悬停才分组。
-  const showGroups = !isTouch && hoverOn;
-  // 触屏上没有“悬停的那一组”：高亮/变淡只在桌面算，手机上各卡一律平等显示。
-  const effectiveHoverGroup = isTouch ? null : hoverGroup;
+  // 分组出现两种时候：桌面鼠标悬停在网格上，或任意一张音标卡片的口腔图
+  // 正开着（点卡片才分组）。触屏上没有悬停，打开时 showGroups 为假，
+  // 48 张连续排在一起；点开卡片后 selected 非空，分组才出现。
+  const showGroups = (!isTouch && hoverOn) || selected !== null;
+  // 高亮的那一组：悬停时是悬停的组，点开卡片时是那张卡片所在的组。
+  const effectiveHoverGroup = hoverGroup;
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia?.("(hover: none)").matches) setIsTouch(true);
   }, []);
@@ -176,9 +176,16 @@ export default function PronunciationPage() {
   // 弹层打开后不自动关，慢慢看口腔图；点任意处 / 收起 / Esc 关。
   const openSound = (id: string) => {
     onSpeakSymbol(id);
+    // 点卡片才分组：把这张卡片所在的组记成高亮组，弹层开着时网格就分组显示。
+    const layer = PRON_LAYERS.find((l: any) => (l.ids as string[]).includes(id));
+    if (layer) setHoverGroup(layer.name);
     setSelected(id);
   };
   const selectedSound = selected ? PRON_SOUNDS.find((x: any) => x.id === selected) : null;
+
+  // 关掉口腔图就恢复回放一起：弹层关掉时把高亮组清掉；手机上 selected
+  // 一空 showGroups 即为假，网格恢复 48 张连续排。
+  useEffect(() => { if (!selected) setHoverGroup(null); }, [selected]);
 
   // Esc 关弹层（48 音标弹层、自然拼读弹层共用）。
   useEffect(() => {
@@ -316,8 +323,9 @@ export default function PronunciationPage() {
       <section aria-label="第一主线：48 个国际音标" className="ipa-section lg:my-auto">
       {/* 一个统一网格：没分组时 48 张卡连续排（每行 6 个），不按 5 层拆成
           5 个小网格；分组时每组前面出现一行整宽组名（col-span-full），组名
-          就是分界，卡片本身不重新挂载，焦点不会丢。悬停组高亮、其余组变淡
-          但都看得见；移开鼠标组名消失，恢复干净网格。分组只靠悬停显示。 */}
+          就是分界，卡片本身不重新挂载，焦点不会丢。高亮组正常显示、其余组
+          变淡但都看得见。分组只在两种时候出现：桌面鼠标悬停在网格上，或
+          点开了一张卡片的口腔图；关掉口腔图（或移开鼠标）就恢复干净网格。 */}
       {/* 桌面自适应放大（2026-12-02）：网格行 minmax(0,1fr) 均分撑满右区
           高度，卡片字号/内边距跟 100vh 走（见 globals.css 的 .pron-page
           变量）；超宽屏减列（1920 起 10 列、2400 起 8 列）。默认 4 行卡

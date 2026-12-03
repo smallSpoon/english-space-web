@@ -264,11 +264,18 @@ export default function PronunciationPage() {
     // 默认态都不再滚动：右侧内容靠压紧网格一屏放下；45vh 底部留白（只为
     // 滚动吸附服务）随之去掉。点开展示本质 / 讲法 / 辅助折叠、内容超出时，
     // 右侧仍可内部滚动（不是截死）。
+    // 2026-12-03 再修正：197px 里页眉按 84px 硬扣，但页眉实际高度随屏
+    // 幕/字体变（桌面 1919×998 量到 84px、Mac 窗口量到 107px），硬扣
+    // 84px 会让容器或高或矮、页首与页脚两头错位（用户 12:51 截图：本
+    // 质块下方与页脚下方各空出一大块）。改成跟实测 --nav-h（Nav 量
+    // header 高度写进来的，见 components/Nav.tsx），其余 113px 不变
+    // （主区上下 py-6 共 48px + 页脚 64px + 1px）；JS 未跑起来之前
+    // --nav-h 回落到 84px，和原来一样。
     // 宽度（同日用户要求：左侧三个按钮再往左，给右侧腾空间）：.pron-page
     // 在 globals.css 里放宽到 100vw−48px、左缘贴到离视口 24px（见该处注释），
     // 左侧栏随之贴左，右侧网格占满腾出来的宽度；导航栏和其他页面不动。
     // 手机（<lg）不走这套：自然流式滚动、分组标题默认显示，原样不动。
-    <div className="pron-page flex flex-col lg:overflow-hidden lg:h-[calc(100dvh-197px)]">
+    <div className="pron-page flex flex-col lg:overflow-hidden lg:h-[calc(100dvh-var(--nav-h,84px)-113px)]">
       {/* 页首大标题：和其他页面同一格式（语法篇 / 写作篇等都是
           <h1 className="text-3xl font-bold">），不要空着。
           大标题在金框外面，金框里不再另起一行小标题，避免重复。

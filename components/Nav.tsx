@@ -61,10 +61,10 @@ export default function Nav() {
   // 电脑端不自动收。定位仍是 fixed（iOS 上可靠，sticky 在用户
   // iPhone 上不跟随）。
   // fixed 脱离文档流，正文会被盖住，所以在 header 后面放一个同高
-  // 占位（实测 nav 高度 + 1px 底边），把正文顶下去。占位只跟收起时
+  // 占位（实测 header 高度），把正文顶下去。占位只跟收起时
   // 的导航栏同高；手机下拉菜单展开时面板盖在正文上面（菜单本该如此），
-  // 占位不跟着变。高度用 ResizeObserver 实测，换行、字体落位都自动跟上。
-  const navRef = useRef<HTMLElement | null>(null);
+  // 占位不跟着变。高度用 ResizeObserver 实测 header，换行、字体
+  // 落位都自动跟上。
   const [navH, setNavH] = useState(() =>
     typeof window !== "undefined" && window.innerWidth >= 1024 ? 84 : 52
   );
@@ -124,13 +124,19 @@ export default function Nav() {
       }, 2000);
     }
   }, [mobileOpen]);
+  // 菜单栏高度（2026-12-03 修正）：量 header（固定定位的那个元素），
+  // 不是内层 nav。之前量内层 nav 会在样式未落位时读到手机端高度
+  // （约 52px），占位就短了约 30px，页首标题贴住菜单栏底边、只剩
+  // 1–3px 余量，字体稍有不同就盖住（桌面 1919×998 与 Mac 窗口两次
+  // 实测都证实余量只有 1–3px，属临界状态）。header 的高度就是菜单栏
+  // 实际占的高度（含 1px 底边），占位直接取它。
+  // 另补两次重测：window load（样式、字体全部落位后）与
+  // document.fonts.ready（字体换了可能改行高），防住首测读早的竞态。
+  // --nav-h 同时供玩一玩顶部的筛选栏用（fixed 在菜单栏下面，
+  // top 就取这个实测高度）与发音篇根元素高度用。
   useEffect(() => {
-    const el = navRef.current;
+    const el = headerRef.current;
     if (!el) return;
-    // 菜单栏高度同时写进 --nav-h（供玩一玩顶部的筛选栏用：筛选栏
-    // fixed 在菜单栏下面，top 就取这个实测高度；2026-12-03 用户报
-    // 滚下去后筛选栏被词云盖住点不到——原因是筛选栏 absolute 跟着
-    // 页面滚走了，改成 fixed 后 top 必须跟实测菜单栏高走）。
     const measure = () => {
       const h = Math.round(el.getBoundingClientRect().height);
       setNavH(h);
@@ -140,9 +146,14 @@ export default function Nav() {
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => { measure(); }).catch(() => {});
+    }
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
     };
   }, []);
   // 点菜单外面收起（触屏上没有鼠标移开这回事）。
@@ -192,7 +203,7 @@ export default function Nav() {
           lg:py-7：标题行 28px + 上下各 28px + 底边 1px = 约 85px，
           回到原来两行那个高度；单行布局、链接顺序、登录位置一处不动，
           手机仍是 py-3（手机本来就是换行多行，高度没变过）。 */}
-      <nav ref={navRef} className="max-w-[1980px] mx-auto px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap gap-x-3 gap-y-2 items-center">
+      <nav className="max-w-[1980px] mx-auto px-4 py-3 lg:py-7 flex flex-wrap lg:flex-nowrap gap-x-3 gap-y-2 items-center">
         <Link href="/" className="font-bold text-lg mr-1 shrink-0 whitespace-nowrap">英语学习空间</Link>
         {/* 手机端下拉开关（2026-12-03 用户要求）：只在 lg 以下显示；
             ml-auto 把它和右端的等级+登录一起推到右端，等级+登录仍在最右、
@@ -334,8 +345,9 @@ export default function Nav() {
         </div>
       )}
     </header>
-    {/* fixed 菜单栏的占位：把正文顶下去 nav 高 + 1px 底边，避免被盖住。 */}
-    <div aria-hidden="true" style={{ height: navH + 1 }} />
+    {/* fixed 菜单栏的占位：把正文顶下去一个 header 高，避免被盖住。
+        navH 量的是 header 本身（含 1px 底边），不用再 +1。 */}
+    <div aria-hidden="true" style={{ height: navH }} />
     </>
   );
 }

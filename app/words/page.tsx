@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SAMPLE_WORDS } from "../../lib/data";
-import { IELTS_WORDS, WORD_FRIENDS, FAM_LEVELS } from "../../lib/content";
+import { IELTS_WORDS, WORD_FRIENDS, FAM_LEVELS, WORD_LEVEL } from "../../lib/content";
+import { EXTERNAL_TIERS, frqToLevel, loadTier } from "../../lib/wordlists";
 import { totalOccurrences } from "../../lib/occurrences";
 import { loadLocalWordCards, type WordCardEntry } from "../../lib/word-cards";
 import { resolveWord } from "../../components/reader";
@@ -38,7 +39,89 @@ export default function WordsPage() {
   const [saveMsg, setSaveMsg] = useState("");
   const [saveErr, setSaveErr] = useState("");
 
-  const w = SAMPLE_WORDS[idx % SAMPLE_WORDS.length];
+  // 自测词池（2026-12-03 用户要求）：不再只有 2 个示例词，玩一玩的
+  // 全部来源词池（站内 748 + 6 档去重后 8,732 词）都能出现；再加一个
+  // 可选等级（全部 / A1–C2），默认全部、点等级只练该级。词池加载方式
+  // 与玩一玩同一份（站内优先去重），等级按词频对照估计、仅用于筛选。
+  type QuizPoolWord = { word: string; level: string; source: string; zh?: string; ph?: string };
+  const [quizLevel, setQuizLevel] = useState("全部");
+  const [quizPool, setQuizPool] = useState<QuizPoolWord[] | null>(null);
+  const [quizOrder, setQuizOrder] = useState<string[]>([]);
+  const sitePool = useMemo(
+    () =>
+      Object.entries(WORD_LEVEL)
+        .map(([word, info]: [string, any]) => ({ word, level: info.level as string, source: info.source as string }))
+        .sort((a, b) => a.word.localeCompare(b.word)),
+    []
+  );
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all(EXTERNAL_TIERS.map((t) => loadTier(t.id)))
+      .then((lists) => {
+        if (cancelled) return;
+        const seen = new Map<string, QuizPoolWord>();
+        for (const w of sitePool) seen.set(w.word.toLowerCase(), w);
+        lists.forEach((entries, i) => {
+          const label = `${EXTERNAL_TIERS[i].label}词表`;
+          for (const e of entries) {
+            const k = String(e.w).toLowerCase();
+            if (seen.has(k)) continue;
+            seen.set(k, { word: e.w, level: frqToLevel(e.frq), source: label, zh: e.zh || undefined, ph: e.ph || undefined });
+          }
+        });
+        setQuizPool(Array.from(seen.values()));
+      })
+      .catch(() => { if (!cancelled) setQuizPool([]); });
+    return () => { cancelled = true; };
+  }, [sitePool]);
+  const quizFiltered = useMemo(
+    () => (quizPool ?? []).filter((w) => quizLevel === "全部" || w.level === quizLevel),
+    [quizPool, quizLevel]
+  );
+  const quizCounts = useMemo(() => {
+    const c: Record<string, number> = { "全部": (quizPool ?? []).length };
+    for (const w of quizPool ?? []) c[w.level] = (c[w.level] ?? 0) + 1;
+    return c;
+  }, [quizPool]);
+  // 等级一切换（或词池刚加载完）就重新洗牌，从头开始。
+  useEffect(() => {
+    const arr = quizFiltered.map((w) => w.word);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    setQuizOrder(arr);
+    setIdx(0);
+    setRevealed(false);
+  }, [quizFiltered]);
+
+  // 把自测词解析成卡片要显示的内容：有核实过的详细数据（示例词 /
+  // 雅思 58 词）就用详细的；只有词表 zh/ph 的词，就只显示词、音标、
+  // 词性+第一义，搭配/例句等没有的不编造，揭晓区如实标“待核实”。
+  // 词性+第一义的取法与玩一玩网标签同一套（词池 zh 自带词性，
+  // 如 "n. 能力, 才干"，只要第一义；a. 归一化成 adj.）。
+  const w = useMemo(() => {
+    if (quizOrder.length === 0) return null;
+    const word = quizOrder[idx % quizOrder.length];
+    const sample = SAMPLE_WORDS.find((x: any) => x.word.toLowerCase() === word.toLowerCase());
+    if (sample) {
+      return { word: sample.word, phonetic: `${sample.uk} / ${sample.us}`, pos: sample.pos, zh: sample.zh, en: sample.en, collocations: sample.collocations, synonyms: sample.synonyms, antonyms: sample.antonyms, examples: sample.examples, level: "", source: "示例词" };
+    }
+    const ielts = IELTS_WORDS.find((x: any) => String(x.word ?? "").toLowerCase() === word.toLowerCase());
+    if (ielts) {
+      return { word: ielts.word, phonetic: `${ielts.phonetic_uk} / ${ielts.phonetic_us}`, pos: ielts.pos, zh: ielts.meaning_zh, en: ielts.meaning_en, collocations: ielts.collocations ?? [], synonyms: ielts.synonyms ?? [], antonyms: ielts.antonyms ?? [], examples: (ielts.examples ?? []).map((e: any) => ({ en: e.en, zh: e.zh, context: e.context ?? "" })), level: "", source: "雅思 58 词" };
+    }
+    const pool = (quizPool ?? []).find((x) => x.word.toLowerCase() === word.toLowerCase());
+    const rw = resolveWord(word, []);
+    let zh = pool?.zh || rw.zh || "";
+    let pos = rw.pos || "";
+    const m = String(zh).match(/^([a-zA-Z]+\.)\s+(.*)$/);
+    if (m) { pos = m[1]; zh = m[2]; }
+    if (pos === "a.") pos = "adj.";
+    const meaning = String(zh).split(/[,，；;、]/)[0].trim();
+    const ph = pool?.ph ? `/${pool.ph}/` : (rw.phonetic || "");
+    return { word, phonetic: ph, pos, zh: meaning, en: "", collocations: [], synonyms: [], antonyms: [], examples: [], level: pool?.level ?? "", source: pool?.source ?? "" };
+  }, [quizOrder, idx, quizPool]);
 
   useEffect(() => {
     if (!user) { setProgress(loadLocal()); return; }
@@ -149,7 +232,18 @@ export default function WordsPage() {
       {saveMsg && <p className="text-sm text-green-700 mt-1">{saveMsg}</p>}
       {saveErr && <p className="text-sm text-red-700 mt-1" role="alert">{saveErr}</p>}
 
-      <h2 className="text-lg font-bold mt-6">认人法自测（2 个示例词）</h2>
+      <h2 className="text-lg font-bold mt-6">认人法自测</h2>
+      <div className="flex flex-wrap gap-2 mt-2 items-center text-sm">
+        {(["全部", "A1", "A2", "B1", "B2", "C1", "C2"] as const).map((lv) => (
+          <button key={lv} onClick={() => setQuizLevel(lv)}
+            className={`rounded-full border px-3 py-1 ${quizLevel === lv ? "bg-black text-white" : "bg-white"}`}>
+            {lv === "全部" ? `全部（${(quizCounts["全部"] ?? 0).toLocaleString()}）` : `${lv}（${quizCounts[lv] ?? 0}）`}
+          </button>
+        ))}
+        <span className="text-gray-500">
+          {quizPool === null ? "词池加载中…" : quizOrder.length === 0 ? "该等级暂无词" : `共 ${quizOrder.length.toLocaleString()} 词 · 第 ${Math.min(idx + 1, quizOrder.length)} 个`}
+        </span>
+      </div>
       <div className="flex flex-wrap gap-2 mt-2">
         {(["en-zh", "zh-en", "listen", "flip"] as const).map((m) => (
           <button key={m} onClick={() => { setMode(m); setRevealed(false); }}
@@ -158,30 +252,39 @@ export default function WordsPage() {
           </button>
         ))}
       </div>
+      {w === null ? (
+        <p className="mt-3 text-sm text-gray-500">词池加载中，稍等一下…</p>
+      ) : (
       <article ref={quizRef} className="rounded border bg-white p-4 mt-3">
         <div className="flex items-center gap-3 flex-wrap">
           <span className="text-2xl">{mode === "zh-en" || mode === "listen" ? (revealed ? w.word : "？？？") : w.word}</span>
           <SpeakButton text={w.word} label="🔊 发音" />
-          <span className="aux">{w.uk} / {w.us} · {w.pos}</span>
+          <span className="aux">{[w.phonetic, w.pos].filter(Boolean).join(" · ")}{w.level ? ` · ${w.level}` : ""}</span>
         </div>
-        <p className="mt-2">{mode === "en-zh" ? (revealed ? w.zh : "先想想中文意思…") : mode === "zh-en" ? w.zh : mode === "listen" ? "先听发音猜词…" : (revealed ? w.zh : "？？？")}</p>
+        <p className="mt-2">{mode === "en-zh" ? (revealed ? (w.zh || "中文意思待核实") : "先想想中文意思…") : mode === "zh-en" ? (w.zh || "中文意思待核实") : mode === "listen" ? "先听发音猜词…" : (revealed ? (w.zh || "中文意思待核实") : "？？？")}</p>
         <button onClick={() => setRevealed(!revealed)} className="mt-3 rounded border px-3 py-1 text-sm bg-white">
           {revealed ? "遮住" : "揭晓 / 翻转"}
         </button>
         {revealed && (
           <div className="mt-3 text-sm space-y-1">
-            <p>英文释义：{w.en}</p>
-            <p>常见搭配：{w.collocations.join("；")}</p>
-            <p>同义词：{w.synonyms.join("、") || "—"}　反义词：{w.antonyms.join("、") || "—"}</p>
-            {w.examples.map((e, i) => (
+            {w.en ? <p>英文释义：{w.en}</p> : <p className="aux">英文释义：待核实。</p>}
+            {w.collocations.length > 0 ? <p>常见搭配：{w.collocations.join("；")}</p> : <p className="aux">常见搭配：待核实。</p>}
+            {(w.synonyms.length > 0 || w.antonyms.length > 0) ? (
+              <p>同义词：{w.synonyms.join("、") || "—"}　反义词：{w.antonyms.join("、") || "—"}</p>
+            ) : (
+              <p className="aux">同义词 / 反义词：待核实。</p>
+            )}
+            {w.examples.length > 0 ? w.examples.map((e: any, i: number) => (
               <p key={i}>例句：<TappableText text={e.en} /><br />{e.zh}（{e.context}）</p>
-            ))}
+            )) : <p className="aux">例句：待核实。</p>}
+            {w.source ? <p className="aux">来源：{w.source}{w.level ? ` · 等级 ${w.level}（按词频对照估计，仅用于筛选）` : ""}。</p> : null}
           </div>
         )}
         <div className="mt-3">{famButtons(w.word)}</div>
       </article>
-      <button onClick={() => { setIdx(idx + 1); setRevealed(false); }} className="mt-4 rounded bg-black text-white px-4 py-2 text-sm">下一个词 →</button>
-      <p className="mt-2 text-xs text-gray-500">自测区目前只有 2 个示例词（{SAMPLE_WORDS.map((w: any) => w.word).join("、")}），原空间的自测词库未随提取带出，见 README 缺口。</p>
+      )}
+      <button onClick={() => { setIdx(idx + 1); setRevealed(false); }} className="mt-4 rounded bg-black text-white px-4 py-2 text-sm" disabled={quizOrder.length === 0}>下一个词 →</button>
+      <p className="mt-2 text-xs text-gray-500">自测词池与玩一玩同一份（全部来源，站内词优先去重）；等级按词频对照估计，仅用于筛选。词表里的词只有词、音标、词性+第一义，搭配/例句等没有的不编造、标“待核实”；示例词与雅思 58 词有核实过的详细数据，照常全显示。</p>
 
       <h2 className="text-lg font-bold mt-8">认人档案（原空间 6 词）</h2>
       <p className="mt-1 text-sm text-gray-600">

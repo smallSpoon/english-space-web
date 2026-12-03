@@ -67,7 +67,7 @@ import { WORD_LEVELS, readStoredLevel, type WordLevel } from "../../../lib/word-
 import { useCenterOnOpen } from "../../../lib/use-center-on-open";
 import { EXTERNAL_TIERS, frqToLevel, loadTier, type ExternalTierId } from "../../../lib/wordlists";
 import { addWordCard } from "../../../lib/word-cards";
-import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, type ResolvedWord } from "../../../components/reader";
+import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, type ResolvedWord, type WordAnchor } from "../../../components/reader";
 import SpeakButton from "../../../components/SpeakButton";
 import { speakWord } from "../../../lib/speak";
 import { playFlyAway, unlockAudio } from "../../../lib/sfx";
@@ -719,6 +719,7 @@ export default function WordGraphPage() {
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressedRef = useRef(false); // 这次按是长按，压住随后的一次 click（长按不出卡）
   const [cardPos, setCardPos] = useState<{ left: number; top: number } | null>(null); // 单词卡贴着被点的词出现的位置
+  const [wordAnchor, setWordAnchor] = useState<WordAnchor | null>(null); // 被点单词的点坐标锚点：完整卡贴着词弹出来（词在屏幕中间，卡也在屏幕中间）
   const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
   const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
   const [msg, setMsg] = useState("");
@@ -967,6 +968,7 @@ export default function WordGraphPage() {
     else left = Math.max(8, Math.min(cx - cardW / 2, vw - cardW - 8));
     const top = Math.max(8, Math.min(cy - 140, vh - cardH - 8));
     setCardPos({ left: Math.round(left), top: Math.round(top) });
+    setWordAnchor({ top: cy, left: cx, right: cx, bottom: cy, width: 0, height: 0 }); // 完整卡的锚点就是被点的词本身（点坐标），不在“看完整单词卡”按钮上
     setSelected({ w, resolved: resolveWord(w.word, []) });
     // 读一遍发音，顺便听：有真人录音播录音，没有才用浏览器语音。
     // 录音文件若播失败（清单里有、桶里还没有），内部回落到浏览器语音，
@@ -1000,6 +1002,7 @@ export default function WordGraphPage() {
   const closeOverlay = useCallback(() => {
     setSelected(null);
     setCardPos(null);
+    setWordAnchor(null);
     setNetCenter(null); // 卡片收了，网也一起收
     setNetEdges([]);
     setNetPos({});
@@ -1502,8 +1505,9 @@ export default function WordGraphPage() {
                   每个有关联的词：药丸放在它那条虚线的中点、横着放、
                   白底蓝边（图上的样式）、字横着不斜；药丸在两词之间
                   的空隙里，不盖英文单词。主词的药丸没有单条线，放主
-                  词正下方、横着。意思标签全同一个颜色 slate-600，
-                  主词加粗、别的词不加粗。 */}
+                  词正下方、横着。边框和意思同一个蓝色（#4E8CA8），字
+                  再小一点、随屏幕自适应；主词的意思加粗蓝，别的词不
+                  加粗；英文单词是主角、最大最显眼。 */}
               {netCenter && netEdges.length > 0 && netLabels && (
                 <>
                   {netEdges.map((ed) => {
@@ -1517,7 +1521,7 @@ export default function WordGraphPage() {
                     return (
                       <div
                         key={`label-${ed.to}`}
-                        className="pointer-events-none absolute z-45 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-[#4E8CA8] bg-white px-2 py-0.5 text-[13px] font-normal text-slate-600 shadow-sm"
+                        className="pointer-events-none absolute z-45 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-[#4E8CA8] bg-white px-2 py-0.5 text-[clamp(10px,1.4vw,12px)] font-normal text-[#4E8CA8] shadow-sm"
                         style={{ left: `${mx}px`, top: `${my}px` }}
                       >
                         {label}
@@ -1531,7 +1535,7 @@ export default function WordGraphPage() {
                     if (!c || !label) return null;
                     return (
                       <div
-                        className="pointer-events-none absolute z-45 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#4E8CA8] bg-white px-2 py-0.5 text-[13px] font-black text-slate-600 shadow-sm"
+                        className="pointer-events-none absolute z-45 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#4E8CA8] bg-white px-2 py-0.5 text-[clamp(10px,1.4vw,12px)] font-black text-[#4E8CA8] shadow-sm"
                         style={{ left: `${c.x}px`, top: `${c.y + 40}px` }}
                       >
                         {label}
@@ -1655,9 +1659,9 @@ export default function WordGraphPage() {
                         位置：每个有关联的词，药丸放在它那条虚线的中点、
                         横着放（不斜）、白底蓝边（图上的样式），在两词
                         之间的空隙里、不盖英文单词；主词的药丸放主词正
-                        下方、横着。药丸字号约 13px（图上样式）。意思标
-                        签全同一个颜色 slate-600，主词加粗（font-black），
-                        别的词不加粗（font-normal），只用粗细区分主词。 */}
+                        下方、横着。药丸字随屏幕自适应（clamp 10–12px，
+                        比 13px 再小一点）。边框和意思同一个蓝色，主词
+                        意思加粗蓝，别的词不加粗；英文单词是主角。 */}
                   </div>
                 );
               })}
@@ -1760,7 +1764,7 @@ export default function WordGraphPage() {
             <div className="mt-4 flex flex-wrap gap-2">
               <button onClick={() => markUnknown(selected.w.word)} className="rounded-full bg-[#C8432B] text-white px-4 py-2 text-sm font-bold">不认识，加入单词卡</button>
               <button
-                onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, el), 0); }}
+                onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el), 0); }}
                 className="rounded-full border px-4 py-2 text-sm font-bold bg-white"
               >
                 看完整单词卡 →

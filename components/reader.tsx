@@ -324,8 +324,8 @@ export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedW
 
 /** 被点单词在视口里的位置（getBoundingClientRect 快照，滚动时跟着更新）。 */
 export type WordAnchor = { top: number; left: number; right: number; bottom: number; width: number; height: number };
-/** 点词回调：第二个参数是被点单词的元素，单词卡就贴着它弹出。 */
-export type WordSelect = (w: string | null, anchorEl?: HTMLElement | null) => void;
+/** 点词回调：第二个参数是被点单词的元素（或点坐标锚点），单词卡就贴着它弹出。 */
+export type WordSelect = (w: string | null, anchorEl?: HTMLElement | WordAnchor | null) => void;
 
 const CARD_GAP = 8;
 const CARD_MARGIN = 8;
@@ -577,6 +577,9 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
         aria-label={`单词卡：${active.display}`}
         data-testid="word-card"
         data-placement={place.placement}
+        // 点卡片任意地方都可以关闭（2026-12-03 用户要求）：卡片上的按钮/链接/
+        // 展开项照常点（做它们自己的事、卡片不关），点卡片其他任何地方就关掉。
+        onClick={(e) => { if ((e.target as HTMLElement).closest("button, a, summary, input, select, textarea, [role='button']")) return; onClose(); }}
       >
         <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
         <div className="mb-1.5 flex items-center justify-between gap-2">
@@ -733,7 +736,16 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
   return (
     <>
       <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
-      <div className="fixed z-50" style={{ left: place.left, top: place.top, bottom: place.bottom, width: place.width }} role="dialog" aria-label={`单词提示：${tip.display}`} data-testid="word-tip">
+      <div
+        className="fixed z-50"
+        style={{ left: place.left, top: place.top, bottom: place.bottom, width: place.width }}
+        role="dialog"
+        aria-label={`单词提示：${tip.display}`}
+        data-testid="word-tip"
+        // 点卡片任意地方都可以关闭（2026-12-03 用户要求）：卡片上的按钮照常点，
+        // 点卡片其他任何地方就关掉。
+        onClick={(e) => { if ((e.target as HTMLElement).closest("button, a, summary, input, select, textarea, [role='button']")) return; onClose(); }}
+      >
         <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">已掌握水平 · 只提示，不出整卡</span>
@@ -768,7 +780,7 @@ export function useWordTap(words: FocusWord[]) {
     const r = el.getBoundingClientRect();
     return { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
   }, []);
-  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | null) => {
+  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | WordAnchor | null) => {
     if (!display) { setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return; }
     const resolved = resolveWord(display, words);
     if ((activeWord && activeWord.key === resolved.key) || (minimalTip && minimalTip.display.toLowerCase() === resolved.key)) {
@@ -782,7 +794,8 @@ export function useWordTap(words: FocusWord[]) {
         ? { ...prev, speakIsRecording: false, speakNote: "合成语音 · 暂无真人录音。", speakEntry: undefined }
         : prev));
     });
-    if (anchorEl) { anchorElRef.current = anchorEl; setAnchor(readAnchor(anchorEl)); }
+    if (anchorEl instanceof HTMLElement) { anchorElRef.current = anchorEl; setAnchor(readAnchor(anchorEl)); }
+    else if (anchorEl) { anchorElRef.current = null; setAnchor(anchorEl); } // 点坐标锚点：完整卡贴着被点的词弹出来，不跟元素走（词团会转，跟元素走会跑偏）
     else { anchorElRef.current = null; setAnchor(null); }
     if (isAboveLevel(resolved.wordLevel, userLevel)) {
       setMinimalTip(null);

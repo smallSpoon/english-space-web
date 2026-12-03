@@ -44,6 +44,12 @@ export function saveLocalWordCard(word: string): WordCardEntry {
   return entry;
 }
 
+/** Notify pages (e.g. /words 我的单词卡） that a card was added/updated,
+ * so their list can reload without a manual refresh. */
+function notifyCardsChanged() {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("esw-word-cards-changed"));
+}
+
 /** Add a word to the review system. Returns the entry + where it was saved. */
 export async function addWordCard(
   word: string,
@@ -55,18 +61,21 @@ export async function addWordCard(
       { user_id: userId, word: w, familiarity: "unfamiliar" },
       { onConflict: "user_id,word" }
     );
-    if (wpErr) return { entry: saveLocalWordCard(w), savedTo: "local", error: `认人档案保存失败（${wpErr.message}），已先存本机。` };
+    if (wpErr) { const e = saveLocalWordCard(w); notifyCardsChanged(); return { entry: e, savedTo: "local", error: `认人档案保存失败（${wpErr.message}），已先存本机。` }; }
     const { data, error } = await supabase.from("review_items").upsert(
       { user_id: userId, item_type: "word", item_key: w, step: 0, due_at: new Date().toISOString() },
       { onConflict: "user_id,item_type,item_key" }
     ).select("item_key,step,due_at,created_at").single();
-    if (error) return { entry: saveLocalWordCard(w), savedTo: "local", error: `加入复习失败（${error.message}），已先存本机。` };
+    if (error) { const e = saveLocalWordCard(w); notifyCardsChanged(); return { entry: e, savedTo: "local", error: `加入复习失败（${error.message}），已先存本机。` }; }
+    notifyCardsChanged();
     return {
       entry: { word: w, addedAt: (data as any)?.created_at ?? new Date().toISOString(), step: (data as any)?.step ?? 0, dueAt: (data as any)?.due_at ?? new Date().toISOString() },
       savedTo: "account",
     };
   }
-  return { entry: saveLocalWordCard(w), savedTo: "local" };
+  const entry = saveLocalWordCard(w);
+  notifyCardsChanged();
+  return { entry, savedTo: "local" };
 }
 
 /** Answer one review card: advance the Ebbinghaus step (correct → +1,

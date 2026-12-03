@@ -153,6 +153,13 @@ export default function WordsPage() {
     setMyCards([...byWord.values()]);
   };
   useEffect(() => { loadMyCards(); }, [user]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 加卡后列表自动刷新（不用再点“刷新”）：单词卡弹窗里点「加入单词卡」
+  // 会发 esw-word-cards-changed 事件，这里收到就重读列表。
+  useEffect(() => {
+    const onChange = () => { loadMyCards(); };
+    window.addEventListener("esw-word-cards-changed", onChange);
+    return () => window.removeEventListener("esw-word-cards-changed", onChange);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sortedCards = useMemo(() => {
     const arr = [...myCards];

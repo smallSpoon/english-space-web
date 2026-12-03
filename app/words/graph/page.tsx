@@ -509,6 +509,11 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
 function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): CloudWord[] {
   const rand = mulberry32(seed ^ 0x2ad1);
   const out = items.map((w) => ({ ...w }));
+  // 大词先排（2026-12-03 本地实测：散开仍有 14 对叠，大词后排
+  // 找不到干净位置、只能叠上去）：装箱先放大件、再拿小件填缝，
+  // 重叠最少。排完按尺寸降序返回，大词在下、小词在上，万一还
+  // 有一点叠，小词压在大词上面更看得清。
+  out.sort((a, b) => b.size - a.size);
   const cx = cw / 2, cy = ch / 2;
   const R = Math.min(cw, ch) / 2 - 4; // 隐形圆的半径
   // 洗牌：放置顺序随机，不按词宽、不按词长。

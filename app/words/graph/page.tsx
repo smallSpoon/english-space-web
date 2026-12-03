@@ -63,7 +63,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { WORD_LEVEL } from "../../../lib/content";
-import { WORD_LEVELS, readStoredLevel, type WordLevel } from "../../../lib/word-level";
+import { WORD_LEVELS, type WordLevel } from "../../../lib/word-level";
 import { useCenterOnOpen } from "../../../lib/use-center-on-open";
 import { EXTERNAL_TIERS, frqToLevel, loadTier, type ExternalTierId } from "../../../lib/wordlists";
 import { addWordCard } from "../../../lib/word-cards";
@@ -752,7 +752,6 @@ export default function WordGraphPage() {
   // 确认不是双击之后才弹（双击不弹卡）。500ms 贴近系统默认双击间隔
   //（Windows 默认 500ms）。
   const clickPending = useRef<{ word: string; timer: ReturnType<typeof setTimeout> } | null>(null);
-  const levelInit = useRef(false);
   const areaRef = useRef<HTMLDivElement | null>(null); // 词团区：只放词团
   const cloudRef = useRef<HTMLDivElement | null>(null); // 词团本身：打开时落到屏幕正中间
   // 一打开，词团就落在屏幕正中间（与其他五处同款，见页首注释）。
@@ -765,10 +764,10 @@ export default function WordGraphPage() {
   const [cloudH, setCloudH] = useState(680);
   const [pageMinH, setPageMinH] = useState(600); // 页根最小高，实测后按视口算
 
-  // 等级筛选默认按用户在导航栏选的单词等级（只在首次挂载时跟一次）。
-  useEffect(() => {
-    if (!levelInit.current) { levelInit.current = true; setLevelFilter(readStoredLevel()); }
-  }, []);
+  // 等级筛选默认“全部”，不受全站导航栏单词等级影响（用户 2026-12-03
+  // 20:35：玩一玩页面选取等级权重可不受全站影响——词云按自己筛栏里
+  // 选的等级出词、六成所选等级/四成其他等级混搭，只在筛栏里改）。
+  // 之前首次挂载时会跟一次全站等级（readStoredLevel），已删掉。
 
   // 站内词池（同步就有）：带等级数据的词。
   const sitePool: PoolWord[] = useMemo(
@@ -1896,8 +1895,12 @@ export default function WordGraphPage() {
                   和完整卡“加入单词卡”按钮同款黑→红。默认只写“不认识”，
                   点后同时变“已加入单词卡”当确认，卡片不立刻关）。 */}
               <button onClick={() => markUnknown(selected.w.word)} className={`shrink-0 whitespace-nowrap rounded-full text-white px-3 py-1.5 text-xs font-bold ${quickAdded ? "bg-[#C8432B]" : "bg-[var(--ink)]"}`}>{quickAdded ? "已加入单词卡" : "不认识"}</button>
+              {/* 看完整单词卡（用户 2026-12-03 20:34 定：玩一玩不受全站等级
+                  限制——低于、等于、高于全站等级的词，点没点“不认识”，
+                  直接点完整版，之前各有各的问题、无法统一；所以这里一律
+                  强制出完整卡，不走等级分流）。 */}
               <button
-                onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined, level: selected.w.level }, unknown.has(selected.w.word)), 0); }}
+                onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined, level: selected.w.level }, true), 0); }}
                 className="shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold bg-white"
                 aria-label="看完整单词卡"
               >

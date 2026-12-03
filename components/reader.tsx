@@ -1102,10 +1102,11 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
  * the simple popup instead (word + phonetic + speaker + pos + meaning).
  * Words with no level data count as above level (full card). With level
  * 全部, every word opens the full card. Toggle off when tapping the same
- * word again. forceFull (user 2026-12-03 20:15): the caller says this
- * word is explicitly unknown (e.g. the graph page's "不认识" was just
- * clicked) — open the full card even if the word is at/below the user's
- * level, because "I don't know it" beats "it's supposed to be easy". */
+ * word again. forceFull: the caller wants the full card regardless of
+ * level (the graph page passes true always — user 2026-12-03 20:34:
+ * 玩一玩不受全站等级限制，低于/等于/高于全站等级的词、点没点
+ * “不认识”，直接点完整版之前各有各的问题、无法统一，所以一律出
+ * 完整卡）。 */
 export function useWordTap(words: FocusWord[]) {
   const { level: userLevel } = useWordLevel();
   const [activeWord, setActiveWord] = useState<ResolvedWord | null>(null);

@@ -98,18 +98,16 @@ const LEVEL_SIZE: Record<string, number> = { A1: 16, A2: 21, B1: 26, B2: 31, C1:
 // 数相加得近似正态（钟形），大多在中间、少数大、少数小；等级只用
 // 颜色表示，不影响大小。每次点散开/聚拢都重抽一次，所以每点一次
 // 大小都重新随机（用户 16:53 要求：每轮聚散时大小随机变化）。
-function drawCloudSize(wordLen: number, scale: number, isDesktop: boolean, fontCap: number, rand: () => number): number {
-  const bell = (rand() + rand() + rand()) / 3; // 0..1，钟形，中心 0.5
-  // 手机端冲击力（2026-12-03 用户要求：手机端玩一玩冲击力再强
-  // 一些，改字体大小和聚散幅度）：手机字号范围 18–48（原来 12–32），
-  // 比原来大一档，词更大更醒目；桌面端 20–56 不动。
-  // 小词下限（2026-12-03 用户报：点到最后剩下的全是小的、看不清；
-  // 多几轮聚散后单词越来越小）：钟形的小头再抬高——桌面 24→28、
-  // 手机 22→26，再加最小 20px 的兜底，词不会越收越小、收到看不清。
-  const lo = isDesktop ? 28 : 26, hi = isDesktop ? 56 : 48;
-  let s = (lo + (hi - lo) * bell) * scale;
-  if (wordLen > 8) s *= 0.92; // 长词略收一点，少撞在一起
-  return Math.round(Math.max(20, Math.min(fontCap, s)));
+// 大小（2026-12-03 用户要求删掉重写：之前大小逻辑多处打架——
+// 钟形/三角/重抽/收小/兜底 11px 各管各的，聚散改大小、长词偏大、
+// 小词被收到看不清）。新规则只有一条：大小一批抽一次，抽完就定
+// 死，聚散只换位置、不换大小——聚合和散开是同一批词、同一个大小
+// 层次。大小纯随机、均匀分布：桌面 22–80px、手机 18–68px，档位
+// 多、有真正小的词；不按等级、不按词长，长词不大、短词不小，
+// 等级只用颜色表示。换一批（新一轮）才重抽。
+function drawSize(rand: () => number, isDesktop: boolean): number {
+  const lo = isDesktop ? 22 : 18, hi = isDesktop ? 80 : 68;
+  return Math.round(lo + (hi - lo) * rand());
 }
 // 等级颜色：每级一个颜色，五颜六色（2026-12-02 用户要求：选等级出
 // 随机混级的一批，全部等级都可能出现，云是五颜六色、大小不一、
@@ -355,15 +353,12 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
   const cap = countOverride ?? countForSize(effSize);
   // 浏览器端（宽版面，w ≥ 700）：字放大一档（2026-12-03 用户要求：
   // 玩一玩铺开的单词多一些、同时放大字体），上限 76→96；墨水预算
-  // 放宽到 0.5，预算全给词数。大小用钟形自然分布（drawCloudSize），
-  // 一轮里有大有小、过渡自然。手机端冲击力（2026-12-03 用户要求）：
-  // 字号系数 1→1.2、上限 76→96，词更大；注意：放大的只是词团里
-  // 的单词，单词卡（弹窗）字号不动。
+  // 大小一批抽一次（drawSize，均匀随机）：一批里有大有小、过渡
+  // 自然；手机端字大一档。注意：放大的只是词团里的单词，单词卡
+  // （弹窗）字号不动。
   const isDesktop = w >= 700;
-  const scale = Math.max(0.55, Math.min(2, h / 680)) * (isDesktop ? 1.3 : 1.2);
-  const fontCap = isDesktop ? 96 : 96;
   const sized = (w2: PoolWord): CloudWord => {
-    const s = drawCloudSize(w2.word.length, scale, isDesktop, fontCap, rand);
+    const s = drawSize(rand, isDesktop);
     return { ...w2, x: 0, y: 0, size: s, tilt: rand() * Math.PI * 2 };
   };
   const items: CloudWord[] = [];
@@ -422,13 +417,11 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
     const Rp = frac * Math.min(cw, ch);
     const u = Math.pow(rand(), 0.7); // 0..1，近处密、远处疏
     const ang = rand() * Math.PI * 2;
-    let w = measureWidth(it.word, it.size);
-    let h = it.size * 1.4 + 4;
-    while (it.size > 20 && (w > cw - 8 || h > ch - 8)) {
-      it.size = Math.max(20, Math.round(it.size * 0.85));
-      w = measureWidth(it.word, it.size);
-      h = it.size * 1.4 + 4;
-    }
+    // 大小一批定死（2026-12-03 用户：聚合和散开同一个大小层次）：
+    // 这里不收小字号，聚拢只换位置。堆得开一点（coreF/outerF 已摊
+    // 开），小词不被大词盖住、层次才看得见。
+    const w = measureWidth(it.word, it.size);
+    const h = it.size * 1.4 + 4;
     const cos = Math.cos(it.tilt), sin = Math.sin(it.tilt);
     const aw = (w / 2 * Math.abs(cos) + h / 2 * Math.abs(sin)) * 2;
     const ah = (w / 2 * Math.abs(sin) + h / 2 * Math.abs(cos)) * 2;
@@ -452,44 +445,34 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
 // 用户要求）：位置是随机撒点、不是螺旋一圈圈填——每个方向扇区一
 // 个随机的最远半径（有的方向喷得远、有的近），距离分布不均匀
 // （近处密、远处疏），边缘自然参差不齐、有疏有密，像炸开的一样。
+// 放射排法（点后状态）：干净重写（2026-12-03 用户：打架就删掉重写）。
+// 规则：
+// - 隐形圆形放射状：边界是圆（R = 短边一半），不是椭圆——椭圆在宽
+//   屏上被拉成扇形、偏向锥形；圆心向四面八方放射，里面密、外面疏，
+//   放射状冲击力最强。
+// - 大小一批定死：只排位置，不改字号。聚散切换不重抽大小，所以
+//   聚合和散开是同一个大小层次；想换大小就换一批。
+// - 放置顺序洗牌：不按词宽排。按宽排会让长词先占好位、短词后放
+//   被收小，看着就是“长词都大”；洗牌后谁先谁后都随机，不按词长
+//   分大小。
+// - 找不到干净位置也不收小字号：多换角度/位置再试，实在没有就
+//   取撞得最少的那处原样放下（少量叠），不丢词、不把词收到看不清。
 function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): CloudWord[] {
   const rand = mulberry32(seed ^ 0x2ad1);
   const out = items.map((w) => ({ ...w }));
-  // 大词先放：按实测词宽从宽到窄排，逐个在容器里找不撞的位置（拒绝采样，
-  // 按字号估算词的宽高盒）；找不到就把字号缩小一档重试，最小不小于
-  // 11px，不丢词、不叠词。卡住的词重摇倾斜角再试——倾斜角本来就是
-  // 随机的，换个角度常常就塞得下。
-  // 按“宽”而不是按“字号”排：难放的不是字号大的词，是特别长的词——
-  // darting-rabbit 这类 14 字母的词，字号再小也有 100px 宽，等团
-  // 快满了再放它，100px 的直槽根本找不到，只能叠在别人身上；先放它，
-  // 小词再围着填空。
   const cx = cw / 2, cy = ch / 2;
-  // 放射状的爆发团（2026-12-03 用户纠正：“圆形我并不需要真的
-  // 圆形”——圆形说的是放射的感觉：从中心向四面八方炸、里面密
-  // 外面疏，不是一个几何圆）。所以不把爆发团收进一个以短边为准
-  // 的小圆里，而是让它铺满整个版面：横半轴 Rx = 宽的一半、纵半
-  // 轴 Ry = 高的一半（各留 4px 边距），手机上竖着铺满整屏、电脑
-  // 上横着铺满整屏，冲击力才够。放射的感觉靠射线和密度梯度（里面
-  // 密、外面疏），不是靠圆边界。
-  const Rx = cw / 2 - 4, Ry = ch / 2 - 4;
-  // 某方向到椭圆边的距离：极坐标下的椭圆半径
-  // R(θ) = Rx·Ry / sqrt((Ry·cosθ)² + (Rx·sinθ)²)。
-  const edgeDist = (ang: number) => {
-    const cos = Math.cos(ang), sin = Math.sin(ang);
-    return (Rx * Ry) / Math.sqrt((Ry * cos) ** 2 + (Rx * sin) ** 2);
-  };
+  const R = Math.min(cw, ch) / 2 - 4; // 隐形圆的半径
+  // 洗牌：放置顺序随机，不按词宽、不按词长。
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  // 射线：8–13 条，角度随机；每条线一个最远半径（25%–100%）和权重
+  // （0.15–1.6），有的线喷得远、有的近，有的线词多、有的少——
+  // 夸张的放射状，长短反差大。
   const rays = Array.from({ length: 8 + Math.floor(rand() * 6) }, () => {
     const ang = rand() * Math.PI * 2;
-    return {
-      ang,
-      // 夸张的放射状（2026-12-03 用户要求：不是真的圆、不需要规矩，
-      // 要夸张的放射状）：射线长短拉得更开——有的线只喷到 25% 就
-      // 停、有的线直冲到边（0.25–1.0，原来 0.45–1.0），长短反差大；
-      // 线的权重也拉得更开（0.15–1.6，原来 0.3–1.0），有的线词很
-      // 多、有的线几乎没词，爆开的感觉更野、更不规矩。
-      maxR: edgeDist(ang) * (0.25 + rand() * 0.75),
-      w: 0.15 + rand() * 1.45, // 线的权重：有的线词多、有的线词少
-    };
+    return { ang, maxR: R * (0.25 + rand() * 0.75), w: 0.15 + rand() * 1.45 };
   }).sort((a, b) => a.ang - b.ang);
   const totalW = rays.reduce((s, r) => s + r.w, 0);
   const pickRay = () => {
@@ -497,12 +480,8 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     for (const r of rays) { u -= r.w; if (u <= 0) return r; }
     return rays[rays.length - 1];
   };
-  // 沿一条射线喷一个点：里面密、外面疏（2026-12-03 用户要求：
-  // 放射状越到外层越疏、里面越密）。夸张的放射状：65% 的词落在
-  // 中心 0–30%（更密集的核），25% 落在 30–65%（中层），只有 10%
-  // 喷到 65–100% 的线头（更稀疏的外层长线）——核更密、边更疏，
-  // 反差更大。线上位置左右抖——线是毛的、不是直杠杠；角度抖也
-  // 放大一点（0.12→0.2 弧度），射线更散、更不规矩。
+  // 沿射线喷点：里面密、外面疏。65% 落在中心 0–30%，25% 在 30–65%，
+  // 只有 10% 喷到 65–100% 的线头。角度抖 0.2 弧度、左右抖，线是毛的。
   const sprayPoint = (ray: { ang: number; maxR: number }, farOnly: boolean) => {
     const u = rand();
     const frac = farOnly ? 0.65 + rand() * 0.35
@@ -542,190 +521,76 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     }
     return true;
   };
-  // 椭圆约束：词的旋转矩形包围盒整个收进椭圆里（归一化中心距
-  // 离加归一化包围盒半对角线不超过 1），角不伸出椭圆外，散开的
-  // 团自然成放射状爆发团。放射的感觉靠射线和密度梯度（里面密、
-  // 外面疏），边界是椭圆不是圆——用户 2026-12-03 澄清：圆形不
-  // 需要真的圆形，提“隐形的圆”只是怕改成方的（长方形铺满）。
-  const inEllipse = (r: RRect) => {
+  // 圆约束：词的旋转矩形包围盒整个收进圆里（归一化中心距 + 归一化
+  // 包围盒半对角线 ≤ 1），角不伸出圆外，散开的团自然成隐形圆。
+  const inCircle = (r: RRect) => {
     const { aw, ah } = aabbOf(r);
-    const dx = (r.x - cx) / Rx, dy = (r.y - cy) / Ry;
-    const halfDiag = Math.hypot((aw / 2) / Rx, (ah / 2) / Ry);
+    const dx = (r.x - cx) / R, dy = (r.y - cy) / R;
+    const halfDiag = Math.hypot((aw / 2) / R, (ah / 2) / R);
     return Math.hypot(dx, dy) + halfDiag <= 1;
   };
   const placed: RRect[] = [];
-  const fits = (r: RRect) => {
-    if (!inEllipse(r)) return false;
-    return !placed.some((p) => rectsHit(r, p));
+  const fits = (r: RRect) => inCircle(r) && !placed.some((p) => rectsHit(r, p));
+  // 圆内均匀撒点（兜底找位用）。
+  const randomPointInCircle = () => {
+    const ang = rand() * Math.PI * 2;
+    const u = Math.sqrt(rand());
+    return { x: cx + u * 0.94 * R * Math.cos(ang), y: cy + u * 0.94 * R * Math.sin(ang) };
   };
-  for (const it of [...out].sort((a, b) => measureWidth(b.word, b.size) - measureWidth(a.word, a.size))) {
+  for (const it of out) {
+    const w = measureWidth(it.word, it.size);
+    const h = it.size * 1.4 + 4;
     let placedOk = false;
-    for (let attempt = 0; attempt < 3 && !placedOk; attempt++) {
-      const scaleDown = Math.pow(0.85, attempt);
-      const fs = Math.max(20, Math.round(it.size * scaleDown));
-      const w = measureWidth(it.word, fs); // 画布实测宽，见 measureWidth
-      const h = fs * 1.4 + 4; // 实测按钮高约 1.4 倍字号，多留 4px 余量
-      // 沿射线喷：先在整条线上随机撒，撞上了就往线头滑——爆开的力
-      // 是往外的，不往空里填。
-      for (let t = 0; t < 90 && !placedOk; t++) {
-        const p = sprayPoint(pickRay(), false);
-        const rect = toRect(p.x, p.y, w, h, it.tilt);
-        if (fits(rect)) {
-          placed.push(rect);
-          it.x = rect.x; it.y = rect.y; it.size = fs;
-          placedOk = true;
-        }
-      }
-      for (let t = 0; t < 30 && !placedOk; t++) {
-        const p = sprayPoint(pickRay(), true); // 撞上了，往线头滑
-        const rect = toRect(p.x, p.y, w, h, it.tilt);
-        if (fits(rect)) {
-          placed.push(rect);
-          it.x = rect.x; it.y = rect.y; it.size = fs;
-          placedOk = true;
-        }
+    // 1) 沿射线撒点找干净位置：先整线撒，撞上了再往线头滑。
+    for (let t = 0; t < 90 && !placedOk; t++) {
+      const p = sprayPoint(pickRay(), false);
+      const rect = toRect(p.x, p.y, w, h, it.tilt);
+      if (fits(rect)) { placed.push(rect); it.x = rect.x; it.y = rect.y; placedOk = true; }
+    }
+    for (let t = 0; t < 30 && !placedOk; t++) {
+      const p = sprayPoint(pickRay(), true);
+      const rect = toRect(p.x, p.y, w, h, it.tilt);
+      if (fits(rect)) { placed.push(rect); it.x = rect.x; it.y = rect.y; placedOk = true; }
+    }
+    // 2) 重摇倾斜角再找一轮（原角度 + 3 个随机角，圆内均匀撒点）。
+    for (let rt = 0; rt < 4 && !placedOk; rt++) {
+      const tilt2 = rt === 0 ? it.tilt : rand() * Math.PI * 2;
+      for (let t = 0; t < 120 && !placedOk; t++) {
+        const p = randomPointInCircle();
+        const rect = toRect(p.x, p.y, w, h, tilt2);
+        if (fits(rect)) { placed.push(rect); it.x = rect.x; it.y = rect.y; it.tilt = tilt2; placedOk = true; }
       }
     }
+    // 3) 实在没有干净位置：取撞得最少的那处，原样放下（不收小字号、
+    // 不丢词）。少量叠可以接受，收小到看不清不行。
     if (!placedOk) {
-      // 卡住的词重摇倾斜角再试：原尺寸与 0.85 倍各随机撒一轮点。
-      for (let rt = 0; rt < 6 && !placedOk; rt++) {
+      let best: { x: number; y: number; rect: RRect; tilt: number; score: number } | null = null;
+      for (let t = 0; t < 500; t++) {
+        const p = randomPointInCircle();
         const tilt2 = rand() * Math.PI * 2;
-        for (let attempt = 0; attempt < 2 && !placedOk; attempt++) {
-          const fs = Math.max(20, Math.round(it.size * Math.pow(0.85, attempt)));
-          const w = measureWidth(it.word, fs);
-          const h = fs * 1.4 + 4;
-          for (let t = 0; t < 120 && !placedOk; t++) {
-            const ang = rand() * Math.PI * 2;
-            const u = Math.sqrt(rand()); // 椭圆内面积均匀撒点
-            const rect = toRect(cx + u * Rx * Math.cos(ang), cy + u * Ry * Math.sin(ang), w, h, tilt2);
-            if (fits(rect)) {
-              placed.push(rect);
-              it.x = rect.x; it.y = rect.y; it.size = fs; it.tilt = tilt2;
-              placedOk = true;
-            }
-          }
+        const rect = toRect(p.x, p.y, w, h, tilt2);
+        if (!inCircle(rect)) continue;
+        const hits = placed.filter((q) => rectsHit(rect, q)).length;
+        const { aw, ah } = aabbOf(rect);
+        let area = 0;
+        for (const q of placed) {
+          const pa = aabbOf(q);
+          const ox = Math.min(q.x + pa.aw / 2, p.x + aw / 2) - Math.max(q.x - pa.aw / 2, p.x - aw / 2);
+          const oy = Math.min(q.y + pa.ah / 2, p.y + ah / 2) - Math.max(q.y - pa.ah / 2, p.y - ah / 2);
+          if (ox > 0 && oy > 0) area += ox * oy;
         }
-      }
-    }
-    if (!placedOk) {
-      // 实在找不到干净位置也不叠在正中间：字号一档档往下收（0.7 →
-      // 0.6 → 0.5，最小 20px），每档换几个倾斜角、多试些随机
-      // 点，先找干净位置；实在没有才挑撞上最少、包围盒重叠最小的那个
-      // 放下，不丢词。长词（darting-rabbit 这类 14 字母的）在满团里
-      // 原尺寸根本塞不下，收小一档常常就找到干净空位——以前兜底只用
-      // 0.6 档，比螺旋最后一档（0.52）还大，干净点找得到才怪。
-      // 收得别太狠（2026-12-03 用户报：多几轮聚散后单词越来越小）：
-      // 兜底不低于 0.5 倍、不低于 20px，词不会越收越小、收到看不清。
-      // 兜底收紧（2026-12-03）：重叠只接受“少量叠”（撞 1 个且包围盒
-      // 重叠不超自身两成）；撞得多的在最小字号上多换几个倾斜角再找
-      // 一轮，实在没有才接受撞得最少的。圆心不再丢词。
-      type BestSpot = { x: number; y: number; score: number; rect: RRect; tilt: number; size: number; hits: number; area: number } | null;
-      const bestBox: { current: BestSpot } = { current: null };
-      for (const f of [0.7, 0.6, 0.5]) {
-        const fs = Math.max(20, Math.round(it.size * f));
-        const w = measureWidth(it.word, fs);
-        const h = fs * 1.4 + 4;
-        const tryTilt = (tilt: number): boolean => {
-          for (let t = 0; t < 500; t++) {
-            const ang = rand() * Math.PI * 2;
-            const u = Math.pow(rand(), 2.0); // 椭圆内点：指数越大越偏向中心（夸张的放射状，核更密）
-            const x = cx + u * 0.94 * Rx * Math.cos(ang);
-            const y = cy + u * 0.94 * Ry * Math.sin(ang);
-            const rect = toRect(x, y, w, h, tilt);
-            const { aw, ah } = aabbOf(rect);
-            if (!inEllipse(rect)) continue;
-            const hits = placed.filter((p) => rectsHit(rect, p)).length;
-            let area = 0;
-            for (const p of placed) {
-              const pa = aabbOf(p);
-              const ox = Math.min(p.x + pa.aw / 2, x + aw / 2) - Math.max(p.x - pa.aw / 2, x - aw / 2);
-              const oy = Math.min(p.y + pa.ah / 2, y + ah / 2) - Math.max(p.y - pa.ah / 2, y - ah / 2);
-              if (ox > 0 && oy > 0) area += ox * oy;
-            }
-            const score = hits * 100000 + area;
-            const cur = bestBox.current;
-            if (!cur || score < cur.score) bestBox.current = { x, y, score, rect, tilt, size: fs, hits, area };
-            if (score === 0) return true; // 找到干净位置，不用再试
-          }
-          return false;
-        };
-        // 原倾斜角先试，找不到干净点再换 3 个随机倾斜角各试一轮。
-        if (tryTilt(it.tilt)) break;
-        for (let rt = 0; rt < 3; rt++) {
-          const cur = bestBox.current;
-          if (cur && cur.score === 0) break;
-          if (tryTilt(rand() * Math.PI * 2)) break;
-        }
-        const cur = bestBox.current;
-        if (cur && cur.score === 0) break; // 这档找到干净位置了，不用再收
-      }
-      let best = bestBox.current;
-      // 重叠只接受“少量叠”：撞上 1 个、且包围盒重叠不超自身面积两成。
-      // 撞得多的，先在最小字号上多换几个倾斜角再找一轮，实在没有
-      // 才接受撞得最少的那个，不丢词。
-      if (best && best.hits > 0) {
-        const bb = aabbOf(best.rect);
-        const small = best.hits === 1 && best.area <= 0.2 * bb.aw * bb.ah;
-        if (!small) {
-          const fs = Math.max(20, Math.round(it.size * 0.5));
-          const w = measureWidth(it.word, fs);
-          const h = fs * 1.4 + 4;
-          const tryTilt2 = (tilt: number): boolean => {
-            for (let t = 0; t < 500; t++) {
-              const ang = rand() * Math.PI * 2;
-              const u = Math.pow(rand(), 2.0); // 椭圆内点：指数越大越偏向中心（夸张的放射状，核更密）
-              const x = cx + u * 0.94 * Rx * Math.cos(ang);
-              const y = cy + u * 0.94 * Ry * Math.sin(ang);
-              const rect = toRect(x, y, w, h, tilt);
-              if (!inEllipse(rect)) continue;
-              const hits = placed.filter((p) => rectsHit(rect, p)).length;
-              if (hits === 0) {
-                bestBox.current = { x, y, score: 0, rect, tilt, size: fs, hits: 0, area: 0 };
-                return true;
-              }
-              const { aw, ah } = aabbOf(rect);
-              let area = 0;
-              for (const p of placed) {
-                const pa = aabbOf(p);
-                const ox = Math.min(p.x + pa.aw / 2, x + aw / 2) - Math.max(p.x - pa.aw / 2, x - aw / 2);
-                const oy = Math.min(p.y + pa.ah / 2, y + ah / 2) - Math.max(p.y - pa.ah / 2, y - ah / 2);
-                if (ox > 0 && oy > 0) area += ox * oy;
-              }
-              const score = hits * 100000 + area;
-              const cur = bestBox.current;
-              if (!cur || score < cur.score) bestBox.current = { x, y, score, rect, tilt, size: fs, hits, area };
-            }
-            return false;
-          };
-          for (let rt = 0; rt < 4; rt++) { if (tryTilt2(rand() * Math.PI * 2)) break; }
-          best = bestBox.current;
-        }
+        const score = hits * 100000 + area;
+        if (!best || score < best.score) best = { x: p.x, y: p.y, rect, tilt: tilt2, score };
+        if (score === 0) break;
       }
       if (best) {
         placed.push(best.rect);
-        it.x = best.x; it.y = best.y; it.size = best.size; it.tilt = best.tilt;
+        it.x = best.x; it.y = best.y; it.tilt = best.tilt;
       } else {
-        // 一个椭圆内点都没采样到（极少见）：收小到最小字号后随机找
-        // 一个椭圆内点放下，词留在团里，但不丢到中心。
-        const fsMin = 11;
-        const wMin = measureWidth(it.word, fsMin);
-        const hMin = fsMin * 1.4 + 4;
-        let done = false;
-        for (let t = 0; t < 200 && !done; t++) {
-          const ang = rand() * Math.PI * 2;
-          const u = Math.sqrt(rand()); // 椭圆内面积均匀撒点
-          const rect = toRect(cx + u * Rx * Math.cos(ang), cy + u * Ry * Math.sin(ang), wMin, hMin, it.tilt);
-          if (inEllipse(rect)) {
-            placed.push(rect);
-            it.x = rect.x; it.y = rect.y; it.size = fsMin;
-            done = true;
-          }
-        }
-        if (!done) {
-          const rect = toRect(cx + Rx * 0.3, cy, wMin, hMin, it.tilt);
-          placed.push(rect);
-          it.x = rect.x; it.y = rect.y; it.size = fsMin;
-        }
+        // 圆里一个点都没采样到（极少见）：放圆心偏右一处，词留在团里。
+        const rect = toRect(cx + R * 0.3, cy, w, h, it.tilt);
+        placed.push(rect);
+        it.x = rect.x; it.y = rect.y;
       }
     }
   }
@@ -1102,18 +967,6 @@ export default function WordGraphPage() {
 
   // 点一下词团：聚拢的一堆向四周放射散开（只重排位置，不换词、不清分、
   // 不开卡）。聚拢时点词只散开；散开后点词才开复习卡。
-  // 每次点散开/聚拢都重抽大小（2026-12-03 用户要求：点击重新分布
-  // 散开时大小随机；16:53 用户再确认：每轮聚散时大小要随机变化）。
-  // 用布局种子另起一个随机流，按钟形自然分布重抽每个词的字号
-  // （drawCloudSize），再重排位置。大小不按等级、纯随机。
-  const rerollSizes = (items: CloudWord[], seedNum: number): CloudWord[] => {
-    const r = mulberry32(seedNum ^ 0x51e7);
-    const isD = cloudW >= 700;
-    const sc = Math.max(0.55, Math.min(2, cloudH / 680)) * (isD ? 1.3 : 1.2);
-    const cap = 96;
-    return items.map((it) => ({ ...it, size: drawCloudSize(it.word.length, sc, isD, cap, r) }));
-  };
-
   const burstCloud = useCallback(() => {
     if (burstRef.current) return;
     setBurst(true);
@@ -1122,13 +975,18 @@ export default function WordGraphPage() {
     setNetEdges([]);
     setNetPos({});
     layoutNonceRef.current += 1; // 每次散开都重新随机排一次位置
-    // 大小每次聚散都重抽（用户 16:53 要求：每轮聚散时大小随机变化）。
-    setBatch((prev) => placeRadial(rerollSizes(prev, layoutSeed()), layoutSeed(), cloudW, cloudH));
+    // 大小一批定死（2026-12-03 用户：聚合和散开同一个大小层次）：
+    // 这里只重排位置，不重抽大小。大小只在换一批（新一轮）时重抽。
+    // 同步算（不用 setBatch 的函数式更新），种子不会过期、大小
+    // 不会悄悄变回去。
+    const cur = batchRef.current;
+    if (cur.length === 0) return;
+    setBatch(placeRadial(cur, layoutSeed(), cloudW, cloudH));
   }, [seed, cloudW, cloudH]);
 
   // 再点一下词团：散开的词又聚回一堆（2026-12-02 用户要求，聚散
   // 来回切）。每次回归都重新随机排一次位置，和上次堆的样子不一样；
-  // 只重排位置，不换词、不清分，卡片也一起收掉。
+  // 只重排位置，不换词、不清分，卡片也一起收掉。大小同上，定死不变。
   const gatherCloud = useCallback(() => {
     if (!burstRef.current) return;
     setBurst(false);
@@ -1136,8 +994,9 @@ export default function WordGraphPage() {
     closeOverlay();
     if (clickPending.current) { clearTimeout(clickPending.current.timer); clickPending.current = null; }
     layoutNonceRef.current += 1; // 每次回归都重新随机堆一次
-    // 大小每次聚散都重抽（同上：每轮聚散时大小随机变化）。
-    setBatch((prev) => placePile(rerollSizes(prev, layoutSeed()), layoutSeed(), cloudW, cloudH));
+    const cur = batchRef.current;
+    if (cur.length === 0) return;
+    setBatch(placePile(cur, layoutSeed(), cloudW, cloudH));
   }, [seed, cloudW, cloudH, closeOverlay]);
 
   // 双击一个词 = 认识（2026-12-02 用户要求）：消失有三种方式，

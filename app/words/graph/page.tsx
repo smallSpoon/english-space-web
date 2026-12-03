@@ -1622,8 +1622,9 @@ export default function WordGraphPage() {
                         里面不填色（透明），只是虚线描边、不盖下面的词。 */}
                     {inNet(w.word) && netLabels[w.word] && !fly && (
                       <span
-                        className="pointer-events-none absolute left-full top-1/2 z-45 ml-1 whitespace-nowrap rounded-full border border-dashed border-[#4E8CA8] px-2 py-0.5 text-[11px] font-bold text-slate-600"
+                        className="pointer-events-none absolute left-full top-1/2 z-45 ml-1 whitespace-nowrap rounded-full border border-dashed border-[#4E8CA8] px-2 py-0.5 font-bold text-slate-600"
                         style={{
+                          fontSize: `${w.size}px`,
                           translate: "0 -50%",
                           rotate: `${(w.tilt * 180) / Math.PI}deg`,
                           transformOrigin: "left center",

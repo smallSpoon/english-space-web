@@ -655,7 +655,6 @@ export function WordCardTop(props: {
         {wordLevel && LEVEL_COLOR[wordLevel] && (
           <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[wordLevel] }}>{wordLevel}</span>
         )}
-        {pos && <span className="text-[var(--dim)]">{pos}</span>}
       </div>
       {speakIsRecording && speakEntry && (
         <p className="mt-1 text-xs text-[var(--dim)]">
@@ -663,7 +662,9 @@ export function WordCardTop(props: {
           <a href={speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
         </p>
       )}
+      {/* 词性和单词意思同一行（用户 2026-12-03 18:56）：词性从顶行挪到意思行前面，同一行显示。 */}
       <p className="mt-1 text-base">
+        {pos && <span className="text-[var(--dim)] mr-1">{pos}</span>}
         <span className="font-bold text-[#C8432B]">{meaning ?? "暂无释义"}</span>
       </p>
     </>
@@ -904,34 +905,35 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
           {(curated ?? wikiEx) ? (
             <div className="mt-1 text-sm">
               {/* 例句来源直接跟在句子后面（用户 2026-12-03）：不另取一排，简单。 */}
-              <p className="text-justify font-bold leading-relaxed">{highlightTarget((curated ?? wikiEx)!.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a></span></p>
+              <p className="text-justify leading-relaxed">{highlightTarget((curated ?? wikiEx)!.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a></span></p>
             </div>
           ) : jsonEx ? (
             <div className="mt-1 space-y-2 text-sm">
-              {jsonEx.slice(0, 2).map((e, i) => (
+              {jsonEx.slice(0, 1).map((e, i) => (
                 <div key={i}>
-                  <p className="text-justify font-bold leading-relaxed">{highlightTarget(e.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{e.source}{e.url ? <> · <a href={e.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></> : null}</span></p>
+                  <p className="text-justify leading-relaxed">{highlightTarget(e.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{e.source}{e.url ? <> · <a href={e.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></> : null}</span></p>
                 </div>
               ))}
             </div>
           ) : dictEx ? (
             <div className="mt-1 text-sm">
-              <p className="text-justify font-bold leading-relaxed">{highlightTarget(dictEx.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></span></p>
+              <p className="text-justify leading-relaxed">{highlightTarget(dictEx.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></span></p>
             </div>
           ) : dictState === "loading" || dictState === "idle" ? (
             <p className="mt-1 text-xs text-[var(--dim)]">正在查公开例句来源…</p>
           ) : scene ? (
             <div className="mt-1 text-sm">
-              <p className="text-justify font-bold leading-relaxed">{highlightTarget(scene.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link></span></p>
+              <p className="text-justify leading-relaxed">{highlightTarget(scene.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link></span></p>
             </div>
           ) : active.ieltsExamples?.length ? (
-            <div className="mt-1 space-y-2 text-sm">
-              {active.ieltsExamples.map((e, i, arr) => (
-                <div key={i}>
-                  <p className="text-justify font-bold leading-relaxed">{highlightTarget(e.en, active.key)}</p>
-                  <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}{i === arr.length - 1 ? <span className="text-xs text-gray-400"> 来源：雅思单词空间已核实例句（学术/学习语境）。</span> : null}</p>
+            <div className="mt-1 text-sm">
+              {/* 只显示一个例子（用户 2026-12-03 18:54：只需要一个例子）：取第一条，来源注跟在它后面。 */}
+              {(() => { const e = active.ieltsExamples[0]; return (
+                <div>
+                  <p className="text-justify leading-relaxed">{highlightTarget(e.en, active.key)}</p>
+                  <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}<span className="text-xs text-gray-400"> 来源：雅思单词空间已核实例句（学术/学习语境）。</span></p>
                 </div>
-              ))}
+              ); })()}
             </div>
           ) : (
             <p className="mt-1 text-xs text-[var(--dim)]">例句待核实——站内原文里没有该词的句子，Wikiquote（影视 / 小说引文）与 Wiktionary 公开例句也查不到现成例句，不编造电影/电视剧/动画/小说台词。</p>
@@ -1058,7 +1060,7 @@ export function useWordTap(words: FocusWord[]) {
     const r = el.getBoundingClientRect();
     return { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
   }, []);
-  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | WordAnchor | null, fallback?: { zh?: string; phonetic?: string }) => {
+  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | WordAnchor | null, fallback?: { zh?: string; phonetic?: string; level?: string }) => {
     if (!display) { setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return; }
     const base = resolveWord(display, words);
     // 词表词在站内释义库里没有时（玩一玩 8,732 词多数如此），用调用方给的
@@ -1076,6 +1078,12 @@ export function useWordTap(words: FocusWord[]) {
       };
     } else if (fallback?.phonetic && !base.phonetic) {
       resolved = { ...base, phonetic: fallback.phonetic };
+    }
+    // 词表词的等级（用户 2026-12-03 18:55：完整版需要显示单词等级）：
+    // 站内数据里没有该词等级时，用调用方给的词表等级补上；站内已有的优先，不覆盖。
+    // 玩一玩的词多数不在站内 748 词里，不补的话完整卡顶上就没有等级色块。
+    if (!resolved.wordLevel && fallback?.level) {
+      resolved = { ...resolved, wordLevel: fallback.level };
     }
     if ((activeWord && activeWord.key === resolved.key) || (minimalTip && minimalTip.display.toLowerCase() === resolved.key)) {
       setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return;
@@ -1153,15 +1161,16 @@ function wordForms(word: string): Set<string> {
   if (b.endsWith("y")) { const st = b.slice(0, -1); s.add(st + "ies"); s.add(st + "ied"); }
   return s;
 }
-/* 例句里把目标词标红（用户 2026-12-03：例子加粗、例子中使用的该单词
-   标红）：按 wordForms 的全部词形、整词、忽略大小写匹配；标红的是
+/* 例句里把目标词标红（用户 2026-12-03：例子中使用的该单词标红；
+   2026-12-03 18:54 用户：例子不需要加黑——目标词只标红、不加粗）：
+   按 wordForms 的全部词形、整词、忽略大小写匹配；标红的是
    句子中实际出现的那个词形（含屈折），其余文字不动。 */
 function highlightTarget(text: string, word: string): ReactNode {
   const forms = wordForms(word);
   const parts = text.split(/([A-Za-z]+)/g);
   return parts.map((p, i) =>
     p && forms.has(p.toLowerCase()) ? (
-      <span key={i} className="font-bold text-[#C8432B]">{p}</span>
+      <span key={i} className="text-[#C8432B]">{p}</span>
     ) : (
       <span key={i}>{p}</span>
     )

@@ -920,8 +920,11 @@ export default function WordGraphPage() {
   // 聚拢的一堆（点前，叠着、乱七八糟），点一下词团才放射散开（点后）；
   // 换一批 / 换等级 / 换来源 = 新的一堆。尺寸变化重排时保持当前状态，
   // 不回聚拢、不清分。burstRef 是给 effect 里读的，burst 是给界面读的。
-  const [burst, setBurst] = useState(false);
-  const burstRef = useRef(false);
+  // （2026-12-03 18:59 用户：玩一玩页面首次访问默认是散开状态——
+  // 初次打开就直接散开，不用先点一下；换一批 / 自动出新轮仍是
+  // 先聚拢、点一下再散开，保持原来的玩法。）
+  const [burst, setBurst] = useState(true);
+  const burstRef = useRef(true);
   // 聚散切换的排布种子（2026-12-02 用户要求）：每次散开 / 回归都
   // 重新随机排一次位置，不重复。nonce 每次切换 +1，混进排布种子。
   const layoutNonceRef = useRef(0);
@@ -929,17 +932,28 @@ export default function WordGraphPage() {
   useEffect(() => {
     if (source !== "site" && tierPool === null) return; // 外部词表还在加载，等它
     const keyChanged = batchKeyRef.current !== batchKey;
+    const isFirstBatch = batchKeyRef.current === ""; // 首次访问：batchKeyRef 初值是 ""，第一次跑就是首次访问
     batchKeyRef.current = batchKey;
     if (keyChanged) {
       layoutNonceRef.current = 0;
-      setBurst(false);
-      burstRef.current = false;
+      // 首次访问默认散开（用户 2026-12-03 18:59）：第一批直接放射散开；
+      // 换一批 / 自动出新轮仍先聚拢、点一下再散开。
+      if (isFirstBatch) {
+        setBurst(true);
+        burstRef.current = true;
+      } else {
+        setBurst(false);
+        burstRef.current = false;
+      }
       // 新一批排除认识过的词（knownAll)：刚认识完的词下一轮不
       // 再出现；要是排除后一个不剩（这等级的词全认识了），就用
       // 全量再出一批——总比空团好。
       const fresh = filtered.filter((w) => !knownAll().has(w.word));
       const pool = fresh.length > 0 ? fresh : filtered;
-      const next = placePile(pickItems(pool, seed, cloudW, cloudH, undefined, onlyRelated), seed, cloudW, cloudH);
+      const items = pickItems(pool, seed, cloudW, cloudH, undefined, onlyRelated);
+      const next = isFirstBatch
+        ? placeRadial(items, layoutSeed(), cloudW, cloudH)
+        : placePile(items, seed, cloudW, cloudH);
       setBatch(next);
       setBatchTotal(next.length);
       setKnown(new Set());
@@ -1818,8 +1832,9 @@ export default function WordGraphPage() {
               <button onClick={closeOverlay} className="rounded-full border px-3 py-1 text-xs font-bold" aria-label="关闭">收起 ✕</button>
             </div>
             {/* 卡片顶行（用户 2026-12-03 定稿，和完整卡同一排版）：
-                单词 + 音标 + 读音 + 等级色块 + 词性，一行；
-                第二排只剩中文意思，加粗变红，不用括号。 */}
+                单词 + 音标 + 读音 + 等级色块，一行；
+                第二排词性 + 中文意思同一行，意思加粗变红，不用括号
+                （用户 2026-12-03 18:56：词性和单词意思是同一行）。 */}
             <div className="mt-2 flex items-center gap-2 flex-wrap">
               <span className="text-2xl font-bold">{selected.w.word}</span>
               {(() => {
@@ -1834,10 +1849,6 @@ export default function WordGraphPage() {
               {selected.w.level && LEVEL_COLOR[selected.w.level] && (
                 <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[selected.w.level] }}>{selected.w.level}</span>
               )}
-              {(() => {
-                const pos = selected.resolved.pos ?? (selected.w.zh ? parseTierZh(selected.w.zh).pos : "");
-                return pos ? <span className="text-gray-500">{pos}</span> : null;
-              })()}
             </div>
             {cardSpeak?.isRecording && cardSpeak.entry && (
               <p className="mt-1 text-xs text-gray-500">
@@ -1847,15 +1858,15 @@ export default function WordGraphPage() {
             )}
             <div className="mt-3 text-sm space-y-1">
               {(() => {
-                // 意思只剩中文，加粗变红，不用括号（用户 2026-12-03 定稿）。
-                // 词性已挪到顶行；站内释义优先，词表 zh 自带“n. …”前缀时
-                // 只去掉前缀、意思全文保留（不只取第一义）。
+                // 词性 + 意思同一行（用户 2026-12-03 18:56）：意思只剩中文，加粗变红，不用括号；词性放意思前面。
+                // 站内释义优先，词表 zh 自带“n. …”前缀时只去掉前缀、意思全文保留（不只取第一义）。
                 const raw = selected.resolved.zh
                   ? selected.resolved.zh
                   : (selected.w.zh ? selected.w.zh.replace(/^[a-zA-Z]+\.\s*/, "") : "");
                 const meaning = raw ? stripOuterParens(raw) : "";
+                const pos = selected.resolved.pos ?? (selected.w.zh ? parseTierZh(selected.w.zh).pos : "");
                 return meaning ? (
-                  <p className="text-base"><span className="font-bold text-[#C8432B]">{meaning}</span></p>
+                  <p className="text-base">{pos ? <span className="text-gray-500 mr-1">{pos}</span> : null}<span className="font-bold text-[#C8432B]">{meaning}</span></p>
                 ) : (
                   <p className="text-gray-500">暂无释义——这个词不在已提取的释义表里，没有现编意思。</p>
                 );
@@ -1866,7 +1877,7 @@ export default function WordGraphPage() {
             <div className="mt-4 flex flex-wrap gap-2">
               <button onClick={() => markUnknown(selected.w.word)} className="rounded-full bg-[#C8432B] text-white px-3 py-1.5 text-xs font-bold">不认识，加入单词卡</button>
               <button
-                onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined }), 0); }}
+                onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined, level: selected.w.level }), 0); }}
                 className="rounded-full border px-4 py-2 text-sm font-bold bg-white"
               >
                 看完整单词卡 →

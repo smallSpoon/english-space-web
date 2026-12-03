@@ -873,14 +873,14 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
         {active.speakOk === false && (
           <p className="mt-1 text-xs text-[#C8432B]">当前浏览器不支持语音朗读，所以这次没能自动发音。</p>
         )}
-        {active.f && <p className="mt-1 text-sm text-gray-600">{active.f}</p>}
+        {active.f && <p className="mt-1 text-justify text-sm text-gray-600">{active.f}</p>}
         {active.colloc && active.colloc.length > 0 && (
-          <p className="mt-1 text-sm text-gray-600">搭配：{active.colloc.join("；")}</p>
+          <p className="mt-1 text-justify text-sm text-gray-600">搭配：{active.colloc.join("；")}</p>
         )}
         <div className="mt-2">
           <p className="text-[13px] font-bold">词根记忆</p>
           {hasRoot ? (
-            <div className="mt-1 space-y-1 text-sm font-bold text-gray-700">
+            <div className="mt-1 space-y-1 text-justify text-sm font-bold text-gray-700">
               {breakdown && <p>{breakdown}</p>}
               {extra?.rootMeaning && <p>{extra.rootMeaning}</p>}
               {active.root?.etymology && <p>词源：{active.root.etymology}</p>}
@@ -904,31 +904,31 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
           {(curated ?? wikiEx) ? (
             <div className="mt-1 text-sm">
               {/* 例句来源直接跟在句子后面（用户 2026-12-03）：不另取一排，简单。 */}
-              <p className="font-bold leading-relaxed">{highlightTarget((curated ?? wikiEx)!.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a></span></p>
+              <p className="text-justify font-bold leading-relaxed">{highlightTarget((curated ?? wikiEx)!.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a></span></p>
             </div>
           ) : jsonEx ? (
             <div className="mt-1 space-y-2 text-sm">
               {jsonEx.slice(0, 2).map((e, i) => (
                 <div key={i}>
-                  <p className="font-bold leading-relaxed">{highlightTarget(e.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{e.source}{e.url ? <> · <a href={e.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></> : null}</span></p>
+                  <p className="text-justify font-bold leading-relaxed">{highlightTarget(e.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{e.source}{e.url ? <> · <a href={e.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></> : null}</span></p>
                 </div>
               ))}
             </div>
           ) : dictEx ? (
             <div className="mt-1 text-sm">
-              <p className="font-bold leading-relaxed">{highlightTarget(dictEx.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></span></p>
+              <p className="text-justify font-bold leading-relaxed">{highlightTarget(dictEx.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></span></p>
             </div>
           ) : dictState === "loading" || dictState === "idle" ? (
             <p className="mt-1 text-xs text-[var(--dim)]">正在查公开例句来源…</p>
           ) : scene ? (
             <div className="mt-1 text-sm">
-              <p className="font-bold leading-relaxed">{highlightTarget(scene.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link></span></p>
+              <p className="text-justify font-bold leading-relaxed">{highlightTarget(scene.text, active.key)} <span className="text-xs font-normal text-gray-500">来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link></span></p>
             </div>
           ) : active.ieltsExamples?.length ? (
             <div className="mt-1 space-y-2 text-sm">
               {active.ieltsExamples.map((e, i, arr) => (
                 <div key={i}>
-                  <p className="font-bold leading-relaxed">{highlightTarget(e.en, active.key)}</p>
+                  <p className="text-justify font-bold leading-relaxed">{highlightTarget(e.en, active.key)}</p>
                   <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}{i === arr.length - 1 ? <span className="text-xs text-gray-400"> 来源：雅思单词空间已核实例句（学术/学习语境）。</span> : null}</p>
                 </div>
               ))}

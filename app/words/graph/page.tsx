@@ -1370,11 +1370,11 @@ export default function WordGraphPage() {
         setTimeout(() => { draggedRef.current = false; }, 60);
         setNetPos({}); // 松手弹回：清掉拖拽位置，过渡把词送回原位；网还留着
         // 弹珠回弹：4 下、每次方向随机（屏幕 360 度）、幅度递减
-        // （22 → 14 → 8 → 4px），和 0.6s 的回位过渡同时走完；
+        // （45 → 28 → 16 → 8px），和 0.6s 的回位过渡同时走完；
         // 每弹一下配一声强有力的玻璃弹珠“叮”（playMarbleBounce，
         // 时间点和动画弹点对齐）。
         if (bounceTimerRef.current) clearTimeout(bounceTimerRef.current);
-        const amps = [22, 14, 8, 4];
+        const amps = [45, 28, 16, 8];
         const o = amps.map((a) => {
           const ang = Math.random() * Math.PI * 2;
           return { x: Math.round(Math.cos(ang) * a), y: Math.round(Math.sin(ang) * a) };
@@ -1430,18 +1430,21 @@ export default function WordGraphPage() {
           .cloud-word button:hover { background-color: #F5ECD2; text-decoration: underline; }
         }
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
-        /* 弹珠回弹（用户 2026-12-03 20:54–20:58）：松手回原位时，词像玻璃弹珠
+        /* 弹珠回弹（用户 2026-12-03 20:54–20:58，21:05 反馈“看不见弹跳”：
+           原幅度 22→14→8→4px、放大 1.18 倍在桌面上太小了，几乎看不出来。
+           改大：幅度 45→28→16→8px、放大 1.3→1.2→1.12→1.05 倍，弹的
+           轨迹要一眼能看见、明显不是直线）。松手回原位时，词像玻璃弹珠
            一样在屏幕上 360 度乱弹着回去——4 下、方向随机、幅度递减，
            0.6s 和 left/top 回位过渡同时走完；每弹一下词往外“弹”出来
-           一点（放大 1.18 → 1.03 → 1，有弹出屏幕的感觉）。弹的偏移
-           走 transform，和 left/top 回位不打架；弹完 class 撤掉，回到
-           正常居中。声音见 lib/sfx.ts playMarbleBounce，同一时间点。 */
+           一点（放大），有弹出屏幕的感觉。弹的偏移走 transform，
+           和 left/top 回位不打架；弹完 class 撤掉，回到正常居中。声音
+           见 lib/sfx.ts playMarbleBounce，同一时间点。 */
         @keyframes marble-bounce {
           0% { transform: translate(-50%, -50%) scale(1); }
-          18% { transform: translate(calc(-50% + var(--bx1, 0px)), calc(-50% + var(--by1, 0px))) scale(1.18); }
-          36% { transform: translate(calc(-50% + var(--bx2, 0px)), calc(-50% + var(--by2, 0px))) scale(1.12); }
-          54% { transform: translate(calc(-50% + var(--bx3, 0px)), calc(-50% + var(--by3, 0px))) scale(1.07); }
-          72% { transform: translate(calc(-50% + var(--bx4, 0px)), calc(-50% + var(--by4, 0px))) scale(1.03); }
+          18% { transform: translate(calc(-50% + var(--bx1, 0px)), calc(-50% + var(--by1, 0px))) scale(1.3); }
+          36% { transform: translate(calc(-50% + var(--bx2, 0px)), calc(-50% + var(--by2, 0px))) scale(1.2); }
+          54% { transform: translate(calc(-50% + var(--bx3, 0px)), calc(-50% + var(--by3, 0px))) scale(1.12); }
+          72% { transform: translate(calc(-50% + var(--bx4, 0px)), calc(-50% + var(--by4, 0px))) scale(1.05); }
           100% { transform: translate(-50%, -50%) scale(1); }
         }
         .cloud-word.marble-bounce { animation: marble-bounce 0.6s ease-out; }

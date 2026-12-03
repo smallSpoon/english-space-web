@@ -351,32 +351,45 @@ export async function playFlyAway(dur = 0.6, level = "B1", mode: FlySoundMode = 
   }
 }
 
-// 玻璃弹珠弹一下的“叮”声（玩一玩拖词弹回原位专用）：高频三角波
-// + 高通噪声的玻璃脆响，短促明亮、强有力。音量 vol、基频 freq
-// 由调用方按弹的次序递减（第一下最响最亮）。
+// 玻璃弹珠弹一下的“叮”声（玩一玩拖词弹回原位专用）：基音用纯正弦
+// （像铃铛/玻璃一样干净、不刺耳），再加一个 2.76 倍频的泛音
+// （铃/玻璃的非谐泛音，玻璃感就靠它），余音 0.15 秒、圆润可爱；
+// 高通噪声的脆响只留一点点缀。音量 vol、基频 freq 由调用方按弹的
+// 次序递减（第一下最响最亮）。用户 2026-12-03 21:05 反馈：之前
+// 三角波 2600Hz 听着像电子蜂鸣、不像弹珠可爱有趣，改成这版。
 function playMarbleTink(ac: AudioContext, t0: number, vol: number, freq: number): void {
   const osc = ac.createOscillator();
-  osc.type = "triangle";
+  osc.type = "sine";
   osc.frequency.setValueAtTime(freq, t0);
-  osc.frequency.exponentialRampToValueAtTime(freq * 0.7, t0 + 0.09);
   const g = ac.createGain();
   g.gain.setValueAtTime(vol, t0);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.1);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
   osc.connect(g).connect(ac.destination);
   osc.start(t0);
-  osc.stop(t0 + 0.12);
+  osc.stop(t0 + 0.17);
+
+  // 玻璃泛音：2.76 倍频，音量只有基音的三分之一，叮声更脆更透。
+  const harm = ac.createOscillator();
+  harm.type = "sine";
+  harm.frequency.setValueAtTime(freq * 2.76, t0);
+  const hg = ac.createGain();
+  hg.gain.setValueAtTime(vol * 0.33, t0);
+  hg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.1);
+  harm.connect(hg).connect(ac.destination);
+  harm.start(t0);
+  harm.stop(t0 + 0.12);
 
   const src = ac.createBufferSource();
   src.buffer = getNoise(ac);
   const hp = ac.createBiquadFilter();
   hp.type = "highpass";
-  hp.frequency.value = 3500;
+  hp.frequency.value = 4000;
   const ng = ac.createGain();
-  ng.gain.setValueAtTime(vol * 0.5, t0);
-  ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.035);
+  ng.gain.setValueAtTime(vol * 0.25, t0);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.03);
   src.connect(hp).connect(ng).connect(ac.destination);
   src.start(t0);
-  src.stop(t0 + 0.04);
+  src.stop(t0 + 0.035);
 }
 
 // 弹珠回弹声（用户 2026-12-03 20:58：玩一玩长按拖词松手，词像彩色
@@ -395,7 +408,7 @@ export async function playMarbleBounce(): Promise<void> {
     const t0 = ac.currentTime;
     const dur = 0.6;
     const vols = [0.9, 0.65, 0.45, 0.3];
-    const freqs = [2600, 2300, 2000, 1750];
+    const freqs = [2000, 1750, 1500, 1300];
     const fracs = [0.18, 0.36, 0.54, 0.72];
     fracs.forEach((f, i) => playMarbleTink(ac, t0 + dur * f, vols[i], freqs[i]));
   } catch {

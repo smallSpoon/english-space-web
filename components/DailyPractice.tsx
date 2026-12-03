@@ -120,15 +120,14 @@ export default function DailyPractice() {
     return () => window.removeEventListener("esw-word-cards-changed", onChange);
   }, [loadCards]);
 
-  const { items, wordCount } = useMemo(() => {
+  const items = useMemo(() => {
     const grammar: PracticeItem[] = (PRACTICE_SETS[day - 1] ?? []).map((q: PracticeQuestion) => ({
       id: q.id, kind: "grammar" as const, level: q.level, topic: q.topic,
       stem: q.stem, options: q.options, answer: q.answer,
       audio: q.audio, explain: q.explain, pitfall: q.pitfall,
     }));
     const wordItems = buildWordItems(myCards, dateStr);
-    const all = [...wordItems, ...grammar].slice(0, 10);
-    return { items: all, wordCount: wordItems.length };
+    return [...wordItems, ...grammar].slice(0, 10);
   }, [day, dateStr, myCards]);
 
   // 只按当天的题计分（换天后旧的选项不算数）。
@@ -144,11 +143,7 @@ export default function DailyPractice() {
       <p className="text-xs font-bold tracking-widest text-[#9A7414]">来吧，练习 · 每日 10 道</p>
       <h2 className="mt-1 font-bold text-xl">来吧，练习</h2>
       <p className="mt-1 text-sm text-gray-600">
-        今天是 Day {day}（{m}月{d}日），共 10 道小题
-        {wordCount > 0
-          ? `：先是 ${wordCount} 道你“不认识”的单词（单词卡里的词，考词义），再是 ${10 - wordCount} 道随机语法题。`
-          : `：全是随机语法题（你还没有单词卡，先去阅读或玩一玩里点“不认识”攒词，明天就有单词题了）。`}
-        每道题干都标了等级和语法点，句子末尾能听音频；选了选项立刻判对错，答案与解析默认折着，点开再看。
+        今天是 Day {day}（{m}月{d}日），共 10 道小题。
       </p>
       <p className="mt-2 text-sm">已答 {answered}/{items.length} · 答对 {correct}</p>
 

@@ -406,23 +406,26 @@ export default function PronunciationPage() {
           {PHONICS_STAGES.map((st: any, si: number) => {
             const open = phonicsOpen === st.id;
             return (
-              <article key={st.id} className={`ph-stage snap-start rounded border border-t-4 border-t-[#9A7414]/30 bg-white p-4 lg:p-2 xl:p-1.5 ${open ? "lg:col-span-2" : ""}`}>
+              <article key={st.id} onClick={() => setPhonicsOpen(open ? null : st.id)} className={`ph-stage snap-start rounded border border-t-4 border-t-[#9A7414]/30 bg-white p-4 lg:p-2 xl:p-1.5 cursor-pointer ${open ? "lg:col-span-2" : ""}`}>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="rounded-full bg-[#9A7414] px-2.5 py-0.5 text-xs font-bold text-white">第 {si + 1} / 7 阶段</span>
                   <h3 className="font-bold">{st.name}</h3>
                   <span className="text-xs text-gray-500">{st.cefr}</span>
                   <span className="text-xs rounded-full bg-[#F5ECD2] text-[#9A7414] px-2.5 py-0.5">{(st.items ?? []).length} 张卡片</span>
-                  <button onClick={() => setPhonicsOpen(open ? null : st.id)} className="text-xs rounded-full border px-3 py-1 bg-white ml-auto" aria-expanded={open}>
+                  <button onClick={(e) => { e.stopPropagation(); setPhonicsOpen(open ? null : st.id); }} className="text-xs rounded-full border px-3 py-1 bg-white ml-auto" aria-expanded={open}>
                     {open ? "收起卡片 ↑" : "展开卡片 ↓"}
                   </button>
                 </div>
                 <p className={`text-sm mt-1 text-gray-700 ${open ? "" : "lg:hidden"}`}>{st.rule}</p>
                 {/* 7 个阶段的标题、规则、张数一直可见；卡片一次只展开一个阶段，
-                    第 1 阶段默认打开，其余点开再看——92 张卡不再一次全摊开。 */}
+                    第 1 阶段默认打开，其余点开再看——92 张卡不再一次全摊开。
+                    点任意地方开关阶段：点阶段标题行/规则/空白都开关，点卡片
+                    只读卡片、点讲法只开关讲法（各拦冒泡），不收起阶段。 */}
                 {open && (
                 <>
-                {/* 卡片网格：只在展开的阶段里出现，点按即读。 */}
-                <div className="ph-card-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 lg:gap-2 xl:gap-2 mt-3">
+                {/* 卡片网格：只在展开的阶段里出现，点按即读。点卡片只读卡片、
+                    不收起阶段：网格整块拦住冒泡，不传到外层的阶段开关。 */}
+                <div className="ph-card-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 lg:gap-2 xl:gap-2 mt-3" onClick={(e) => e.stopPropagation()}>
                   {(st.items ?? []).map((it: any, i: number) => {
                     const long = String(it.show ?? "").length > 12;
                     const noteSplit = noteWordSplit(it);
@@ -473,13 +476,15 @@ export default function PronunciationPage() {
                     );
                   })}
                 </div>
-                <div className="mt-3 xl:mt-2">
+                {/* 讲法是阶段里的第二层折叠：点讲法按钮只开关讲法、点讲法
+                    文字只管读，不收起阶段——整块拦住冒泡，不传到外层。 */}
+                <div className="mt-3 xl:mt-2" onClick={(e) => e.stopPropagation()}>
                   <button onClick={() => setPhLessonOpen(phLessonOpen === st.id ? null : st.id)} className="text-xs rounded-full border px-3 py-1 bg-white" aria-expanded={phLessonOpen === st.id}>
                     {phLessonOpen === st.id ? "收起讲法 ↑" : "展开讲法 ↓"}
                   </button>
                 </div>
                 {phLessonOpen === st.id && (
-                  <div className="mt-3 text-sm space-y-2 border-t pt-3">
+                  <div className="mt-3 text-sm space-y-2 border-t pt-3" onClick={(e) => e.stopPropagation()}>
                     {(st.lessons ?? []).map((l: any) => (
                       <div key={l.key}>
                         <p><span className="font-bold">{l.title}：</span>{l.logic}</p>

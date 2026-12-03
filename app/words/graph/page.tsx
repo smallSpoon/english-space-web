@@ -1486,12 +1486,13 @@ export default function WordGraphPage() {
                     const color = ed.kind === "synonym" ? "#C8432B" : ed.kind === "root" ? "#6B8F57" : "#4E8CA8";
                     // 统一风格、权重 6:4:1（2026-12-03 用户要求）：
                     // 单词 6（最显眼）、意思 4、线 1（最淡）。
-                    // 线全部 1px 细线：蓝虚线（同前缀）浅浅细细——
-                    // 透明度 0.4，轻轻一根；同义词红线、同词根绿线
-                    // 也统一成 1px、透明度 0.5（颜色仍区分关系）。
+                    // 线全部 1px 细线：蓝虚线（同前缀）——用户要求
+                    // “链接虚线颜色再深一点”，透明度从 0.4 提到 0.65，
+                    // 蓝得更实、仍比单词和意思淡；同义词红线、同词根
+                    // 绿线也统一成 1px、透明度 0.5（颜色仍区分关系）。
                     const isPrefix = ed.kind === "prefix";
                     return (
-                      <line key={ed.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={1} strokeDasharray={isPrefix ? "7 4" : undefined} opacity={isPrefix ? 0.4 : 0.5} />
+                      <line key={ed.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={1} strokeDasharray={isPrefix ? "7 4" : undefined} opacity={isPrefix ? 0.65 : 0.5} />
                     );
                   })}
                 </svg>
@@ -1605,23 +1606,29 @@ export default function WordGraphPage() {
                           )}
                     </button>
                     {/* 网里每个词的标签（2026-12-03 用户重复需求）：纯文字、
-                        不盖词——正着排在词下面（词本身是斜的，标签要正着
-                        才好读）。主词：词缀 +（关系）+ 词性意思；其他词：
+                        不盖词。主词：词缀 +（关系）+ 词性意思；其他词：
                         词缀 + 词性意思。没有的项不写、不现编。
-                        权重 6:4:1（用户要求）：单词 6 最显眼，标签意思 4
-                        （11px、蓝灰 slate-600，比刚才的 10px 灰 500 更
-                        好读、仍比单词次要，和蓝线一个色系、风格统一），
-                        线 1 最淡。主词的标签和别的词区别开：只用颜色区
-                        分即可（用户要求）——主词标签用主词自己的等级色，
-                        和主词同色、成一组；别的词标签仍是 slate-600。
-                        标签用蓝色虚线边框围起来（2026-12-03 用户要求：
-                        拖拽的单词意思需要这个颜色围起来、虚线）：1px
-                        虚线、蓝色 #4E8CA8（和网线同色），圆角小药丸，
+                        位置（2026-12-03 用户要求：别挡住单词，和英文单词
+                        同一个方向、同一排）：标签不再放词下面，改放词的
+                        右边、同一排，跟着词一起斜（和词同一个倾斜角），
+                        词和意思是同一行、同一方向的一组，不盖词、也不盖
+                        下面的词。权重 6:4:1：单词 6 最显眼，标签意思 4
+                        （11px、蓝灰 slate-600，好读、仍比单词次要，和蓝
+                        线一个色系、风格统一），线 1 最淡。主词的标签和别
+                        的词区别开：只用颜色区分即可——主词标签用主词自己
+                        的等级色，和主词同色、成一组；别的词标签仍是
+                        slate-600。标签用蓝色虚线边框围起来（用户要求）：
+                        1px 虚线、蓝色 #4E8CA8（和网线同色），圆角小药丸，
                         里面不填色（透明），只是虚线描边、不盖下面的词。 */}
                     {inNet(w.word) && netLabels[w.word] && !fly && (
                       <span
-                        className="pointer-events-none absolute left-1/2 top-full z-45 mt-0.5 -translate-x-1/2 whitespace-nowrap rounded-full border border-dashed border-[#4E8CA8] px-2 py-0.5 text-[11px] font-bold text-slate-600"
-                        style={w.word === netCenter ? { color: LEVEL_COLOR[w.level] ?? "#C8432B" } : undefined}
+                        className="pointer-events-none absolute left-full top-1/2 z-45 ml-1 whitespace-nowrap rounded-full border border-dashed border-[#4E8CA8] px-2 py-0.5 text-[11px] font-bold text-slate-600"
+                        style={{
+                          translate: "0 -50%",
+                          rotate: `${(w.tilt * 180) / Math.PI}deg`,
+                          transformOrigin: "left center",
+                          ...(w.word === netCenter ? { color: LEVEL_COLOR[w.level] ?? "#C8432B" } : {}),
+                        } as CSSProperties}
                       >
                         {netLabels[w.word]}
                       </span>

@@ -1102,7 +1102,10 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
  * the simple popup instead (word + phonetic + speaker + pos + meaning).
  * Words with no level data count as above level (full card). With level
  * 全部, every word opens the full card. Toggle off when tapping the same
- * word again. */
+ * word again. forceFull (user 2026-12-03 20:15): the caller says this
+ * word is explicitly unknown (e.g. the graph page's "不认识" was just
+ * clicked) — open the full card even if the word is at/below the user's
+ * level, because "I don't know it" beats "it's supposed to be easy". */
 export function useWordTap(words: FocusWord[]) {
   const { level: userLevel } = useWordLevel();
   const [activeWord, setActiveWord] = useState<ResolvedWord | null>(null);
@@ -1113,7 +1116,7 @@ export function useWordTap(words: FocusWord[]) {
     const r = el.getBoundingClientRect();
     return { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
   }, []);
-  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | WordAnchor | null, fallback?: { zh?: string; phonetic?: string; level?: string }) => {
+  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | WordAnchor | null, fallback?: { zh?: string; phonetic?: string; level?: string }, forceFull?: boolean) => {
     if (!display) { setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return; }
     const base = resolveWord(display, words);
     // 词表词在站内释义库里没有时（玩一玩 8,732 词多数如此），用调用方给的
@@ -1155,7 +1158,7 @@ export function useWordTap(words: FocusWord[]) {
     if (anchorEl instanceof HTMLElement) { anchorElRef.current = anchorEl; setAnchor(readAnchor(anchorEl)); }
     else if (anchorEl) { anchorElRef.current = null; setAnchor(anchorEl); } // 点坐标锚点：完整卡贴着被点的词弹出来，不跟元素走（词团会转，跟元素走会跑偏）
     else { anchorElRef.current = null; setAnchor(null); }
-    if (isAboveLevel(resolved.wordLevel, userLevel)) {
+    if (forceFull || isAboveLevel(resolved.wordLevel, userLevel)) {
       setMinimalTip(null);
       setActiveWord({ ...resolved, speakOk: r.ok, speakNote: r.note, speakIsRecording: r.isRecording, speakEntry: r.entry ? { author: r.entry.author, license: r.entry.license, source: r.entry.source } : undefined });
     } else {

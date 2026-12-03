@@ -1897,8 +1897,9 @@ export default function WordGraphPage() {
                   点后同时变“已加入单词卡”当确认，卡片不立刻关）。 */}
               <button onClick={() => markUnknown(selected.w.word)} className={`shrink-0 whitespace-nowrap rounded-full text-white px-3 py-1.5 text-xs font-bold ${quickAdded ? "bg-[#C8432B]" : "bg-[var(--ink)]"}`}>{quickAdded ? "已加入单词卡" : "不认识"}</button>
               <button
-                onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined, level: selected.w.level }), 0); }}
+                onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined, level: selected.w.level }, unknown.has(selected.w.word)), 0); }}
                 className="shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold bg-white"
+                aria-label="看完整单词卡"
               >
                 看完整单词卡 →
               </button>

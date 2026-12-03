@@ -1744,22 +1744,26 @@ export default function WordGraphPage() {
               <span className="text-[11px] font-black tracking-[0.14em] text-gray-500">不认识 · 看意思</span>
               <button onClick={closeOverlay} className="rounded-full border px-3 py-1 text-xs font-bold" aria-label="关闭">收起 ✕</button>
             </div>
+            {/* 卡片顶行（用户 2026-12-03）：单词 + 音标 + 读音 + 等级色块。
+                等级后面不写来源（不写“初中词表”）；没有真人录音不说明。 */}
             <div className="mt-2 flex items-center gap-2 flex-wrap">
               <span className="text-2xl font-bold">{selected.w.word}</span>
+              {(selected.w.ph ?? selected.resolved.phonetic) ? (
+                <span className="text-gray-500">{selected.w.ph ?? selected.resolved.phonetic}</span>
+              ) : (
+                <span className="text-xs text-gray-500">音标待核对</span>
+              )}
               <SpeakButton text={selected.w.word} label="🔊 读音" wordKey={selected.w.word} />
-              <span className="rounded-full bg-[#F5ECD2] px-2 py-0.5 text-[11px] font-bold text-[#9A7414]">等级 {selected.w.level}（{selected.w.source}）</span>
-              {(selected.w.ph ?? selected.resolved.phonetic) && <span className="text-gray-500">{selected.w.ph ?? selected.resolved.phonetic}</span>}
-              {selected.resolved.pos && <span className="text-gray-500">{selected.resolved.pos}</span>}
+              {selected.w.level && LEVEL_COLOR[selected.w.level] && (
+                <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[selected.w.level] }}>{selected.w.level}</span>
+              )}
             </div>
-            {/* 发音来源（2026-12-03）：有真人录音就署名，没有如实写“合成语音 · 暂无真人录音”。 */}
-            {cardSpeak?.isRecording && cardSpeak.entry ? (
+            {cardSpeak?.isRecording && cardSpeak.entry && (
               <p className="mt-1 text-xs text-gray-500">
                 真人录音：{cardSpeak.entry.author}（{cardSpeak.entry.license}）·{" "}
                 <a href={cardSpeak.entry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
               </p>
-            ) : cardSpeak ? (
-              <p className="mt-1 text-xs text-gray-500">合成语音 · 暂无真人录音。</p>
-            ) : null}
+            )}
             <div className="mt-3 text-sm space-y-1">
               {(selected.w.zh ?? selected.resolved.zh) ? (
                 <p className="text-base">{selected.w.zh ?? selected.resolved.zh}</p>
@@ -1779,7 +1783,6 @@ export default function WordGraphPage() {
               </button>
             </div>
             <button onClick={() => markKnown(selected.w.word, selected.w.level)} className="mt-3 text-xs text-gray-500 underline">点错了？其实认识 → 飞走</button>
-            <p className="mt-2 text-xs text-gray-500">完整单词卡走站内现成的卡片：高于你等级出整卡（含词根、场景例句、加入单词卡），等于/低于只给极简提示。</p>
           </div>
           )}
         </>

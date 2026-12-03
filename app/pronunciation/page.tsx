@@ -75,8 +75,14 @@ export default function PronunciationPage() {
   // 悬浮分组：悬停在网格上时，48 个音同时分成 5 组显示；移开恢复干净网格。
   // hoverGroup = 悬停的那一组（高亮），hoverOn = 指针在网格上。
   // 分组开关按钮已按用户要求去掉：分组只靠悬停显示，不靠按钮锁定。
+  // ——但触屏没有悬停：手机上分组默认就该一直显示，不能靠 hover。
+  // isTouch = 粗指针设备（hover: none）。之前只在挂载时 setHoverOn(true)
+  // 一次，手指一划触发 mouseleave 就关掉、再也回不来，手机上默认变回
+  // 48 张无差别、只有划过才分组——是反的。改成：触屏时 showGroups 恒为真，
+  // mouseleave 直接忽略，高亮/变淡只在桌面生效。
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
   const [hoverOn, setHoverOn] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
   // 一步一步展开：一次只展开一步（null = 全部收起，回到干净状态）。
   const [openStep, setOpenStep] = useState<string | null>("quick");
   // 页首本质块默认收起，点大标题旁的展开才显示，再点收起。
@@ -124,12 +130,13 @@ export default function PronunciationPage() {
       }),
     []
   );
-  const showGroups = hoverOn;
-  // 触屏没有悬停：分组标题只靠 hover 显示，手机上永远看不到分组。
-  // 粗指针设备（hover: none）一律默认显示分组标题，桌面（有鼠标）
-  // 仍只靠悬停，不动桌面行为。
+  // 触屏常显分组：粗指针设备（hover: none）上分组标题默认一直显示，
+  // 不靠悬停；桌面（有鼠标）仍只靠悬停，不动桌面行为。
+  const showGroups = isTouch || hoverOn;
+  // 触屏上没有“悬停的那一组”：高亮/变淡只在桌面算，手机上各组一律平等显示。
+  const effectiveHoverGroup = isTouch ? null : hoverGroup;
   useEffect(() => {
-    if (typeof window !== "undefined" && window.matchMedia?.("(hover: none)").matches) setHoverOn(true);
+    if (typeof window !== "undefined" && window.matchMedia?.("(hover: none)").matches) setIsTouch(true);
   }, []);
 
   // 点自然拼读卡片：有单音近似读法就读组合音本身（/…/），没有（如 /kw/、/ks/
@@ -320,12 +327,12 @@ export default function PronunciationPage() {
       <div
         className={`ipa-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 xl:gap-2${showGroups ? " ipa-grouped" : ""}`}
         onMouseEnter={() => setHoverOn(true)}
-        onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
+        onMouseLeave={() => { if (isTouch) return; setHoverOn(false); setHoverGroup(null); }}
       >
         {PRON_LAYERS.map((layer: any, li: number) => {
           const meta = groupMeta[li];
-          const active = hoverGroup === layer.name;
-          const dimmed = showGroups && hoverGroup !== null && !active;
+          const active = effectiveHoverGroup === layer.name;
+          const dimmed = showGroups && effectiveHoverGroup !== null && !active;
           return (
             <Fragment key={layer.name}>
               {showGroups && (

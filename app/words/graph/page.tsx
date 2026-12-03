@@ -187,7 +187,7 @@ function letterBurst(word: string, seed: number) {
   const rand = mulberry32((seed ^ hashStr(word)) >>> 0);
   return word.split("").map((ch) => {
     const ang = rand() * Math.PI * 2;
-    const dist = 600 + rand() * 1000; // 飞得更远、更夸张：600–1600px
+    const dist = 900 + rand() * 1400; // 飞得更远、更夸张：900–2300px（用户 2026-12-03 21:38：加强消失的幅度）
     return {
       ch,
       lx: Math.round(Math.cos(ang) * dist),
@@ -939,6 +939,65 @@ export default function WordGraphPage() {
   // 重新随机排一次位置，不重复。nonce 每次切换 +1，混进排布种子。
   const layoutNonceRef = useRef(0);
   const layoutSeed = () => (seed ^ ((layoutNonceRef.current + 1) * 2654435761)) >>> 0;
+  // 倒豆子（用户 2026-12-03 21:35）：一轮清完、自动出新轮时，新一批
+  // 不直接聚拢，而是从屏幕上方像倒豆子一样持续不断、不规律地掉下来，
+  // 七扭八歪躺在最底部，点屏幕任意地方才收成聚拢的一堆。
+  // beanPhase：null = 正常；falling = 正在往下掉；landed = 全落到底了、
+  // 等点一下收起来。beanMetaRef 记每个词的掉落参数（延迟、时长、落点）。
+  type BeanPhase = "falling" | "landed" | null;
+  const [beanPhase, setBeanPhase] = useState<BeanPhase>(null);
+  const beanMetaRef = useRef<Record<string, { delay: number; dur: number; landX: number; landY: number }>>({});
+  const beanTimersRef = useRef<{ raf?: number; timeout?: number }>({});
+  const beanDropNextRef = useRef(false); // 下一批要倒豆子（自动出新轮时由 done 的 effect 置真）
+  const cancelBeanTimers = () => {
+    if (beanTimersRef.current.raf !== undefined) cancelAnimationFrame(beanTimersRef.current.raf);
+    if (beanTimersRef.current.timeout !== undefined) window.clearTimeout(beanTimersRef.current.timeout);
+    beanTimersRef.current = {};
+  };
+  // 卸载时清掉倒豆子的定时器，别留野定时器。
+  useEffect(() => () => cancelBeanTimers(), []);
+  const startBeanDrop = (items: CloudWord[]) => {
+    const rand = mulberry32((seed ^ 0xbe4) >>> 0);
+    const meta: Record<string, { delay: number; dur: number; landX: number; landY: number }> = {};
+    let maxMs = 0;
+    const starts = items.map((w) => {
+      const ww = measureWidth(w.word, w.size);
+      const hh = w.size * 1.4 + 4;
+      // 落点：底部一带，x 铺满宽度（夹在词团里、不出边），y 在底部
+      // 6–70px 的带子里——有高有低，像豆子堆在地上，不排成整齐一行。
+      const landX = Math.round(Math.min(Math.max(24 + rand() * Math.max(48, cloudW - 48), ww / 2 + 6), Math.max(ww / 2 + 6, cloudW - ww / 2 - 6)));
+      const landY = Math.round(cloudH - hh / 2 - 6 - rand() * 64);
+      const delay = Math.round(rand() * 700); // 持续不断、不规律：0–700ms 错开，一个接一个掉
+      const dur = Math.round(700 + rand() * 700); // 700–1400ms，速度各不同
+      maxMs = Math.max(maxMs, delay + dur);
+      meta[w.word] = { delay, dur, landX, landY };
+      // 起点：屏幕上方（y -60 到 -360，高的那个从视口上面掉进来），
+      // x 比落点略偏一点，掉下来带点横移。
+      return { ...w, x: landX + Math.round((rand() - 0.5) * 70), y: -60 - Math.round(rand() * 300) };
+    });
+    beanMetaRef.current = meta;
+    setBatch(starts);
+    setBatchTotal(starts.length);
+    setBeanPhase("falling");
+    // 下一帧再把位置改到落点，触发 CSS 过渡（掉落）；最长那个落完就改成 landed。
+    beanTimersRef.current.raf = requestAnimationFrame(() => {
+      beanTimersRef.current.raf = requestAnimationFrame(() => {
+        setBatch(items.map((w) => {
+          const m = meta[w.word];
+          return m ? { ...w, x: m.landX, y: m.landY } : w;
+        }));
+      });
+    });
+    beanTimersRef.current.timeout = window.setTimeout(() => setBeanPhase("landed"), maxMs + 150);
+  };
+  // 点屏幕任意地方，把躺在底部的豆子收成聚拢的一堆（落一半时点也行，
+  // 直接从当前位置收回来）。收完恢复正常：点一下词团散开。
+  const gatherBeans = () => {
+    if (beanPhase === null) return;
+    cancelBeanTimers();
+    setBatch((cur) => (cur.length > 0 ? placePile(cur, layoutSeed(), cloudW, cloudH) : cur));
+    setBeanPhase(null);
+  };
   useEffect(() => {
     if (source !== "site" && tierPool === null) return; // 外部词表还在加载，等它
     const keyChanged = batchKeyRef.current !== batchKey;
@@ -961,11 +1020,21 @@ export default function WordGraphPage() {
       const fresh = filtered.filter((w) => !knownAll().has(w.word));
       const pool = fresh.length > 0 ? fresh : filtered;
       const items = pickItems(pool, seed, cloudW, cloudH, undefined, onlyRelated);
-      const next = isFirstBatch
-        ? placeRadial(items, layoutSeed(), cloudW, cloudH)
-        : placePile(items, seed, cloudW, cloudH);
-      setBatch(next);
-      setBatchTotal(next.length);
+      if (!isFirstBatch && beanDropNextRef.current) {
+        // 自动出新轮：倒豆子（用户 2026-12-03 21:35）。不是首次访问、
+        // 也不是手动换批（手动换批不置这个旗，走正常聚拢）。
+        beanDropNextRef.current = false;
+        startBeanDrop(items);
+      } else {
+        // 正在倒豆子时换了批 / 改了筛选：取消倒豆子，正常出新批。
+        cancelBeanTimers();
+        setBeanPhase(null);
+        const next = isFirstBatch
+          ? placeRadial(items, layoutSeed(), cloudW, cloudH)
+          : placePile(items, seed, cloudW, cloudH);
+        setBatch(next);
+        setBatchTotal(next.length);
+      }
       setKnown(new Set());
       setUnknown(new Set());
       setFlying({});
@@ -977,7 +1046,12 @@ export default function WordGraphPage() {
       setNetPos({});
       setMsg("");
     } else {
-      // 只是尺寸变了：按当前这批词重排，分数、飞走状态、已选的词
+      // 只是尺寸变了：正在倒豆子就先取消（按当前这批词正常重排，
+      // 不然落一半的定时器还会把词改回落点）。没在倒豆子时这两句
+      // 是空操作（定时器本来就没有、beanPhase 本来就是 null）。
+      cancelBeanTimers();
+      setBeanPhase(null);
+      // 按当前这批词重排，分数、飞走状态、已选的词
       // 都保留。批长跟着尺寸走（变大补几个新词、变小只裁没碰过的
       // 词），同时把 batchTotal 对到新批长，不然“这批 N 个”和
       // 实际词数对不上。飞走（认识）减词不走这里，batchTotal 不动，
@@ -1016,7 +1090,10 @@ export default function WordGraphPage() {
   // 不出“复习完了”横幅、不等用户点。
   useEffect(() => {
     if (!done) return;
-    const t = window.setTimeout(() => setSeed(Math.floor(Math.random() * 1e9)), 600);
+    const t = window.setTimeout(() => {
+      beanDropNextRef.current = true; // 下一批倒豆子（用户 2026-12-03 21:35）
+      setSeed(Math.floor(Math.random() * 1e9));
+    }, 600);
     return () => window.clearTimeout(t);
   }, [done]);
 
@@ -1465,19 +1542,23 @@ export default function WordGraphPage() {
               机身按飞行方向摆、撞时歪一下，越飞越小（飞远了），
               0.75–0.95 秒；
            ② 爆炸（flying）：boom！！！瞬间的——整词猛地一胀、同时
-              炸出一圈淡淡的冲击环（没那么存在感），字母立刻四处散开；
-              字母各飞各的随机方向，先慢后快、到极快消失，唰的一声、
-              有冲击感——全程 0.55–0.75 秒。字母是放射状的：越往外飞
-              越大，从里到外越来越大（1 → 5 倍），存在感越来越强，
-              像冲到屏幕前面的人脸上一样，再大再夸张一点。目的：字母在消失之前能看清是哪几个
+              炸出一圈冲击环（光晕）：先快扩到原来最大的 8 倍（224px），
+              再持续往外胀到 20 倍（560px），带柔光、0.5 秒才散尽
+              （用户 2026-12-03 21:38：光圈原来是固定的 8 倍，现在要从
+              目前的外圈持续再增大，加强光晕范围和消失幅度）。字母立刻
+              四处散开；字母各飞各的随机方向，先慢后快、到极快消失，
+              唰的一声、有冲击感——全程 0.55–0.75 秒。字母是放射状的：
+              越往外飞越大，从里到外越来越大（1 → 8 倍），飞得更远
+              （900–2300px），存在感越来越强，像冲到屏幕前面的人脸上
+              一样，再大再夸张一点。目的：字母在消失之前能看清是哪几个
               字母组成的——所以只轻轻打转（60–180 度）、只轻轻晃，
               字不糊；夸张靠的是字越来越大、飞得越来越远，不靠转晕；
            ③ 苍蝇（flying-fly）：词轻轻胀一下，字母绕圈飞走——转
               2.5–3.5 圈、半径越转越大，字越飞越大（1 → 2 倍），
               1.1–1.5 秒，多留一会儿才讨厌。 */
         .cloud-word.flying { animation: fly-swell var(--fdur, 0.65s) ease-out forwards, fly-thicken var(--fdur, 0.65s) ease-out forwards; pointer-events: none; }
-        .cloud-word.flying::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--fc, #C8432B); border-radius: 9999px; animation: boom-ring 0.2s ease-out forwards; pointer-events: none; }
-        @keyframes boom-ring { 0% { transform: scale(0.4); opacity: 0.5; } 100% { transform: scale(8); opacity: 0; } }
+        .cloud-word.flying::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--fc, #C8432B); border-radius: 9999px; box-shadow: 0 0 16px 4px var(--fc, #C8432B); animation: boom-ring 0.5s ease-out forwards; pointer-events: none; }
+        @keyframes boom-ring { 0% { transform: scale(0.4); opacity: 0.6; } 40% { transform: scale(8); opacity: 0.45; } 100% { transform: scale(20); opacity: 0; } }
         @keyframes fly-swell {
           0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
           8% { transform: translate(-50%, -50%) scale(2.3) rotate(-6deg); opacity: 1; }
@@ -1488,11 +1569,11 @@ export default function WordGraphPage() {
         .fly-letter { display: inline-block; animation: fly-letter var(--fdur, 0.65s) forwards; }
         @keyframes fly-letter {
           0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; animation-timing-function: ease-out; }
-          25% { transform: translate(calc(var(--lx, 0px) * 0.12 + var(--jx, 0px)), calc(var(--ly, 0px) * 0.12 + var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.15)) scale(2); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.84,.42); }
-          50% { transform: translate(calc(var(--lx, 0px) * 0.35 - var(--jx, 0px)), calc(var(--ly, 0px) * 0.35 - var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.4)) scale(3); opacity: 1; }
-          75% { transform: translate(calc(var(--lx, 0px) * 0.65 + var(--jx, 0px) * 0.5), calc(var(--ly, 0px) * 0.65 + var(--jy, 0px) * 0.5)) rotate(calc(var(--lrot, 360deg) * 0.7)) scale(4); opacity: 1; }
-          85% { transform: translate(calc(var(--lx, 0px) * 0.85 + var(--jx, 0px) * 0.25), calc(var(--ly, 0px) * 0.85 + var(--jy, 0px) * 0.25)) rotate(calc(var(--lrot, 360deg) * 0.85)) scale(4.6); opacity: 1; }
-          100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lrot, 360deg)) scale(5); opacity: 0; }
+          25% { transform: translate(calc(var(--lx, 0px) * 0.12 + var(--jx, 0px)), calc(var(--ly, 0px) * 0.12 + var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.15)) scale(2.5); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.84,.42); }
+          50% { transform: translate(calc(var(--lx, 0px) * 0.35 - var(--jx, 0px)), calc(var(--ly, 0px) * 0.35 - var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.4)) scale(4); opacity: 1; }
+          75% { transform: translate(calc(var(--lx, 0px) * 0.65 + var(--jx, 0px) * 0.5), calc(var(--ly, 0px) * 0.65 + var(--jy, 0px) * 0.5)) rotate(calc(var(--lrot, 360deg) * 0.7)) scale(5.5); opacity: 1; }
+          85% { transform: translate(calc(var(--lx, 0px) * 0.85 + var(--jx, 0px) * 0.25), calc(var(--ly, 0px) * 0.85 + var(--jy, 0px) * 0.25)) rotate(calc(var(--lrot, 360deg) * 0.85)) scale(7); opacity: 1; }
+          100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lrot, 360deg)) scale(8); opacity: 0; }
         }
         .cloud-word.flying-plane { animation: fly-plane var(--fdur, 0.85s) cubic-bezier(.55,.06,.68,.19) forwards, fly-thicken var(--fdur, 0.85s) ease-out forwards; pointer-events: none; }
         @keyframes fly-plane {
@@ -1710,6 +1791,13 @@ export default function WordGraphPage() {
                       left: `${netPos[w.word]?.x ?? w.x}px`,
                       top: `${netPos[w.word]?.y ?? w.y}px`,
                       transform: "translate(-50%, -50%)",
+                      // 倒豆子掉落时：每个词按自己的延迟/时长掉下来
+                      // （持续不断、不规律），重力感的加速曲线（先慢后快）。
+                      // 落完（landed）就撤掉，用回 .cloud-word 的 0.6s
+                      // 弹簧过渡（点一下收成一堆时用它）。
+                      ...(beanPhase === "falling" && beanMetaRef.current[w.word]
+                        ? { transition: `left ${beanMetaRef.current[w.word].dur}ms cubic-bezier(0.55, 0, 1, 1) ${beanMetaRef.current[w.word].delay}ms, top ${beanMetaRef.current[w.word].dur}ms cubic-bezier(0.55, 0, 1, 1) ${beanMetaRef.current[w.word].delay}ms` }
+                        : {}),
                       ...({ "--tk-stroke": tk.stroke, "--tk-weight": tk.weight } as CSSProperties),
                       ...(bounce?.word === w.word
                         ? ({
@@ -1965,6 +2053,20 @@ export default function WordGraphPage() {
           </div>
           )}
         </>
+      )}
+
+      {/* 倒豆子遮罩（用户 2026-12-03 21:35）：新一批掉下来、躺在底部时，
+          盖一层透明遮罩接住屏幕任意地方的点按，点一下就把豆子收成
+          聚拢的一堆。遮罩 z-20：在词上面（词平时 z-auto），在导航
+          （z-40）、卡片（z-50）、提示黑条（z-30）下面，所以菜单栏、
+          筛选栏、卡片、黑条照常能点；掉落中点一下也收（直接从当前位置
+          收回来，不用等落完）。 */}
+      {beanPhase !== null && (
+        <div
+          className="fixed inset-0 z-20"
+          aria-hidden="true"
+          onPointerDown={(e) => { e.preventDefault(); gatherBeans(); }}
+        />
       )}
 
       {/* 站内现成的单词卡（完整卡 / 极简提示，按等级分流），由“看完整单词卡”打开 */}

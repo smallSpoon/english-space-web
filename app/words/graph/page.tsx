@@ -96,17 +96,20 @@ const LEVEL_SIZE: Record<string, number> = { A1: 16, A2: 21, B1: 26, B2: 31, C1:
 // 自然大小分布（2026-12-03 用户要求）：玩一玩的大小不按等级，纯随
 // 机。一轮里有大有小、过渡自然，不是全大也不是全小。三个均匀随机
 // 数相加得近似正态（钟形），大多在中间、少数大、少数小；等级只用
-// 颜色表示，不影响大小。大小一轮内固定：换一批时重新随机抽，同一
-// 批里聚散只换位置、不换大小（一个词在聚合和散开时是同一个大小）。
+// 颜色表示，不影响大小。每次点散开/聚拢都重抽一次，所以每点一次
+// 大小都重新随机（用户 16:53 要求：每轮聚散时大小随机变化）。
 function drawCloudSize(wordLen: number, scale: number, isDesktop: boolean, fontCap: number, rand: () => number): number {
   const bell = (rand() + rand() + rand()) / 3; // 0..1，钟形，中心 0.5
   // 手机端冲击力（2026-12-03 用户要求：手机端玩一玩冲击力再强
   // 一些，改字体大小和聚散幅度）：手机字号范围 18–48（原来 12–32），
   // 比原来大一档，词更大更醒目；桌面端 20–56 不动。
-  const lo = isDesktop ? 20 : 18, hi = isDesktop ? 56 : 48;
+  // 小词下限（2026-12-03 用户报：点到最后剩下的全是小的、看不清）：
+  // 钟形的小头抬高——桌面 20→24、手机 18→22，再加最小 15px 的兜底，
+  // 剩到最后的小词也看得清。
+  const lo = isDesktop ? 24 : 22, hi = isDesktop ? 56 : 48;
   let s = (lo + (hi - lo) * bell) * scale;
   if (wordLen > 8) s *= 0.92; // 长词略收一点，少撞在一起
-  return Math.round(Math.max(11, Math.min(fontCap, s)));
+  return Math.round(Math.max(15, Math.min(fontCap, s)));
 }
 // 等级颜色：每级一个颜色，五颜六色（2026-12-02 用户要求：选等级出
 // 随机混级的一批，全部等级都可能出现，云是五颜六色、大小不一、
@@ -422,7 +425,7 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
     let w = measureWidth(it.word, it.size);
     let h = it.size * 1.4 + 4;
     while (it.size > 11 && (w > cw - 8 || h > ch - 8)) {
-      it.size = Math.max(11, Math.round(it.size * 0.85));
+      it.size = Math.max(15, Math.round(it.size * 0.85));
       w = measureWidth(it.word, it.size);
       h = it.size * 1.4 + 4;
     }
@@ -559,7 +562,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     let placedOk = false;
     for (let attempt = 0; attempt < 5 && !placedOk; attempt++) {
       const scaleDown = Math.pow(0.85, attempt);
-      const fs = Math.max(11, Math.round(it.size * scaleDown));
+      const fs = Math.max(15, Math.round(it.size * scaleDown));
       const w = measureWidth(it.word, fs); // 画布实测宽，见 measureWidth
       const h = fs * 1.4 + 4; // 实测按钮高约 1.4 倍字号，多留 4px 余量
       // 沿射线喷：先在整条线上随机撒，撞上了就往线头滑——爆开的力
@@ -588,7 +591,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
       for (let rt = 0; rt < 6 && !placedOk; rt++) {
         const tilt2 = rand() * Math.PI * 2;
         for (let attempt = 0; attempt < 2 && !placedOk; attempt++) {
-          const fs = Math.max(11, Math.round(it.size * Math.pow(0.85, attempt)));
+          const fs = Math.max(15, Math.round(it.size * Math.pow(0.85, attempt)));
           const w = measureWidth(it.word, fs);
           const h = fs * 1.4 + 4;
           for (let t = 0; t < 120 && !placedOk; t++) {
@@ -617,7 +620,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
       type BestSpot = { x: number; y: number; score: number; rect: RRect; tilt: number; size: number; hits: number; area: number } | null;
       const bestBox: { current: BestSpot } = { current: null };
       for (const f of [0.6, 0.5, 0.4, 0.32]) {
-        const fs = Math.max(11, Math.round(it.size * f));
+        const fs = Math.max(15, Math.round(it.size * f));
         const w = measureWidth(it.word, fs);
         const h = fs * 1.4 + 4;
         const tryTilt = (tilt: number): boolean => {
@@ -662,7 +665,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
         const bb = aabbOf(best.rect);
         const small = best.hits === 1 && best.area <= 0.2 * bb.aw * bb.ah;
         if (!small) {
-          const fs = Math.max(11, Math.round(it.size * 0.32));
+          const fs = Math.max(15, Math.round(it.size * 0.32));
           const w = measureWidth(it.word, fs);
           const h = fs * 1.4 + 4;
           const tryTilt2 = (tilt: number): boolean => {
@@ -744,6 +747,9 @@ export default function WordGraphPage() {
   const [onlyRelated, setOnlyRelated] = useState(false);
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
   const [batch, setBatch] = useState<CloudWord[]>([]);
+  // 本批最大字号（2026-12-03 用户要求：最大的词消失时笔画由细变
+  // 粗）。字号 ≥ 最大字号 75% 的词算“大词”，飞走时加 fly-big 类。
+  const maxBatchSize = useMemo(() => (batch.length ? Math.max(...batch.map((b) => b.size)) : 0), [batch]);
   // batchRef 与 batch 同步：尺寸变化重排那支（else 分支）要用最新
   // 的批算新长度、顺手把 batchTotal 也对上——不然“这批 N 个”
   // 和实际词数对不上（2026-12-03 浏览器实测：这批 11 个只见
@@ -1090,6 +1096,18 @@ export default function WordGraphPage() {
 
   // 点一下词团：聚拢的一堆向四周放射散开（只重排位置，不换词、不清分、
   // 不开卡）。聚拢时点词只散开；散开后点词才开复习卡。
+  // 每次点散开/聚拢都重抽大小（2026-12-03 用户要求：点击重新分布
+  // 散开时大小随机；16:53 用户再确认：每轮聚散时大小要随机变化）。
+  // 用布局种子另起一个随机流，按钟形自然分布重抽每个词的字号
+  // （drawCloudSize），再重排位置。大小不按等级、纯随机。
+  const rerollSizes = (items: CloudWord[], seedNum: number): CloudWord[] => {
+    const r = mulberry32(seedNum ^ 0x51e7);
+    const isD = cloudW >= 700;
+    const sc = Math.max(0.55, Math.min(2, cloudH / 680)) * (isD ? 1.3 : 1.2);
+    const cap = 96;
+    return items.map((it) => ({ ...it, size: drawCloudSize(it.word.length, sc, isD, cap, r) }));
+  };
+
   const burstCloud = useCallback(() => {
     if (burstRef.current) return;
     setBurst(true);
@@ -1098,10 +1116,8 @@ export default function WordGraphPage() {
     setNetEdges([]);
     setNetPos({});
     layoutNonceRef.current += 1; // 每次散开都重新随机排一次位置
-    // 大小一轮内固定（2026-12-03 用户问：为何聚合和散开的大小不
-    // 一致——同一批里一个词的大小应该不变，聚散只换位置、不换大小；
-    // 大小只在换一批时重新随机抽）。所以这里只重排位置，不重抽大小。
-    setBatch((prev) => placeRadial(prev, layoutSeed(), cloudW, cloudH));
+    // 大小每次聚散都重抽（用户 16:53 要求：每轮聚散时大小随机变化）。
+    setBatch((prev) => placeRadial(rerollSizes(prev, layoutSeed()), layoutSeed(), cloudW, cloudH));
   }, [seed, cloudW, cloudH]);
 
   // 再点一下词团：散开的词又聚回一堆（2026-12-02 用户要求，聚散
@@ -1114,9 +1130,8 @@ export default function WordGraphPage() {
     closeOverlay();
     if (clickPending.current) { clearTimeout(clickPending.current.timer); clickPending.current = null; }
     layoutNonceRef.current += 1; // 每次回归都重新随机堆一次
-    // 大小一轮内固定（同上）：聚散只换位置、不换大小，同一批里
-    // 一个词在聚合和散开时是同一个大小。
-    setBatch((prev) => placePile(prev, layoutSeed(), cloudW, cloudH));
+    // 大小每次聚散都重抽（同上：每轮聚散时大小随机变化）。
+    setBatch((prev) => placePile(rerollSizes(prev, layoutSeed()), layoutSeed(), cloudW, cloudH));
   }, [seed, cloudW, cloudH, closeOverlay]);
 
   // 双击一个词 = 认识（2026-12-02 用户要求）：消失有三种方式，
@@ -1463,6 +1478,21 @@ export default function WordGraphPage() {
           100% { transform: translate(calc(-50% + var(--pdx5, 0px)), calc(-50% + var(--pdy5, 0px))) scale(0.55) rotate(var(--prot5, 0deg)); opacity: 0; }
         }
         .cloud-word.flying-fly { animation: fly-swell-fly var(--fdur, 1.2s) ease-out forwards; pointer-events: none; }
+        /* 最大的词消失时笔画由细变粗（2026-12-03 用户要求：最大的
+           字母，消失时的笔画粗细从小到粗消失）。只对本批里最大的词
+           生效（fly-big 类，见渲染处：字号 ≥ 本批最大字号的 75%）。
+           字重 300→900、描边 0→0.08em，描边颜色跟字同色。字重和
+           描边都是可继承属性， boom/苍蝇模式下拆成字母 span（.fly-
+           letter/.fly-spiral）也会跟着变粗。跟飞走动画并行（多动画
+           逗号分隔），不覆盖飞走本身的位移/缩放/淡出。 */
+        @keyframes fly-thicken {
+          0% { font-weight: 300; -webkit-text-stroke-width: 0; }
+          50% { font-weight: 700; -webkit-text-stroke-width: 0.04em; }
+          100% { font-weight: 900; -webkit-text-stroke-width: 0.08em; }
+        }
+        .cloud-word.fly-big.flying { animation: fly-swell var(--fdur, 0.65s) ease-out forwards, fly-thicken var(--fdur, 0.65s) ease-out forwards; }
+        .cloud-word.fly-big.flying-plane { animation: fly-plane var(--fdur, 0.85s) cubic-bezier(.55,.06,.68,.19) forwards, fly-thicken var(--fdur, 0.85s) ease-out forwards; }
+        .cloud-word.fly-big.flying-fly { animation: fly-swell-fly var(--fdur, 1.2s) ease-out forwards, fly-thicken var(--fdur, 1.2s) ease-out forwards; }
         @keyframes fly-swell-fly {
           0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
           20% { transform: translate(-50%, -50%) scale(1.3) rotate(-2deg); opacity: 1; }
@@ -1639,10 +1669,13 @@ export default function WordGraphPage() {
                 const fly = flying[w.word];
                 const isUnknown = unknown.has(w.word);
                 const pp = fly?.mode === "plane" ? planePath(fly.seed) : null;
+                // 大词（字号 ≥ 本批最大字号 75%）：飞走时笔画由细变粗
+                // （fly-big + fly-thicken，2026-12-03 用户要求）。
+                const isBigWord = fly && maxBatchSize > 0 && w.size >= maxBatchSize * 0.75;
                 return (
                   <div
                     key={w.word}
-                    className={`cloud-word absolute ${fly ? (fly.mode === "plane" ? "flying-plane" : fly.mode === "fly" ? "flying-fly" : "flying") : ""} ${dragWord === w.word ? "net-dragging" : ""}`}
+                    className={`cloud-word absolute ${fly ? (fly.mode === "plane" ? "flying-plane" : fly.mode === "fly" ? "flying-fly" : "flying") : ""} ${isBigWord ? "fly-big" : ""} ${dragWord === w.word ? "net-dragging" : ""}`}
                     style={{
                       left: `${netPos[w.word]?.x ?? w.x}px`,
                       top: `${netPos[w.word]?.y ?? w.y}px`,

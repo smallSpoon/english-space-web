@@ -1557,10 +1557,7 @@ export default function WordGraphPage() {
                       onPointerMove={pressMove}
                       onPointerUp={pressEnd}
                       onPointerCancel={pressEnd}
-                      // 拖着的词用蓝色边框围起来（2026-12-03 用户要求：
-                      // 拖拽的单词需要边框围起来、蓝色）。平时边框透明
-                      // 占位，拖起来才变蓝，词不跳动、不移位。
-                      className={`inline-block cursor-pointer rounded-full border-2 px-1.5 py-0.5 font-bold hover:bg-[#F5ECD2] hover:underline ${dragWord === w.word ? "border-[#4E8CA8]" : "border-transparent"}`}
+                      className="inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold hover:bg-[#F5ECD2] hover:underline"
                       style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)`, cursor: inNet(w.word) ? "grab" : "pointer", touchAction: "none" }}
                       aria-label={`${w.word}（等级 ${w.level}），单击看意思、双击认识飞走，长按看有没有关联词、拖着走${inNet(w.word) ? "（网里，拖住可以拉扯）" : ""}`}
                     >

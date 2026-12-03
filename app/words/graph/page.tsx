@@ -726,7 +726,7 @@ export default function WordGraphPage() {
   // 21:19 纠正：是玻璃球不是玻璃弹珠，球比弹珠大、有分量）。
   const [bounce, setBounce] = useState<{ word: string; o: { x: number; y: number }[] } | null>(null);
   const bounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dragRef = useRef<{ word: string; startX: number; startY: number; baseX: number; baseY: number; moved: boolean } | null>(null);
+  const dragRef = useRef<{ word: string; startX: number; startY: number; baseX: number; baseY: number; moved: boolean; lastDx: number; lastDy: number } | null>(null);
   const draggedRef = useRef(false); // 刚拖过，压住随后的一次 click（拖不算点）
   // 长按判别（2026-12-03 用户要求：单击只出卡片，长按才出网）：
   // 按住 500ms 不动 = 长按（出网）；按住移动 = 拖拽；松手快 = 单击/双击。
@@ -1299,7 +1299,7 @@ export default function WordGraphPage() {
       // 长按走完 handleWordClick 会被 longPressedRef 压住，不会飞走。
       if (clickPending.current) { clearTimeout(clickPending.current.timer); clickPending.current = null; }
       openNet(w, true); // 没关系也不出网、不给提示（2026-12-03 用户：长按没关联词不用提示）；有关系才出线
-      dragRef.current = { word: w.word, startX: p.startX, startY: p.startY, baseX: w.x, baseY: w.y, moved: false };
+      dragRef.current = { word: w.word, startX: p.startX, startY: p.startY, baseX: w.x, baseY: w.y, moved: false, lastDx: 0, lastDy: 0 };
       setDragWord(w.word);
     }, LONG_PRESS_MS);
   };
@@ -1309,6 +1309,7 @@ export default function WordGraphPage() {
     const dx = e.clientX - d.startX, dy = e.clientY - d.startY;
     if (Math.abs(dx) + Math.abs(dy) > 6) d.moved = true;
     if (!d.moved) return;
+    d.lastDx = dx; d.lastDy = dy; // 记下最后一次拖的方向，松手后来回弹要用
     // 拖到屏幕任意角落（2026-12-03 用户要求）：不再只夹在词团里
     // （以前是 24..词团边，那是以前“死活拽不动”的原因——一到团边就卡住），
     // 而是夹到整个屏幕（视口）边缘。词的位置是相对词团容器的坐标，
@@ -1351,7 +1352,7 @@ export default function WordGraphPage() {
         const w = batch.find((x) => x.word === p.word);
         if (w) {
           if (!netCenter || netCenter !== w.word) openNet(w, true);
-          dragRef.current = { word: w.word, startX: p.startX, startY: p.startY, baseX: w.x, baseY: w.y, moved: true };
+          dragRef.current = { word: w.word, startX: p.startX, startY: p.startY, baseX: w.x, baseY: w.y, moved: true, lastDx: 0, lastDy: 0 };
           setDragWord(w.word);
         }
       }
@@ -1370,15 +1371,20 @@ export default function WordGraphPage() {
         draggedRef.current = true;
         setTimeout(() => { draggedRef.current = false; }, 60);
         setNetPos({}); // 松手弹回：清掉拖拽位置，过渡把词送回原位；网还留着
-        // 玻璃球回弹：4 下、每次方向随机（屏幕 360 度）、幅度递减
-        // （45 → 28 → 16 → 8px），和 0.6s 的回位过渡同时走完；
-        // 每弹一下配一声强有力的玻璃球声（playMarbleBounce，
-        // 时间点和动画弹点对齐）。
+        // 弹珠回弹：来回摆着回去（用户 2026-12-03 21:26、21:29：弹跳路径
+        // 要来回、不是一来一回，是 4 次弹跳，有高有低，像小孩子很用力
+        // 把弹珠丢下地上）。4 下沿着回位路径的垂线交替摆动（+、-、+、-），
+        // 幅度递减（45 → 28 → 16 → 8px），和 0.6s 的回位过渡同时走完；
+        // 每弹一下配一声弹珠的“叮”（playMarbleBounce，时间点和动画弹点
+        // 对齐）。拖得太短、方向算不出来时，垂线默认取水平方向。
         if (bounceTimerRef.current) clearTimeout(bounceTimerRef.current);
         const amps = [45, 28, 16, 8];
-        const o = amps.map((a) => {
-          const ang = Math.random() * Math.PI * 2;
-          return { x: Math.round(Math.cos(ang) * a), y: Math.round(Math.sin(ang) * a) };
+        const len = Math.hypot(d.lastDx, d.lastDy);
+        const px = len > 1 ? -d.lastDy / len : 1;
+        const py = len > 1 ? d.lastDx / len : 0;
+        const o = amps.map((a, i) => {
+          const s = i % 2 === 0 ? 1 : -1;
+          return { x: Math.round(px * a * s), y: Math.round(py * a * s) };
         });
         setBounce({ word: d.word, o });
         bounceTimerRef.current = setTimeout(() => setBounce(null), 650);
@@ -1431,16 +1437,18 @@ export default function WordGraphPage() {
           .cloud-word button:hover { background-color: #F5ECD2; text-decoration: underline; }
         }
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
-        /* 玻璃球回弹（用户 2026-12-03 20:54–20:58，21:19 纠正：是玻璃球
-           不是玻璃弹珠；21:05 反馈“看不见弹跳”：原幅度 22→14→8→4px、
-           放大 1.18 倍在桌面上太小了，几乎看不出来。改大：幅度
-           45→28→16→8px、放大 1.3→1.2→1.12→1.05 倍，弹的轨迹要一眼
-           能看见、明显不是直线）。松手回原位时，词像玻璃球一样在屏幕
-           上 360 度乱弹着回去——4 下、方向随机、幅度递减，0.6s 和
-           left/top 回位过渡同时走完；每弹一下词往外“弹”出来一点
-           （放大），有弹出屏幕的感觉。弹的偏移走 transform，
-           和 left/top 回位不打架；弹完 class 撤掉，回到正常居中。声音
-           见 lib/sfx.ts playMarbleBounce，同一时间点。 */
+        /* 弹珠回弹（用户 2026-12-03 20:54–20:58，21:19 纠正：是玻璃球
+           不是玻璃弹珠，玻璃只是形容词、说的是透明感；21:26：弹跳路径
+           要来回、不是一来一回，是 4 次弹跳；清脆感降低，是球不是玻璃；
+           21:29：哦是弹珠哈；像小孩子很用力的弹珠丢下地上；四次跳动的
+           高度不一样，有高有低；来回弹的感觉）。
+           松手回原位时，词像弹珠一样沿着回位路径的垂线来回摆着回去——
+           4 下交替（+、-、+、-）、高度不一样、幅度递减 45→28→16→8px，
+           0.6s 和 left/top 回位过渡同时走完；每弹一下词往外“弹”出来
+           一点（放大 1.3→1.2→1.12→1.05），有弹出屏幕的感觉。弹的偏移
+           走 transform，和 left/top 回位不打架；弹完 class 撤掉，
+           回到正常居中。声音见 lib/sfx.ts playMarbleBounce（弹珠的
+           “叮”，清脆有力但不刺耳），同一时间点。 */
         @keyframes marble-bounce {
           0% { transform: translate(-50%, -50%) scale(1); }
           18% { transform: translate(calc(-50% + var(--bx1, 0px)), calc(-50% + var(--by1, 0px))) scale(1.3); }

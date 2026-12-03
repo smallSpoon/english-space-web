@@ -1014,9 +1014,11 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
 export type MinimalWordTipData = { display: string; key?: string; phonetic?: string; zh?: string; pos?: string; wordLevel?: string; speakIsRecording?: boolean; speakEntry?: { author: string; license: string; source: string } };
 export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipData | null; anchor?: WordAnchor | null; onClose: () => void }) {
   const { user } = useAuth();
-  // 红色加入按钮（用户 2026-12-03 19:10）：默认红色、无文字（“加入单词卡”
-  // 四个字删掉不显示）；点一下把词加入单词卡，按钮文字变成“已加入单词卡”。
-  // 换一个词重开卡时回到默认（无文字）状态。
+  // 加入按钮（用户 2026-12-03 20:13：默认黑色“不认识”，点后变红
+  // “已加入单词卡”，和玩一玩快卡同款黑→红；之前 19:10 曾让默认文字
+  // 删掉不显示，结果按钮只剩 32×12 像素一块小红条、像坏了）：点一下
+  // 把词加入单词卡，按钮变红、文字变成“已加入单词卡”。换一个词重开卡
+  // 时回到默认（黑色“不认识”）状态。
   const [tipAdded, setTipAdded] = useState(false);
   useEffect(() => { setTipAdded(false); }, [tip?.key]);
   const addTipToWordCards = async () => {
@@ -1058,8 +1060,8 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
           {/* 简单版（用户 2026-12-03）：大小粗细按玩一玩快卡那张截图——
               顶行一排紧凑：单词（大、粗）+ 音标 + 读音 + 等级色块 + 词性；
               意思在下面、大一号。只比完整版少 f 讲解句、搭配、词根记忆、
-              例句、展开更多；加入单词卡有（下面红色按钮，默认无文字、
-              点后变“已加入单词卡”，用户 2026-12-03 19:10）。截图里 see
+              例句、展开更多；加入单词卡有（下面按钮，默认黑色“不认识”、
+              点后变红“已加入单词卡”）。截图里 see
               没有注音（那张本身没显示音标），有音标的词照常显示 /…/。 */}
           <div className="mb-1.5 flex cursor-grab items-center justify-between gap-2 active:cursor-grabbing" style={{ touchAction: "none" }}>
             <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡</span>
@@ -1078,14 +1080,16 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
             speakIsRecording={tip.speakIsRecording}
             speakEntry={tip.speakEntry}
           />
-          {/* 红色加入按钮（用户 2026-12-03 19:10）：默认红色、无文字；
-              点一下把词加入单词卡，按钮文字变成“已加入单词卡”。按钮是
-              <button>，点它不会触发卡片“点任意地方关闭”。 */}
+          {/* 红色加入按钮（用户 2026-12-03 20:13：默认黑色“不认识”，点后
+              变红“已加入单词卡”，和玩一玩快卡“不认识”按钮同款黑→红）：
+              默认黑色、文字“不认识”；点一下把词加入单词卡，按钮变红、
+              文字变成“已加入单词卡”。按钮是 <button>，点它不会触发卡片
+              “点任意地方关闭”。 */}
           <button
             onClick={addTipToWordCards}
-            className="mt-3 rounded-full bg-[#C8432B] px-4 py-1.5 text-xs font-bold text-white"
-            aria-label="加入单词卡"
-          >{tipAdded ? "已加入单词卡" : ""}</button>
+            className={`mt-3 rounded-full px-4 py-1.5 text-xs font-bold text-white ${tipAdded ? "bg-[#C8432B]" : "bg-[var(--ink)]"}`}
+            aria-label="不认识，加入单词卡"
+          >{tipAdded ? "已加入单词卡" : "不认识"}</button>
         </div>
       </div>
     </>

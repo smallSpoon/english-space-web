@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SAMPLE_WORDS } from "../../lib/data";
 import { IELTS_WORDS, WORD_FRIENDS, FAM_LEVELS, WORD_LEVEL } from "../../lib/content";
 import { EXTERNAL_TIERS, frqToLevel, loadTier } from "../../lib/wordlists";
@@ -10,6 +10,7 @@ import { resolveWord } from "../../components/reader";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import SpeakButton from "../../components/SpeakButton";
+import { speakWord } from "../../lib/speak";
 import { HiddenDetails, TappableText } from "../../components/reader";
 import { SourceCredit } from "../../components/SourceCredit";
 import { useCenterOnOpen } from "../../lib/use-center-on-open";
@@ -91,6 +92,18 @@ export default function WordsPage() {
     for (const w of quizPool ?? []) c[w.level] = (c[w.level] ?? 0) + 1;
     return c;
   }, [quizPool]);
+  // 听写区（2026-12-03 用户要求）：在认人法自测里加一块听写——听读音
+  // 或看中文意思，打出对应英文单词；三次机会，默认不给提示（不给首字母、
+  // 不给长度）；三次不对弹一张简单卡片（英文单词 + 词性 + 中文意思），
+  // 停 400 秒（6 分 40 秒）自动关闭、换下一个词；词池与自测同一份
+  // （全部来源 8,732 词），跟上面等级选择走。
+  const [dictMode, setDictMode] = useState<"listen" | "zh">("listen");
+  const [dictIdx, setDictIdx] = useState(0);
+  const [dictInput, setDictInput] = useState("");
+  const [dictAttempts, setDictAttempts] = useState(0);
+  const [dictState, setDictState] = useState<"typing" | "correct" | "card">("typing");
+  const [dictMsg, setDictMsg] = useState("");
+  const [dictCardLeft, setDictCardLeft] = useState(400);
   // 等级一切换（或词池刚加载完）就重新洗牌，从头开始。
   useEffect(() => {
     const arr = quizFiltered.map((w) => w.word);
@@ -101,6 +114,13 @@ export default function WordsPage() {
     setQuizOrder(arr);
     setIdx(0);
     setRevealed(false);
+    // 听写区也从头开始。
+    setDictIdx(0);
+    setDictInput("");
+    setDictAttempts(0);
+    setDictState("typing");
+    setDictMsg("");
+    setDictCardLeft(400);
   }, [quizFiltered]);
 
   // 把自测词解析成卡片要显示的内容：有核实过的详细数据（示例词 /
@@ -108,9 +128,8 @@ export default function WordsPage() {
   // 词性+第一义，搭配/例句等没有的不编造，揭晓区如实标“待核实”。
   // 词性+第一义的取法与玩一玩网标签同一套（词池 zh 自带词性，
   // 如 "n. 能力, 才干"，只要第一义；a. 归一化成 adj.）。
-  const w = useMemo(() => {
-    if (quizOrder.length === 0) return null;
-    const word = quizOrder[idx % quizOrder.length];
+  // 抽成函数，供自测卡与听写区共用。
+  const resolveQuizWord = useCallback((word: string) => {
     const sample = SAMPLE_WORDS.find((x: any) => x.word.toLowerCase() === word.toLowerCase());
     if (sample) {
       return { word: sample.word, phonetic: `${sample.uk} / ${sample.us}`, pos: sample.pos, zh: sample.zh, en: sample.en, collocations: sample.collocations, synonyms: sample.synonyms, antonyms: sample.antonyms, examples: sample.examples, level: "", source: "示例词" };
@@ -129,7 +148,71 @@ export default function WordsPage() {
     const meaning = String(zh).split(/[,，；;、]/)[0].trim();
     const ph = pool?.ph ? `/${pool.ph}/` : (rw.phonetic || "");
     return { word, phonetic: ph, pos, zh: meaning, en: "", collocations: [], synonyms: [], antonyms: [], examples: [], level: pool?.level ?? "", source: pool?.source ?? "" };
-  }, [quizOrder, idx, quizPool]);
+  }, [quizPool]);
+  const w = useMemo(
+    () => (quizOrder.length === 0 ? null : resolveQuizWord(quizOrder[idx % quizOrder.length])),
+    [quizOrder, idx, resolveQuizWord]
+  );
+  // 听写区当前词：与自测同一词池、同一顺序，各走各的序号。
+  const dw = useMemo(
+    () => (quizOrder.length === 0 ? null : resolveQuizWord(quizOrder[dictIdx % quizOrder.length])),
+    [quizOrder, dictIdx, resolveQuizWord]
+  );
+  // 听写区：换到下一个词（答对后点按钮、三次不对卡片 400 秒到点、
+  // 卡片上点“下一个词”都走这里）。
+  const nextDictWord = () => {
+    setDictIdx((i) => i + 1);
+    setDictInput("");
+    setDictAttempts(0);
+    setDictState("typing");
+    setDictMsg("");
+    setDictCardLeft(400);
+  };
+  // 听写区：提交答案。大小写不敏感、前后空格不算；只判对错，不给提示。
+  const submitDict = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (dictState !== "typing" || !dw) return;
+    const ans = dictInput.trim().toLowerCase();
+    if (!ans) return;
+    if (ans === dw.word.toLowerCase()) {
+      setDictState("correct");
+      setDictMsg("");
+    } else {
+      const next = dictAttempts + 1;
+      setDictAttempts(next);
+      setDictInput("");
+      if (next >= 3) {
+        // 三次不对：弹简单卡片（英文单词 + 词性 + 中文意思），停 400 秒。
+        setDictState("card");
+        setDictCardLeft(400);
+        setDictMsg("");
+      } else {
+        setDictMsg(`不对，还剩 ${3 - next} 次机会。`);
+      }
+    }
+  };
+  // 听写区：切换听音 / 看中文。同一词、机会重算（换种考法重新来）。
+  const switchDictMode = (m: "listen" | "zh") => {
+    setDictMode(m);
+    setDictInput("");
+    setDictAttempts(0);
+    setDictState("typing");
+    setDictMsg("");
+    setDictCardLeft(400);
+  };
+  // 听音模式：换词自动播一次；切到听音模式也播一次（不播中文模式）。
+  // 浏览器若拦了自动播放，点“再听一次”就行（手势内调用不拦）。
+  useEffect(() => {
+    if (dictMode !== "listen" || !dw) return;
+    speakWord(dw.word);
+  }, [dictIdx, dictMode, dw]);
+  // 三次不对弹出的卡片：400 秒倒计时，到点自动关闭、换下一个词。
+  useEffect(() => {
+    if (dictState !== "card") return;
+    if (dictCardLeft <= 0) { nextDictWord(); return; }
+    const t = window.setTimeout(() => setDictCardLeft((s) => s - 1), 1000);
+    return () => window.clearTimeout(t);
+  }, [dictState, dictCardLeft]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!user) { setProgress(loadLocal()); return; }
@@ -334,6 +417,56 @@ export default function WordsPage() {
       )}
       <button onClick={() => { setIdx(idx + 1); setRevealed(false); }} className="mt-4 rounded bg-black text-white px-4 py-2 text-sm" disabled={quizOrder.length === 0}>下一个词 →</button>
       <p className="mt-2 text-xs text-gray-500">自测词池与玩一玩同一份（全部来源，站内词优先去重）；等级按词频对照估计，仅用于筛选。词表里的词只有词、音标、词性+第一义，搭配/例句等没有的不编造、标“待核实”；示例词与雅思 58 词有核实过的详细数据，照常全显示。</p>
+
+      <h2 className="text-lg font-bold mt-8">听写区</h2>
+      <div className="flex flex-wrap gap-2 mt-2">
+        {(["listen", "zh"] as const).map((m) => (
+          <button key={m} onClick={() => switchDictMode(m)}
+            className={`rounded-full border px-3 py-1 text-sm ${dictMode === m ? "bg-black text-white" : "bg-white"}`}>
+            {m === "listen" ? "听音写词" : "看中文写词"}
+          </button>
+        ))}
+      </div>
+      {dw === null ? (
+        <p className="mt-3 text-sm text-gray-500">词池加载中，稍等一下…</p>
+      ) : dictState === "card" ? (
+        <article className="rounded border bg-white p-4 mt-3">
+          <p className="text-2xl">{dw.word}</p>
+          <p className="mt-1 text-sm">{[dw.pos, dw.zh].filter(Boolean).join(" · ")}</p>
+          <p className="mt-3 text-sm text-gray-500">
+            {Math.floor(dictCardLeft / 60)}分{String(dictCardLeft % 60).padStart(2, "0")}秒后自动换下一个词
+          </p>
+          <button onClick={nextDictWord} className="mt-3 rounded bg-black text-white px-4 py-2 text-sm">下一个词 →</button>
+        </article>
+      ) : dictState === "correct" ? (
+        <article className="rounded border bg-white p-4 mt-3">
+          <p className="text-lg font-bold">✓ 答对了</p>
+          <p className="mt-1 text-2xl">{dw.word}</p>
+          <button onClick={nextDictWord} className="mt-3 rounded bg-black text-white px-4 py-2 text-sm">下一个词 →</button>
+        </article>
+      ) : (
+        <article className="rounded border bg-white p-4 mt-3">
+          {dictMode === "listen" ? (
+            <SpeakButton text={dw.word} label="🔊 再听一次" />
+          ) : (
+            <p className="text-lg">{dw.zh || "中文意思待核实"}</p>
+          )}
+          <form onSubmit={submitDict} className="mt-3 flex gap-2 flex-wrap">
+            <input
+              value={dictInput}
+              onChange={(e) => setDictInput(e.target.value)}
+              placeholder="打出英文单词…"
+              autoCapitalize="off"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck={false}
+              className="rounded border px-3 py-2 text-base flex-1 min-w-[180px]"
+            />
+            <button type="submit" className="rounded bg-black text-white px-4 py-2 text-sm">提交</button>
+          </form>
+          {dictMsg && <p className="mt-2 text-sm text-red-700">{dictMsg}</p>}
+        </article>
+      )}
 
       <h2 className="text-lg font-bold mt-8">认人档案（原空间 6 词）</h2>
       <p className="mt-1 text-sm text-gray-600">

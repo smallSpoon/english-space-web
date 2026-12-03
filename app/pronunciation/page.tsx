@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, Fragment, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, Fragment, type ReactNode } from "react";
 import { PRON_SOUNDS, PRON_LAYERS, PHONICS_STAGES, TONGUE_PRESETS, WORD_IPA, PRON_STAGES, SOCRATIC, LESSON_LINKS, COMMON_GLOSS } from "../../lib/content";
 import MouthDiagram from "../../components/MouthDiagram";
 import { speakPhoneme, speakWord } from "../../lib/speak";
@@ -72,19 +72,27 @@ export default function PronunciationPage() {
   // 弹层不自动关闭（2026-12-02 用户定：要留时间看清口腔图示部位；读完
   // 也不关，弹层一直开着慢慢看。关法：点弹层任意地方、点遮罩、点右上
   // 角收起、按 Esc——都在下面，全部保留）。
-  // 分组规则（用户 2026-12-03 11:01、11:03、11:14 定）：
+  // 分组规则（用户 2026-12-03 11:01、11:03、11:14 定；2026-12-03 11:43
+  // 用户确认“直接覆盖重写”——下面是干净重写后的一套机制，旧补丁全删）：
   // 打开就是 48 张放一起、不分组；手指划过卡片 / 鼠标悬停就分组
   // （划过的那一组高亮、其余组变淡），手指离开 / 鼠标移开恢复放一起；
   // 点一张卡片是分组停留状态——弹出口腔图时分组一直显示；
   // 关掉口腔图就恢复回放一起（手机上一定恢复，见下面的关闭 effect）。
-  // hoverGroup = 高亮的那一组，hoverOn = 指针/手指在网格上。
-  // （d839b11 曾把触屏的悬停分组整个关掉，导致手机上划过也不分组，
-  // 已改回来：悬停分组桌面手机都生效。）
+  // 状态只有两份：hoverOn（指针/手指在不在网格上）、hoverGroup（指针正
+  // 在哪一组）。弹层开着时的高亮组不另存状态，直接从 selected 的音标
+  // 算出来（钉住的组 = 点开卡片的组），免得两份状态打架。
+  // 两个实测过的坑（2026-12-03 诊断）：①表头一插进来网格变长，内部
+  // 滚动容器会把首组标题卷到可视区上面约 13px，scrollIntoView 滚不动
+  // （滚的是“最近”的祖先、还会被滚动锚定顶回去），所以分组出现时直接
+  // 改容器的 scrollTop，只滚到刚好看见第一组表头；②表头插入让整排卡
+  // 往下挪，浏览器会给静止的指针补发一次 pointermove——坐标和上一次
+  // 一模一样，那不是用户在动，必须忽略，否则高亮会跳到静止光标下的
+  // 另一张卡上（高亮只跟真正移动的指针走）。
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
   const [hoverOn, setHoverOn] = useState(false);
-  // 点卡片钉住的组：弹层盖住网格后，网格收不到鼠标事件、hoverGroup 会被
-  // 清掉，钉住的组让弹层后方仍保持该组高亮、其余组变淡；关弹层时清掉。
-  const [pinnedGroup, setPinnedGroup] = useState<string | null>(null);
+  // 上一次指针的真实坐标：用来认出布局位移时浏览器补发的 pointermove
+  // （坐标不变），把它拦掉。
+  const lastPointer = useRef<{ x: number; y: number } | null>(null);
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [isTouch, setIsTouch] = useState(false);
   // 一步一步展开：一次只展开一步（null = 全部收起，回到干净状态）。
@@ -138,12 +146,27 @@ export default function PronunciationPage() {
   // 或任意一张音标卡片的口腔图正开着（点卡片是分组停留状态）。
   // 打开时两者都假，48 张连续排在一起。
   const showGroups = hoverOn || selected !== null;
-  // 高亮的那一组：正划过时是划过的组，弹层开着时是点开卡片钉住的组。
-  const effectiveHoverGroup = hoverGroup ?? pinnedGroup;
-  // 分组刚出现时，若网格顶部被顶出可视区（分组表头插入后网格变长、居中
-  // 布局会把顶部推上去），只滚到刚好看见顶部；已经看得见就不动。
+  // 高亮的那一组：弹层开着时是点开卡片的组（从 selected 直接算，不另存），
+  // 划过时是划过的组；两者都没有时是 null（没有组高亮、都不变淡）。
+  const activeGroup = selected
+    ? PRON_LAYERS.find((l: any) => (l.ids as string[]).includes(selected))?.name ?? null
+    : hoverGroup;
+  // 分组刚出现时，若网格顶部被顶出可视区（表头插入后网格变长），直接把
+  // 内部滚动容器往上滚到刚好看见第一组表头；已经看得见就不动。
   // 只在悬停分组时做，弹层开着时不滚（弹层盖住了网格，滚了也看不见）。
-  useEffect(() => { if (showGroups && !selected) gridRef.current?.scrollIntoView({ block: "nearest" }); }, [showGroups, selected]);
+  // 用 useLayoutEffect：布局刚改完、还没画出来就滚好，用户看不到先被
+  // 顶出去、再滚回来的闪一下。
+  useLayoutEffect(() => {
+    if (!showGroups || selected) return;
+    const grid = gridRef.current;
+    if (!grid) return;
+    // 找到最近的能滚动的祖先（桌面是右侧内部滚动容器，手机是页面本身）。
+    let scroller: HTMLElement | null = grid.parentElement;
+    while (scroller && scroller.scrollHeight <= scroller.clientHeight + 1) scroller = scroller.parentElement;
+    if (!scroller) return;
+    const gap = scroller.getBoundingClientRect().top - grid.getBoundingClientRect().top;
+    if (gap > 0) scroller.scrollTop -= gap; // 网格顶部被顶出去 gap 像素，往上滚 gap 像素刚好露出来
+  }, [showGroups, selected]);
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia?.("(hover: none)").matches) setIsTouch(true);
   }, []);
@@ -184,11 +207,10 @@ export default function PronunciationPage() {
 
   // 点卡片：先读该音标本身，再弹出它的口腔图 + 相关单词。
   // 弹层打开后不自动关，慢慢看口腔图；点任意处 / 收起 / Esc 关。
+  // 点卡片才分组：弹层开着时高亮组就是这张卡片的组（activeGroup 从
+  // selected 直接算），不用另存。
   const openSound = (id: string) => {
     onSpeakSymbol(id);
-    // 点卡片才分组：把这张卡片所在的组记成高亮组，弹层开着时网格就分组显示。
-    const layer = PRON_LAYERS.find((l: any) => (l.ids as string[]).includes(id));
-    if (layer) { setHoverGroup(layer.name); setPinnedGroup(layer.name); }
     setSelected(id);
   };
   const selectedSound = selected ? PRON_SOUNDS.find((x: any) => x.id === selected) : null;
@@ -197,7 +219,7 @@ export default function PronunciationPage() {
   // 上还要把 hoverOn 也清掉（手指早已离开，iOS 未必补发 mouseleave，
   // 不清就会一直分组），selected 一空 showGroups 即为假，网格恢复 48 张
   // 连续排。桌面不清理 hoverOn：鼠标还悬停在网格上时仍按悬停显示。
-  useEffect(() => { if (!selected) { setHoverGroup(null); setPinnedGroup(null); if (isTouch) setHoverOn(false); } }, [selected, isTouch]);
+  useEffect(() => { if (!selected) { setHoverGroup(null); if (isTouch) setHoverOn(false); } }, [selected, isTouch]);
 
   // Esc 关弹层（48 音标弹层、自然拼读弹层共用）。
   useEffect(() => {
@@ -347,12 +369,16 @@ export default function PronunciationPage() {
       <div
         ref={gridRef}
         className={`ipa-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 xl:gap-2${showGroups ? " ipa-grouped" : ""}`}
-        onMouseEnter={() => setHoverOn(true)}
-        onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
+        onMouseEnter={() => { lastPointer.current = null; setHoverOn(true); }}
+        onMouseLeave={() => { lastPointer.current = null; setHoverOn(false); setHoverGroup(null); }}
         onPointerMove={(e) => {
-          // 高亮只跟真正的指针移动走：表头插入会让网格下移、静止的鼠标落
-          // 到另一张卡片上，用 onMouseEnter 会高亮错组；pointermove 只在
-          // 指针真动时触发，布局位移不会误触。手指滑动时同样触发。
+          // 高亮只跟真正移动的指针走：表头一插进来、整排卡往下挪，浏览器
+          // 会给静止的指针补发一次 pointermove，坐标和上一次一模一样——
+          // 那不是用户在动，拦掉它，否则高亮会跳到静止光标下的另一张卡上。
+          // 手指滑动时坐标一直在变，正常触发。
+          const p = lastPointer.current;
+          if (p && e.clientX === p.x && e.clientY === p.y) return;
+          lastPointer.current = { x: e.clientX, y: e.clientY };
           const el = (e.target as HTMLElement).closest?.("[data-layer]");
           const g = el?.getAttribute("data-layer");
           if (g) setHoverGroup(g);
@@ -360,8 +386,8 @@ export default function PronunciationPage() {
       >
         {PRON_LAYERS.map((layer: any, li: number) => {
           const meta = groupMeta[li];
-          const active = effectiveHoverGroup === layer.name;
-          const dimmed = showGroups && effectiveHoverGroup !== null && !active;
+          const active = activeGroup === layer.name;
+          const dimmed = showGroups && activeGroup !== null && !active;
           return (
             <Fragment key={layer.name}>
               {showGroups && (

@@ -156,14 +156,18 @@ export default function PronunciationPage() {
   // 只在悬停分组时做，弹层开着时不滚（弹层盖住了网格，滚了也看不见）。
   // 用 useLayoutEffect：布局刚改完、还没画出来就滚好，用户看不到先被
   // 顶出去、再滚回来的闪一下。
+  // 注意两点（2026-12-03：上一版直接改 scrollTop 仍被顶回去）：
+  // ①滚动容器直接用 rightRef（就是 .pron-right），不靠祖先树去猜——
+  //   树里别的元素也可能被认成“能滚动的”，滚错地方等于没滚；
+  // ②浏览器自带的滚动锚定会在表头插进来后、自动把容器 scrollTop 往上
+  //   顶（为了稳住眼前那几张卡），会把我们刚滚好的位置顶回去，所以
+  //   globals.css 里给 .pron-right 加了 overflow-anchor: none，让
+  //   容器的滚动只听我们的，不让浏览器事后改。
   useLayoutEffect(() => {
     if (!showGroups || selected) return;
     const grid = gridRef.current;
-    if (!grid) return;
-    // 找到最近的能滚动的祖先（桌面是右侧内部滚动容器，手机是页面本身）。
-    let scroller: HTMLElement | null = grid.parentElement;
-    while (scroller && scroller.scrollHeight <= scroller.clientHeight + 1) scroller = scroller.parentElement;
-    if (!scroller) return;
+    const scroller = rightRef.current;
+    if (!grid || !scroller) return;
     const gap = scroller.getBoundingClientRect().top - grid.getBoundingClientRect().top;
     if (gap > 0) scroller.scrollTop -= gap; // 网格顶部被顶出去 gap 像素，往上滚 gap 像素刚好露出来
   }, [showGroups, selected]);

@@ -92,7 +92,7 @@ h1, h2 { font-family: var(--serif); }
     --ipa-head: clamp(10px, calc(10px + (100vh - 800px) * 0.015), 16px);
     --ipa-row-h: 18cqh;
   }
-  .pron-page .pron-right { container-type: size; }
+  .pron-page .pron-right { container-type: size; overflow-anchor: none; }
   .pron-page .ipa-section { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 0; }
   .pron-page .ipa-grid { flex: 1 1 0%; min-height: 0; grid-auto-rows: auto; align-content: center; }
   /* 分组态：表头是整宽行、卡片行是内容行，两者不能共用一个固定行高

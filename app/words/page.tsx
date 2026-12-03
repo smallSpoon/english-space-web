@@ -234,8 +234,10 @@ export default function WordsPage() {
     if (!ans) return;
     const target = dw.word.toLowerCase().replace(/[^a-z]/g, "");
     if (ans === target) {
-      setDictState("correct");
-      setDictMsg("");
+      // 答对立即换下一个词，不停留（用户 2026-12-03 19:12：删掉 600ms，
+      // 敲完最后一个字母就自动切换下一个词）。nextDictWord 会把状态
+      // 重置回 typing、序号 +1，不再经过 correct 绿一下的停留。
+      nextDictWord();
       return;
     }
     const next = dictAttempts + 1;
@@ -319,12 +321,9 @@ export default function WordsPage() {
     setDictTranslationShown(false);
     setDictMsg("");
   };
-  // 答对了：格子绿一下（600ms），下一个词自动出现，不用点按钮。
-  useEffect(() => {
-    if (dictState !== "correct") return;
-    const t = window.setTimeout(() => nextDictWord(), 600);
-    return () => window.clearTimeout(t);
-  }, [dictState]); // eslint-disable-line react-hooks/exhaustive-deps
+  // （600ms 停留已删，用户 2026-12-03 19:12：答对立即换下一个词，
+  // 不再绿一下等 600ms。checkDictAnswer 答对分支直接调 nextDictWord，
+  // dictState 不再进 correct，这里不再需要定时器。）
 
   useEffect(() => {
     if (!user) { setProgress(loadLocal()); return; }

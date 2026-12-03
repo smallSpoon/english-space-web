@@ -1304,29 +1304,31 @@ export default function WordGraphPage() {
     // 之前是第一击立刻读（21:46 定“读早一点耳朵跟得上”），但第一击
     // 读了、第二击又双击飞走，就会发音和消失音效叠在一起；改成等
     // 500ms 确认不是双击再读，双击直接飞走、只留消失音效，不发音。
-    // 代价是单击的发音晚 500ms，但卡片本来也是 500ms 后才弹，
-    // 发音和卡片一起到，正好对上。
+    // 23:19 又收紧：只有鼠标悬浮经过单词才自动发音，单击（聚拢散开
+    // 和散开弹卡）都不自动读，想听就点卡片里的 🔊 读音按钮（手动）
+    // 或桌面端鼠标悬停 120ms。所以这里两个 500ms 定时器都不读了。
     if (!burstRef.current) {
       burstCloud(); // 聚拢时点词只散开，不开卡（不变）
       clickPending.current = {
         word: w.word,
-        timer: setTimeout(() => {
-          clickPending.current = null;
-          speakWord(w.word, undefined, 0.9);
-        }, 500),
+        timer: setTimeout(() => { clickPending.current = null; }, 500),
       };
       return;
     }
-    // 散开状态：等 500ms 确认不是双击，再读发音、弹完整版单词卡
+    // 散开状态：等 500ms 确认不是双击，再弹完整版单词卡
     // （简单版单词卡已取消，用户 2026-12-03 21:46；forceFull=true
     // 不走等级分流，任何词都出完整卡；锚点就是被点的词本身）。
+    // 弹卡后也不自动读（23:19 规则；23:17 曾定“弹卡后再发音”，
+    // 已被 23:19 收紧取代）。
     clickPending.current = {
       word: w.word,
       timer: setTimeout(() => {
         clickPending.current = null;
-        speakWord(w.word, undefined, 0.9);
         const r = resolveWord(w.word, []);
-        handleSelect(w.word, { top: cy, left: cx, right: cx, bottom: cy, width: 0, height: 0 }, { zh: r.zh, phonetic: r.phonetic ? `/${r.phonetic}/` : undefined, level: r.wordLevel }, true);
+        // 第 5 个参数 silent=true：弹卡不自动读（用户 2026-12-03 23:19：
+        // 只有鼠标悬浮经过单词才自动发音）。卡片里的 🔊 读音按钮照常
+        // 手动点读，桌面端悬停 120ms 照常自动读。
+        handleSelect(w.word, { top: cy, left: cx, right: cx, bottom: cy, width: 0, height: 0 }, { zh: r.zh, phonetic: r.phonetic ? `/${r.phonetic}/` : undefined, level: r.wordLevel }, true, true);
       }, 500),
     };
   }, [burstCloud, markKnown, handleSelect]);

@@ -1153,7 +1153,7 @@ export function useWordTap(words: FocusWord[]) {
     const r = el.getBoundingClientRect();
     return { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
   }, []);
-  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | WordAnchor | null, fallback?: { zh?: string; phonetic?: string; level?: string }, forceFull?: boolean) => {
+  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | WordAnchor | null, fallback?: { zh?: string; phonetic?: string; level?: string }, forceFull?: boolean, silent?: boolean) => {
     if (!display) { setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return; }
     const base = resolveWord(display, words);
     // 词表词在站内释义库里没有时（玩一玩 8,732 词多数如此），用调用方给的
@@ -1184,7 +1184,15 @@ export function useWordTap(words: FocusWord[]) {
     // 读一遍发音：有真人录音播录音，没有才用浏览器语音。录音文件若播失败
     // （清单里有、桶里还没有），内部回落到浏览器语音，onFallback 把卡片里
     // 的署名改成“合成语音 · 暂无真人录音”；只改当前这个词的卡片。
-    const r = speakWord(resolved.display, resolved.key, 0.9, undefined, () => {
+    // silent=true 时不自动读（玩一玩，用户 2026-12-03 23:19：只有鼠标
+    // 悬浮经过单词才自动发音；点词弹卡不自动读，想听就点卡片里的 🔊
+    // 读音按钮或桌面端悬停）。不传 silent 的调用方保持原样（弹卡即读）。
+    // 静默时给一组中性默认值：ok=true 让卡片正常渲染（不显示“不支持
+    // 语音”），isRecording=false / entry 为空所以不显示录音署名行
+    // （还没播，不知道有没有录音；点 🔊 时 SpeakButton 自己会播）。
+    const r = silent
+      ? { ok: true, note: "", isRecording: false, entry: undefined }
+      : speakWord(resolved.display, resolved.key, 0.9, undefined, () => {
       setActiveWord((prev) => (prev && prev.key === resolved.key
         ? { ...prev, speakIsRecording: false, speakNote: "合成语音 · 暂无真人录音。", speakEntry: undefined }
         : prev));

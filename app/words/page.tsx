@@ -258,7 +258,12 @@ export default function WordsPage() {
   const handleBoxChange = (i: number, val: string) => {
     const chars = val.replace(/[^a-zA-Z]/g, "").toLowerCase().split("");
     const next = [...dictLetters];
-    while (next.length <= i) next.push("");
+    // 补到整词长度再判：之前只补到当前格（next.length <= i），
+    // 导致打第一个字母时 next 只有 1 个元素、every 全非空为真，
+    // 一个字母就当整词提交，当然永远是错的（用户 2026-12-03 报
+    // “不管输入什么字母都是错的”）。补满 dictLen 后，只有全部
+    // 格子都填满，every 才为真，才自动提交。
+    while (next.length < dictLen) next.push("");
     if (chars.length === 0) {
       next[i] = "";
       setDictLetters(next);

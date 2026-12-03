@@ -348,8 +348,10 @@ const CARD_MARGIN = 8;
 const CARD_EST_H = 300;
 
 type CardPlacement = {
-  left: number;
+  left?: number;
+  right?: number;
   top: number;
+  /** 卡片最大宽度（内容决定实际宽度，见下）。 */
   width: number;
   maxH: number;
   placement: "right" | "left" | "below" | "above" | "center";
@@ -361,7 +363,9 @@ type CardPlacement = {
  * - 手机小屏 / 两侧都放不下：单词正下方贴着它；下方空间不够改放正上方。
  * - 单词在屏幕边缘或底部、上下都放不下完整卡片时：仍贴在单词下方，
  *   高度只取下方剩余空间、卡片内部滚动，绝不超出屏幕、不被边沿切掉。
- * 宽度按屏幕自适应（最大 360px，最小留 8px 边距），一屏内能看全。
+ * 宽度由内容决定（用户 2026-12-03：按内容宽、绿色框那么宽才符合排版
+ * 对称美观）：卡片最宽 360px（手机一屏内能看全），内容短就收窄、
+ * 内容长就放宽到 360px；放左侧时用 right 锚住右沿，不用卡宽算 left。
  * 阅读视觉中心（用户 2026-12-03）：卡片顶边默认落在屏幕中上位置
  * （不低于视口高度的 42%），单词很低时卡片不会跟着沉到底部；卡片
  * 本身可拖拽，用户可自行挪到任意角落。定位一律用 top（不用 bottom），
@@ -381,13 +385,16 @@ function placeWordCard(anchor: WordAnchor | null): CardPlacement {
   const maxHFor = (top: number) => Math.max(200, vh - top - CARD_MARGIN);
 
   // 横向：桌面优先单词右侧，其次左侧；手机（或两侧都放不下）与单词左对齐。
-  let left: number;
+  // 卡片宽度由内容决定（用户 2026-12-03：按内容宽、绿色框那么宽才符合
+  // 排版对称），所以放左侧时不用卡宽算 left，改用 right 让右沿贴着词。
+  let left: number | undefined;
+  let right: number | undefined;
   let placement: CardPlacement["placement"];
   if (vw >= 768 && anchor.right + CARD_GAP + width <= vw - CARD_MARGIN) {
     left = anchor.right + CARD_GAP;
     placement = "right";
   } else if (vw >= 768 && anchor.left - CARD_GAP - width >= CARD_MARGIN) {
-    left = anchor.left - CARD_GAP - width;
+    right = vw - anchor.left + CARD_GAP;
     placement = "left";
   } else {
     left = clampX(anchor.left);
@@ -413,7 +420,7 @@ function placeWordCard(anchor: WordAnchor | null): CardPlacement {
     top = anchor.top;
   }
   top = clampTop(top);
-  return { left, top, width, maxH: maxHFor(top), placement };
+  return { left, right, top, width, maxH: maxHFor(top), placement };
 }
 
 // 单词卡拖拽（用户 2026-12-03）：全站弹出的单词卡都可拖拽，点卡片上
@@ -760,7 +767,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
       <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
       <div
         className="fixed z-50"
-        style={{ left: place.left, top: place.top, width: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
+        style={{ left: place.left, right: place.right, top: place.top, width: "fit-content", minWidth: Math.min(280, place.width), maxWidth: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
         role="dialog"
         aria-label={`单词卡：${active.display}`}
         data-testid="word-card"
@@ -939,7 +946,7 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
       <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
       <div
         className="fixed z-50"
-        style={{ left: place.left, top: place.top, width: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
+        style={{ left: place.left, right: place.right, top: place.top, width: "fit-content", minWidth: Math.min(280, place.width), maxWidth: place.width, transform: `translate(${drag.offset.x}px, ${drag.offset.y}px)`, touchAction: "pan-y" }}
         role="dialog"
         aria-label={`单词提示：${tip.display}`}
         data-testid="word-tip"

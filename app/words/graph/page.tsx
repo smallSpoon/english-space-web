@@ -1794,7 +1794,7 @@ export default function WordGraphPage() {
               {selected.resolved.colloc && selected.resolved.colloc.length > 0 && <p className="text-gray-600">搭配：{selected.resolved.colloc.join("；")}</p>}
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <button onClick={() => markUnknown(selected.w.word)} className="rounded-full bg-[#C8432B] text-white px-4 py-2 text-sm font-bold">不认识，加入单词卡</button>
+              <button onClick={() => markUnknown(selected.w.word)} className="rounded-full bg-[#C8432B] text-white px-3 py-1.5 text-xs font-bold">不认识，加入单词卡</button>
               <button
                 onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined }), 0); }}
                 className="rounded-full border px-4 py-2 text-sm font-bold bg-white"

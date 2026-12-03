@@ -5,7 +5,7 @@
 // updated, never duplicated (unique user_id+item_type+item_key).
 // Not logged in: the same shape in localStorage (key esw-word-cards),
 // honestly labelled "仅本机".
-import { REVIEW_INTERVALS } from "./ebbinghaus";
+import { REVIEW_INTERVALS, nextReviewDate } from "./ebbinghaus";
 import { supabase } from "./supabase";
 
 export const WORD_CARDS_LOCAL_KEY = "esw-word-cards";
@@ -67,4 +67,34 @@ export async function addWordCard(
     };
   }
   return { entry: saveLocalWordCard(w), savedTo: "local" };
+}
+
+/** Answer one review card: advance the Ebbinghaus step (correct → +1,
+ * wrong → −1, floor 0) and move the next due date. Updates the local
+ * copy and, when logged in, the Supabase review_items row. */
+export async function answerWordCard(
+  word: string,
+  step: number,
+  correct: boolean,
+  userId: string | null
+): Promise<{ step: number; dueAt: string; savedTo: "account" | "local"; error?: string }> {
+  const w = word.toLowerCase();
+  const { step: nextStep, dueAt } = nextReviewDate(new Date(), step, correct);
+  try {
+    const cur = loadLocalWordCards();
+    const i = cur.findIndex((e) => e.word === w);
+    if (i >= 0) {
+      cur[i] = { ...cur[i], step: nextStep, dueAt: dueAt.toISOString() };
+      localStorage.setItem(WORD_CARDS_LOCAL_KEY, JSON.stringify(cur));
+    }
+  } catch { /* noop */ }
+  if (supabase && userId) {
+    const { error } = await supabase.from("review_items").upsert(
+      { user_id: userId, item_type: "word", item_key: w, step: nextStep, due_at: dueAt.toISOString() },
+      { onConflict: "user_id,item_type,item_key" }
+    );
+    if (error) return { step: nextStep, dueAt: dueAt.toISOString(), savedTo: "local", error: `复习结果保存到账号失败（${error.message}），已先存本机。` };
+    return { step: nextStep, dueAt: dueAt.toISOString(), savedTo: "account" };
+  }
+  return { step: nextStep, dueAt: dueAt.toISOString(), savedTo: "local" };
 }

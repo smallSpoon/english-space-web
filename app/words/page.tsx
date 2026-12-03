@@ -5,7 +5,7 @@ import { SAMPLE_WORDS } from "../../lib/data";
 import { IELTS_WORDS, WORD_FRIENDS, FAM_LEVELS, WORD_LEVEL } from "../../lib/content";
 import { EXTERNAL_TIERS, frqToLevel, loadTier } from "../../lib/wordlists";
 import { totalOccurrences } from "../../lib/occurrences";
-import { loadLocalWordCards, type WordCardEntry } from "../../lib/word-cards";
+import { answerWordCard, loadLocalWordCards, type WordCardEntry } from "../../lib/word-cards";
 import { resolveWord } from "../../components/reader";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
@@ -36,6 +36,14 @@ export default function WordsPage() {
   const [myCards, setMyCards] = useState<(WordCardEntry & { source: "账号" | "本机" })[]>([]);
   const [cardSort, setCardSort] = useState<"added" | "due">("due");
   const [cardMsg, setCardMsg] = useState("");
+  // 单词卡就地复习（2026-12-03 用户要求）：复习篇里没有这些卡，跳过去
+  // 也没东西可复习，所以直接在“我的单词卡”下面测到期的词，不跳页面。
+  const [reviewQueue, setReviewQueue] = useState<(WordCardEntry & { source: "账号" | "本机" })[] | null>(null);
+  const [reviewIdx, setReviewIdx] = useState(0);
+  const [reviewRevealed, setReviewRevealed] = useState(false);
+  const [reviewAnswered, setReviewAnswered] = useState(false);
+  const [reviewMsg, setReviewMsg] = useState("");
+  const [reviewStats, setReviewStats] = useState({ correct: 0, wrong: 0 });
   const [saveMsg, setSaveMsg] = useState("");
   const [saveErr, setSaveErr] = useState("");
 
@@ -152,6 +160,40 @@ export default function WordsPage() {
     else arr.sort((a, b) => b.addedAt.localeCompare(a.addedAt));
     return arr;
   }, [myCards, cardSort]);
+
+  // 今天到期的卡（下次复习日 <= 今天），只测这些。
+  const dueCards = useMemo(
+    () => myCards.filter((c) => new Date(c.dueAt).getTime() <= Date.now()),
+    [myCards]
+  );
+  const reviewCard = reviewQueue !== null && reviewIdx < reviewQueue.length ? reviewQueue[reviewIdx] : null;
+  const reviewWord = reviewCard ? resolveWord(reviewCard.word, []) : null;
+  const startReview = () => {
+    setReviewQueue([...dueCards]);
+    setReviewIdx(0);
+    setReviewRevealed(false);
+    setReviewAnswered(false);
+    setReviewMsg("");
+    setReviewStats({ correct: 0, wrong: 0 });
+  };
+  const answerReview = async (correct: boolean) => {
+    if (!reviewQueue) return;
+    const card = reviewQueue[reviewIdx];
+    const res = await answerWordCard(card.word, card.step, correct, user?.id ?? null);
+    setReviewStats((s) => ({ correct: s.correct + (correct ? 1 : 0), wrong: s.wrong + (correct ? 0 : 1) }));
+    setReviewMsg(
+      res.error ??
+      `已保存：${correct ? "答对" : "答错"}，进入第 ${res.step} 步，下次复习 ${new Date(res.dueAt).toLocaleDateString("zh-CN")}。`
+    );
+    setReviewAnswered(true);
+    await loadMyCards();
+  };
+  const nextReviewCard = () => {
+    setReviewIdx((i) => i + 1);
+    setReviewRevealed(false);
+    setReviewAnswered(false);
+    setReviewMsg("");
+  };
 
   const mark = async (word: string, fam: Fam) => {
     setSaveErr(""); setSaveMsg("");
@@ -323,7 +365,7 @@ export default function WordsPage() {
 
       <h2 className="text-lg font-bold mt-8">我的单词卡 · 待重复复习</h2>
       <p className="mt-1 text-sm text-gray-600">
-        从任意单词卡点「加入单词卡」进来的词，按艾宾浩斯（当天 / 1 / 2 / 4 / 7 / 15 / 30 天）排复习。点词名回到单词卡；到期了去复习·错题页自测，答对延后、答错提前。
+        从任意单词卡点「加入单词卡」进来的词，按艾宾浩斯（当天 / 1 / 2 / 4 / 7 / 15 / 30 天）排复习。点词名回到单词卡；到期了点下面的「开始复习」直接测，答对延后、答错提前。
       </p>
       <div className="mt-2 flex flex-wrap gap-2 items-center text-sm">
         <button onClick={() => setCardSort("due")} className={`rounded-full border px-3 py-1 ${cardSort === "due" ? "bg-black text-white" : "bg-white"}`}>按下次复习排序</button>
@@ -332,7 +374,51 @@ export default function WordsPage() {
         <span className="text-gray-500">共 {sortedCards.length} 个词</span>
       </div>
       {cardMsg && <p className="text-sm text-red-700 mt-1" role="alert">{cardMsg}</p>}
-      {sortedCards.length === 0 ? (
+      {reviewQueue === null && dueCards.length > 0 && (
+        <button onClick={startReview} className="mt-3 rounded bg-black text-white px-4 py-2 text-sm">
+          开始复习（{dueCards.length} 个到期）→
+        </button>
+      )}
+      {reviewQueue !== null && (
+        <div className="rounded border bg-white p-4 mt-3">
+          {reviewCard && reviewWord ? (
+            <>
+              <div className="flex items-center gap-3 flex-wrap">
+                <p className="text-sm text-gray-500">第 {reviewIdx + 1} / {reviewQueue.length} 个 · 答对 {reviewStats.correct} · 答错 {reviewStats.wrong}</p>
+                <button onClick={() => setReviewQueue(null)} className="ml-auto rounded border px-2 py-0.5 text-xs bg-white">退出复习</button>
+              </div>
+              <div className="flex items-center gap-3 flex-wrap mt-3">
+                <span className="text-2xl">{reviewCard.word}</span>
+                <SpeakButton text={reviewCard.word} label="🔊 发音" />
+                <span className="aux">{[reviewWord.phonetic, reviewWord.pos].filter(Boolean).join(" · ")}</span>
+              </div>
+              <p className="mt-2">{reviewRevealed ? (reviewWord.zh || "中文意思待核实") : "先想想中文意思…"}</p>
+              {!reviewAnswered ? (
+                reviewRevealed ? (
+                  <div className="flex gap-2 mt-3 flex-wrap">
+                    <button onClick={() => answerReview(true)} className="rounded bg-black text-white px-4 py-2 text-sm">答对了</button>
+                    <button onClick={() => answerReview(false)} className="rounded border px-4 py-2 text-sm bg-white">答错了</button>
+                  </div>
+                ) : (
+                  <button onClick={() => setReviewRevealed(true)} className="mt-3 rounded border px-4 py-2 text-sm bg-white">揭晓</button>
+                )
+              ) : (
+                <>
+                  <p className="mt-3 text-sm text-green-700">{reviewMsg}</p>
+                  <button onClick={nextReviewCard} className="mt-3 rounded bg-black text-white px-4 py-2 text-sm">下一个词 →</button>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <p className="text-lg font-bold">今天到期都复习完了 🎉</p>
+              <p className="mt-1 text-sm">答对 {reviewStats.correct} 个 · 答错 {reviewStats.wrong} 个</p>
+              <button onClick={() => { setReviewQueue(null); loadMyCards(); }} className="mt-3 rounded bg-black text-white px-4 py-2 text-sm">返回列表</button>
+            </>
+          )}
+        </div>
+      )}
+      {reviewQueue === null && (sortedCards.length === 0 ? (
         <p className="mt-2 text-sm text-gray-500">还没有加入的词。去阅读里点一个高于你等级的词，卡片里点「加入单词卡」，它就会出现在这里。</p>
       ) : (
         <div className="space-y-2 mt-3">
@@ -353,7 +439,7 @@ export default function WordsPage() {
             );
           })}
         </div>
-      )}
+      ))}
 
       <h2 className="text-lg font-bold mt-8">雅思 58 词专区</h2>
       <p className="mt-1 text-sm text-gray-600">

@@ -96,8 +96,8 @@ const LEVEL_SIZE: Record<string, number> = { A1: 16, A2: 21, B1: 26, B2: 31, C1:
 // 自然大小分布（2026-12-03 用户要求）：玩一玩的大小不按等级，纯随
 // 机。一轮里有大有小、过渡自然，不是全大也不是全小。三个均匀随机
 // 数相加得近似正态（钟形），大多在中间、少数大、少数小；等级只用
-// 颜色表示，不影响大小。每次点散开/聚拢都重抽一次，所以每点一次
-// 大小都重新随机。
+// 颜色表示，不影响大小。大小一轮内固定：换一批时重新随机抽，同一
+// 批里聚散只换位置、不换大小（一个词在聚合和散开时是同一个大小）。
 function drawCloudSize(wordLen: number, scale: number, isDesktop: boolean, fontCap: number, rand: () => number): number {
   const bell = (rand() + rand() + rand()) / 3; // 0..1，钟形，中心 0.5
   const lo = isDesktop ? 20 : 12, hi = isDesktop ? 56 : 32;
@@ -399,10 +399,12 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
   const rand = mulberry32(seed ^ 0x51f7);
   const out = items.map((w) => ({ ...w }));
   const cx = cw / 2, cy = ch / 2;
-  // 浏览器端（宽版面，cw ≥ 700）聚拢也铺得开：核心圈 0.30*小边、
-  // 外圈 0.48*小边；手机端用原来的小圈。
+  // 浏览器端（宽版面，cw ≥ 700）聚拢也铺得开：核心圈 0.38*小边、
+  // 外圈 0.55*小边；手机端用原来的小圈。摊开一点，聚合时大小层次
+  // 才看得见——堆得太死，小词全被大词盖住，看着就全是大的、没层次
+  // （2026-12-03 用户问：聚合的没有层次、都是很大的）。
   const isDesktop = cw >= 700;
-  const coreF = isDesktop ? 0.3 : 0.18, outerF = isDesktop ? 0.48 : 0.42;
+  const coreF = isDesktop ? 0.38 : 0.18, outerF = isDesktop ? 0.55 : 0.42;
   for (const it of out) {
     const core = rand() < 0.6;
     const frac = core ? coreF : outerF;
@@ -1063,17 +1065,6 @@ export default function WordGraphPage() {
 
   // 点一下词团：聚拢的一堆向四周放射散开（只重排位置，不换词、不清分、
   // 不开卡）。聚拢时点词只散开；散开后点词才开复习卡。
-  // 每次点散开/聚拢都重抽大小（2026-12-03 用户要求：点击重新分布
-  // 散开时大小随机）。用布局种子另起一个随机流，按钟形自然分布
-  // 重抽每个词的字号（drawCloudSize），再重排位置。
-  const rerollSizes = (items: CloudWord[], seedNum: number): CloudWord[] => {
-    const r = mulberry32(seedNum ^ 0x51e7);
-    const isD = cloudW >= 700;
-    const sc = Math.max(0.55, Math.min(2, cloudH / 680)) * (isD ? 1.3 : 1);
-    const cap = isD ? 96 : 76;
-    return items.map((it) => ({ ...it, size: drawCloudSize(it.word.length, sc, isD, cap, r) }));
-  };
-
   const burstCloud = useCallback(() => {
     if (burstRef.current) return;
     setBurst(true);
@@ -1082,7 +1073,10 @@ export default function WordGraphPage() {
     setNetEdges([]);
     setNetPos({});
     layoutNonceRef.current += 1; // 每次散开都重新随机排一次位置
-    setBatch((prev) => placeRadial(rerollSizes(prev, layoutSeed()), layoutSeed(), cloudW, cloudH));
+    // 大小一轮内固定（2026-12-03 用户问：为何聚合和散开的大小不
+    // 一致——同一批里一个词的大小应该不变，聚散只换位置、不换大小；
+    // 大小只在换一批时重新随机抽）。所以这里只重排位置，不重抽大小。
+    setBatch((prev) => placeRadial(prev, layoutSeed(), cloudW, cloudH));
   }, [seed, cloudW, cloudH]);
 
   // 再点一下词团：散开的词又聚回一堆（2026-12-02 用户要求，聚散
@@ -1095,7 +1089,9 @@ export default function WordGraphPage() {
     closeOverlay();
     if (clickPending.current) { clearTimeout(clickPending.current.timer); clickPending.current = null; }
     layoutNonceRef.current += 1; // 每次回归都重新随机堆一次
-    setBatch((prev) => placePile(rerollSizes(prev, layoutSeed()), layoutSeed(), cloudW, cloudH));
+    // 大小一轮内固定（同上）：聚散只换位置、不换大小，同一批里
+    // 一个词在聚合和散开时是同一个大小。
+    setBatch((prev) => placePile(prev, layoutSeed(), cloudW, cloudH));
   }, [seed, cloudW, cloudH, closeOverlay]);
 
   // 双击一个词 = 认识（2026-12-02 用户要求）：消失有三种方式，

@@ -658,7 +658,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             收起 ✕
           </button>
         </div>
-        {/* 顶行（用户 2026-12-03）：单词 + 音标 + 小喇叭 + 等级 + 词性，
+        {/* 顶行（用户 2026-12-03）：单词 + 音标 + 小喇叭 + 等级，
             一排，和简单版一模一样。单词 text-2xl 加粗，意思 text-base。 */}
         <div className="mt-2 flex items-center gap-2 flex-wrap">
           <span className="en text-2xl font-bold">{active.display}</span>
@@ -672,7 +672,6 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
           {active.wordLevel && LEVEL_COLOR[active.wordLevel] && (
             <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[active.wordLevel] }}>{active.wordLevel}</span>
           )}
-          {active.pos && <span className="text-[var(--dim)]">{active.pos}</span>}
         </div>
         {/* 录音署名：有真人录音就署名，没有不说明（不写“暂无真人录音”）。
             另起小字一行，不挤顶行。 */}
@@ -682,13 +681,11 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             <a href={active.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
           </p>
         )}
-        {/* 意思行（用户 2026-12-03）：红色中文意思（全角括号），词性已在
-            顶行，不重复。翻译是红色（为了醒目、一眼看到是什么意思），
-            不是按钮是红色——“加入单词卡”按钮仍是黑色（默认样式）。
-            意思只变红、不加粗——这张卡的排版权重（字重层级）本来就
-            很好，粗细颜色都要保持（用户 2026-12-03 14:13）。 */}
+        {/* 意思行（用户 2026-12-03）：词性和中文意思在第二排，中文意思
+            加粗变红，不用括号。词性是淡色小标签，意思加粗红、一眼看到。 */}
         <p className="mt-1 text-base">
-          <span className="text-[#C8432B]">（{active.hasGloss && active.zh ? active.zh : "暂无释义"}）</span>
+          {active.pos && <span className="text-[var(--dim)]">{active.pos} </span>}
+          <span className="font-bold text-[#C8432B]">{active.hasGloss && active.zh ? active.zh : "暂无释义"}</span>
         </p>
         {active.speakOk === false && (
           <p className="mt-1 text-xs text-[#C8432B]">当前浏览器不支持语音朗读，所以这次没能自动发音。</p>
@@ -723,47 +720,35 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
               “正在查…”，别用站内句子顶。 */}
           {(curated ?? wikiEx) ? (
             <div className="mt-1 text-sm">
-              <p className="leading-relaxed">{(curated ?? wikiEx)!.text}</p>
-              <p className="mt-1 text-xs text-gray-500">
-                来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a>
-              </p>
+              {/* 例句来源直接跟在句子后面（用户 2026-12-03）：不另取一排，简单。 */}
+              <p className="leading-relaxed">{(curated ?? wikiEx)!.text} <span className="text-xs text-gray-500">来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a></span></p>
             </div>
           ) : jsonEx ? (
             <div className="mt-1 space-y-2 text-sm">
               {jsonEx.slice(0, 2).map((e, i) => (
                 <div key={i}>
-                  <p className="leading-relaxed">{e.text}</p>
-                  <p className="mt-1 text-xs text-gray-500">
-                    来源：{e.source}{e.url ? <> · <a href={e.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></> : null}
-                  </p>
+                  <p className="leading-relaxed">{e.text} <span className="text-xs text-gray-500">来源：{e.source}{e.url ? <> · <a href={e.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></> : null}</span></p>
                 </div>
               ))}
             </div>
           ) : dictEx ? (
             <div className="mt-1 text-sm">
-              <p className="leading-relaxed">{dictEx.text}</p>
-              <p className="mt-1 text-xs text-gray-500">
-                来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a>
-              </p>
+              <p className="leading-relaxed">{dictEx.text} <span className="text-xs text-gray-500">来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></span></p>
             </div>
           ) : dictState === "loading" || dictState === "idle" ? (
             <p className="mt-1 text-xs text-[var(--dim)]">正在查公开例句来源…</p>
           ) : scene ? (
             <div className="mt-1 text-sm">
-              <p className="leading-relaxed">{scene.text}</p>
-              <p className="mt-1 text-xs text-gray-500">
-                来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link>
-              </p>
+              <p className="leading-relaxed">{scene.text} <span className="text-xs text-gray-500">来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link></span></p>
             </div>
           ) : active.ieltsExamples?.length ? (
             <div className="mt-1 space-y-2 text-sm">
               {active.ieltsExamples.map((e, i) => (
                 <div key={i}>
                   <p className="leading-relaxed">{e.en}</p>
-                  <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}</p>
+                  <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}{i === active.ieltsExamples.length - 1 ? <span className="text-xs text-gray-400"> 来源：雅思单词空间已核实例句（学术/学习语境）。</span> : null}</p>
                 </div>
               ))}
-              <p className="text-xs text-gray-400">来源：雅思单词空间已核实例句（学术/学习语境）。</p>
             </div>
           ) : (
             <p className="mt-1 text-xs text-[var(--dim)]">例句待核实——站内原文里没有该词的句子，Wikiquote（影视 / 小说引文）与 Wiktionary 公开例句也查不到现成例句，不编造电影/电视剧/动画/小说台词。</p>
@@ -856,7 +841,6 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
             {tip.wordLevel && LEVEL_COLOR[tip.wordLevel] && (
               <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[tip.wordLevel] }}>{tip.wordLevel}</span>
             )}
-            {tip.pos && <span className="text-[var(--dim)]">{tip.pos}</span>}
           </div>
           {tip.speakIsRecording && tip.speakEntry && (
             <p className="mt-1 text-xs text-[var(--dim)]">
@@ -865,7 +849,8 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
             </p>
           )}
           <p className="mt-1 text-base">
-            <span className="text-[#C8432B]">（{tip.zh ? tip.zh : "暂无释义"}）</span>
+            {tip.pos && <span className="text-[var(--dim)]">{tip.pos} </span>}
+            <span className="font-bold text-[#C8432B]">{tip.zh ? tip.zh : "暂无释义"}</span>
           </p>
         </div>
       </div>

@@ -424,13 +424,13 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
 // 放射排法（点后状态）：词与词不叠，从中心向四面八方无规则放射
 // 散开——点一下整团像炸开一样散出去，排好就能一个一个点着复习。
 // 入参是已定好词、字号、倾斜角的一批，只重排位置，不换词、不改
-// 字号（兜底收小除外）。长方形版面（2026-12-03 用户要求 + 漫画
-// 集中线参考图：玩一玩整个版面铺满绿框，放射+无规则）：射线按
-// 方向算到矩形边的距离，横向能喷得更远、直抵框边；外边界是矩形
-// 不是圆，词收进框里、不伸出容器。不要规矩的圆（2026-12-02 用
-// 户要求）：位置是随机撒点、不是螺旋一圈圈填——每个方向扇区一个
-// 随机的最远半径（有的方向喷得远、有的近），距离分布不均匀（近处
-// 密、远处疏），边缘自然参差不齐、有疏有密，像炸开的一样。
+// 字号（兜底收小除外）。是放射状、不是长方形铺满（2026-12-03
+// 用户纠正 + 漫画集中线参考图）：词沿射线从中心向外炸，整体是
+// 个横着的椭圆形爆发团；射线按方向算到椭圆边的距离，横向能喷得
+// 更远、直抵框边。不要规矩的圆（2026-12-02 用户要求）：位置是
+// 随机撒点、不是螺旋一圈圈填——每个方向扇区一个随机的最远半径
+// （有的方向喷得远、有的近），距离分布不均匀（近处密、远处疏），
+// 边缘自然参差不齐、有疏有密，像炸开的一样。
 function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): CloudWord[] {
   const rand = mulberry32(seed ^ 0x2ad1);
   const out = items.map((w) => ({ ...w }));
@@ -443,13 +443,15 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
   // 快满了再放它，100px 的直槽根本找不到，只能叠在别人身上；先放它，
   // 小词再围着填空。
   const cx = cw / 2, cy = ch / 2;
-  // 矩形半边（留 4px 边距）；射线最远到矩形边。
+  // 椭圆半轴（留 4px 边距）；射线最远到椭圆边。不是长方形铺满，
+  // 是放射状（2026-12-03 用户纠正）：词沿射线从中心向外炸，整体
+  // 是个椭圆形的爆发团，不是填满长方形的均匀散布。
   const Rx = cw / 2 - 4, Ry = ch / 2 - 4;
-  // 某方向到矩形边的距离（从中心出发）：横向远、纵向近，射线才
-  // 能横着喷满绿框。
+  // 某方向到椭圆边的距离（从中心出发）：横向远、纵向近，射线才
+  // 能横着喷满绿框。椭圆极径公式：1/sqrt((cos/Rx)^2+(sin/Ry)^2)。
   const edgeDist = (ang: number) => {
-    const c = Math.abs(Math.cos(ang)), s = Math.abs(Math.sin(ang));
-    return Math.min(c > 1e-6 ? Rx / c : Infinity, s > 1e-6 ? Ry / s : Infinity);
+    const c = Math.cos(ang) / Rx, s = Math.sin(ang) / Ry;
+    return 1 / Math.sqrt(c * c + s * s);
   };
   const rays = Array.from({ length: 8 + Math.floor(rand() * 6) }, () => {
     const ang = rand() * Math.PI * 2;
@@ -506,15 +508,22 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     }
     return true;
   };
-  // 矩形约束：词的旋转矩形包围盒整个收进框里（左右 4px、上
-  // 下 4px 边距），角不伸出框外，散开的团自然成矩形、铺满绿框。
-  const inRect = (r: RRect) => {
+  // 椭圆约束：词的旋转矩形包围盒整个收进椭圆里（包围盒四角都在
+  // 椭圆内，椭圆是凸的、整盒就都在里面），角不伸出椭圆外，散开的
+  // 团自然成椭圆形的爆发团、横着铺满绿框。
+  const inEllipse = (r: RRect) => {
     const { aw, ah } = aabbOf(r);
-    return r.x - aw / 2 >= 4 && r.x + aw / 2 <= cw - 4 && r.y - ah / 2 >= 4 && r.y + ah / 2 <= ch - 4;
+    const hw = aw / 2, hh = ah / 2;
+    return (
+      ((r.x - hw - cx) / Rx) ** 2 + ((r.y - hh - cy) / Ry) ** 2 <= 1 &&
+      ((r.x + hw - cx) / Rx) ** 2 + ((r.y - hh - cy) / Ry) ** 2 <= 1 &&
+      ((r.x - hw - cx) / Rx) ** 2 + ((r.y + hh - cy) / Ry) ** 2 <= 1 &&
+      ((r.x + hw - cx) / Rx) ** 2 + ((r.y + hh - cy) / Ry) ** 2 <= 1
+    );
   };
   const placed: RRect[] = [];
   const fits = (r: RRect) => {
-    if (!inRect(r)) return false;
+    if (!inEllipse(r)) return false;
     return !placed.some((p) => rectsHit(r, p));
   };
   for (const it of [...out].sort((a, b) => measureWidth(b.word, b.size) - measureWidth(a.word, a.size))) {
@@ -590,7 +599,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
             const y = cy + u * 0.94 * Ry * Math.sin(ang);
             const rect = toRect(x, y, w, h, tilt);
             const { aw, ah } = aabbOf(rect);
-            if (!inRect(rect)) continue;
+            if (!inEllipse(rect)) continue;
             const hits = placed.filter((p) => rectsHit(rect, p)).length;
             let area = 0;
             for (const p of placed) {
@@ -634,7 +643,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
               const x = cx + u * 0.94 * Rx * Math.cos(ang);
               const y = cy + u * 0.94 * Ry * Math.sin(ang);
               const rect = toRect(x, y, w, h, tilt);
-              if (!inRect(rect)) continue;
+              if (!inEllipse(rect)) continue;
               const hits = placed.filter((p) => rectsHit(rect, p)).length;
               if (hits === 0) {
                 bestBox.current = { x, y, score: 0, rect, tilt, size: fs, hits: 0, area: 0 };
@@ -662,8 +671,8 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
         placed.push(best.rect);
         it.x = best.x; it.y = best.y; it.size = best.size; it.tilt = best.tilt;
       } else {
-        // 一个框内点都没采样到（极少见）：收小到最小字号后随机找
-        // 一个框内点放下，词留在团里，但不丢到中心。
+        // 一个椭圆内点都没采样到（极少见）：收小到最小字号后随机找
+        // 一个椭圆内点放下，词留在团里，但不丢到中心。
         const fsMin = 11;
         const wMin = measureWidth(it.word, fsMin);
         const hMin = fsMin * 1.4 + 4;
@@ -672,7 +681,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
           const ang = rand() * Math.PI * 2;
           const u = Math.sqrt(rand()); // 椭圆内面积均匀撒点
           const rect = toRect(cx + u * Rx * Math.cos(ang), cy + u * Ry * Math.sin(ang), wMin, hMin, it.tilt);
-          if (inRect(rect)) {
+          if (inEllipse(rect)) {
             placed.push(rect);
             it.x = rect.x; it.y = rect.y; it.size = fsMin;
             done = true;
@@ -768,11 +777,10 @@ export default function WordGraphPage() {
   const cloudRef = useRef<HTMLDivElement | null>(null); // 词团本身：打开时落到屏幕正中间
   // 一打开，词团就落在屏幕正中间（与其他五处同款，见页首注释）。
   useCenterOnOpen(cloudRef);
-  // 词团是长方形、铺满整个版面（2026-12-03 用户要求 + 漫画集中线
-  // 参考图：玩一玩整个版面是视觉排版问题，单词要布满绿框、可以
-  // 出现在框内任意位置，不能只挤在中间一个正方形里；要像漫画的
-  // 速度线一样从中心向四面八方放射出去、布满整框）。宽 = 词团区
-  // 实测宽，高 = 视口反推。
+  // 词团容器是宽的（2026-12-03 用户要求 + 漫画集中线参考图：
+  // 玩一玩整个版面，单词要布满绿框、可以出现在框内任意位置），
+  // 但词的排布是放射状、不是长方形铺满——词沿射线从中心向外炸，
+  // 整体是个横着的椭圆形爆发团。宽 = 词团区实测宽，高 = 视口反推。
   const [cloudW, setCloudW] = useState(680);
   const [cloudH, setCloudH] = useState(680);
   const [pageMinH, setPageMinH] = useState(600); // 页根最小高，实测后按视口算
@@ -880,7 +888,7 @@ export default function WordGraphPage() {
     return [...picked, ...others.slice(0, otherCount)];
   }, [relatedPool, levelFilter, seed]);
 
-  // 实测词团尺寸（长方形）：宽取词团区宽度，高按视口反推——
+  // 实测词团容器尺寸：宽取词团区宽度，高按视口反推——
   // 视口高 − 导航 − 页脚 − 主区上下边距 − 24px 呼吸留白
   // − 28px（底部常驻小字说明占的地方），剩下的才是词团的高度。
   // 可选项是悬浮层、不占布局，不扣它。不能拿词团区自己的高度来

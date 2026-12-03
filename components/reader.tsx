@@ -475,7 +475,9 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
   // Curated scene line (lib/scene-quotes.ts): a real, verified line
   // from a real work — instant, no fetch. Only used when the site
   // itself has no real sentence for this word.
-  const curated = useMemo(() => (active && !scene ? findCuratedSceneQuote(active.key) : null), [active, scene]);
+  // 人工核实的经典台词（外部数据）。不被站内句子压住——例句默认用外部数据
+  //（用户 2026-12-03），站内句子只是兜底。
+  const curated = useMemo(() => (active ? findCuratedSceneQuote(active.key) : null), [active]);
   // Same-root words （同类词） + antonyms （反义词） for the 词根记忆
   // section: IELTS verified family/antonyms first, Wiktionary batch second.
   const famWords = useMemo(() => (active ? sameFamilyWords(active.key) : []), [active]);
@@ -496,22 +498,22 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
     loadWordExtra().then((map) => { if (!cancelled) setExtraMap(map); }).catch(() => { if (!cancelled) setExtraMap({}); });
     return () => { cancelled = true; };
   }, [active?.key]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Scene example, in priority order (user 2026-12-02: not limited to
-  // sentences that appear on this site — any real work in the world):
-  // 1) site sentence  2) curated verified film/TV/novel line
-  // 3) live Wikiquote lookup via /api/scene-quote (server-side:
-  //    Wikiquote has no CORS, so the browser cannot call it directly)
-  // 4) IELTS verified examples  5) Wiktionary batch examples
-  // 6) Free Dictionary API (Wiktionary) live fallback
-  // — each shown with its source + link; when none of them has a real
-  // sentence, the card says "例句待核实". Nothing invented.
+  // 例句，默认用外部数据（用户 2026-12-03：默认抓全互联网人类有的
+  // 经典作品句子，by 来源）。优先级：1) 人工核实的经典台词
+  // 2) Wikiquote 现查（影视 / 小说引文） 3) Wiktionary 批量数据
+  // 4) Free Dictionary 现查（Wiktionary） 5) 站内原文句子（兜底）
+  // 6) 雅思已核实例句（兜底）。没有才说“例句待核实”，不编造。
   useEffect(() => {
     const a = active;
-    if (!a || scene || curated || a.ieltsExamples?.length || jsonEx?.length) { setDictState(scene || curated || a?.ieltsExamples?.length || jsonEx?.length ? "done" : "idle"); return; }
+    if (!a) return;
+    if (curated) { setDictState("done"); return; }
+    // 等 Wiktionary 批量数据文件载入再定（它可能有这个词的例句）。
+    if (extraMap === null) { setDictState("loading"); return; }
+    if (jsonEx?.length) { setDictState("done"); return; }
     let cancelled = false;
     setDictState("loading");
     (async () => {
-      // 3) Live Wikiquote lookup (real film / TV / novel lines).
+      // 2) Wikiquote 现查（真实影视 / 小说台词）。
       try {
         const r = await fetch(`/api/scene-quote?word=${encodeURIComponent(a.key)}`);
         const j = r.ok ? await r.json() : null;
@@ -530,7 +532,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
         }
       } catch { /* fall through to the dictionary example */ }
       if (cancelled) return;
-      // 6) Free Dictionary API (Wiktionary data), exactly as before.
+      // 4) Free Dictionary 现查（Wiktionary 数据）。
       try {
         const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(a.key)}`);
         const j = r.ok ? await r.json() : null;
@@ -550,7 +552,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
       } catch { if (!cancelled) setDictState("missing"); }
     })();
     return () => { cancelled = true; };
-  }, [active?.key, extra]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [active?.key, extraMap]); // eslint-disable-line react-hooks/exhaustive-deps
   // Esc closes the card; the page never scrolls while it is open.
   useEffect(() => {
     if (!active) return;
@@ -633,10 +635,11 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
           <span className="en text-lg font-bold">{active.display}</span>
         </div>
         {/* 意思行（用户 2026-12-03）：词性 + 红色中文意思 + 等级色块，
-            后面不加别的。 */}
+            后面不加别的。意思只变红、不加粗——这张卡的排版权重（字重层级）
+            本来就很好，粗细颜色都要保持（用户 2026-12-03 14:13）。 */}
         <p className="mt-1 text-sm">
           {active.pos && <span className="text-[var(--dim)]">{active.pos} </span>}
-          <span className="font-bold text-[#C8432B]">（{active.hasGloss && active.zh ? active.zh : "暂无释义"}）</span>
+          <span className="text-[#C8432B]">（{active.hasGloss && active.zh ? active.zh : "暂无释义"}）</span>
           {active.wordLevel && LEVEL_COLOR[active.wordLevel] && (
             <span className="ml-2 rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[active.wordLevel] }}>{active.wordLevel}</span>
           )}
@@ -684,29 +687,16 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
         </div>
         <div className="mt-2">
           <p className="text-[13px] font-bold">例句</p>
-          {scene ? (
-            <div className="mt-1 text-sm">
-              <p className="leading-relaxed">{scene.text}</p>
-              <p className="mt-1 text-xs text-gray-500">
-                来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link>
-              </p>
-            </div>
-          ) : (curated ?? wikiEx) ? (
+          {/* 例句默认用外部数据（用户 2026-12-03）：人工核实的经典台词 →
+              Wikiquote 现查 → Wiktionary 批量数据 → Free Dictionary 现查。
+              站内原文句子与雅思实例句只是兜底，外部数据还在查时先显示
+              “正在查…”，别用站内句子顶。 */}
+          {(curated ?? wikiEx) ? (
             <div className="mt-1 text-sm">
               <p className="leading-relaxed">{(curated ?? wikiEx)!.text}</p>
               <p className="mt-1 text-xs text-gray-500">
                 来源：{sceneQuoteSource((curated ?? wikiEx)!)} · <a href={(curated ?? wikiEx)!.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">Wikiquote 原文 →</a>
               </p>
-            </div>
-          ) : active.ieltsExamples?.length ? (
-            <div className="mt-1 space-y-2 text-sm">
-              {active.ieltsExamples.map((e, i) => (
-                <div key={i}>
-                  <p className="leading-relaxed">{e.en}</p>
-                  <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}</p>
-                </div>
-              ))}
-              <p className="text-xs text-gray-400">来源：雅思单词空间已核实例句（学术/学习语境）。</p>
             </div>
           ) : jsonEx ? (
             <div className="mt-1 space-y-2 text-sm">
@@ -719,14 +709,31 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
                 </div>
               ))}
             </div>
-          ) : dictState === "loading" ? (
-            <p className="mt-1 text-xs text-[var(--dim)]">正在查公开例句来源…</p>
           ) : dictEx ? (
             <div className="mt-1 text-sm">
               <p className="leading-relaxed">{dictEx.text}</p>
               <p className="mt-1 text-xs text-gray-500">
                 来源：{dictEx.source} · <a href={dictEx.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a>
               </p>
+            </div>
+          ) : dictState === "loading" || dictState === "idle" ? (
+            <p className="mt-1 text-xs text-[var(--dim)]">正在查公开例句来源…</p>
+          ) : scene ? (
+            <div className="mt-1 text-sm">
+              <p className="leading-relaxed">{scene.text}</p>
+              <p className="mt-1 text-xs text-gray-500">
+                来源：{scene.label}（站内原文原句）· <Link href={scene.href} className="font-bold text-[var(--accent)] underline">回到原文 →</Link>
+              </p>
+            </div>
+          ) : active.ieltsExamples?.length ? (
+            <div className="mt-1 space-y-2 text-sm">
+              {active.ieltsExamples.map((e, i) => (
+                <div key={i}>
+                  <p className="leading-relaxed">{e.en}</p>
+                  <p className="text-gray-600">{e.zh}{e.context ? `（${e.context}）` : ""}</p>
+                </div>
+              ))}
+              <p className="text-xs text-gray-400">来源：雅思单词空间已核实例句（学术/学习语境）。</p>
             </div>
           ) : (
             <p className="mt-1 text-xs text-[var(--dim)]">例句待核实——站内原文里没有该词的句子，Wikiquote（影视 / 小说引文）与 Wiktionary 公开例句也查不到现成例句，不编造电影/电视剧/动画/小说台词。</p>

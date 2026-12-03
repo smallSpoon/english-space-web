@@ -1054,13 +1054,16 @@ export default function WordGraphPage() {
     setNetEdges([]);
     setNetPos({});
     layoutNonceRef.current += 1; // 每次散开都重新随机排一次位置
-    // 大小一批定死（2026-12-03 用户：聚合和散开同一个大小层次）：
-    // 这里只重排位置，不重抽大小。大小只在换一批（新一轮）时重抽。
-    // 同步算（不用 setBatch 的函数式更新），种子不会过期、大小
-    // 不会悄悄变回去。
+    // 每次散开都重新随机抽一次大小（用户 2026-12-03 18:33：
+    // “每次散开同一个单词不是固定一个大小”）：大小不随词固定，
+    // 每散开一次就重抽，同一个词下次散开会是另一个随机大小。
+    // 位置和大小用不同的种子推导，互不干扰。
     const cur = batchRef.current;
     if (cur.length === 0) return;
-    setBatch(placeRadial(cur, layoutSeed(), cloudW, cloudH));
+    const sizeRand = mulberry32((layoutSeed() ^ 0x9e3779b9) >>> 0);
+    const isDesktop = cloudW >= 700;
+    const resized = cur.map((w) => ({ ...w, size: drawSize(sizeRand, isDesktop) }));
+    setBatch(placeRadial(resized, layoutSeed(), cloudW, cloudH));
   }, [seed, cloudW, cloudH]);
 
   // 再点一下词团：散开的词又聚回一堆（2026-12-02 用户要求，聚散

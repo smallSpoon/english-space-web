@@ -815,7 +815,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
  * little speaker button, its part of speech, and its Chinese meaning.
  * No full card, no level tag. The full card is reserved for words above
  * the user's level. With level "全部", every word opens the full card. */
-export type MinimalWordTipData = { display: string; key?: string; phonetic?: string; zh?: string; pos?: string };
+export type MinimalWordTipData = { display: string; key?: string; phonetic?: string; zh?: string; pos?: string; wordLevel?: string; speakIsRecording?: boolean; speakEntry?: { author: string; license: string; source: string } };
 export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipData | null; anchor?: WordAnchor | null; onClose: () => void }) {
   useEffect(() => {
     if (!tip) return;
@@ -839,16 +839,37 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
         onClick={(e) => { if ((e.target as HTMLElement).closest("button, a, summary, input, select, textarea, [role='button']")) return; onClose(); }}
       >
         <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
-          <div className="mb-1 flex items-center justify-end gap-2">
+          {/* 简单版和完整版样式一模一样（用户 2026-12-03）：版面大小、字体、
+              色块、按钮都和完整版相同，只是不带 f 讲解句、搭配、词根记忆、
+              例句、加入单词卡、展开更多。 */}
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡</span>
             <button onClick={onClose} className="min-h-[44px] lg:min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起提示">收起 ✕</button>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="en text-lg font-bold">{tip.display}</span>
-            {tip.phonetic && <span className="text-[var(--dim)]">{tip.phonetic}</span>}
-            <SpeakButton text={tip.display} label="🔊" wordKey={tip.key} />
-            {tip.pos && <span className="text-[var(--dim)]">{tip.pos}</span>}
           </div>
-          {tip.zh ? <p className="mt-1 text-sm">{tip.zh}</p> : <p className="mt-1 text-xs text-[var(--dim)]">暂无释义。</p>}
+          <p className="mt-1 flex items-center gap-2 flex-wrap text-sm">
+            {tip.phonetic ? (
+              <span className="text-[var(--dim)]">{slashPhonetic(tip.phonetic)}</span>
+            ) : (
+              <span className="text-xs text-[var(--dim)]">音标待核对</span>
+            )}
+            <SpeakButton text={tip.display} label="🔊 读音" wordKey={tip.key} />
+            {tip.wordLevel && LEVEL_COLOR[tip.wordLevel] && (
+              <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[tip.wordLevel] }}>{tip.wordLevel}</span>
+            )}
+            {tip.speakIsRecording && tip.speakEntry && (
+              <span className="text-xs text-[var(--dim)]">
+                真人录音：{tip.speakEntry.author}（{tip.speakEntry.license}）·{" "}
+                <a href={tip.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
+              </span>
+            )}
+          </p>
+          <p className="mt-1 text-sm">
+            {tip.pos && <span className="text-[var(--dim)]">{tip.pos} </span>}
+            <span className="text-[#C8432B]">（{tip.zh ? tip.zh : "暂无释义"}）</span>
+          </p>
         </div>
       </div>
     </>
@@ -901,6 +922,9 @@ export function useWordTap(words: FocusWord[]) {
       setActiveWord((prev) => (prev && prev.key === resolved.key
         ? { ...prev, speakIsRecording: false, speakNote: "合成语音 · 暂无真人录音。", speakEntry: undefined }
         : prev));
+      setMinimalTip((prev) => (prev && prev.key === resolved.key
+        ? { ...prev, speakIsRecording: false, speakEntry: undefined }
+        : prev));
     });
     if (anchorEl instanceof HTMLElement) { anchorElRef.current = anchorEl; setAnchor(readAnchor(anchorEl)); }
     else if (anchorEl) { anchorElRef.current = null; setAnchor(anchorEl); } // 点坐标锚点：完整卡贴着被点的词弹出来，不跟元素走（词团会转，跟元素走会跑偏）
@@ -910,7 +934,7 @@ export function useWordTap(words: FocusWord[]) {
       setActiveWord({ ...resolved, speakOk: r.ok, speakNote: r.note, speakIsRecording: r.isRecording, speakEntry: r.entry ? { author: r.entry.author, license: r.entry.license, source: r.entry.source } : undefined });
     } else {
       setActiveWord(null);
-      setMinimalTip({ display: resolved.display, key: resolved.key, phonetic: resolved.phonetic, zh: resolved.zh, pos: resolved.pos });
+      setMinimalTip({ display: resolved.display, key: resolved.key, phonetic: resolved.phonetic, zh: resolved.zh, pos: resolved.pos, wordLevel: resolved.wordLevel, speakIsRecording: r.isRecording, speakEntry: r.entry ? { author: r.entry.author, license: r.entry.license, source: r.entry.source } : undefined });
     }
   }, [words, activeWord, minimalTip, userLevel, readAnchor]);
   // 单词卡就近弹出：页面滚动 / 窗口大小变化时跟着被点单词走，始终贴在它旁边。

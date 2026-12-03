@@ -971,6 +971,8 @@ export default function WordGraphPage() {
   // 等点一下收起来。beanMetaRef 记每个词的掉落参数（延迟、时长、落点）。
   type BeanPhase = "falling" | "landed" | null;
   const [beanPhase, setBeanPhase] = useState<BeanPhase>(null);
+  const beanPhaseRef = useRef<BeanPhase>(null);
+  useEffect(() => { beanPhaseRef.current = beanPhase; }, [beanPhase]);
   const beanMetaRef = useRef<Record<string, { delay: number; dur: number; landX: number; landY: number }>>({});
   const beanTimersRef = useRef<{ raf?: number; timeout?: number }>({});
   const beanDropNextRef = useRef(false); // 下一批要倒豆子（自动出新轮时由 done 的 effect 置真）
@@ -981,6 +983,21 @@ export default function WordGraphPage() {
   };
   // 卸载时清掉倒豆子的定时器，别留野定时器。
   useEffect(() => () => cancelBeanTimers(), []);
+  // 首页首次倒豆子无声（用户 2026-12-03 22:29：玩一玩页倒豆子有声、
+  // 首页没有）：首屏加载时就倒豆子，那时用户还没点按过，AudioContext
+  // 是 suspended，startBeanDrop 里 playBeanShake 静默返回；/words/graph
+  // 有声是因为用户点导航进来、手势已解锁音频。浏览器不允许首屏无手
+  // 势出声，所以在用户第一次点按时补上：同步解锁音频，若豆子还在倒
+  // 或刚落完（beanPhase 非空），就播一次摇晃豆子音效；之后自动出新
+  // 轮的倒豆子本来就有声（音频已解锁），不再重复补。
+  useEffect(() => {
+    const onFirstPointer = () => {
+      void unlockAudio();
+      if (beanPhaseRef.current !== null) void playBeanShake(900);
+    };
+    window.addEventListener("pointerdown", onFirstPointer, { once: true });
+    return () => window.removeEventListener("pointerdown", onFirstPointer);
+  }, []);
   const startBeanDrop = (items: CloudWord[]) => {
     const rand = mulberry32((seed ^ 0xbe4) >>> 0);
     const meta: Record<string, { delay: number; dur: number; landX: number; landY: number }> = {};
@@ -1020,8 +1037,15 @@ export default function WordGraphPage() {
   };
   // 点屏幕任意地方，把躺在底部的豆子收成聚拢的一堆（落一半时点也行，
   // 直接从当前位置收回来）。收完恢复正常：点一下词团散开。
+  // 刚收过豆子（gatherBeans）的时间戳：收豆子的遮罩在 pointerdown 里
+  // 就卸掉，同一 tap 的 click 事件随后落到下面的词团上，会误触发一
+  // 次散开/开卡——点一下收豆子、紧接着又散开，看着像“散开没反应”
+  // 或“收了又散”。300ms 内的一次 click 直接压住（用户 2026-12-03
+  // 22:25：点击聚焦后点散开有时无效）。
+  const lastGatherAtRef = useRef(0);
   const gatherBeans = () => {
     if (beanPhase === null) return;
+    lastGatherAtRef.current = Date.now();
     cancelBeanTimers();
     setBatch((cur) => (cur.length > 0 ? placePile(cur, layoutSeed(), cloudW, cloudH) : cur));
     setBeanPhase(null);
@@ -1069,16 +1093,24 @@ export default function WordGraphPage() {
       setNetPos({});
       setMsg("");
     } else {
-      // 只是尺寸变了：正在倒豆子就先取消（按当前这批词正常重排，
-      // 不然落一半的定时器还会把词改回落点）。没在倒豆子时这两句
-      // 是空操作（定时器本来就没有、beanPhase 本来就是 null）。
+      // 只是尺寸变了：但正在倒豆子时不重排、不取消（用户 2026-12-03
+      // 22:35：聚集后点不散开、反而点了单词卡——首屏 500ms 重量尺寸
+      // 触发这里，旧逻辑无条件取消倒豆子、卸掉收豆遮罩，用户的“收
+      // 豆”点直接落到词团上变成散开，burst 已是散开态，再点词就开
+      // 卡。倒豆子只有约 1.4 秒，等它落完/被收走再说；尺寸变化留到
+      // 下一批按新尺寸取，不差这一会儿）。
+      if (beanPhaseRef.current !== null) return;
       cancelBeanTimers();
       setBeanPhase(null);
       // 按当前这批词重排，分数、飞走状态、已选的词
-      // 都保留。批长跟着尺寸走（变大补几个新词、变小只裁没碰过的
-      // 词），同时把 batchTotal 对到新批长，不然“这批 N 个”和
-      // 实际词数对不上。飞走（认识）减词不走这里，batchTotal 不动，
-      // “复习完了”（批长 0 但总数 >0）的判断不受影响。
+      // 都保留。变小了只裁没碰过的词，同时把 batchTotal 对到新批长，
+      // 不然“这批 N 个”和实际词数对不上。飞走（认识）减词不走这里，
+      // batchTotal 不动，“复习完了”（批长 0 但总数 >0）的判断不受影响。
+      // 变大时不再补词（用户 2026-12-03 22:23：手机端玩一会儿就变密
+      // 集——iOS 地址栏收起/出现让 cloudH 忽大忽小，target 跟着涨，
+      // 旧逻辑不看墨水预算直接补到 target，词挤到一起重叠；批长只在
+      // 取新批时按预算定，尺寸变了只重排、不加词，换批/自动出新轮时
+      // 再按当前尺寸取）。
       const prev = batchRef.current;
       if (prev.length > 0) {
         const target = countForSize(Math.sqrt(cloudW * cloudH));
@@ -1088,9 +1120,6 @@ export default function WordGraphPage() {
           const keep = prev.filter((w) => reviewed.has(w.word));
           const rest = prev.filter((w) => !reviewed.has(w.word));
           words = [...keep, ...rest.slice(0, Math.max(0, target - keep.length))];
-        } else if (prev.length < target) {
-          const have = new Set(prev.map((w) => w.word));
-          words = [...prev, ...filtered.filter((w) => !have.has(w.word)).slice(0, target - prev.length)];
         }
         const items = pickItems(words, seed, cloudW, cloudH, words.length);
         const placed = burstRef.current ? placeRadial(items, layoutSeed(), cloudW, cloudH) : placePile(items, layoutSeed(), cloudW, cloudH);
@@ -1257,6 +1286,7 @@ export default function WordGraphPage() {
     // 同步解锁音频（2026-12-03 修手机无声）：必须在点按手势里同步
     // 调，iOS 才肯把 AudioContext 从 suspended 放到 running。
     void unlockAudio();
+    if (Date.now() - lastGatherAtRef.current < 300) return; // 刚收完豆子，同一 tap 的 click 误触，压住（见 lastGatherAtRef）
     if (draggedRef.current) return; // 刚拖完，压住这次 click——拖不算点
     if (longPressedRef.current) { longPressedRef.current = false; return; } // 刚长按完，压住这次 click——长按不出卡（只出网）
     const cx = e.clientX, cy = e.clientY;
@@ -1534,13 +1564,21 @@ export default function WordGraphPage() {
              的 rotate(tilt) 不动，两者不打架；飞走中的词没有翻转层。
              背面是一块实色色块（用户 2026-12-03 22:15：不是单词转过来
              再叠加意思——那会和单词重叠、看不清；一面是单词、一面是
-             色块）：等级色底 + 白字 + 圆角，盖住单词、不透出来。 */
-          .cloud-word button.word-flip { perspective: 700px; }
-          .cloud-word button.word-flip .word-flip-inner { display: inline-block; position: relative; transform-style: preserve-3d; transition: transform 0.45s ease; }
+             色块）：等级色底 + 白字 + 圆角，盖住单词、不透出来。
+             只有 :hover 触发翻转留在 hover:hover 里；下面的结构样式
+             （骨架、藏背面）必须放外面——不然手机端（hover: none）
+             背面不藏不定位，直接跟在单词尾巴后头显示“词 + 词性意思”
+             （用户 2026-12-03 22:33：手机端单词不翻转、尾部自带词性
+             加意思，和网页端不一样）。 */
           .cloud-word button.word-flip:hover .word-flip-inner { transform: rotateY(180deg); }
-          .cloud-word button.word-flip .word-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-          .cloud-word button.word-flip .word-flip-back { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateY(180deg); white-space: nowrap; }
         }
+        /* 翻转骨架（全设备都生效）：里层 preserve-3d、两面 backface 藏、
+           背面绝对定位居中 + 预先转 180° 藏起来；手机上不触发翻转，但
+           背面必须先藏好，不然词性意思会露在单词尾巴上。 */
+        .cloud-word button.word-flip { perspective: 700px; }
+        .cloud-word button.word-flip .word-flip-inner { display: inline-block; position: relative; transform-style: preserve-3d; transition: transform 0.45s ease; }
+        .cloud-word button.word-flip .word-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .cloud-word button.word-flip .word-flip-back { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateY(180deg); white-space: nowrap; }
         /* 单击出卡时，卡对应的词加下划线（用户 2026-12-03 22:13）：点哪个词、
            哪个词就划线，卡关掉线就消失；和悬停的下划线一样，只划线、不加底色。
            不放进 hover:hover——手机点一下也要划线。 */
@@ -1730,7 +1768,9 @@ export default function WordGraphPage() {
             onClick={() => {
               // 卡片或网开着时，点词团空白处先收卡/收网（不聚散）；
               // 都没开时，点一下聚散切换。词按钮自己 stopPropagation，
-              // 点词不会走到这里。
+              // 点词不会走到这里。刚收完豆子 300ms 内的 click 是同一
+              // tap 误触（遮罩已卸、点落到词团上），压住，见 lastGatherAtRef。
+              if (Date.now() - lastGatherAtRef.current < 300) return;
               if (netCenter) { closeOverlay(); return; }
               if (!burstRef.current) burstCloud(); else gatherCloud();
             }}

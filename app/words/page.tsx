@@ -254,7 +254,7 @@ export default function WordsPage() {
     <div>
       <h1 className="text-3xl font-bold">单词篇 · 认人法</h1>
       <p className="lede mt-2">
-        第二篇 · 单词：记单词，就是认人。浪叶轩特别篇的核心推导：你记住一个人，从来不是靠背他的身份证号。是先打个照面、多遇见几次、慢慢知道他的脾气和特征、再多和他交往——熟了，自然就记住了。单词完全一样。下面这套档案，就是把「认人」的每一步落成动作。
+        第二篇 · 单词：记单词，就是认人。浪叶轩特别篇的核心推导：你记住一个人，从来不是靠背他的身份证号。
       </p>
       <div className="mt-3">
         <SourceCredit compact />

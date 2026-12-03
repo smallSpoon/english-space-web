@@ -1613,10 +1613,14 @@ export default function WordGraphPage() {
                         好读、仍比单词次要，和蓝线一个色系、风格统一），
                         线 1 最淡。主词的标签和别的词区别开：只用颜色区
                         分即可（用户要求）——主词标签用主词自己的等级色，
-                        和主词同色、成一组；别的词标签仍是 slate-600。 */}
+                        和主词同色、成一组；别的词标签仍是 slate-600。
+                        标签用蓝色虚线边框围起来（2026-12-03 用户要求：
+                        拖拽的单词意思需要这个颜色围起来、虚线）：1px
+                        虚线、蓝色 #4E8CA8（和网线同色），圆角小药丸，
+                        里面不填色（透明），只是虚线描边、不盖下面的词。 */}
                     {inNet(w.word) && netLabels[w.word] && !fly && (
                       <span
-                        className="pointer-events-none absolute left-1/2 top-full z-45 mt-0.5 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold text-slate-600"
+                        className="pointer-events-none absolute left-1/2 top-full z-45 mt-0.5 -translate-x-1/2 whitespace-nowrap rounded-full border border-dashed border-[#4E8CA8] px-2 py-0.5 text-[11px] font-bold text-slate-600"
                         style={w.word === netCenter ? { color: LEVEL_COLOR[w.level] ?? "#C8432B" } : undefined}
                       >
                         {netLabels[w.word]}

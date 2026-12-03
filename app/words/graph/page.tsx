@@ -93,6 +93,20 @@ const SOURCE_LABEL: Record<SourceId, string> = {
 // 等级越高字越大（px，另加随机抖动，要有明显的大小差别；单词是
 // 重点，字要够大、铺得够满，2026-12-02 用户要求再放大、多放词）。
 const LEVEL_SIZE: Record<string, number> = { A1: 16, A2: 21, B1: 26, B2: 31, C1: 38, C2: 46 };
+// 自然大小分布（2026-12-03 用户要求）：一轮里有大有小、过渡自然，
+// 不是全大也不是全小。三个均匀随机数相加得近似正态（钟形），大多
+// 在中间、少数大、少数小；等级只给轻微倾斜（A1 0.92x ～ C2 1.12x），
+// 随机分布占主导——哪怕只筛 C2，一轮里也有大有小。颜色才是等级的
+// 标志。每次点散开/聚拢都重抽一次，所以每点一次大小都重新随机。
+function drawCloudSize(level: string, wordLen: number, scale: number, isDesktop: boolean, fontCap: number, rand: () => number): number {
+  const bell = (rand() + rand() + rand()) / 3; // 0..1，钟形，中心 0.5
+  const lo = isDesktop ? 20 : 12, hi = isDesktop ? 56 : 32;
+  let s = (lo + (hi - lo) * bell) * scale;
+  const lv = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5 }[level] ?? 2;
+  s *= 0.92 + lv * 0.04;
+  if (wordLen > 8) s *= 0.92; // 长词略收一点，少撞在一起
+  return Math.round(Math.max(11, Math.min(fontCap, s)));
+}
 // 等级颜色：每级一个颜色，五颜六色（2026-12-02 用户要求：选等级出
 // 随机混级的一批，全部等级都可能出现，云是五颜六色、大小不一、
 // 深浅不一）。字号仍按等级：等级越高字越大。
@@ -337,19 +351,15 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
   const cap = countOverride ?? countForSize(effSize);
   // 浏览器端（宽版面，w ≥ 700）：字放大一档（2026-12-03 用户要求：
   // 玩一玩铺开的单词多一些、同时放大字体），上限 76→96；墨水预算
-  // 放宽到 0.5，预算全给词数。字号抖动也放大到 ±20%（原来 ±12%），
-  // 让“单词有大有小”更明显——像漫画集中线有粗有细。手机端不动。
+  // 放宽到 0.5，预算全给词数。大小用钟形自然分布（drawCloudSize），
+  // 一轮里有大有小、过渡自然。手机端不动。
   // 注意：放大的只是词团里的单词，单词卡（弹窗）字号不动。
   const isDesktop = w >= 700;
   const scale = Math.max(0.55, Math.min(2, h / 680)) * (isDesktop ? 1.3 : 1);
   const fontCap = isDesktop ? 96 : 76;
-  const jitter = isDesktop ? 0.4 : 0.24; // ±20% / ±12%
   const sized = (w2: PoolWord): CloudWord => {
-    // 字号按词团实际尺寸缩放（大屏词团大、字跟着放大，小屏等比缩小），
-    // 等级越高字越大，另加随机抖动：保留“有大有小”的云感。
-    let s = (LEVEL_SIZE[w2.level] ?? 22) * scale * (1 - jitter / 2 + rand() * jitter);
-    if (w2.word.length > 8) s *= 0.9; // 长词略收一点，少撞在一起
-    return { ...w2, x: 0, y: 0, size: Math.round(Math.max(11, Math.min(fontCap, s))), tilt: rand() * Math.PI * 2 };
+    const s = drawCloudSize(w2.level, w2.word.length, scale, isDesktop, fontCap, rand);
+    return { ...w2, x: 0, y: 0, size: s, tilt: rand() * Math.PI * 2 };
   };
   const items: CloudWord[] = [];
   if (countOverride !== undefined) {
@@ -467,14 +477,17 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
     for (const r of rays) { u -= r.w; if (u <= 0) return r; }
     return rays[rays.length - 1];
   };
-  // 沿一条射线喷一个点：距离重尾分布（少数留中间、多数喷出去、
-  // 不少喷到线头），线上位置左右抖——线是毛的、不是直杠杠。
+  // 沿一条射线喷一个点：里面密、外面疏（2026-12-03 用户要求：
+  // 放射状越到外层越疏、里面越密）。55% 的词落在中心 0–35%（密
+  // 集的核），30% 落在 35–70%（中层），只有 15% 喷到 70–100%
+  // 的线头（稀疏的外层长线）。线上位置左右抖——线是毛的、不是
+  // 直杠杠。
   const sprayPoint = (ray: { ang: number; maxR: number }, farOnly: boolean) => {
     const u = rand();
     const frac = farOnly ? 0.7 + rand() * 0.3
-      : u < 0.1 ? rand() * 0.2
-      : u < 0.6 ? 0.2 + rand() * 0.45
-      : 0.65 + rand() * 0.35;
+      : u < 0.55 ? rand() * 0.35
+      : u < 0.85 ? 0.35 + rand() * 0.35
+      : 0.7 + rand() * 0.3;
     const rr = ray.maxR * frac;
     const ang = ray.ang + (rand() - 0.5) * 0.12;
     const perp = (rand() - 0.5) * Math.min(110, 30 + rr * 0.35);
@@ -594,7 +607,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
         const tryTilt = (tilt: number): boolean => {
           for (let t = 0; t < 500; t++) {
             const ang = rand() * Math.PI * 2;
-            const u = Math.pow(rand(), 0.6); // 椭圆：横向 0.94*Rx、纵向 0.94*Ry
+            const u = Math.pow(rand(), 1.6); // 椭圆内点：指数 >1 偏向中心（里面密、外面疏）
             const x = cx + u * 0.94 * Rx * Math.cos(ang);
             const y = cy + u * 0.94 * Ry * Math.sin(ang);
             const rect = toRect(x, y, w, h, tilt);
@@ -639,7 +652,7 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
           const tryTilt2 = (tilt: number): boolean => {
             for (let t = 0; t < 500; t++) {
               const ang = rand() * Math.PI * 2;
-              const u = Math.pow(rand(), 0.6); // 椭圆：横向 0.94*Rx、纵向 0.94*Ry
+              const u = Math.pow(rand(), 1.6); // 椭圆内点：指数 >1 偏向中心（里面密、外面疏）
               const x = cx + u * 0.94 * Rx * Math.cos(ang);
               const y = cy + u * 0.94 * Ry * Math.sin(ang);
               const rect = toRect(x, y, w, h, tilt);
@@ -1061,6 +1074,17 @@ export default function WordGraphPage() {
 
   // 点一下词团：聚拢的一堆向四周放射散开（只重排位置，不换词、不清分、
   // 不开卡）。聚拢时点词只散开；散开后点词才开复习卡。
+  // 每次点散开/聚拢都重抽大小（2026-12-03 用户要求：点击重新分布
+  // 散开时大小随机）。用布局种子另起一个随机流，按钟形自然分布
+  // 重抽每个词的字号（drawCloudSize），再重排位置。
+  const rerollSizes = (items: CloudWord[], seedNum: number): CloudWord[] => {
+    const r = mulberry32(seedNum ^ 0x51e7);
+    const isD = cloudW >= 700;
+    const sc = Math.max(0.55, Math.min(2, cloudH / 680)) * (isD ? 1.3 : 1);
+    const cap = isD ? 96 : 76;
+    return items.map((it) => ({ ...it, size: drawCloudSize(it.level, it.word.length, sc, isD, cap, r) }));
+  };
+
   const burstCloud = useCallback(() => {
     if (burstRef.current) return;
     setBurst(true);
@@ -1069,7 +1093,7 @@ export default function WordGraphPage() {
     setNetEdges([]);
     setNetPos({});
     layoutNonceRef.current += 1; // 每次散开都重新随机排一次位置
-    setBatch((prev) => placeRadial(prev, layoutSeed(), cloudW, cloudH));
+    setBatch((prev) => placeRadial(rerollSizes(prev, layoutSeed()), layoutSeed(), cloudW, cloudH));
   }, [seed, cloudW, cloudH]);
 
   // 再点一下词团：散开的词又聚回一堆（2026-12-02 用户要求，聚散
@@ -1082,7 +1106,7 @@ export default function WordGraphPage() {
     closeOverlay();
     if (clickPending.current) { clearTimeout(clickPending.current.timer); clickPending.current = null; }
     layoutNonceRef.current += 1; // 每次回归都重新随机堆一次
-    setBatch((prev) => placePile(prev, layoutSeed(), cloudW, cloudH));
+    setBatch((prev) => placePile(rerollSizes(prev, layoutSeed()), layoutSeed(), cloudW, cloudH));
   }, [seed, cloudW, cloudH, closeOverlay]);
 
   // 双击一个词 = 认识（2026-12-02 用户要求）：消失有三种方式，

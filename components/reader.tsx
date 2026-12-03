@@ -10,7 +10,9 @@ import { findOccurrences, findExampleSentence } from "../lib/occurrences";
 import { findCuratedSceneQuote, sceneQuoteSource, type SceneQuote } from "../lib/scene-quotes";
 import { COMMON_GLOSS, GLOBAL_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA, WORD_LEVEL, WORD_ROOT, IELTS_WORDS, type WordRootInfo } from "../lib/content";
 import { speakWord } from "../lib/speak";
-import { useWordLevel, isAboveLevel, type WordLevel } from "../lib/word-level";
+import { useWordLevel, isAboveLevel, LEVEL_COLOR, type WordLevel } from "../lib/word-level";
+import { loadWordExtra, sameRootWords, type WordExtra } from "../lib/word-extra";
+import { sameFamilyWords } from "../lib/word-relations";
 import { addWordCard, loadLocalWordCards, type WordCardEntry } from "../lib/word-cards";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
@@ -167,6 +169,9 @@ export type ResolvedWord = {
   wordLevel?: string;
   levelSource?: string;
   root?: WordRootInfo;
+  /** Verified antonyms (IELTS 58 words only). The Wiktionary batch's
+   * antonyms arrive through the word-extra loader in the card. */
+  antonyms?: string[];
   ieltsExamples?: { en: string; zh: string; context?: string }[];
   isFocus: boolean;
   hasGloss: boolean;
@@ -318,6 +323,7 @@ export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedW
     ...r,
     ...(lv ? { wordLevel: lv.level, levelSource: lv.source } : {}),
     ...(root ? { root } : {}),
+    ...(ielts?.antonyms?.length ? { antonyms: (ielts.antonyms as string[]).map(String) } : {}),
     ...(ielts?.examples?.length ? { ieltsExamples: ielts.examples } : {}),
   };
 }
@@ -453,32 +459,55 @@ export function WordTokens({
  */
 export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWord | null; anchor?: WordAnchor | null; onClose: () => void }) {
   const { user } = useAuth();
-  const { level: userLevel } = useWordLevel();
   const [saveMsg, setSaveMsg] = useState("");
   const [cardMsg, setCardMsg] = useState("");
   const [cardDue, setCardDue] = useState<string | null>(null);
   const [dictEx, setDictEx] = useState<{ text: string; source: string; url: string } | null>(null);
   const [dictState, setDictState] = useState<"idle" | "loading" | "done" | "missing">("idle");
   const [wikiEx, setWikiEx] = useState<SceneQuote | null>(null);
+  // Wiktionary batch data (lib/word-extra.ts): roots / examples /
+  // antonyms for the whole pool, loaded lazily on first card open.
+  // The 58 IELTS words' hand-verified data always wins over it.
+  const [extraMap, setExtraMap] = useState<Record<string, WordExtra> | null>(null);
+  const extra = extraMap && active ? extraMap[active.key] ?? null : null;
   const occs = useMemo(() => (active ? findOccurrences(active.key) : []), [active]);
   const scene = useMemo(() => (active ? findExampleSentence(active.key) : null), [active]);
   // Curated scene line (lib/scene-quotes.ts): a real, verified line
   // from a real work — instant, no fetch. Only used when the site
   // itself has no real sentence for this word.
   const curated = useMemo(() => (active && !scene ? findCuratedSceneQuote(active.key) : null), [active, scene]);
+  // Same-root words （同类词） + antonyms （反义词） for the 词根记忆
+  // section: IELTS verified family/antonyms first, Wiktionary batch second.
+  const famWords = useMemo(() => (active ? sameFamilyWords(active.key) : []), [active]);
+  const jsonRootWords = useMemo(() => (active && extraMap ? sameRootWords(active.key, extraMap) : []), [active, extraMap]);
+  const sameRoot = useMemo(() => [...new Set([...famWords, ...jsonRootWords])].slice(0, 6), [famWords, jsonRootWords]);
+  const antonyms = useMemo(() => {
+    const out = [...(active?.antonyms ?? []), ...(extra?.antonyms ?? [])];
+    return [...new Set(out.map((s) => String(s).trim()).filter(Boolean))];
+  }, [active?.antonyms, extra?.antonyms]);
+  // Wiktionary batch examples for this word (shown after IELTS examples).
+  const jsonEx = extra?.examples?.length ? extra.examples : null;
   // Clear messages when a different word is opened.
-  useEffect(() => { setSaveMsg(""); setCardMsg(""); setCardDue(null); setDictEx(null); setWikiEx(null); setDictState("idle"); }, [active?.key]);
+  useEffect(() => { setSaveMsg(""); setCardMsg(""); setCardDue(null); setDictEx(null); setWikiEx(null); setDictState("idle"); setExtraMap(null); }, [active?.key]);
+  // Load the Wiktionary batch map (cached after the first load).
+  useEffect(() => {
+    if (!active) return;
+    let cancelled = false;
+    loadWordExtra().then((map) => { if (!cancelled) setExtraMap(map); }).catch(() => { if (!cancelled) setExtraMap({}); });
+    return () => { cancelled = true; };
+  }, [active?.key]); // eslint-disable-line react-hooks/exhaustive-deps
   // Scene example, in priority order (user 2026-12-02: not limited to
   // sentences that appear on this site — any real work in the world):
   // 1) site sentence  2) curated verified film/TV/novel line
   // 3) live Wikiquote lookup via /api/scene-quote (server-side:
   //    Wikiquote has no CORS, so the browser cannot call it directly)
-  // 4) IELTS verified examples  5) Free Dictionary API (Wiktionary)
+  // 4) IELTS verified examples  5) Wiktionary batch examples
+  // 6) Free Dictionary API (Wiktionary) live fallback
   // — each shown with its source + link; when none of them has a real
-  // sentence, the card says "场景例句待核实". Nothing invented.
+  // sentence, the card says "例句待核实". Nothing invented.
   useEffect(() => {
     const a = active;
-    if (!a || scene || curated || a.ieltsExamples?.length) { setDictState(scene || curated || a?.ieltsExamples?.length ? "done" : "idle"); return; }
+    if (!a || scene || curated || a.ieltsExamples?.length || jsonEx?.length) { setDictState(scene || curated || a?.ieltsExamples?.length || jsonEx?.length ? "done" : "idle"); return; }
     let cancelled = false;
     setDictState("loading");
     (async () => {
@@ -501,7 +530,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
         }
       } catch { /* fall through to the dictionary example */ }
       if (cancelled) return;
-      // 5) Free Dictionary API (Wiktionary data), exactly as before.
+      // 6) Free Dictionary API (Wiktionary data), exactly as before.
       try {
         const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(a.key)}`);
         const j = r.ok ? await r.json() : null;
@@ -521,7 +550,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
       } catch { if (!cancelled) setDictState("missing"); }
     })();
     return () => { cancelled = true; };
-  }, [active?.key]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [active?.key, extra]); // eslint-disable-line react-hooks/exhaustive-deps
   // Esc closes the card; the page never scrolls while it is open.
   useEffect(() => {
     if (!active) return;
@@ -532,6 +561,17 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
 
   if (!active) return null;
   const place = placeWordCard(anchor ?? null);
+
+  // 词根记忆（用户 2026-12-03）：前缀 / 词根 / 后缀 + 引申 + 同类词 +
+  // 反义词。雅思 58 词的已核实数据优先，Wiktionary 批量数据其次。
+  const rp = active.root?.prefix ?? extra?.prefix;
+  const rr = active.root?.root ?? extra?.root;
+  const rs = active.root?.suffix ?? extra?.suffix;
+  const breakdown = [rp, rr, rs].filter(Boolean).join(" + ");
+  const hasRoot = Boolean(breakdown || extra?.rootMeaning || active.root?.etymology || active.root?.mnemonic || sameRoot.length > 0 || antonyms.length > 0);
+  const rootSources: string[] = [];
+  if (active.root || famWords.length > 0 || (active.antonyms?.length ?? 0) > 0) rootSources.push("雅思单词空间已核实");
+  if (extra || jsonRootWords.length > 0) rootSources.push("Wiktionary（CC BY-SA 4.0）");
 
   const saveWord = async () => {
     setSaveMsg("");
@@ -588,54 +628,53 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
             收起 ✕
           </button>
         </div>
+        {/* 单词本身。 */}
         <div className="flex items-center gap-2 flex-wrap">
           <span className="en text-lg font-bold">{active.display}</span>
+        </div>
+        {/* 意思行（用户 2026-12-03）：词性 + 红色中文意思 + 等级色块，
+            后面不加别的。 */}
+        <p className="mt-1 text-sm">
+          {active.pos && <span className="text-[var(--dim)]">{active.pos} </span>}
+          <span className="font-bold text-[#C8432B]">（{active.hasGloss && active.zh ? active.zh : "暂无释义"}）</span>
+          {active.wordLevel && LEVEL_COLOR[active.wordLevel] && (
+            <span className="ml-2 rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[active.wordLevel] }}>{active.wordLevel}</span>
+          )}
+        </p>
+        {/* 读音（用户 2026-12-03）：音标 + 读音按钮。有真人录音就署名，
+            没有不说明（不写“暂无真人录音”）。 */}
+        <p className="mt-1 flex items-center gap-2 flex-wrap text-sm">
           {active.phonetic ? (
             <span className="text-[var(--dim)]">{active.phonetic}</span>
           ) : (
             <span className="text-xs text-[var(--dim)]">音标待核对</span>
           )}
-          {active.pos && <span className="text-[var(--dim)]">{active.pos}</span>}
-          {active.wordLevel ? (
-            <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-black">词等级 {active.wordLevel} · 高于你当前 {userLevel}（{active.levelSource}）</span>
-          ) : (
-            <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-black">词等级待核对（站内无等级数据，按高于处理）</span>
-          )}
-          {active.baseForm && <span className="text-xs text-gray-400">（{active.display} 是 {active.baseForm} 的词形变化）</span>}
           <SpeakButton text={active.display} label="🔊 读音" wordKey={active.key} />
-        </div>
+          {active.speakOk !== false && active.speakIsRecording && active.speakEntry && (
+            <span className="text-xs text-[var(--dim)]">
+              真人录音：{active.speakEntry.author}（{active.speakEntry.license}）·{" "}
+              <a href={active.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
+            </span>
+          )}
+        </p>
         {active.speakOk === false && (
           <p className="mt-1 text-xs text-[#C8432B]">当前浏览器不支持语音朗读，所以这次没能自动发音。</p>
-        )}
-        {/* 发音来源（2026-12-03）：有真人录音就署名（录音者 + 许可证 +
-            来源页），没有录音如实写“合成语音 · 暂无真人录音”，不假装。 */}
-        {active.speakOk !== false && active.speakIsRecording && active.speakEntry ? (
-          <p className="mt-1 text-xs text-[var(--dim)]">
-            真人录音：{active.speakEntry.author}（{active.speakEntry.license}）·{" "}
-            <a href={active.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
-          </p>
-        ) : active.speakOk !== false && active.speakNote ? (
-          <p className="mt-1 text-xs text-[var(--dim)]">合成语音 · 暂无真人录音。</p>
-        ) : null}
-        {active.hasGloss && active.zh ? (
-          <p className="mt-1 text-sm">{active.zh}</p>
-        ) : (
-          <p className="mt-1 text-xs text-[var(--dim)]">暂无释义——这个词不在已提取的释义表里，没有现编意思。发音照常，仍可存进认人档案。</p>
         )}
         {active.f && <p className="mt-1 text-sm text-gray-600">{active.f}</p>}
         {active.colloc && active.colloc.length > 0 && (
           <p className="mt-1 text-sm text-gray-600">搭配：{active.colloc.join("；")}</p>
         )}
         <div className="mt-2">
-          <p className="text-[13px] font-bold">记忆词根 · 词根词缀与词源</p>
-          {active.root && (active.root.prefix || active.root.root || active.root.suffix || active.root.etymology) ? (
+          <p className="text-[13px] font-bold">词根记忆</p>
+          {hasRoot ? (
             <div className="mt-1 space-y-1 text-sm text-gray-600">
-              {[active.root.prefix, active.root.root, active.root.suffix].filter(Boolean).length > 0 && (
-                <p>{[active.root.prefix, active.root.root, active.root.suffix].filter(Boolean).join(" + ")}</p>
-              )}
-              {active.root.etymology && <p>词源：{active.root.etymology}</p>}
-              {active.root.mnemonic && <p>记忆法：{active.root.mnemonic}</p>}
-              <p className="text-xs text-gray-400">来源：雅思单词空间已核实词根词缀与词源。</p>
+              {breakdown && <p>{breakdown}</p>}
+              {extra?.rootMeaning && <p>{extra.rootMeaning}</p>}
+              {active.root?.etymology && <p>词源：{active.root.etymology}</p>}
+              {active.root?.mnemonic && <p>记忆法：{active.root.mnemonic}</p>}
+              {sameRoot.length > 0 && <p>同类词：{sameRoot.join("、")}</p>}
+              {antonyms.length > 0 && <p>反义词：{antonyms.join("、")}</p>}
+              {rootSources.length > 0 && <p className="text-xs text-gray-400">来源：{rootSources.join(" · ")}。</p>}
             </div>
           ) : active.f && /词根|词缀|来自|构成/.test(active.f) ? (
             <p className="mt-1 text-sm text-gray-600">{active.f}</p>
@@ -644,7 +683,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
           )}
         </div>
         <div className="mt-2">
-          <p className="text-[13px] font-bold">场景例句 · 影视 / 小说 / 站内原文</p>
+          <p className="text-[13px] font-bold">例句</p>
           {scene ? (
             <div className="mt-1 text-sm">
               <p className="leading-relaxed">{scene.text}</p>
@@ -669,6 +708,17 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
               ))}
               <p className="text-xs text-gray-400">来源：雅思单词空间已核实例句（学术/学习语境）。</p>
             </div>
+          ) : jsonEx ? (
+            <div className="mt-1 space-y-2 text-sm">
+              {jsonEx.slice(0, 2).map((e, i) => (
+                <div key={i}>
+                  <p className="leading-relaxed">{e.text}</p>
+                  <p className="mt-1 text-xs text-gray-500">
+                    来源：{e.source}{e.url ? <> · <a href={e.url} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">来源页 →</a></> : null}
+                  </p>
+                </div>
+              ))}
+            </div>
           ) : dictState === "loading" ? (
             <p className="mt-1 text-xs text-[var(--dim)]">正在查公开例句来源…</p>
           ) : dictEx ? (
@@ -679,7 +729,7 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
               </p>
             </div>
           ) : (
-            <p className="mt-1 text-xs text-[var(--dim)]">场景例句待核实——站内原文里没有该词的句子，Wikiquote（影视 / 小说引文）与 Free Dictionary 公开例句也查不到现成例句，不编造电影/电视剧/动画/小说台词。</p>
+            <p className="mt-1 text-xs text-[var(--dim)]">例句待核实——站内原文里没有该词的句子，Wikiquote（影视 / 小说引文）与 Wiktionary 公开例句也查不到现成例句，不编造电影/电视剧/动画/小说台词。</p>
           )}
         </div>
         <p className="mt-2">
@@ -720,10 +770,12 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
   );
 }
 
-/** Minimal tip for a word at or below the user's level (already mastered
- * level): word + IPA + one Chinese meaning, and pronunciation — no full
- * card. The full card is reserved for words above the user's level. */
-export type MinimalWordTipData = { display: string; key?: string; phonetic?: string; zh?: string; pos?: string; wordLevel?: string };
+/** Simple popup for a word at or below the user's level (already mastered
+ * level) — user 2026-12-03: only the English word, its phonetic with a
+ * little speaker button, its part of speech, and its Chinese meaning.
+ * No full card, no level tag. The full card is reserved for words above
+ * the user's level. With level "全部", every word opens the full card. */
+export type MinimalWordTipData = { display: string; key?: string; phonetic?: string; zh?: string; pos?: string };
 export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipData | null; anchor?: WordAnchor | null; onClose: () => void }) {
   useEffect(() => {
     if (!tip) return;
@@ -747,16 +799,14 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
         onClick={(e) => { if ((e.target as HTMLElement).closest("button, a, summary, input, select, textarea, [role='button']")) return; onClose(); }}
       >
         <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
-          <div className="mb-1 flex items-center justify-between gap-2">
-            <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">已掌握水平 · 只提示，不出整卡</span>
+          <div className="mb-1 flex items-center justify-end gap-2">
             <button onClick={onClose} className="min-h-[44px] lg:min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起提示">收起 ✕</button>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="en text-lg font-bold">{tip.display}</span>
-            {tip.phonetic ? <span className="text-[var(--dim)]">{tip.phonetic}</span> : <span className="text-xs text-[var(--dim)]">音标待核对</span>}
+            {tip.phonetic && <span className="text-[var(--dim)]">{tip.phonetic}</span>}
+            <SpeakButton text={tip.display} label="🔊" wordKey={tip.key} />
             {tip.pos && <span className="text-[var(--dim)]">{tip.pos}</span>}
-            {tip.wordLevel && <span className="rounded-full bg-[var(--surface2)] px-2 py-0.5 text-[11px] font-black">词等级 {tip.wordLevel}</span>}
-            <SpeakButton text={tip.display} label="🔊 读音" wordKey={tip.key} />
           </div>
           {tip.zh ? <p className="mt-1 text-sm">{tip.zh}</p> : <p className="mt-1 text-xs text-[var(--dim)]">暂无释义。</p>}
         </div>
@@ -766,10 +816,12 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
 }
 
 /** Shared tap handler for a reader: resolve, auto-speak (user gesture),
- * then — level rule (user 2026-12-02) — open the full card ONLY for words
- * above the user's level; at/below level show the minimal tip instead.
- * Words with no level data count as above level (full card, "等级待核对").
- * Toggle off when tapping the same word again. */
+ * then — level rule (user 2026-12-02, default 全部 2026-12-03) — open
+ * the full card for words above the user's level; at/below level show
+ * the simple popup instead (word + phonetic + speaker + pos + meaning).
+ * Words with no level data count as above level (full card). With level
+ * 全部, every word opens the full card. Toggle off when tapping the same
+ * word again. */
 export function useWordTap(words: FocusWord[]) {
   const { level: userLevel } = useWordLevel();
   const [activeWord, setActiveWord] = useState<ResolvedWord | null>(null);
@@ -802,7 +854,7 @@ export function useWordTap(words: FocusWord[]) {
       setActiveWord({ ...resolved, speakOk: r.ok, speakNote: r.note, speakIsRecording: r.isRecording, speakEntry: r.entry ? { author: r.entry.author, license: r.entry.license, source: r.entry.source } : undefined });
     } else {
       setActiveWord(null);
-      setMinimalTip({ display: resolved.display, key: resolved.key, phonetic: resolved.phonetic, zh: resolved.zh, pos: resolved.pos, wordLevel: resolved.wordLevel });
+      setMinimalTip({ display: resolved.display, key: resolved.key, phonetic: resolved.phonetic, zh: resolved.zh, pos: resolved.pos });
     }
   }, [words, activeWord, minimalTip, userLevel, readAnchor]);
   // 单词卡就近弹出：页面滚动 / 窗口大小变化时跟着被点单词走，始终贴在它旁边。

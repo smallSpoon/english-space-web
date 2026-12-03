@@ -43,6 +43,26 @@ const FAMILY: Record<string, string> = (() => {
   return m;
 })();
 
+/** The root-family key of a word (IELTS verified data only), e.g. analyse → "lys". */
+export function familyOf(word: string): string | undefined {
+  return FAMILY[norm(word)] || undefined;
+}
+
+/** Other verified words sharing the same root family (IELTS data only).
+ * Used by the word card's 词根记忆 section (同类词）. */
+export function sameFamilyWords(word: string, limit = 6): string[] {
+  const f = FAMILY[norm(word)];
+  if (!f) return [];
+  const out: string[] = [];
+  for (const [w, fam] of Object.entries(FAMILY)) {
+    if (fam === f && w !== norm(word)) {
+      out.push(w);
+      if (out.length >= limit) break;
+    }
+  }
+  return out;
+}
+
 // —— 前缀归一：ad- 的变体（ap-/as-/ac-/af-/ag-/al-/an-/ar-/at-）
 //    与 con- 的变体（com-/col-/cor-/co-）按数据里注明的“= ad-”
 //    “= con-”归到一起；其余按字面。

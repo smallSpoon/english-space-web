@@ -674,7 +674,7 @@ export default function WordGraphPage() {
   const [tierPool, setTierPool] = useState<PoolWord[] | null>(null); // 外部词表加载后才有值
   const [tierPoolSource, setTierPoolSource] = useState<SourceId | null>(null); // tierPool 是哪个词源的
   const [tierLoading, setTierLoading] = useState(false);
-  const [levelFilter, setLevelFilter] = useState<"全部" | WordLevel>("全部");
+  const [levelFilter, setLevelFilter] = useState<WordLevel>("全部");
   // “有关联单词”开关（2026-12-03 用户要求）：只出有联系的词——
   // 想拉网、建立联系时打开它，这批里每个词都有相关词在同批，
   // 点哪个词都出网。默认关（正常复习不过滤）。
@@ -1419,7 +1419,7 @@ export default function WordGraphPage() {
         <div className="h-6 w-full" onClick={() => setShowChrome((v) => !v)} aria-hidden="true" />
         <div className={`absolute inset-x-0 top-6 bg-white/75 pb-2 backdrop-blur-sm transition-opacity duration-300 ${showChrome ? "opacity-100" : "pointer-events-none opacity-0"}`}>
         <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
-          {(["全部", ...WORD_LEVELS] as const).map((lv) => (
+          {WORD_LEVELS.map((lv) => (
             <button
               key={lv}
               // 点等级 = 立刻换一批该等级的词（2026-12-03 浏览器实测：

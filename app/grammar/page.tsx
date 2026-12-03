@@ -34,7 +34,7 @@ export default function GrammarPage() {
     <div>
       <h1 className="text-3xl font-bold">语法篇 · 一词一谓</h1>
       <p className="lede mt-2">
-        第一篇 · 语法：一词一谓：谓语只有一个。为什么成立？因为英语的时态、语气、否定、提问全都挂在谓语这一个点上——一个小句只能有一个「开关」。多出来的动作没有位置，只能降级或另起小句。这一条推出从句和非谓语的全部存在理由。
+        第一篇 · 语法：一词一谓：谓语只有一个。为什么成立？因为英语的时态、语气、否定、提问全都挂在谓语这一个点上。
       </p>
       <div className="mt-3">
         <SourceCredit compact />

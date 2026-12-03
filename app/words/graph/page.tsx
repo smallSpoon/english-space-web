@@ -754,7 +754,7 @@ export default function WordGraphPage() {
   const pressRef = useRef<{ word: string; startX: number; startY: number; moved: boolean } | null>(null);
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressedRef = useRef(false); // 这次按是长按，压住随后的一次 click（长按不出卡）
-  const [cardPos, setCardPos] = useState<{ left: number; top: number; x: string; fixed?: boolean } | null>(null); // 单词卡贴着被点的词出现的位置；x 是横向偏移（放左边时 -100% 让右沿贴词）；fixed = 手机端居中固定宽
+  const [cardPos, setCardPos] = useState<{ left: number; top: number; x: string } | null>(null); // 单词卡贴着被点的词出现的位置；x 是横向偏移（放左边时 -100% 让右沿贴词）
   const [wordAnchor, setWordAnchor] = useState<WordAnchor | null>(null); // 被点单词的点坐标锚点：完整卡贴着词弹出来（词在屏幕中间，卡也在屏幕中间）
   const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
   const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
@@ -1010,18 +1010,6 @@ export default function WordGraphPage() {
   // 以前 openWord 是卡片+网一起出，单击就卡片连线全出来了。）
   const openCard = useCallback((w: CloudWord, cx: number, cy: number) => {
     const vw = window.innerWidth, vh = window.innerHeight;
-    // 手机端（2026-12-03 用户要求）：单词卡一律居于屏幕中间显示、
-    // 宽度固定 320px（窄屏自适应收小），不贴着单词。
-    if (vw < 768) {
-      setCardPos({ left: Math.round(vw / 2), top: Math.max(8, Math.round(vh / 2 - 170)), x: "-50%", fixed: true });
-      setWordAnchor({ top: cy, left: cx, right: cx, bottom: cy, width: 0, height: 0 });
-      setSelected({ w, resolved: resolveWord(w.word, []) });
-      const r = speakWord(w.word, undefined, 0.9, undefined, () => {
-        setCardSpeak((prev) => (prev && prev.word === w.word ? { word: w.word, isRecording: false } : prev));
-      });
-      setCardSpeak(r.isRecording && r.entry ? { word: w.word, isRecording: true, entry: { author: r.entry.author, license: r.entry.license, source: r.entry.source } } : { word: w.word, isRecording: false });
-      return;
-    }
     const cardW = Math.min(420, vw * 0.92); // 最大宽，只用来判断左右放不放得下；实际宽度由内容决定
     const cardH = 340; // 估算卡高，只用来上下限位
     const top = Math.max(8, Math.min(cy - 140, vh - cardH - 8));
@@ -1812,7 +1800,7 @@ export default function WordGraphPage() {
           {selected && (
           <div
             className="fixed z-50 max-h-[80vh] w-fit min-w-[min(280px,92vw)] max-w-[min(92vw,420px)] overflow-y-auto rounded-2xl border bg-white p-5 shadow-2xl"
-            style={{ left: cardPos?.left ?? "50%", top: cardPos?.top ?? "50%", transform: cardPos ? `translateX(${cardPos.x})` : "translateX(-50%)", ...(cardPos?.fixed ? { width: Math.min(320, window.innerWidth - 16), minWidth: Math.min(320, window.innerWidth - 16), maxWidth: Math.min(320, window.innerWidth - 16) } : {}) }}
+            style={{ left: cardPos?.left ?? "50%", top: cardPos?.top ?? "50%", transform: cardPos ? `translateX(${cardPos.x})` : "translateX(-50%)" }}
             role="dialog"
             aria-label={`复习：${selected.w.word}`}
           >

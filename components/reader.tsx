@@ -351,12 +351,45 @@ function resolveWordBase(display: string, focusWords: FocusWord[]): ResolvedWord
  * 这样全站任何词卡（分级阅读、每日三篇、兴趣阅读等）点开都有等级。 */
 export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedWord {
   const r = resolveWordBase(display, focusWords);
-  const lv = (WORD_LEVEL as Record<string, any>)[r.key];
-  const poolLv = !lv ? (poolLevels as Record<string, string>)[r.key] : undefined;
-  const root = (WORD_ROOT as Record<string, any>)[r.key];
+  // 等级：先查 r.key 本身；没有时按词形还原找原形（made -> make）。
+  // 不规则过去式/过去分词（如 made）在站内释义表里是单独一条（所以
+  // r.key 还是 "made"），但等级只记在原形 "make" 名下；只查 r.key
+  // 会查不到等级、卡上不显示等级色块（用户 2026-12-03 20:40 报 B1
+  // 下长难句点 made 没有等级）。站内等级优先，词表等级次之。
+  const cands = lemmaCandidates(r.key);
+  let lv: any = undefined;
+  for (const cand of cands) {
+    lv = (WORD_LEVEL as Record<string, any>)[cand];
+    if (lv) break;
+  }
+  let poolLv: string | undefined = undefined;
+  if (!lv) {
+    for (const cand of cands) {
+      poolLv = (poolLevels as Record<string, string>)[cand];
+      if (poolLv) break;
+    }
+  }
+  // 音标：r.phonetic 没有时（made 在站内释义里没音标、WORD_IPA 里也
+  // 只有 make），同样按原形补一个（make /meik/），不然卡上显示
+  // “音标待核对”。词根同样按原形补。
+  let phonetic = r.phonetic;
+  if (!phonetic) {
+    for (const cand of cands) {
+      phonetic = (WORD_IPA as Record<string, any>)[cand]?.[0] ?? PHONICS_EXCEPTION_IPA[cand] ?? (poolGloss as Record<string, { ph?: string }>)[cand]?.ph ?? undefined;
+      if (phonetic) break;
+    }
+  }
+  let root = (WORD_ROOT as Record<string, any>)[r.key];
+  if (!root) {
+    for (const cand of cands) {
+      root = (WORD_ROOT as Record<string, any>)[cand];
+      if (root) break;
+    }
+  }
   const ielts = (IELTS_WORDS as any[]).find((w: any) => String(w.word ?? "").toLowerCase() === r.key);
   return {
     ...r,
+    ...(phonetic && phonetic !== r.phonetic ? { phonetic } : {}),
     ...(lv ? { wordLevel: lv.level, levelSource: lv.source } : {}),
     ...(!lv && poolLv ? { wordLevel: poolLv, levelSource: "词表词频对照估计" } : {}),
     ...(root ? { root } : {}),

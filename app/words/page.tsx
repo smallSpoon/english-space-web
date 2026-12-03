@@ -11,6 +11,7 @@ import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import SpeakButton from "../../components/SpeakButton";
 import { speakWord } from "../../lib/speak";
+import { playTypewriterKey, unlockAudio } from "../../lib/sfx";
 import { HiddenDetails, TappableText } from "../../components/reader";
 import { SourceCredit } from "../../components/SourceCredit";
 import { useCenterOnOpen } from "../../lib/use-center-on-open";
@@ -93,21 +94,28 @@ export default function WordsPage() {
     return c;
   }, [quizPool]);
   // 听写区（2026-12-03 用户要求）：在认人法自测里加一块听写——听读音
-  // 或看中文意思，打出对应英文单词；三次机会，默认不给提示（不给首字母、
-  // 不给长度）；三次不对弹一张简单卡片（英文单词 + 词性 + 中文意思），
-  // 停 400 秒（6 分 40 秒）自动关闭、换下一个词；词池与自测同一份
-  // （全部来源 8,732 词），跟上面等级选择走。
+  // 或看中文意思，打出对应英文单词；词池与自测同一份（全部来源
+  // 8,732 词），跟上面等级选择走。显示与规则（2026-12-03 用户定稿，
+  // 默认规则、不另加说明文字）：字母格一行（格数就是字母数），单词
+  // 旁边一个小喇叭；听音模式下任意键/点一下先播发音（不打字），播过
+  // 之后才正常打字；每打一个字母出打字机音效；打满自动提交；对了下
+  // 一个词自动出现；第二次不对，单词下面的翻译自动揭开；再不对，
+  // 自动换一个低一级的词，直到一次写对；写对后回到之前的词池（没
+  // 选等级就任意等级随机出现，选了等级就出现该等级的词）。
   const [dictMode, setDictMode] = useState<"listen" | "zh">("listen");
   const [dictIdx, setDictIdx] = useState(0);
-  // 听写输入改成按字母占位（用户 2026-12-03）：一格一字母，格数就是
-  // 单词字母数，占满自动提交；不用专门的提交按钮。连字符等非字母不占格、
-  // 不用打，只比字母。
+  // 降级补救词（三次不对后换的低一级词）。null = 正常词池。
+  const [dictOverride, setDictOverride] = useState<string | null>(null);
   const [dictLetters, setDictLetters] = useState<string[]>([]);
   const boxRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [dictAttempts, setDictAttempts] = useState(0);
-  const [dictState, setDictState] = useState<"typing" | "correct" | "card">("typing");
+  const [dictState, setDictState] = useState<"typing" | "correct">("typing");
+  // 听音模式：这词发音播过没有。没播过时任意键/点一下先播发音、不打字。
+  const [dictHeard, setDictHeard] = useState(false);
+  // 单词下面的翻译揭开没有：默认藏着，第二次不对自动揭开；
+  // 看中文模式里中文就是提示，一开始就是可见的。
+  const [dictTranslationShown, setDictTranslationShown] = useState(false);
   const [dictMsg, setDictMsg] = useState("");
-  const [dictCardLeft, setDictCardLeft] = useState(400);
   // 等级一切换（或词池刚加载完）就重新洗牌，从头开始。
   useEffect(() => {
     const arr = quizFiltered.map((w) => w.word);
@@ -120,11 +128,13 @@ export default function WordsPage() {
     setRevealed(false);
     // 听写区也从头开始。
     setDictIdx(0);
+    setDictOverride(null);
     setDictLetters([]);
     setDictAttempts(0);
     setDictState("typing");
+    setDictHeard(false);
+    setDictTranslationShown(false);
     setDictMsg("");
-    setDictCardLeft(400);
   }, [quizFiltered]);
 
   // 把自测词解析成卡片要显示的内容：有核实过的详细数据（示例词 /
@@ -158,21 +168,66 @@ export default function WordsPage() {
     [quizOrder, idx, resolveQuizWord]
   );
   // 听写区当前词：与自测同一词池、同一顺序，各走各的序号。
+  // 三次不对降级时，dictOverride 会盖掉正常词池的词（低一级的补救词）。
   const dw = useMemo(
-    () => (quizOrder.length === 0 ? null : resolveQuizWord(quizOrder[dictIdx % quizOrder.length])),
-    [quizOrder, dictIdx, resolveQuizWord]
+    () => {
+      if (dictOverride) return resolveQuizWord(dictOverride);
+      return quizOrder.length === 0 ? null : resolveQuizWord(quizOrder[dictIdx % quizOrder.length]);
+    },
+    [quizOrder, dictIdx, dictOverride, resolveQuizWord]
   );
-  // 听写区：换到下一个词（答对后点按钮、三次不对卡片 400 秒到点、
-  // 卡片上点“下一个词”都走这里）。
+  // 听写区：换到下一个词。答对后自动走这里；降级补救词答对了，
+  // 清掉补救词、回到正常词池（没选等级就任意等级随机，选了等级
+  // 就该等级），同时序号往前推一位。
   const nextDictWord = () => {
+    setDictOverride(null);
     setDictIdx((i) => i + 1);
     setDictLetters([]);
     setDictAttempts(0);
     setDictState("typing");
+    setDictHeard(false);
+    setDictTranslationShown(false);
     setDictMsg("");
-    setDictCardLeft(400);
+  };
+  // 听写区：播这词的发音（小喇叭 / 任意键 / 点词区都走这里）。
+  const playDictPronunciation = () => {
+    if (!dw) return;
+    speakWord(dw.word);
+    setDictHeard(true);
+  };
+  // 听写区：再不对（第三次），换一个低一级的词，直到一次写对。
+  // 等级顺序 A1 < A2 < B1 < B2 < C1 < C2；已经是 A1 就留在 A1 里换词。
+  // 当前词的等级优先用词池里的等级（自测解析对示例词/雅思词会把
+  // level 置空，不能直接用 dw.level）。
+  const dropDictLevel = () => {
+    if (!dw) return;
+    const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+    const poolLv = (quizPool ?? []).find((x) => x.word.toLowerCase() === dw.word.toLowerCase())?.level ?? "";
+    const cur = poolLv || (quizLevel !== "全部" ? quizLevel : "B1");
+    const li = LEVELS.indexOf(cur);
+    const lower = li <= 0 ? "A1" : LEVELS[li - 1];
+    const candidates = (quizPool ?? []).filter((x) => x.level === lower && x.word.toLowerCase() !== dw.word.toLowerCase());
+    const pick = candidates.length > 0 ? candidates[Math.floor(Math.random() * candidates.length)].word : null;
+    if (!pick) {
+      // 词池里实在没有更低等级的词（理论上不会，A1 词最多），
+      // 就留在原词、机会重算，再打一次。
+      setDictLetters([]);
+      setDictAttempts(0);
+      setDictMsg("");
+      return;
+    }
+    setDictOverride(pick);
+    setDictLetters([]);
+    setDictAttempts(0);
+    setDictState("typing");
+    setDictHeard(false);
+    setDictTranslationShown(false);
+    setDictMsg("");
   };
   // 听写区：判答案。大小写不敏感；只比字母，连字符等不算。只判对错，不给提示。
+  // 对了：绿一下，下一个词自动出现（不用点按钮）。第二次不对：单词下面
+  // 的翻译自动揭开。再不对（第三次）：换一个低一级的词，直到一次写对。
+  // 400 秒卡片已取消（用户 2026-12-03 改成降级换词）。
   const checkDictAnswer = (answer: string) => {
     if (dictState !== "typing" || !dw) return;
     const ans = answer.trim().toLowerCase().replace(/[^a-z]/g, "");
@@ -181,22 +236,23 @@ export default function WordsPage() {
     if (ans === target) {
       setDictState("correct");
       setDictMsg("");
+      return;
+    }
+    const next = dictAttempts + 1;
+    setDictAttempts(next);
+    setDictLetters([]);
+    if (next === 2) {
+      setDictTranslationShown(true);
+      setDictMsg(`不对，还剩 ${3 - next} 次机会。`);
+    } else if (next >= 3) {
+      dropDictLevel();
     } else {
-      const next = dictAttempts + 1;
-      setDictAttempts(next);
-      setDictLetters([]);
-      if (next >= 3) {
-        // 三次不对：弹简单卡片（英文单词 + 词性 + 中文意思），停 400 秒。
-        setDictState("card");
-        setDictCardLeft(400);
-        setDictMsg("");
-      } else {
-        setDictMsg(`不对，还剩 ${3 - next} 次机会。`);
-      }
+      setDictMsg(`不对，还剩 ${3 - next} 次机会。`);
     }
   };
   // 字母格输入：一格一字母。输一个字母自动跳下一格；占满自动提交；
   // 回车没占满也提交当前已打的字母；退格删上一个字母。
+  // 每打一个字母出打字机音效（用户 2026-12-03）。
   const dictTarget = dw ? dw.word.toLowerCase().replace(/[^a-z]/g, "") : "";
   const dictLen = dictTarget.length;
   const handleBoxChange = (i: number, val: string) => {
@@ -208,6 +264,7 @@ export default function WordsPage() {
       setDictLetters(next);
       return;
     }
+    void playTypewriterKey();
     chars.forEach((c, k) => { if (i + k < dictLen) next[i + k] = c; });
     setDictLetters(next);
     if (next.every((c) => c !== "")) {
@@ -218,6 +275,16 @@ export default function WordsPage() {
     }
   };
   const handleBoxKeyDown = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    // 听音模式、还没听过这词：任意键先播发音，不打字（用户 2026-12-03，
+    // 参考 Qwerty Learner“按任意键继续”）。播过之后才正常打字。
+    // Tab / 修饰键放行（不拦截焦点移动）；看中文模式不用这道门
+    // （中文提示已经可见，直接打）。
+    if (dictMode === "listen" && !dictHeard) {
+      if (e.key === "Tab" || e.metaKey || e.ctrlKey || e.altKey) return;
+      e.preventDefault();
+      playDictPronunciation();
+      return;
+    }
     if (e.key === "Backspace" && (dictLetters[i] ?? "") === "" && i > 0) {
       e.preventDefault();
       const next = [...dictLetters];
@@ -237,27 +304,22 @@ export default function WordsPage() {
     }
   };
   // 听写区：切换听音 / 看中文。同一词、机会重算（换种考法重新来）。
+  // 降级补救词不换（还是同一词），只把这词的状态重算。
   const switchDictMode = (m: "listen" | "zh") => {
     setDictMode(m);
     setDictLetters([]);
     setDictAttempts(0);
     setDictState("typing");
+    setDictHeard(false);
+    setDictTranslationShown(false);
     setDictMsg("");
-    setDictCardLeft(400);
   };
-  // 听音模式：换词自动播一次；切到听音模式也播一次（不播中文模式）。
-  // 浏览器若拦了自动播放，点“再听一次”就行（手势内调用不拦）。
+  // 答对了：格子绿一下（600ms），下一个词自动出现，不用点按钮。
   useEffect(() => {
-    if (dictMode !== "listen" || !dw) return;
-    speakWord(dw.word);
-  }, [dictIdx, dictMode, dw]);
-  // 三次不对弹出的卡片：400 秒倒计时，到点自动关闭、换下一个词。
-  useEffect(() => {
-    if (dictState !== "card") return;
-    if (dictCardLeft <= 0) { nextDictWord(); return; }
-    const t = window.setTimeout(() => setDictCardLeft((s) => s - 1), 1000);
+    if (dictState !== "correct") return;
+    const t = window.setTimeout(() => nextDictWord(), 600);
     return () => window.clearTimeout(t);
-  }, [dictState, dictCardLeft]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dictState]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!user) { setProgress(loadLocal()); return; }
@@ -474,57 +536,55 @@ export default function WordsPage() {
       </div>
       {dw === null ? (
         <p className="mt-3 text-sm text-gray-500">词池加载中，稍等一下…</p>
-      ) : dictState === "card" ? (
-        <article className="rounded border bg-white p-4 mt-3">
-          <p className="text-2xl">{dw.word}</p>
-          <p className="mt-1 text-sm">{[dw.pos, dw.zh].filter(Boolean).join(" · ")}</p>
-          <p className="mt-3 text-sm text-gray-500">
-            {Math.floor(dictCardLeft / 60)}分{String(dictCardLeft % 60).padStart(2, "0")}秒后自动换下一个词
-          </p>
-          <button onClick={nextDictWord} className="mt-3 rounded bg-black text-white px-4 py-2 text-sm">下一个词 →</button>
-        </article>
-      ) : dictState === "correct" ? (
-        <article className="rounded border bg-white p-4 mt-3">
-          <p className="text-lg font-bold">✓ 答对了</p>
-          <p className="mt-1 text-2xl">{dw.word}</p>
-          <button onClick={nextDictWord} className="mt-3 rounded bg-black text-white px-4 py-2 text-sm">下一个词 →</button>
-        </article>
       ) : (
         <article className="rounded border bg-white p-4 mt-3">
-          {dictMode === "listen" ? (
-            <SpeakButton text={dw.word} label="🔊 再听一次" />
-          ) : (
-            <p className="text-lg">{dw.zh || "中文意思待核实"}</p>
-          )}
           {/* 听写不用专门的提交按钮（用户 2026-12-03）：一格一字母，格数就是
-              单词字母数，点格子出键盘、打满自动提交。 */}
+              单词字母数，点格子出键盘、打满自动提交。对了下一个词自动出现，
+              不用点按钮。单词旁边一个小喇叭；听音模式下任意键/点一下先播
+              发音（不打字），播过之后才正常打字。 */}
           <div
-            className="mt-3 flex gap-1.5 flex-wrap"
+            className="flex items-center gap-2 flex-wrap"
             onClick={() => {
+              if (dictMode === "listen" && !dictHeard) playDictPronunciation();
+              void unlockAudio();
               const firstEmpty = dictLetters.findIndex((c) => c === "");
               const idx = firstEmpty === -1 ? 0 : firstEmpty;
               boxRefs.current[Math.min(idx, dictLen - 1)]?.focus();
             }}
           >
-            {Array.from({ length: dictLen }).map((_, i) => (
-              <input
-                key={i}
-                ref={(el) => { boxRefs.current[i] = el; }}
-                value={dictLetters[i] ?? ""}
-                onChange={(e) => handleBoxChange(i, e.target.value)}
-                onKeyDown={(e) => handleBoxKeyDown(i, e)}
-                onFocus={(e) => e.target.select()}
-                className="h-11 w-9 rounded border text-center text-lg"
-                inputMode="text"
-                autoCapitalize="off"
-                autoCorrect="off"
-                autoComplete="off"
-                spellCheck={false}
-                aria-label={`第 ${i + 1} 个字母，共 ${dictLen} 个`}
-              />
-            ))}
+            <div className="flex gap-1.5 flex-wrap">
+              {Array.from({ length: dictLen }).map((_, i) => (
+                <input
+                  key={i}
+                  ref={(el) => { boxRefs.current[i] = el; }}
+                  value={dictLetters[i] ?? ""}
+                  onChange={(e) => handleBoxChange(i, e.target.value)}
+                  onKeyDown={(e) => handleBoxKeyDown(i, e)}
+                  onFocus={(e) => { e.target.select(); void unlockAudio(); }}
+                  disabled={dictState === "correct"}
+                  className={`h-11 w-9 rounded border text-center text-lg ${dictState === "correct" ? "border-green-600 bg-green-50 text-green-700" : ""}`}
+                  inputMode="text"
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  autoComplete="off"
+                  spellCheck={false}
+                  aria-label={`第 ${i + 1} 个字母，共 ${dictLen} 个`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              aria-label="发音"
+              onClick={(e) => { e.stopPropagation(); playDictPronunciation(); }}
+              className="rounded-full border px-2.5 py-1 text-base leading-none bg-white"
+            >🔊</button>
+            {dictState === "correct" && <span className="text-green-700 font-bold">✓</span>}
           </div>
-          <p className="mt-2 text-xs text-gray-500">共 {dictLen} 个字母，打满自动提交。</p>
+          {/* 单词下面的翻译：默认藏着（看中文模式里中文就是提示，直接显示）；
+              第二次不对自动揭开。规则默认如此，不另加说明文字。 */}
+          <p className={`mt-2 text-sm text-gray-700 transition-opacity ${(dictMode === "zh" || dictTranslationShown) ? "opacity-100" : "opacity-0 select-none"}`}>
+            {dw.zh ? `${dw.pos ? `${dw.pos} ` : ""}${dw.zh}` : "中文意思待核实"}
+          </p>
           {dictMsg && <p className="mt-2 text-sm text-red-700">{dictMsg}</p>}
         </article>
       )}

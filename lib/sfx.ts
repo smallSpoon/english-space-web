@@ -219,6 +219,48 @@ function flyBuzz(ac: AudioContext, t0: number, dur: number, baseFreq: number): v
 
 export type FlySoundMode = "plane" | "boom" | "fly";
 
+// 打字机按键音（2026-12-03 用户要求：听写区每打一个字母出打字机音效）。
+// 现场合成：短促的机械“嗒”——带通噪声碎响 + 低频木质闷响，0.06 秒、
+// 音量克制，不盖过朗读。失败静默，不影响打字。
+export async function playTypewriterKey(): Promise<void> {
+  try {
+    await unlockAudio();
+  } catch {
+    return;
+  }
+  const ac = ctx;
+  if (!ac || ac.state !== "running") return;
+  try {
+    const t0 = ac.currentTime;
+    // 机械碎响：白噪声过带通（约 2400Hz），0.045 秒衰完。
+    const src = ac.createBufferSource();
+    src.buffer = getNoise(ac);
+    const bp = ac.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 2400;
+    bp.Q.value = 1.1;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.28, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.045);
+    src.connect(bp).connect(g).connect(ac.destination);
+    src.start(t0);
+    src.stop(t0 + 0.05);
+    // 低频闷响：正弦 160Hz → 90Hz，0.06 秒。
+    const osc = ac.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(160, t0);
+    osc.frequency.exponentialRampToValueAtTime(90, t0 + 0.05);
+    const og = ac.createGain();
+    og.gain.setValueAtTime(0.22, t0);
+    og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.06);
+    osc.connect(og).connect(ac.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.07);
+  } catch {
+    // 静默
+  }
+}
+
 // 一次飞走的音效，按消失方式各配一种声音。dur 跟飞走动画同长；
 // level 决定音高（A1 最低沉、C2 最尖亮）。
 export async function playFlyAway(dur = 0.6, level = "B1", mode: FlySoundMode = "boom"): Promise<void> {

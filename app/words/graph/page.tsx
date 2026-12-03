@@ -70,7 +70,7 @@ import { addWordCard } from "../../../lib/word-cards";
 import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, useCardDrag, slashPhonetic, stripOuterParens, parseTierZh, type ResolvedWord, type WordAnchor } from "../../../components/reader";
 import SpeakButton from "../../../components/SpeakButton";
 import { speakWord } from "../../../lib/speak";
-import { playFlyAway, unlockAudio } from "../../../lib/sfx";
+import { playFlyAway, playMarbleBounce, unlockAudio } from "../../../lib/sfx";
 import { findRelations, wordsWithRelations, type RelationEdge } from "../../../lib/word-relations";
 import { supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../lib/auth";
@@ -720,6 +720,11 @@ export default function WordGraphPage() {
   const [netEdges, setNetEdges] = useState<RelationEdge[]>([]);
   const [netPos, setNetPos] = useState<Record<string, { x: number; y: number }>>({});
   const [dragWord, setDragWord] = useState<string | null>(null);
+  // 弹回时像玻璃弹珠一样在屏幕上 360 度乱弹着回原位（用户 2026-12-03
+  // 20:54：目前保存不变，只改弹回原位这段路径；不是上下弹，是屏幕
+  // 360 度——每次弹的方向随机、幅度递减，0.6s 内弹 4 下回正）。
+  const [bounce, setBounce] = useState<{ word: string; o: { x: number; y: number }[] } | null>(null);
+  const bounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragRef = useRef<{ word: string; startX: number; startY: number; baseX: number; baseY: number; moved: boolean } | null>(null);
   const draggedRef = useRef(false); // 刚拖过，压住随后的一次 click（拖不算点）
   // 长按判别（2026-12-03 用户要求：单击只出卡片，长按才出网）：
@@ -1364,6 +1369,19 @@ export default function WordGraphPage() {
         draggedRef.current = true;
         setTimeout(() => { draggedRef.current = false; }, 60);
         setNetPos({}); // 松手弹回：清掉拖拽位置，过渡把词送回原位；网还留着
+        // 弹珠回弹：4 下、每次方向随机（屏幕 360 度）、幅度递减
+        // （22 → 14 → 8 → 4px），和 0.6s 的回位过渡同时走完；
+        // 每弹一下配一声强有力的玻璃弹珠“叮”（playMarbleBounce，
+        // 时间点和动画弹点对齐）。
+        if (bounceTimerRef.current) clearTimeout(bounceTimerRef.current);
+        const amps = [22, 14, 8, 4];
+        const o = amps.map((a) => {
+          const ang = Math.random() * Math.PI * 2;
+          return { x: Math.round(Math.cos(ang) * a), y: Math.round(Math.sin(ang) * a) };
+        });
+        setBounce({ word: d.word, o });
+        bounceTimerRef.current = setTimeout(() => setBounce(null), 650);
+        void playMarbleBounce();
       }
     } else if (p && longPressedRef.current) {
       // 长按完松手：网留着（点空白才收），这次 click 由 handleWordClick 压住
@@ -1412,6 +1430,21 @@ export default function WordGraphPage() {
           .cloud-word button:hover { background-color: #F5ECD2; text-decoration: underline; }
         }
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
+        /* 弹珠回弹（用户 2026-12-03 20:54–20:58）：松手回原位时，词像玻璃弹珠
+           一样在屏幕上 360 度乱弹着回去——4 下、方向随机、幅度递减，
+           0.6s 和 left/top 回位过渡同时走完；每弹一下词往外“弹”出来
+           一点（放大 1.18 → 1.03 → 1，有弹出屏幕的感觉）。弹的偏移
+           走 transform，和 left/top 回位不打架；弹完 class 撤掉，回到
+           正常居中。声音见 lib/sfx.ts playMarbleBounce，同一时间点。 */
+        @keyframes marble-bounce {
+          0% { transform: translate(-50%, -50%) scale(1); }
+          18% { transform: translate(calc(-50% + var(--bx1, 0px)), calc(-50% + var(--by1, 0px))) scale(1.18); }
+          36% { transform: translate(calc(-50% + var(--bx2, 0px)), calc(-50% + var(--by2, 0px))) scale(1.12); }
+          54% { transform: translate(calc(-50% + var(--bx3, 0px)), calc(-50% + var(--by3, 0px))) scale(1.07); }
+          72% { transform: translate(calc(-50% + var(--bx4, 0px)), calc(-50% + var(--by4, 0px))) scale(1.03); }
+          100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        .cloud-word.marble-bounce { animation: marble-bounce 0.6s ease-out; }
         /* 认识飞走，三种方式（2026-12-02 用户要求），每次双击随机一种：
            ① 无头飞机（flying-plane）：整词不拆开，先猛胀一下蓄力，
               再朝随机方向直线横冲，撞 4 下——每撞猛地一震、往回弹
@@ -1659,12 +1692,20 @@ export default function WordGraphPage() {
                 return (
                   <div
                     key={w.word}
-                    className={`cloud-word absolute ${fly ? (fly.mode === "plane" ? "flying-plane" : fly.mode === "fly" ? "flying-fly" : "flying") : ""} ${dragWord === w.word ? "net-dragging" : ""}`}
+                    className={`cloud-word absolute ${fly ? (fly.mode === "plane" ? "flying-plane" : fly.mode === "fly" ? "flying-fly" : "flying") : ""} ${dragWord === w.word ? "net-dragging" : ""} ${bounce?.word === w.word ? "marble-bounce" : ""}`}
                     style={{
                       left: `${netPos[w.word]?.x ?? w.x}px`,
                       top: `${netPos[w.word]?.y ?? w.y}px`,
                       transform: "translate(-50%, -50%)",
                       ...({ "--tk-stroke": tk.stroke, "--tk-weight": tk.weight } as CSSProperties),
+                      ...(bounce?.word === w.word
+                        ? ({
+                            "--bx1": `${bounce.o[0].x}px`, "--by1": `${bounce.o[0].y}px`,
+                            "--bx2": `${bounce.o[1].x}px`, "--by2": `${bounce.o[1].y}px`,
+                            "--bx3": `${bounce.o[2].x}px`, "--by3": `${bounce.o[2].y}px`,
+                            "--bx4": `${bounce.o[3].x}px`, "--by4": `${bounce.o[3].y}px`,
+                          } as CSSProperties)
+                        : {}),
                       // 网里的词要抬到卡片遮罩（z-40）上面（z-45），不然遮罩盖住
                       // 整个屏幕、手指/鼠标根本碰不到词，也就拖不动——这就是
                       // 2026-12-03 用户说的“还不能拖拽”。线（z-44）在词下面、

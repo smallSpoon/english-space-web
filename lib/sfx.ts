@@ -350,3 +350,55 @@ export async function playFlyAway(dur = 0.6, level = "B1", mode: FlySoundMode = 
     // 音效失败不影响游戏
   }
 }
+
+// 玻璃弹珠弹一下的“叮”声（玩一玩拖词弹回原位专用）：高频三角波
+// + 高通噪声的玻璃脆响，短促明亮、强有力。音量 vol、基频 freq
+// 由调用方按弹的次序递减（第一下最响最亮）。
+function playMarbleTink(ac: AudioContext, t0: number, vol: number, freq: number): void {
+  const osc = ac.createOscillator();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(freq, t0);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.7, t0 + 0.09);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(vol, t0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.1);
+  osc.connect(g).connect(ac.destination);
+  osc.start(t0);
+  osc.stop(t0 + 0.12);
+
+  const src = ac.createBufferSource();
+  src.buffer = getNoise(ac);
+  const hp = ac.createBiquadFilter();
+  hp.type = "highpass";
+  hp.frequency.value = 3500;
+  const ng = ac.createGain();
+  ng.gain.setValueAtTime(vol * 0.5, t0);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.035);
+  src.connect(hp).connect(ng).connect(ac.destination);
+  src.start(t0);
+  src.stop(t0 + 0.04);
+}
+
+// 弹珠回弹声（用户 2026-12-03 20:58：玩一玩长按拖词松手，词像彩色
+// 玻璃弹珠一样 360 度弹着回原位，要配强有力的弹跳声）。4 下“叮”，
+// 时间卡在弹回动画的弹点上（0.6s 的 18/36/54/72% 处），音量与音调
+// 随弹的幅度递减。失败静默，不影响游戏。
+export async function playMarbleBounce(): Promise<void> {
+  try {
+    await unlockAudio();
+  } catch {
+    return;
+  }
+  const ac = ctx;
+  if (!ac || ac.state !== "running") return;
+  try {
+    const t0 = ac.currentTime;
+    const dur = 0.6;
+    const vols = [0.9, 0.65, 0.45, 0.3];
+    const freqs = [2600, 2300, 2000, 1750];
+    const fracs = [0.18, 0.36, 0.54, 0.72];
+    fracs.forEach((f, i) => playMarbleTink(ac, t0 + dur * f, vols[i], freqs[i]));
+  } catch {
+    // 音效失败不影响游戏
+  }
+}

@@ -885,6 +885,11 @@ export default function WordGraphPage() {
   // − 28px（底部常驻小字说明占的地方），剩下的才是词团的高度。
   // 可选项是悬浮层、不占布局，不扣它。不能拿词团区自己的高度来
   // 算——那是循环的：词团多大、区就多高，永远缩不下来。
+  // 宽不能量 areaRef.clientWidth：实测它只有 ~700px（云 div 在
+  // 里头，区被云撑着、云又按区来排，互相锁死在初值 680 附近；
+  // 浏览器 16:10 量到新布局也只有 703px 宽、48 个词，就是这个
+  // 原因）。桌面端（≥1024px）外层就是 lg:w-[calc(100vw-48px)]，
+  // 直接按 window.innerWidth − 48 算；手机端仍量区宽。
   // 挂载后 500ms 再量一次：首屏字体/异步小块落位、或 innerHeight
   // 在切换视口时短暂读到旧值（手机模拟里复现过：首跑词团 253px、
   // 页高 845，再跑变 290px / 约 1660，就是首量读大了），量晚
@@ -895,7 +900,7 @@ export default function WordGraphPage() {
     const el = areaRef.current;
     if (!el) return;
     const update = () => {
-      const availW = el.clientWidth;
+      const availW = window.innerWidth >= 1024 ? window.innerWidth - 48 : el.clientWidth;
       const navH = document.querySelector("nav")?.getBoundingClientRect().height ?? 84;
       const footerH = document.querySelector("footer")?.getBoundingClientRect().height ?? 64;
       const availH = window.innerHeight - navH - footerH - 48 - 24 - 28;

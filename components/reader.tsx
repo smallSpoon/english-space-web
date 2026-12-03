@@ -10,6 +10,7 @@ import { findOccurrences, findExampleSentence } from "../lib/occurrences";
 import { findCuratedSceneQuote, sceneQuoteSource, type SceneQuote } from "../lib/scene-quotes";
 import { COMMON_GLOSS, GLOBAL_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA, WORD_LEVEL, WORD_ROOT, IELTS_WORDS, type WordRootInfo } from "../lib/content";
 import poolLevels from "../lib/content/pool-levels.json";
+import poolGloss from "../lib/content/pool-gloss.json";
 import { speakWord } from "../lib/speak";
 import { useWordLevel, isAboveLevel, LEVEL_COLOR, type WordLevel } from "../lib/word-level";
 import { loadWordExtra, sameRootWords, type WordExtra } from "../lib/word-extra";
@@ -300,6 +301,23 @@ function resolveWordBase(display: string, focusWords: FocusWord[]): ResolvedWord
       return {
         display, key: cand, pos: g?.pos, zh: g?.zh, f: g?.f, colloc: g?.colloc,
         phonetic: g?.phonetic ?? (WORD_IPA as Record<string, any>)[cand]?.[0] ?? PHONICS_EXCEPTION_IPA[cand],
+        isFocus: false, hasGloss: true,
+        baseForm: cand !== key ? cand : undefined,
+      };
+    }
+  }
+  // 词表释义兜底（用户 2026-12-03 20:06：A2 下长难句点 welcome 弹出的卡
+  // 是“暂无释义”）：站内释义表（焦点词、朋友词、139 常用词、全站表）只
+  // 覆盖约 800 词，welcome 这类常用词不在里面。词表（ECDICT 6 档，
+  // 8,568 词）里有这些词的中英文释义与音标，lib/content/pool-gloss.json
+  // 是静态表；站内释义优先，没有才用词表释义补。这样全站任何词卡点开
+  // 都有释义，不再“暂无释义”。
+  for (const cand of lemmaCandidates(key)) {
+    const g = (poolGloss as Record<string, { pos?: string; zh?: string; ph?: string }>)[cand];
+    if (g?.zh) {
+      return {
+        display, key: cand, pos: g.pos || undefined, zh: g.zh,
+        phonetic: g.ph || ((WORD_IPA as Record<string, any>)[cand]?.[0] ?? PHONICS_EXCEPTION_IPA[cand]),
         isFocus: false, hasGloss: true,
         baseForm: cand !== key ? cand : undefined,
       };

@@ -477,12 +477,14 @@ export function useCardDrag(resetKey: string | null) {
     const h = rect.height;
     const baseLeft = rect.left - offsetRef.current.x;
     const baseTop = rect.top - offsetRef.current.y;
-    // 夹住：左右至少留 120px 在屏内，上下顶边在屏内、底部至少留
-    // min(h, 200)px 可见，卡片拖不出去。
-    const minLeft = CARD_MARGIN - w + 120;
-    const maxLeft = vw - 120;
+    // 夹住：整张卡留在视口里（2026-12-03 浏览器实测：旧夹法只留
+    // 120px/200px 在屏内，收起 ✕ 和底部“加入单词卡”按钮会被拖出
+    // 屏、点不到）。左/上不小于边距，右/下不超出视口；卡比视口
+    // 宽/高时贴边放。
+    const minLeft = CARD_MARGIN;
+    const maxLeft = Math.max(CARD_MARGIN, vw - w - CARD_MARGIN);
     const minTop = CARD_MARGIN;
-    const maxTop = vh - Math.min(h, 200) - CARD_MARGIN;
+    const maxTop = Math.max(CARD_MARGIN, vh - h - CARD_MARGIN);
     const desiredLeft = baseLeft + d.startOffsetX + totalDx;
     const desiredTop = baseTop + d.startOffsetY + totalDy;
     const clampedLeft = Math.max(minLeft, Math.min(desiredLeft, maxLeft));

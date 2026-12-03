@@ -1497,6 +1497,49 @@ export default function WordGraphPage() {
                   })}
                 </svg>
               )}
+              {/* 网里每词的意思药丸（2026-12-03 用户要求：就用图上的样式，
+                  横着出现在对应单词的虚线上、务必不遮住英文单词）。
+                  每个有关联的词：药丸放在它那条虚线的中点、横着放、
+                  白底蓝边（图上的样式）、字横着不斜；药丸在两词之间
+                  的空隙里，不盖英文单词。主词的药丸没有单条线，放主
+                  词正下方、横着。意思标签全同一个颜色 slate-600，
+                  主词加粗、别的词不加粗。 */}
+              {netCenter && netEdges.length > 0 && netLabels && (
+                <>
+                  {netEdges.map((ed) => {
+                    const a = posOf(netCenter);
+                    const b = posOf(ed.to);
+                    if (!a || !b) return null;
+                    const label = netLabels[ed.to];
+                    if (!label) return null;
+                    const mx = (a.x + b.x) / 2;
+                    const my = (a.y + b.y) / 2;
+                    return (
+                      <div
+                        key={`label-${ed.to}`}
+                        className="pointer-events-none absolute z-45 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-[#4E8CA8] bg-white px-2 py-0.5 text-[13px] font-normal text-slate-600 shadow-sm"
+                        style={{ left: `${mx}px`, top: `${my}px` }}
+                      >
+                        {label}
+                      </div>
+                    );
+                  })}
+                  {/* 主词的药丸：主词没有单条线，放主词正下方、横着、加粗。 */}
+                  {(() => {
+                    const c = posOf(netCenter);
+                    const label = netLabels[netCenter];
+                    if (!c || !label) return null;
+                    return (
+                      <div
+                        className="pointer-events-none absolute z-45 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#4E8CA8] bg-white px-2 py-0.5 text-[13px] font-black text-slate-600 shadow-sm"
+                        style={{ left: `${c.x}px`, top: `${c.y + 40}px` }}
+                      >
+                        {label}
+                      </div>
+                    );
+                  })()}
+                </>
+              )}
               {batch.map((w) => {
                 const fly = flying[w.word];
                 const isUnknown = unknown.has(w.word);
@@ -1605,34 +1648,16 @@ export default function WordGraphPage() {
                             </>
                           )}
                     </button>
-                    {/* 网里每个词的标签（2026-12-03 用户重复需求）：纯文字、
-                        不盖词。主词：词缀 +（关系）+ 词性意思；其他词：
-                        词缀 + 词性意思。没有的项不写、不现编。
-                        位置（2026-12-03 用户要求：别挡住单词，和英文单词
-                        同一个方向、同一排）：标签不再放词下面，改放词的
-                        右边、同一排，跟着词一起斜（和词同一个倾斜角），
-                        词和意思是同一行、同一方向的一组，不盖词、也不盖
-                        下面的词。意思标签字号和单词一样大（w.size，
-                        A1 16px 到 C2 46px，随单词等级走）。意思标签全是
-                        同一个颜色（slate-600），主词和别的词不用颜色区
-                        分——主词的标签加粗（font-black），别的词不加粗
-                        （font-normal），只用粗细区分主词（2026-12-03
-                        用户要求）。标签用蓝色虚线边框围起来（用户要求）：
-                        1px 虚线、蓝色 #4E8CA8（和网线同色），圆角小药丸，
-                        里面不填色（透明），只是虚线描边、不盖下面的词。 */}
-                    {inNet(w.word) && netLabels[w.word] && !fly && (
-                      <span
-                        className={`pointer-events-none absolute left-full top-1/2 z-45 ml-1 whitespace-nowrap rounded-full border border-dashed border-[#4E8CA8] px-2 py-0.5 text-slate-600 ${w.word === netCenter ? "font-black" : "font-normal"}`}
-                        style={{
-                          fontSize: `${w.size}px`,
-                          translate: "0 -50%",
-                          rotate: `${(w.tilt * 180) / Math.PI}deg`,
-                          transformOrigin: "left center",
-                        } as CSSProperties}
-                      >
-                        {netLabels[w.word]}
-                      </span>
-                    )}
+                    {/* 网里每词的意思药丸（2026-12-03 用户要求：就用图上
+                        的样式，横着出现在对应单词的虚线上、务必不遮住
+                        英文单词）：主词：词缀 +（关系）+ 词性意思；
+                        其他词：词缀 + 词性意思。没有的项不写、不现编。
+                        位置：每个有关联的词，药丸放在它那条虚线的中点、
+                        横着放（不斜）、白底蓝边（图上的样式），在两词
+                        之间的空隙里、不盖英文单词；主词的药丸放主词正
+                        下方、横着。药丸字号约 13px（图上样式）。意思标
+                        签全同一个颜色 slate-600，主词加粗（font-black），
+                        别的词不加粗（font-normal），只用粗细区分主词。 */}
                   </div>
                 );
               })}

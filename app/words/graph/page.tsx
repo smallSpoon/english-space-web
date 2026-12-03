@@ -1892,10 +1892,10 @@ export default function WordGraphPage() {
                 影响观感）。容器不换行、两钮同款小尺寸 + 不折行，保证手机上
                 也能并排；桌面端同款，视觉一致。 */}
             <div className="mt-4 flex flex-nowrap gap-2">
-              {/* 不认识按钮（用户 2026-12-03 19:53：默认只写“不认识”，
-                  文字短、不撑布局；点后同时变“已加入单词卡”当确认，
-                  卡片不立刻关）。 */}
-              <button onClick={() => markUnknown(selected.w.word)} className="shrink-0 whitespace-nowrap rounded-full bg-[#C8432B] text-white px-3 py-1.5 text-xs font-bold">{quickAdded ? "已加入单词卡" : "不认识"}</button>
+              {/* 不认识按钮（用户 2026-12-03 20:02：默认黑色，点后变红，
+                  和完整卡“加入单词卡”按钮同款黑→红。默认只写“不认识”，
+                  点后同时变“已加入单词卡”当确认，卡片不立刻关）。 */}
+              <button onClick={() => markUnknown(selected.w.word)} className={`shrink-0 whitespace-nowrap rounded-full text-white px-3 py-1.5 text-xs font-bold ${quickAdded ? "bg-[#C8432B]" : "bg-[var(--ink)]"}`}>{quickAdded ? "已加入单词卡" : "不认识"}</button>
               <button
                 onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined, level: selected.w.level }), 0); }}
                 className="shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold bg-white"

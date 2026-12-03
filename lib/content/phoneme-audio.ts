@@ -52,6 +52,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Denelson83",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
+    note: "2026-12-03 审计微调：原文件 0.57s 太长（短元音比 /iː/ 还长），已剪到中间稳态段 0.35s，恢复长短对立",
   },
   "e": {
     file: "/audio/phonemes/e.mp3",
@@ -81,6 +82,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Denelson83",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
+    note: "2026-12-03 审计微调：原文件 0.68s 比 /ɔː/（0.56s）还长，已剪到中间稳态段 0.35s，恢复长短对立",
   },
   "ɔː": {
     file: "/audio/phonemes/o-long.mp3",
@@ -96,6 +98,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Denelson83",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
+    note: "2026-12-03 审计微调：原文件 0.60s 太长，已剪到中间稳态段 0.35s，恢复长短对立",
   },
   "uː": {
     file: "/audio/phonemes/u-long.mp3",
@@ -141,7 +144,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Shtooka / Judith Franck",
     license: "CC BY 3.0",
     accent: "en-GB",
-    note: "word 'I' = /aɪ/; female voice, London",
+    note: "word 'I' = /aɪ/; female voice, London；2026-12-03 审计微调：原文件 1.102s 首尾有静音，已剪到 0.25–0.80s",
   },
   "ɔɪ": {
     file: "/audio/phonemes/oi.mp3",
@@ -149,7 +152,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Wonderfool",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
-    note: "word 'oi' = /ɔɪ/; Hampshire English (southern British)",
+    note: "word 'oi' = /ɔɪ/; Hampshire English (southern British)；2026-12-03 审计复查：原文件尾部有直流偏移（均值 +0.0787，约 0.45s 的直流尾巴），已在 0.40s 处截断并高通去直流",
   },
   "əʊ": {
     file: "/audio/phonemes/ou.mp3",
@@ -221,15 +224,15 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Karmosin",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
-    note: "纯音标音 [d]：从原 [də] 音节剪出浊音杠+爆破（1.02–1.13s，闭合段浊音杠 50–300Hz 占 85–99%、F0 约 110Hz），无元音、无单词；频谱核实有声带振动、无元音。2026-12-03 复查：/t/ 换成送气音后两者一听就分得清",
+    note: "纯音标音 [d]：从原 [də] 音节剪出浊音杠+爆破（1.02–1.13s，闭合段浊音杠 50–300Hz 占 85–99%、F0 约 110Hz），无元音、无单词；频谱核实有声带振动、无元音。2026-12-03 复查：/t/ 换成送气音后两者一听就分得清；2026-12-03 审计微调：高通去直流偏移（均值 −0.0238→约 0），峰值不变",
   },
   "k": {
     file: "/audio/phonemes/k.mp3",
-    source: "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cold.wav",
+    source: "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cat.wav",
     author: "Grendelkhan (Lingua Libre)",
     license: "CC0",
     accent: "en-GB",
-    note: "纯音标音 [kʰ]：从 Lingua Libre 英式单词 cold 词首剪出爆破+送气段（0.185–0.245s，VOT 约 60ms），无元音、无单词；频谱核实无元音、无声带振动。2026-12-03 复查：上一版取自 key（/kiː/），送气被后接的 /i/ 染色、3000–3500Hz 有尖峰，听着像 ki，已换成 cold（后接 /əʊ/，中性）；另做轻度动态提升，RMS 0.054→0.099，比原来清楚",
+    note: "纯音标音 [kʰ]：从 Lingua Libre 英式单词 cat 词首剪出爆破+送气段（从实测爆破点 0.246s 起切 60ms，峰值 −3.5 dB，不做动态提升），无元音、无单词；实测送气段为 breathy（自相关峰值 ≤0.60，未达浊元音水平）、无 3000–3500Hz /i/ 染色。2026-12-03 审计复查：cold 版 0.185–0.245s 是错的——前 55ms 是放大的闭合期嘶嘶声、最后 5ms 才是爆破，中间没有送气；cold 实测 VOT 只有约 30ms。已换源到 cat",
   },
   "ɡ": {
     file: "/audio/phonemes/g.mp3",
@@ -261,7 +264,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Peter Isotalo",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
-    note: "纯音标音 [θ]：从原 [θa] 音节剪出擦音部分（1.38–1.62s），无元音、无单词；频谱核实是持续擦音（非 /t/ 爆破）、无元音，响度归一化到 -16 LUFS。2026-12-03 复查：上一轮换成的例词 think（Soundguys）词首擦音几乎听不见、听着像 tink（/t/），已换回纯 [θ]；音标卡片要发音标本身、不是发单词",
+    note: "纯音标音 [θ]：从原 [θa] 音节剪出擦音部分（1.38–1.62s），无元音、无单词；频谱核实是持续擦音（非 /t/ 爆破）、无元音，响度归一化到 -16 LUFS。2026-12-03 复查：上一轮换成的例词 think（Soundguys）词首擦音几乎听不见、听着像 tink（/t/），已换回纯 [θ]；音标卡片要发音标本身、不是发单词；2026-12-03 审计微调：高通去直流偏移（均值 −0.0123→约 0），峰值不变",
   },
   "ð": {
     file: "/audio/phonemes/dh.mp3",
@@ -309,7 +312,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Karmosin",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
-    note: "纯音标音 [h]：从原 [hə] 音节剪出送气部分（0.20–0.48s），无元音、无单词；频谱核实无元音、响度归一化到 -16 LUFS。2026-12-03 复查：音标卡片要发音标本身，上一轮换成的例词 hat 已换回纯音",
+    note: "纯音标音 [h]：从原 [hə] 音节剪出送气部分（0.26–0.40s），无元音、无单词；频谱核实尾段 300–1000Hz 占 15%、>2kHz 占 53%、无 F0 峰，是纯擦音不是 huh。2026-12-03 审计复查：原 0.28s 文件尾巴带元音、听着是 huh，已重剪；音标卡片要发音标本身，例词 hat 已换回纯音",
   },
   "tʃ": {
     file: "/audio/phonemes/ch.mp3",
@@ -325,7 +328,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Octane",
     license: "Public domain",
     accent: "en-GB",
-    note: "纯音标音 [dʒ]：从原 [dʒə] 音节剪出爆破+浊擦音部分（0.03–0.13s），无元音；频谱核实无元音、响度归一化到 -16 LUFS。2026-12-03 复查：原录音是 [dʒə] 音节",
+    note: "纯音标音 [dʒ]：从原 [dʒə] 音节剪出爆破+浊擦音部分（0.03–0.13s），无元音；频谱核实无元音、响度归一化到 -16 LUFS。2026-12-03 复查：原录音是 [dʒə] 音节；2026-12-03 审计微调：高通去直流偏移（均值 −0.0149→约 0），峰值不变",
   },
   "tr": {
     file: "/audio/phonemes/tr.mp3",
@@ -333,7 +336,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Adamsa123",
     license: "CC BY-SA 4.0",
     accent: "en-GB",
-    note: "non-sibilant [tɹ̠̊˔] = English 'tr' (NOT [tʃ])",
+    note: "non-sibilant [tɹ̠̊˔] = English 'tr' (NOT [tʃ])；从原文件第一个 [tɹə] 剪出 [t] 擦音+[ɹ]（0.10–0.40s，0.3s），无元音尾。2026-12-03 审计复查：原文件 2.276s 未剪、含三个 [tɹə]，已换成单个事件",
   },
   "dr": {
     file: "/audio/phonemes/dr.mp3",
@@ -341,7 +344,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Adamsa123",
     license: "CC BY-SA 4.0",
     accent: "en-GB",
-    note: "non-sibilant [dɹ̠˔] = English 'dr' (NOT [dʒ])",
+    note: "non-sibilant [dɹ̠˔] = English 'dr' (NOT [dʒ])；从原文件第一个 [dɹə] 剪出 [d] 爆破+[ɹ]（0.10–0.35s，0.25s），无元音尾。2026-12-03 审计复查：原文件 1.933s 未剪、含三个 [dɹə]，已换成单个事件",
   },
   "ts": {
     file: "/audio/phonemes/ts.mp3",
@@ -373,6 +376,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Peter Isotalo",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
+    note: "纯音标音 [n]：从原文件第一个 [nə] 音节只剪鼻音哼鸣段（0.40–0.50s，0.1s），无元音；频谱核实 86% 能量在 300Hz 以下、F0 约 125–135Hz。2026-12-03 审计复查：原文件 1.988s 未剪、含三个 [nə]，点开听着是 nuh-nuh-nuh，已换成纯哼鸣",
   },
   "ŋ": {
     file: "/audio/phonemes/ng.mp3",
@@ -380,6 +384,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Karmosin",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
+    note: "纯音标音 [ŋ]：从原文件第二个 [ŋə] 音节只剪鼻音哼鸣段（1.20–1.33s，0.13s），无元音；频谱核实 95% 能量在 300Hz 以下、F0 约 124–134Hz。2026-12-03 审计复查：原文件 1.714s 未剪、含两个 [ŋə]，已换成纯哼鸣",
   },
   "l": {
     file: "/audio/phonemes/l.mp3",
@@ -387,6 +392,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Karmosin",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
+    note: "纯音标音 [l]：从原文件第一个 [lə] 只剪边音段（0.20–0.45s，0.25s），无元音；频谱核实 71% 能量在 300Hz 以下、F0 约 121–135Hz。2026-12-03 审计复查：原文件 1.943s 未剪、含两个发音，已换成单个稳态段",
   },
   "r": {
     file: "/audio/phonemes/r.mp3",
@@ -394,7 +400,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Peter Isotalo",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
-    note: "postalveolar [ɹ̠] = English /r/ (NOT the trill [r])",
+    note: "postalveolar [ɹ̠] = English /r/ (NOT the trill [r])；从原文件第一个 [ɹə] 只剪近音段（0.25–0.50s，0.25s），无元音。2026-12-03 审计复查：原文件 1.998s 未剪、含两个发音，已换成单个稳态段",
   },
   "w": {
     file: "/audio/phonemes/w.mp3",
@@ -402,6 +408,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Karmosin",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
+    note: "纯音标音 [w]：从原文件第三个 [wə] 剪出滑音+元音起音（1.15–1.35s，0.2s）；频谱核实是滑音（F2 从约 650Hz 滑向 750Hz、响度由弱渐强），不是稳态元音。2026-12-03 审计复查：原文件 1.775s 未剪、含三个 [wə]，已换成单个滑音",
   },
   "j": {
     file: "/audio/phonemes/y.mp3",
@@ -409,6 +416,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Karmosin",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
+    note: "纯音标音 [j]：从原文件第一个 [jə] 剪出滑音+元音起音（0.25–0.55s，0.3s）；频谱核实是滑音（F2 从约 2400Hz 滑向 800Hz），不是稳态元音。2026-12-03 审计复查：原文件 1.912s 未剪、含两个发音，已换成单个滑音",
   },
 };
 

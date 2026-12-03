@@ -5,17 +5,27 @@ import { speakPhoneme } from "../lib/speak";
 
 /**
  * Interactive SVG oral-cavity diagram (code-drawn, NOT a real photo/video).
+ * Clean rewrite (2026-12-03, user principle: no more layered patches —
+ * one coherent model, reset instead of stacking special cases).
  *
- * What is per-phoneme data (from extracted-pronunciation.json, not invented):
- * - tongue preset (tip/blade/dorsum coordinates), lipRound/lipOpen,
- *   velum (up/down), voicing, airflow type, articulation point + pointLabel,
- *   steps, wrong/right, minimal pair.
- * What is generic, by sound class (labelled as such in the UI):
- * - the neutral "ready" tongue pose, the relaxed "finish" pose, and the
- *   diphthong slide end-point (ɪ -> frontNearHigh, ʊ -> backNearHigh,
- *   ə -> centralMid).
- * - consonant manner groupings (stops/fricatives/nasals/approximants) are
- *   read from each sound's own `airflow` field.
+ * THE MODEL — one progress value drives every articulator:
+ * - `arrive` 0..1: 0 = 准备 (neutral), 1 = 发声 (target), back toward 0 =
+ *   收尾 (relaxed). Tongue, lips, jaw and teeth all read it; nothing has
+ *   its own private flag.
+ * - Tongue pose comes from the sound's own preset (neutral -> target,
+ *   then a slide to presetTo when the sound has one: diphthong end or
+ *   retroflex for /tr/ /dr/).
+ * - Lips + jaw + teeth come from the sound's own data through ONE
+ *   function (lipTarget): lipOpen (0 shut / 1 small / 2 open) sets the
+ *   jaw; the lip target follows the articulation — bilabial-closed lips
+ *   meet each other, round + shut lips leave a small round hole,
+ *   labiodental (labial + friction) lower lip meets the upper teeth,
+ *   otherwise the lower lip rides the jaw. Lip rounding is a smooth
+ *   number (0 flat / 1 natural / 2 round), never a step.
+ * - The diagram RESTS at the 发声 pose when the popup opens: the motion
+ *   plays once (准备 -> 发声) and then holds, so the articulation is
+ *   what you see — e.g. /m/ the two lip blobs visibly touch and stay
+ *   touching. "再播一次" replays the motion; 收尾 is a manual step.
  *
  * View: sagittal (side) section, face to the left. Rotate/zoom are view
  * transforms only — they do not change the articulation data.
@@ -28,6 +38,7 @@ const lerpPreset = (a: any, b: any, t: number) => ({
   blade: lerp(a.blade, b.blade, t),
   dorsum: lerp(a.dorsum, b.dorsum, t),
 });
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 const AIRFLOW_LABEL: Record<string, string> = {
   vowel: "元音气流：声带震动，气流经口腔自由通过",
@@ -37,29 +48,51 @@ const AIRFLOW_LABEL: Record<string, string> = {
   approx: "近音：发音器官靠近但不堵住，气流从旁边通过",
 };
 
-const DIPHTHONG_END: Record<string, string> = {
-  "ɪ": "frontNearHigh",
-  "ʊ": "backNearHigh",
-  "ə": "centralMid",
+// Jaw drop by lipOpen (0 shut / 1 small / 2 open). Rest jaw is 2.
+// Range is deliberately wide (-18..16) so the teeth visibly move.
+const JAW_BY_OPEN: Record<number, number> = { 0: -18, 1: 0, 2: 16 };
+const JAW_REST = 2;
+
+// Diphthong lip-rounding end values (audit-verified): the round target
+// slides from the sound's own lipRound to this during 发声.
+const DIPH_ROUND_END: Record<string, number> = {
+  "ɔɪ": 0, "əʊ": 2, "aʊ": 2, "ʊə": 1, "eɪ": 0, "aɪ": 0,
 };
 
-function diphthongEndPreset(id: string): string | null {
-  if (id.endsWith("ɪ")) return DIPHTHONG_END["ɪ"];
-  if (id.endsWith("ʊ")) return DIPHTHONG_END["ʊ"];
-  if (id.endsWith("ə")) return DIPHTHONG_END["ə"];
-  return null;
+// Lip shape from roundness: 0 = spread flat, 1 = natural, 2 = puckered.
+const shapeFor = (r: number): { rx: number; ry: number } => {
+  if (r <= 1) return { rx: 9 + (5 - 9) * r, ry: 2.5 + (5 - 2.5) * r };
+  const t = r - 1;
+  return { rx: 5 + (6.5 - 5) * t, ry: 5 + (6.5 - 5) * t };
+};
+
+type LipTarget = { cx: number; cy: number; jaw: number };
+// Lower-lip target + jaw for this sound (before the arrive interpolation).
+// Bilabial-closed: lips meet each other (6px overlap — one joined blob).
+// Round + shut (/uː/ /w/): a small round hole stays open (8px gap).
+// Labiodental (/f/ /v/: labial + friction): lower lip meets upper teeth.
+// Otherwise the lower lip rides the jaw.
+function lipTarget(sound: any): LipTarget {
+  const open = sound.lipOpen ?? 1;
+  const round = sound.lipRound ?? 1;
+  if (open === 0 && round !== 2) return { cx: 30, cy: 104, jaw: JAW_BY_OPEN[0] };
+  if (open === 0 && round === 2) return { cx: 30, cy: 121, jaw: JAW_BY_OPEN[0] };
+  if (sound.preset === "labial" && sound.airflow === "friction") return { cx: 39, cy: 106, jaw: -4 };
+  const jaw = JAW_BY_OPEN[open] ?? 0;
+  return { cx: 30, cy: 130 + jaw, jaw };
 }
 
 export default function MouthDiagram({ sound, presets, autoPlay = false }: { sound: any; presets: Record<string, any>; autoPlay?: boolean }) {
   const target = presets[sound.preset] ?? presets.neutral;
   const neutral = presets.neutral;
-  const endKey = sound.kind === "双元音" ? diphthongEndPreset(sound.id) : null;
-  const endPreset = endKey ? presets[endKey] : null;
+  // Slide target: the sound's own presetTo — diphthong end vowel, or
+  // retroflex for /tr/ /dr/. One rule for both, no per-kind special case.
+  const endPreset = sound.presetTo ? presets[sound.presetTo] : null;
 
   const [step, setStep] = useState(0); // 0 准备 / 1 发声 / 2 收尾
-  const [slide, setSlide] = useState(0); // diphthong slide progress during 发声
-  const [blend, setBlend] = useState(0); // 0..1 舌头/嘴唇从中立位摆到目标位的进度
-  const [relax, setRelax] = useState(0); // 0..1 收尾时舌头从目标位放松回落的进度
+  const [slide, setSlide] = useState(0); // slide progress during 发声
+  const [blend, setBlend] = useState(0); // 0..1 neutral -> target
+  const [relax, setRelax] = useState(0); // 0..1 target -> relaxed
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [rot, setRot] = useState(0);
@@ -92,9 +125,10 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
     intervals.current.push(id);
   };
 
-  // 完整时间线：准备 → 发声（舌头摆到位，气流/声带跟上）→ 收尾。
-  // 读音由点卡片的手势里已经触发（父组件 openSound 先读该音标本身），
-  // 这里只播动画，不再重复发音——动画与那一声读音同步开始。
+  // 时间线：准备 -> 发声，然后停在发声姿态慢慢看（不自动松回张开的
+  // 样子——松回去就看不见发音时的嘴型了）。读音由点卡片的手势里已经
+  // 触发（父组件 openSound 先读该音标本身），这里只播动画，不再重复
+  // 发音——动画与那一声读音同步开始。
   const runTimeline = (fromStep = 0) => {
     clearAll();
     setPaused(false);
@@ -105,19 +139,13 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
         setStep(1);
         animate(setBlend, 0, 1, sound.airflow === "burst" ? 200 : 400);
         if (endPreset) animate(setSlide, 0, 1, holdMs);
-        timers.current.push(window.setTimeout(() => {
-          setStep(2); setSlide(0);
-          animate(setRelax, 0, 1, 400);
-          timers.current.push(window.setTimeout(() => setPlaying(false), 450));
-        }, 400 + holdMs));
+        timers.current.push(window.setTimeout(() => { setPlaying(false); }, 400 + holdMs));
       }, prepMs));
     } else if (fromStep === 1) {
-      // 从发声阶段继续：补播剩余停留，再进收尾。
-      timers.current.push(window.setTimeout(() => {
-        setStep(2); setSlide(0);
-        animate(setRelax, 0, 1, 400);
-        timers.current.push(window.setTimeout(() => setPlaying(false), 450));
-      }, 600));
+      // 从发声阶段继续：摆到位后停住。
+      animate(setBlend, blend, 1, 300);
+      if (endPreset) animate(setSlide, slide, 1, Math.max(300, holdMs - 300));
+      timers.current.push(window.setTimeout(() => { setPlaying(false); }, endPreset ? holdMs : 350));
     } else {
       setPlaying(false);
     }
@@ -134,7 +162,7 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
   const pause = () => { clearAll(); setPaused(true); setPlaying(false); };
   const resume = () => {
     setPaused(false);
-    if (step === 2) { setPlaying(false); return; } // 已播完，继续 = 停在收尾
+    if (step === 2) { setPlaying(false); return; } // 已在收尾，继续 = 停着
     setPlaying(true);
     runTimeline(step);
   };
@@ -146,7 +174,8 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
     runTimeline(0);
   };
 
-  // 手动点步骤：暂停自动播放，跳到该步的定格姿态。
+  // 手动点步骤：暂停自动播放，跳到该步的定格姿态。发声定格 = 滑完的
+  // 姿态（和自动播完停住的样子一致）；收尾定格 = 放松回落。
   const jumpToStep = (i: number) => {
     clearAll();
     setPaused(true);
@@ -154,7 +183,7 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
     setStep(i);
     setBlend(i === 1 ? 1 : 0);
     setRelax(i === 2 ? 1 : 0);
-    setSlide(0);
+    setSlide(i === 1 && endPreset ? 1 : 0);
   };
 
   const onSpeak = () => {
@@ -168,7 +197,7 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
     dorsum: [target.dorsum[0], target.dorsum[1] + 10] as Pt,
   };
 
-  // 每一步的舌头姿态：准备=中立位；发声=中立→目标插值（双元音再滑向终点）；
+  // 舌头姿态：准备=中立位；发声=中立→目标插值（有滑动目标再滑向终点）；
   // 收尾=目标→放松插值。舌位坐标全部来自该音自己的 preset。
   let pose = neutral;
   if (step === 1) {
@@ -178,41 +207,36 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
     pose = lerpPreset(target, relaxed, relax);
   }
 
-  // 嘴唇/下巴也跟着每一步实时变：准备时自然微张，摆到位后到该音的唇形，
-  // 收尾放松回落。唇形数值（lipRound/lipOpen）是该音自己的数据。
-  const jawTarget = (sound.lipOpen ?? 1) * 5;
-  const jawDrop = step === 0 ? 1.5 : step === 1 ? jawTarget * blend : jawTarget * (1 - relax * 0.7);
-  const lipRoundTarget = sound.lipRound ?? 1;
-  const lipRound = step === 0 ? 1 : step === 1 ? (blend < 0.5 ? 1 : lipRoundTarget) : (relax < 0.5 ? lipRoundTarget : 1);
-  // 唇齿音 /f/ /v/：上牙咬住下唇——下唇抬起来贴住上牙，接触点对准
-  // 发音点 [44,104]（上牙下沿中点）。只对 /f/ /v/ 生效：/p/ /b/ /m/
-  // 也是 labial 预设，但是双唇音（lipOpen=0，双唇闭合），不能按唇齿音
-  // 那样抬到上牙上去——它们是另外一处闭合（见下面的 bilabialRaise）。
-  // 抬起量跟发声进度走（准备 0 → 发声 1 → 收尾回落），和舌头同步。
-  const isLabiodental = sound.id === "f" || sound.id === "v";
-  const labRaise = isLabiodental
-    ? (step === 0 ? 0 : step === 1 ? blend : 1 - relax)
-    : 0;
-  // 双唇音 /m/ /p/ /b/：lipOpen=0，双唇闭合——发声时下唇抬起来贴住上唇，
-  // 上沿叠进上唇下沿 2px（上唇下沿 y=105，下唇上沿收到 y=103）。
-  // 只对 lipOpen===0 生效（数据本身就是“闭合”，不是按 id 猜）。
-  // 之前下唇一直停在 cy=130，发声时上下唇之间还留 20px 缝，看着是张着嘴，
-  // 和“双唇闭合”对不上——和 /f/ /v/ 是同一个毛病（labial 预设只动舌头，
-  // 不动嘴唇）。抬起量跟发声进度走，和上面的 labRaise 同一套做法。
-  const isBilabialClosed = (sound.lipOpen ?? 1) === 0;
-  const bilabialRaise = isBilabialClosed
-    ? (step === 0 ? 0 : step === 1 ? blend : 1 - relax)
-    : 0;
-  // 下唇：平时 (30, 130+jawDrop)；唇齿音发声时向内收 9px、抬起 28px，
-  // 上沿贴到上牙下沿（y=104，叠进 2px 表咬住），右沿对到发音点 x=44；
-  // 双唇音发声时向内收 5px、抬起 22px，上沿贴到上唇下沿（y=105，
-  // 叠进 2px 表闭住）。
-  const lowerLipCx = 30 + labRaise * 9 + bilabialRaise * 5;
-  const lowerLipCy = 130 + jawDrop - labRaise * 28 - bilabialRaise * 22;
-  // 软腭：静息时抬起；只有发声阶段按该音的数据来（鼻音才下垂走鼻腔）。
+  // 嘴唇/下巴/牙齿：全部由同一个 arrive 进度驱动——
+  // 准备 0 → 发声 blend → 收尾 1-relax。没有谁单独的开关。
+  const arrive = step === 0 ? 0 : step === 1 ? blend : 1 - relax;
+  const tgt = lipTarget(sound);
+  // 唇圆度：双元音发声时从起点滑向终点值，其余音就是自己的值。
+  const roundEnd = DIPH_ROUND_END[sound.id] ?? (sound.lipRound ?? 1);
+  const roundNow = (sound.lipRound ?? 1) + (roundEnd - (sound.lipRound ?? 1)) * slide;
+  const restShape = shapeFor(1);
+  const targetShape = shapeFor(roundNow);
+  const lipShape = {
+    rx: restShape.rx + (targetShape.rx - restShape.rx) * arrive,
+    ry: restShape.ry + (targetShape.ry - restShape.ry) * arrive,
+  };
+  const jawNow = JAW_REST + (tgt.jaw - JAW_REST) * arrive;
+  const lowerLip = {
+    cx: 30 + (tgt.cx - 30) * arrive,
+    cy: 130 + JAW_REST + (tgt.cy - (130 + JAW_REST)) * arrive,
+    rx: lipShape.rx,
+    ry: lipShape.ry,
+  };
+  const roundWord = Math.round(roundNow) === 2 ? "收圆" : Math.round(roundNow) === 1 ? "自然" : "扁";
+  // 软腭：只有发声阶段按该音的数据来（鼻音才下垂走鼻腔）。
   const velumDown = step === 1 && sound.velum === "down";
   // 声带：只有发声阶段、且该音是浊音时才震动；准备/收尾不震动。
   const voicingNow = step === 1 && sound.voicing;
+  // 擦音气流箭头的起点：声门音 /h/ 的发音点在画布外（x=182），箭头改从
+  // 声门附近沿口腔画向嘴唇；其余音从发音点起画。
+  const isGlottal = (sound.point?.[0] ?? 0) > 160;
+  // /l/ 是边音：气流从舌头两侧走，画两支小箭头夹住舌头。
+  const isLateral = sound.id === "l";
 
   const stepLabel = ["准备：舌头回到中立位，摆好嘴型", "发声：舌头到达目标位置，气流通过", "收尾：舌头放松回落，准备下一个音"][step];
 
@@ -247,14 +271,15 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
               <path d="M146 72 Q 158 70, 166 76" fill="none" stroke="#b45309" strokeWidth="2.5" strokeLinecap="round" />
             )}
             <text x="150" y="66" fontSize="8" fill="#b45309">软腭{velumDown ? "下垂" : "抬起"}</text>
-            {/* teeth */}
+            {/* teeth: upper fixed, lower rides the jaw */}
             <rect x="36" y="94" width="16" height="10" rx="2" fill="#fff" stroke="#94a3b8" />
-            <rect x="36" y={126 + jawDrop} width="16" height="10" rx="2" fill="#fff" stroke="#94a3b8" />
+            <rect x="36" y={126 + jawNow} width="16" height="10" rx="2" fill="#fff" stroke="#94a3b8" />
             <text x="30" y="88" fontSize="8" fill="#64748b">牙齿</text>
-            {/* lips */}
-            <ellipse cx="30" cy="100" rx={lipRound === 2 ? 7 : 5} ry={lipRound === 0 ? 3 : 5} fill="#f3c1b8" stroke="#d69a8f" />
-            <ellipse cx={lowerLipCx} cy={lowerLipCy} rx={lipRound === 2 ? 7 : 5} ry={lipRound === 0 ? 3 : 5} fill="#f3c1b8" stroke="#d69a8f" />
-            <text x="8" y="118" fontSize="8" fill="#64748b">唇{lipRound === 2 ? "收圆" : lipRound === 1 ? "自然" : "扁"}</text>
+            {/* lips: upper fixed in place, shape follows rounding; lower
+                rises/falls with arrive — closed lips visibly meet. */}
+            <ellipse cx="30" cy="100" rx={lipShape.rx} ry={lipShape.ry} fill="#f3c1b8" stroke="#d69a8f" />
+            <ellipse cx={lowerLip.cx} cy={lowerLip.cy} rx={lowerLip.rx} ry={lowerLip.ry} fill="#f3c1b8" stroke="#d69a8f" />
+            <text x="8" y="118" fontSize="8" fill="#64748b">唇{roundWord}</text>
             {/* tongue: base -> dorsum -> blade -> tip, then underside back */}
             <path
               d={`M 176 160 C 160 156, ${pose.dorsum[0]} ${pose.dorsum[1] + 14}, ${pose.blade[0]} ${pose.blade[1] + 8} L ${pose.tip[0]} ${pose.tip[1]} Q ${pose.blade[0] - 4} ${pose.blade[1] - 6}, ${pose.dorsum[0]} ${pose.dorsum[1]} Q 168 128, 176 160 Z`}
@@ -279,7 +304,16 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
             {step === 1 && sound.airflow === "burst" && (
               <path d={`M ${sound.point[0] + 26} ${sound.point[1] + 18} L ${sound.point[0] + 4} ${sound.point[1] + 2}`} stroke="#2563eb" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arr)" opacity={0.4 + 0.6 * blend} />
             )}
-            {step === 1 && (sound.airflow === "friction" || sound.airflow === "approx") && (
+            {step === 1 && sound.airflow === "friction" && isGlottal && (
+              <path d="M 172 144 C 140 142, 90 134, 48 114" fill="none" stroke="#2563eb" strokeWidth="2" strokeDasharray="5 3" markerEnd="url(#arr)" opacity={0.4 + 0.6 * blend} />
+            )}
+            {step === 1 && sound.airflow === "approx" && isLateral && (
+              <g opacity={0.4 + 0.6 * blend}>
+                <path d={`M ${pose.tip[0] - 8} ${pose.tip[1] - 12} Q ${pose.tip[0] + 10} ${pose.tip[1] - 16}, ${pose.tip[0] + 24} ${pose.tip[1] - 10}`} fill="none" stroke="#2563eb" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arr)" />
+                <path d={`M ${pose.blade[0] - 6} ${pose.blade[1] + 16} Q ${pose.blade[0] + 12} ${pose.blade[1] + 20}, ${pose.blade[0] + 26} ${pose.blade[1] + 14}`} fill="none" stroke="#2563eb" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arr)" />
+              </g>
+            )}
+            {step === 1 && (sound.airflow === "friction" || sound.airflow === "approx") && !isGlottal && !isLateral && (
               <path d={`M ${sound.point[0] + 30} ${sound.point[1] + 6} q 6 -6, 12 0 q 6 6, 12 0`} fill="none" stroke="#2563eb" strokeWidth="2" markerEnd="url(#arr)" opacity={0.4 + 0.6 * blend} />
             )}
             <text x="118" y="172" fontSize="8" fill="#2563eb">气流：{sound.airflow}{step === 1 ? "（发声中）" : "（未发声）"}</text>
@@ -328,15 +362,15 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
             {i + 1} · {s}
           </button>
         ))}
-        <span className="self-center text-gray-500 ml-1">{stepLabel}{playing ? " · 播放中…" : paused ? " · 已暂停。" : step === 2 ? " · 播完了，可以再播一次。" : ""}</span>
+        <span className="self-center text-gray-500 ml-1">{stepLabel}{playing ? " · 播放中…" : paused ? " · 已暂停。" : step === 1 ? " · 停在发声姿态，可以慢慢看。" : step === 2 ? " · 收尾姿态（放松）。" : ""}</span>
       </div>
-      <p className="mt-1 text-[11px] leading-4 text-gray-400">代码画的 SVG 侧面剖面示意（脸朝左），非真人照片；准备/收尾姿态与双元音滑动终点为按音类给出的通用示意。</p>
+      <p className="mt-1 text-[11px] leading-4 text-gray-400">代码画的 SVG 侧面剖面示意（脸朝左），非真人照片；准备/收尾姿态与滑动终点为按音类给出的通用示意。</p>
 
       <div className="mt-2 text-xs space-y-0.5">
         <p><span className="text-gray-500">舌位标注：</span>{sound.pointLabel}</p>
-        <p><span className="text-gray-500">唇形：</span>{lipRound === 2 ? "收圆" : lipRound === 1 ? "自然" : "扁平"}（唇圆 {sound.lipRound} · 唇开 {sound.lipOpen}）；<span className="text-gray-500">软腭：</span>{velumDown ? "下垂，气流走鼻腔" : "抬起，气流走口腔"}；<span className="text-gray-500">声带：</span>{sound.voicing ? "震动（浊音）" : "不震动（清音）"}</p>
+        <p><span className="text-gray-500">唇形：</span>{roundWord}（唇圆 {sound.lipRound} · 唇开 {sound.lipOpen}）；<span className="text-gray-500">软腭：</span>{velumDown ? "下垂，气流走鼻腔" : "抬起，气流走口腔"}；<span className="text-gray-500">声带：</span>{sound.voicing ? "震动（浊音）" : "不震动（清音）"}</p>
         <p><span className="text-gray-500">气流走向：</span>{AIRFLOW_LABEL[sound.airflow] ?? sound.airflow}</p>
-        {endPreset && <p className="text-xs text-gray-500">双元音滑动：发声阶段舌头从起点滑向终点（终点按音类给出的通用示意：{endKey}），动画里可看到舌头移动。</p>}
+        {endPreset && <p className="text-xs text-gray-500">滑动：发声阶段舌头从起点滑向终点（终点按音类给出的通用示意：{sound.presetTo}），动画里可看到舌头移动。</p>}
         <p><span className="text-gray-500">发音步骤：</span>{(sound.steps ?? []).map((s: string, i: number) => `${i + 1}. ${s}`).join(" ")}</p>
         {speakNote && <p className="text-xs text-gray-500" role="status">{speakNote}当前仍是浏览器语音，音高/音质与原空间内置录音不完全一致，内置录音待迁移。</p>}
       </div>

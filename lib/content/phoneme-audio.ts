@@ -365,6 +365,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Karmosin",
     license: "CC BY-SA 3.0",
     accent: "en-GB",
+    note: "纯音标音 [m]：从原文件两个 [mə] 音节里只剪第一个的鼻音哼鸣段（0.15–0.35s，0.2s），无元音、无第二个音节；频谱核实 95% 能量在 300Hz 以下、F0 约 127Hz、声带振动稳定。2026-12-03 复查：原文件 1.85s 未剪、含两个 [mə]，点开听着是 muh-muh，已换成纯哼鸣",
   },
   "n": {
     file: "/audio/phonemes/n.mp3",

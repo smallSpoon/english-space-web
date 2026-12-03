@@ -186,16 +186,29 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
   const lipRound = step === 0 ? 1 : step === 1 ? (blend < 0.5 ? 1 : lipRoundTarget) : (relax < 0.5 ? lipRoundTarget : 1);
   // 唇齿音 /f/ /v/：上牙咬住下唇——下唇抬起来贴住上牙，接触点对准
   // 发音点 [44,104]（上牙下沿中点）。只对 /f/ /v/ 生效：/p/ /b/ /m/
-  // 也是 labial 预设，但是双唇音（lipOpen=0，双唇闭合），不能抬下唇。
+  // 也是 labial 预设，但是双唇音（lipOpen=0，双唇闭合），不能按唇齿音
+  // 那样抬到上牙上去——它们是另外一处闭合（见下面的 bilabialRaise）。
   // 抬起量跟发声进度走（准备 0 → 发声 1 → 收尾回落），和舌头同步。
   const isLabiodental = sound.id === "f" || sound.id === "v";
   const labRaise = isLabiodental
     ? (step === 0 ? 0 : step === 1 ? blend : 1 - relax)
     : 0;
-  // 下唇：平时 (30, 130+jawDrop)；发声时向内收 9px、抬起 28px，
-  // 上沿贴到上牙下沿（y=104，叠进 2px 表咬住），右沿对到发音点 x=44。
-  const lowerLipCx = 30 + labRaise * 9;
-  const lowerLipCy = 130 + jawDrop - labRaise * 28;
+  // 双唇音 /m/ /p/ /b/：lipOpen=0，双唇闭合——发声时下唇抬起来贴住上唇，
+  // 上沿叠进上唇下沿 2px（上唇下沿 y=105，下唇上沿收到 y=103）。
+  // 只对 lipOpen===0 生效（数据本身就是“闭合”，不是按 id 猜）。
+  // 之前下唇一直停在 cy=130，发声时上下唇之间还留 20px 缝，看着是张着嘴，
+  // 和“双唇闭合”对不上——和 /f/ /v/ 是同一个毛病（labial 预设只动舌头，
+  // 不动嘴唇）。抬起量跟发声进度走，和上面的 labRaise 同一套做法。
+  const isBilabialClosed = (sound.lipOpen ?? 1) === 0;
+  const bilabialRaise = isBilabialClosed
+    ? (step === 0 ? 0 : step === 1 ? blend : 1 - relax)
+    : 0;
+  // 下唇：平时 (30, 130+jawDrop)；唇齿音发声时向内收 9px、抬起 28px，
+  // 上沿贴到上牙下沿（y=104，叠进 2px 表咬住），右沿对到发音点 x=44；
+  // 双唇音发声时向内收 5px、抬起 22px，上沿贴到上唇下沿（y=105，
+  // 叠进 2px 表闭住）。
+  const lowerLipCx = 30 + labRaise * 9 + bilabialRaise * 5;
+  const lowerLipCy = 130 + jawDrop - labRaise * 28 - bilabialRaise * 22;
   // 软腭：静息时抬起；只有发声阶段按该音的数据来（鼻音才下垂走鼻腔）。
   const velumDown = step === 1 && sound.velum === "down";
   // 声带：只有发声阶段、且该音是浊音时才震动；准备/收尾不震动。

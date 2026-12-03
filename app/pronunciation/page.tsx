@@ -72,12 +72,14 @@ export default function PronunciationPage() {
   // 弹层不自动关闭（2026-12-02 用户定：要留时间看清口腔图示部位；读完
   // 也不关，弹层一直开着慢慢看。关法：点弹层任意地方、点遮罩、点右上
   // 角收起、按 Esc——都在下面，全部保留）。
-  // 分组规则（用户 2026-12-03 11:01、11:03 定）：
-  // 打开就是 48 张放一起、不分组；点一张卡片才分组（弹出口腔图的那一组
-  // 高亮、其余组变淡）；关掉口腔图就恢复回放一起的状态。
-  // 桌面仍保留鼠标悬停分组（没说的默认不动）；手机没有悬停，分组只靠点卡片。
-  // hoverGroup = 高亮的那一组，hoverOn = 指针在网格上。
-  // （之前 93f1220 走反了：让触屏默认一直显示分组，已按用户选择改回来。）
+  // 分组规则（用户 2026-12-03 11:01、11:03、11:14 定）：
+  // 打开就是 48 张放一起、不分组；手指划过卡片 / 鼠标悬停就分组
+  // （划过的那一组高亮、其余组变淡），手指离开 / 鼠标移开恢复放一起；
+  // 点一张卡片是分组停留状态——弹出口腔图时分组一直显示；
+  // 关掉口腔图就恢复回放一起（手机上一定恢复，见下面的关闭 effect）。
+  // hoverGroup = 高亮的那一组，hoverOn = 指针/手指在网格上。
+  // （d839b11 曾把触屏的悬停分组整个关掉，导致手机上划过也不分组，
+  // 已改回来：悬停分组桌面手机都生效。）
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
   const [hoverOn, setHoverOn] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
@@ -128,10 +130,10 @@ export default function PronunciationPage() {
       }),
     []
   );
-  // 分组出现两种时候：桌面鼠标悬停在网格上，或任意一张音标卡片的口腔图
-  // 正开着（点卡片才分组）。触屏上没有悬停，打开时 showGroups 为假，
-  // 48 张连续排在一起；点开卡片后 selected 非空，分组才出现。
-  const showGroups = (!isTouch && hoverOn) || selected !== null;
+  // 分组出现两种时候：指针/手指正划过网格（hoverOn，桌面手机都一样），
+  // 或任意一张音标卡片的口腔图正开着（点卡片是分组停留状态）。
+  // 打开时两者都假，48 张连续排在一起。
+  const showGroups = hoverOn || selected !== null;
   // 高亮的那一组：悬停时是悬停的组，点开卡片时是那张卡片所在的组。
   const effectiveHoverGroup = hoverGroup;
   useEffect(() => {
@@ -183,9 +185,11 @@ export default function PronunciationPage() {
   };
   const selectedSound = selected ? PRON_SOUNDS.find((x: any) => x.id === selected) : null;
 
-  // 关掉口腔图就恢复回放一起：弹层关掉时把高亮组清掉；手机上 selected
-  // 一空 showGroups 即为假，网格恢复 48 张连续排。
-  useEffect(() => { if (!selected) setHoverGroup(null); }, [selected]);
+  // 关掉口腔图就恢复回放一起：弹层关掉时把高亮组清掉；手机上还要把
+  // hoverOn 也清掉（手指早已离开，iOS 未必补发 mouseleave，不清就
+  // 会一直分组），selected 一空 showGroups 即为假，网格恢复 48 张
+  // 连续排。桌面不清理 hoverOn：鼠标还悬停在网格上时仍按悬停显示。
+  useEffect(() => { if (!selected) { setHoverGroup(null); if (isTouch) setHoverOn(false); } }, [selected, isTouch]);
 
   // Esc 关弹层（48 音标弹层、自然拼读弹层共用）。
   useEffect(() => {
@@ -324,8 +328,9 @@ export default function PronunciationPage() {
       {/* 一个统一网格：没分组时 48 张卡连续排（每行 6 个），不按 5 层拆成
           5 个小网格；分组时每组前面出现一行整宽组名（col-span-full），组名
           就是分界，卡片本身不重新挂载，焦点不会丢。高亮组正常显示、其余组
-          变淡但都看得见。分组只在两种时候出现：桌面鼠标悬停在网格上，或
-          点开了一张卡片的口腔图；关掉口腔图（或移开鼠标）就恢复干净网格。 */}
+          变淡但都看得见。分组在两种时候出现：手指划过 / 鼠标悬停在网格上，
+          或点开了一张卡片的口腔图（分组停留）；手指离开 / 鼠标移开、或关掉
+          口腔图，就恢复干净网格。 */}
       {/* 桌面自适应放大（2026-12-02）：网格行 minmax(0,1fr) 均分撑满右区
           高度，卡片字号/内边距跟 100vh 走（见 globals.css 的 .pron-page
           变量）；超宽屏减列（1920 起 10 列、2400 起 8 列）。默认 4 行卡

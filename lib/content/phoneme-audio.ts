@@ -1,6 +1,6 @@
-// 48 音标真人录音（2026-12-03）：全部来自 Wikimedia Commons / Lingua Libre
-// 的真人录音，已下载并转码为 MP3，自托管在 public/audio/phonemes/。
-// iOS Safari 不播放 OGG，所以必须转 MP3；48 个文件共约 515 KB。
+// 48 音标真人录音（2026-12-03，2026-12-03 核查修正）：全部来自 Wikimedia
+// Commons / Lingua Libre 的真人录音，已下载并转码为 MP3，自托管在
+// public/audio/phonemes/。iOS Safari 不播放 OGG，所以必须转 MP3。
 // 每条含 Commons 文件页（可查作者与许可证原文）、录音者、许可证、口音。
 // CC BY-SA 的文件转码后仍为 CC BY-SA + 署名；CC0 / 公有领域文件无署名要求，
 // 这里仍写明录音者以便核对。长元音用的是基元音的持续录音（[i]、[ɑ]、[ɔ]、
@@ -9,6 +9,18 @@
 // ear=/ɪə/、oh=/əʊ/、oi=/ɔɪ/、重读 a=/eɪ/），录音内容就是这个音，不是拼出来的。
 // tr/dr 用的是非擦音塞擦音 [tɹ̠̊˔]/[dɹ̠˔]（不是 [tʃ]/[dʒ]）；r 用的是
 // 龈后近音 [ɹ̠]（不是颤音 [r]）。
+//
+// 2026-12-03 核查修正（用户反馈 /θ/ /ð/ 读音和单词没关系）：逐张频谱核实
+// 48 张，43 张与清单来源一致、内容正确；8 张换了：
+//   · /θ/ /ð/ /f/ /v/ /h/ —— 原 Isotalo/Karmosin 录音是“辅音+元音”音节
+//     （[θa] [fa]…），弱擦音被后面的元音淹没，听起来就是个元音、和例词
+//     没关系。改成例词本身的英式真人录音：think /θɪŋk/、this /ðɪs/、
+//     fish /fɪʃ/、very /ˈveri/、hat /hæt/（和双元音用单词录音一个道理）。
+//   · /eɪ/ /aʊ/ /ʊə/ —— 内容本就是正确的双元音，但盘上文件和清单写的
+//     Lingua Libre 原文件对不上（来源标注错了）；已换成核实过的原文件。
+// 其余 40 张内容不动。全部 48 张已去首尾静音、响度归一化到 -16 LUFS
+// （原来最轻的 /ɔɪ/ /f/ 约 -29 dB，现在各张最响 0.2 秒都在 -11～-17 dBFS）。
+// 48 个文件共约 1.4 MB（192k 码率，按需加载、不是一次全下）。
 
 export type PhonemeAudioEntry = {
   /** 站内 MP3 路径，如 /audio/phonemes/i-long.mp3 */
@@ -121,7 +133,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Pvanp7 (Lingua Libre)",
     license: "CC0",
     accent: "en-GB",
-    note: "stressed article 'a' = /eɪ/ in isolation; no bare /eɪ/ recording exists on Commons",
+    note: "stressed article 'a' = /eɪ/ in isolation; 2026-12-03 核查：盘上旧文件与该原文件对不上（标注错），已换成核实过的原文件",
   },
   "aɪ": {
     file: "/audio/phonemes/ai.mp3",
@@ -153,7 +165,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Pvanp7 (Lingua Libre)",
     license: "CC0",
     accent: "en-GB",
-    note: "bare diphthong; file is used on Wikipedia 'Received Pronunciation' article",
+    note: "bare diphthong; file is used on Wikipedia 'Received Pronunciation' article; 2026-12-03 核查：盘上旧文件与该原文件对不上（标注错），已换成核实过的原文件",
   },
   "ɪə": {
     file: "/audio/phonemes/ia.mp3",
@@ -177,7 +189,7 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
     author: "Pvanp7 (Lingua Libre)",
     license: "CC0",
     accent: "en-GB",
-    note: "bare diphthong; file is used on Wikipedia 'Received Pronunciation' article",
+    note: "bare diphthong; file is used on Wikipedia 'Received Pronunciation' article; 2026-12-03 核查：盘上旧文件与该原文件对不上（标注错），已换成核实过的原文件",
   },
   "p": {
     file: "/audio/phonemes/p.mp3",
@@ -223,31 +235,35 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
   },
   "f": {
     file: "/audio/phonemes/f.mp3",
-    source: "https://commons.wikimedia.org/wiki/File:Voiceless_labiodental_fricative.ogg",
-    author: "Karmosin",
-    license: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:En-uk-fish.ogg",
+    author: "Shtooka / Judith Franck",
+    license: "CC BY 3.0",
     accent: "en-GB",
+    note: "word 'fish' = /fɪʃ/; female voice, London. 2026-12-03 核查：原 Karmosin [fa] 音节里 [f] 太弱太轻（约 -29 dB）、听起来就是元音，改成例词录音",
   },
   "v": {
     file: "/audio/phonemes/v.mp3",
-    source: "https://commons.wikimedia.org/wiki/File:Voiced_labiodental_fricative.ogg",
-    author: "Karmosin",
-    license: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:En-uk-very.ogg",
+    author: "Shtooka / Judith Franck",
+    license: "CC BY 3.0",
     accent: "en-GB",
+    note: "word 'very' = /ˈveri/; female voice, London. 2026-12-03 核查：原 Karmosin [va] 音节里 [v] 被元音淹没，改成例词录音",
   },
   "θ": {
     file: "/audio/phonemes/th.mp3",
-    source: "https://commons.wikimedia.org/wiki/File:Voiceless_dental_fricative.ogg",
-    author: "Peter Isotalo",
-    license: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:LL-Q7979-Soundguys-think.wav",
+    author: "Soundguys (Lingua Libre)",
+    license: "CC0",
     accent: "en-GB",
+    note: "word 'think' = /θɪŋk/; British English. 2026-12-03 核查：原 Isotalo [θa] 音节里 [θ] 几乎听不见、整张就是元音，改成例词录音",
   },
   "ð": {
     file: "/audio/phonemes/dh.mp3",
-    source: "https://commons.wikimedia.org/wiki/File:Voiced_dental_fricative.ogg",
-    author: "Peter Isotalo",
-    license: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:LL-Q7979-Soundguys-this.wav",
+    author: "Soundguys (Lingua Libre)",
+    license: "CC0",
     accent: "en-GB",
+    note: "word 'this' = /ðɪs/; British English. 2026-12-03 核查：原 Isotalo [ða] 音节里 [ð] 几乎听不见、整张就是元音，改成例词录音",
   },
   "s": {
     file: "/audio/phonemes/s.mp3",
@@ -279,10 +295,11 @@ export const PHONEME_AUDIO: Record<string, PhonemeAudioEntry> = {
   },
   "h": {
     file: "/audio/phonemes/h.mp3",
-    source: "https://commons.wikimedia.org/wiki/File:Voiceless_glottal_fricative.ogg",
-    author: "Karmosin",
-    license: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:En-uk-hat.ogg",
+    author: "Shtooka / Judith Franck",
+    license: "CC BY 3.0",
     accent: "en-GB",
+    note: "word 'hat' = /hæt/; female voice, London. 2026-12-03 核查：原 Karmosin [ha] 音节里 [h] 只是送气、听起来就是元音，改成例词录音",
   },
   "tʃ": {
     file: "/audio/phonemes/ch.mp3",

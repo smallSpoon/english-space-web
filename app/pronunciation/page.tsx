@@ -535,26 +535,6 @@ export default function PronunciationPage() {
       </Step>
       </div>
 
-      <Step open={openStep === "layers"} onToggle={() => toggleStep("layers")} title="5 层分组讲解" sub="前元音 → 后元音与中央元音 → 双元音 → 辅音清浊对 → 塞擦鼻音近音">
-        <div className="space-y-4">
-          {PRON_LAYERS.map((layer: any) => (
-            <div key={layer.name} className="rounded border bg-white p-4">
-              <h3 className="font-bold">{layer.name}</h3>
-              <p className="text-sm text-gray-600 mt-1">{layer.hint}</p>
-              {(layer.socratic ?? []).length > 0 && (
-                <HiddenDetails label="追问">
-                  <ul className="text-sm list-disc pl-5 space-y-1">
-                    {layer.socratic.map((q: string, i: number) => (
-                      <li key={i}>{q}</li>
-                    ))}
-                  </ul>
-                </HiddenDetails>
-              )}
-            </div>
-          ))}
-        </div>
-      </Step>
-
       <Step open={openStep === "quick"} onToggle={() => toggleStep("quick")} title="音标速查点读" sub="单元音 12 · 双元音 8 · 辅音 28">
         <div className="rounded border bg-white p-4">
           {KIND_ORDER.map((kind) => (
@@ -597,6 +577,29 @@ export default function PronunciationPage() {
       <Step open={openStep === "route"} onToggle={() => toggleStep("route")} title="系统发音路线图 · 3 段 8 课" sub="地基先听见区别 → 单词层重音是骨架 → 句子层美式连读的真相">
         <div className="rounded border bg-white p-4">
           <LessonList stages={PRON_STAGES} pillar="pronunciation" socratic={SOCRATIC} links={LESSON_LINKS} />
+        </div>
+      </Step>
+
+      {/* 5 层分组讲解移到费曼输出前面（用户 2026-12-03 11:05 要求）：辅助资料
+          顺序改为 读音说明 → 音标速查点读 → 455 词音标对照 → 系统发音路线图 →
+          5 层分组讲解 → 费曼输出。 */}
+      <Step open={openStep === "layers"} onToggle={() => toggleStep("layers")} title="5 层分组讲解" sub="前元音 → 后元音与中央元音 → 双元音 → 辅音清浊对 → 塞擦鼻音近音">
+        <div className="space-y-4">
+          {PRON_LAYERS.map((layer: any) => (
+            <div key={layer.name} className="rounded border bg-white p-4">
+              <h3 className="font-bold">{layer.name}</h3>
+              <p className="text-sm text-gray-600 mt-1">{layer.hint}</p>
+              {(layer.socratic ?? []).length > 0 && (
+                <HiddenDetails label="追问">
+                  <ul className="text-sm list-disc pl-5 space-y-1">
+                    {layer.socratic.map((q: string, i: number) => (
+                      <li key={i}>{q}</li>
+                    ))}
+                  </ul>
+                </HiddenDetails>
+              )}
+            </div>
+          ))}
         </div>
       </Step>
 

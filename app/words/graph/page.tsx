@@ -67,7 +67,7 @@ import { WORD_LEVELS, readStoredLevel, type WordLevel } from "../../../lib/word-
 import { useCenterOnOpen } from "../../../lib/use-center-on-open";
 import { EXTERNAL_TIERS, frqToLevel, loadTier, type ExternalTierId } from "../../../lib/wordlists";
 import { addWordCard } from "../../../lib/word-cards";
-import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, slashPhonetic, stripOuterParens, parseTierZh, type ResolvedWord, type WordAnchor } from "../../../components/reader";
+import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, useCardDrag, slashPhonetic, stripOuterParens, parseTierZh, type ResolvedWord, type WordAnchor } from "../../../components/reader";
 import SpeakButton from "../../../components/SpeakButton";
 import { speakWord } from "../../../lib/speak";
 import { playFlyAway, unlockAudio } from "../../../lib/sfx";
@@ -790,6 +790,10 @@ export default function WordGraphPage() {
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressedRef = useRef(false); // 这次按是长按，压住随后的一次 click（长按不出卡）
   const [cardPos, setCardPos] = useState<{ left: number; top: number; x: string } | null>(null); // 单词卡贴着被点的词出现的位置；x 是横向偏移（放左边时 -100% 让右沿贴词）
+  // 快卡也可拖拽（2026-12-03 用户要求：全站所有单词卡片都能拖到屏幕
+  // 任何地方；之前只有完整版能拖）。和完整卡/简单提示同一套 useCardDrag：
+  // 点卡片任意地方（按钮/链接除外）按住拖，换词时回到贴词的默认位置。
+  const quickDrag = useCardDrag(selected?.w.word ?? null);
   const [wordAnchor, setWordAnchor] = useState<WordAnchor | null>(null); // 被点单词的点坐标锚点：完整卡贴着词弹出来（词在屏幕中间，卡也在屏幕中间）
   const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
   const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
@@ -1855,10 +1859,15 @@ export default function WordGraphPage() {
           <div className="fixed inset-0 z-40 bg-black/20" onClick={closeOverlay} aria-hidden="true" />
           {selected && (
           <div
-            className="fixed z-50 max-h-[80vh] w-fit min-w-[min(280px,92vw)] max-w-[min(92vw,420px)] overflow-y-auto rounded-2xl border bg-white p-5 shadow-2xl"
-            style={{ left: cardPos?.left ?? "50%", top: cardPos?.top ?? "50%", transform: cardPos ? `translateX(${cardPos.x})` : "translateX(-50%)" }}
+            className="fixed z-50 max-h-[80vh] w-fit min-w-[min(280px,92vw)] max-w-[min(92vw,420px)] cursor-grab overflow-y-auto rounded-2xl border bg-white p-5 shadow-2xl"
+            style={{ left: cardPos?.left ?? "50%", top: cardPos?.top ?? "50%", transform: cardPos ? `translateX(${cardPos.x}) translate(${quickDrag.offset.x}px, ${quickDrag.offset.y}px)` : `translateX(-50%) translate(${quickDrag.offset.x}px, ${quickDrag.offset.y}px)`, touchAction: "pan-y" }}
             role="dialog"
             aria-label={`复习：${selected.w.word}`}
+            onPointerDown={quickDrag.onPointerDown}
+            onPointerMove={quickDrag.onPointerMove}
+            onPointerUp={quickDrag.onPointerUp}
+            onPointerCancel={quickDrag.onPointerCancel}
+            onClickCapture={quickDrag.onClickCapture}
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-black tracking-[0.14em] text-gray-500">不认识 · 看意思</span>

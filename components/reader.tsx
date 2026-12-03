@@ -429,7 +429,11 @@ function placeWordCard(anchor: WordAnchor | null): CardPlacement {
 // 抬手后的那次点击会被吞掉，不会一拖完就把卡片关掉。卡片被夹住，顶边
 // 始终留在屏幕内、至少留 200px（短卡整张）在屏内，拖不出去、找不回来。
 // 新开一张卡时偏移清零，回到单词旁的默认位置。
-function useCardDrag(resetKey: string | null) {
+/** 单词卡拖拽（2026-12-03 用户要求：全站所有单词卡片都能拖到屏幕任何地方）：
+    点卡片任意地方（按钮/链接/输入框除外）按住拖，可挪到屏幕任意角落；
+    移动 <8px 算点一下，拖完抬手那次点击被吞掉、不会一拖完就关；
+    卡片被夹住、顶边始终留在屏内；新开一张卡时回到默认位置。 */
+export function useCardDrag(resetKey: string | null) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const offsetRef = useRef(offset);
   offsetRef.current = offset;

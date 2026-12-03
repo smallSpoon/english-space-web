@@ -1294,10 +1294,8 @@ export default function WordGraphPage() {
     setUnknown((prev) => new Set(prev).add(word));
     setKnown((prev) => { const n = new Set(prev); n.delete(word); return n; });
     // 不认识：进艾宾浩斯复习（review_items，step 0 当天到期），和“加入单词卡”同一个入口。
-    const res = await addWordCard(word, user?.id ?? null);
-    setMsg(res.savedTo === "account"
-      ? `“${word}”不认识，已加入单词卡，下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}（艾宾浩斯）。它留在团里，下一批还会遇见。`
-      : `“${word}”不认识，已加入单词卡，下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}。它留在团里，下一批还会遇见。`);
+    // 直接加入就行，不用提示（2026-12-03 用户：删掉黑色框提示）。
+    await addWordCard(word, user?.id ?? null);
     closeOverlay();
   }, [user, closeOverlay]);
 

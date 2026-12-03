@@ -839,17 +839,17 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
         onClick={(e) => { if ((e.target as HTMLElement).closest("button, a, summary, input, select, textarea, [role='button']")) return; onClose(); }}
       >
         <div className="overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[0_10px_44px_rgba(0,0,0,0.35)]" style={{ maxHeight: place.maxH }}>
-          {/* 简单版和完整版样式一模一样（用户 2026-12-03）：版面大小、字体、
-              色块、按钮都和完整版相同，只是不带 f 讲解句、搭配、词根记忆、
-              例句、加入单词卡、展开更多。 */}
+          {/* 简单版（用户 2026-12-03）：大小粗细按玩一玩快卡那张截图——
+              顶行一排紧凑：单词（大、粗）+ 音标 + 读音 + 等级色块 + 词性；
+              意思在下面、大一号。只比完整版少 f 讲解句、搭配、词根记忆、
+              例句、加入单词卡、展开更多。截图里 see 没有注音（那张本身
+              没显示音标），有音标的词照常显示 /…/。 */}
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <span className="text-[11px] font-black tracking-[0.14em] text-[var(--dim)]">词卡</span>
             <button onClick={onClose} className="min-h-[44px] lg:min-h-0 rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold" aria-label="收起提示">收起 ✕</button>
           </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="en text-lg font-bold">{tip.display}</span>
-          </div>
-          <p className="mt-1 flex items-center gap-2 flex-wrap text-sm">
+          <div className="mt-2 flex items-center gap-2 flex-wrap">
+            <span className="en text-2xl font-bold">{tip.display}</span>
             {tip.phonetic ? (
               <span className="text-[var(--dim)]">{slashPhonetic(tip.phonetic)}</span>
             ) : (
@@ -859,15 +859,15 @@ export function MinimalWordTip({ tip, anchor, onClose }: { tip: MinimalWordTipDa
             {tip.wordLevel && LEVEL_COLOR[tip.wordLevel] && (
               <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[tip.wordLevel] }}>{tip.wordLevel}</span>
             )}
-            {tip.speakIsRecording && tip.speakEntry && (
-              <span className="text-xs text-[var(--dim)]">
-                真人录音：{tip.speakEntry.author}（{tip.speakEntry.license}）·{" "}
-                <a href={tip.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
-              </span>
-            )}
-          </p>
-          <p className="mt-1 text-sm">
-            {tip.pos && <span className="text-[var(--dim)]">{tip.pos} </span>}
+            {tip.pos && <span className="text-[var(--dim)]">{tip.pos}</span>}
+          </div>
+          {tip.speakIsRecording && tip.speakEntry && (
+            <p className="mt-1 text-xs text-[var(--dim)]">
+              真人录音：{tip.speakEntry.author}（{tip.speakEntry.license}）·{" "}
+              <a href={tip.speakEntry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
+            </p>
+          )}
+          <p className="mt-1 text-base">
             <span className="text-[#C8432B]">（{tip.zh ? tip.zh : "暂无释义"}）</span>
           </p>
         </div>

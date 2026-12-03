@@ -129,18 +129,6 @@ function sizeTierIndex(size: number, isDesktop: boolean): number {
   }
   return tiers.length - 1;
 }
-// 同一个单词永远同一个大小（用户 2026-12-03 18:10 明确：
-// “固定同一个单词同一个大小”）：大小由词本身的哈希决定，不随
-// 批次重抽；换一批再见到同一个词，大小不变。倾斜角仍每批随机。
-function wordHash(s: string): number {
-  let h = 2166136261 >>> 0;
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return h >>> 0;
-}
-function wordSize(word: string, isDesktop: boolean): number {
-  return drawSize(mulberry32(wordHash(word)), isDesktop);
-}
-
 function drawSize(rand: () => number, isDesktop: boolean): number {
   const tiers = SIZE_TIERS(isDesktop);
   const u = rand();
@@ -401,7 +389,7 @@ function pickItems(pool: PoolWord[], seed: number, w: number, h: number, countOv
   // （弹窗）字号不动。
   const isDesktop = w >= 700;
   const sized = (w2: PoolWord): CloudWord => {
-    const s = wordSize(w2.word, isDesktop); // 大小由词本身定（见 wordSize）
+    const s = drawSize(rand, isDesktop); // 每批重抽：同一个词每次大小随机，不固定（用户 2026-12-03 18:32 纠正：同一个单词不应该永远同一个大小，恰恰相反）
     return { ...w2, x: 0, y: 0, size: s, tilt: rand() * Math.PI * 2 };
   };
   const items: CloudWord[] = [];

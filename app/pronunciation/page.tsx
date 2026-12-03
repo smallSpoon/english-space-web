@@ -75,11 +75,10 @@ export default function PronunciationPage() {
   // 悬浮分组：悬停在网格上时，48 个音同时分成 5 组显示；移开恢复干净网格。
   // hoverGroup = 悬停的那一组（高亮），hoverOn = 指针在网格上。
   // 分组开关按钮已按用户要求去掉：分组只靠悬停显示，不靠按钮锁定。
-  // ——但触屏没有悬停：手机上分组默认就该一直显示，不能靠 hover。
-  // isTouch = 粗指针设备（hover: none）。之前只在挂载时 setHoverOn(true)
-  // 一次，手指一划触发 mouseleave 就关掉、再也回不来，手机上默认变回
-  // 48 张无差别、只有划过才分组——是反的。改成：触屏时 showGroups 恒为真，
-  // mouseleave 直接忽略，高亮/变淡只在桌面生效。
+  // 手机上没有悬停：用户 2026-12-03 11:01 定，手机打开就是 48 张放一起、
+  // 不分组——触屏时 showGroups 恒为假，分组只在桌面鼠标悬停时出现。
+  // （之前 93f1220 走反了：让触屏默认一直显示分组，用户说打开还是分开的，
+  // 已按这次的选择改回来。）
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
   const [hoverOn, setHoverOn] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
@@ -130,10 +129,10 @@ export default function PronunciationPage() {
       }),
     []
   );
-  // 触屏常显分组：粗指针设备（hover: none）上分组标题默认一直显示，
-  // 不靠悬停；桌面（有鼠标）仍只靠悬停，不动桌面行为。
-  const showGroups = isTouch || hoverOn;
-  // 触屏上没有“悬停的那一组”：高亮/变淡只在桌面算，手机上各组一律平等显示。
+  // 分组只靠桌面鼠标悬停：触屏（hover: none）上 showGroups 恒为假，
+  // 打开就是 48 张连续排在一起，不出现分组标题；桌面仍是悬停才分组。
+  const showGroups = !isTouch && hoverOn;
+  // 触屏上没有“悬停的那一组”：高亮/变淡只在桌面算，手机上各卡一律平等显示。
   const effectiveHoverGroup = isTouch ? null : hoverGroup;
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia?.("(hover: none)").matches) setIsTouch(true);
@@ -327,7 +326,7 @@ export default function PronunciationPage() {
       <div
         className={`ipa-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 xl:gap-2${showGroups ? " ipa-grouped" : ""}`}
         onMouseEnter={() => setHoverOn(true)}
-        onMouseLeave={() => { if (isTouch) return; setHoverOn(false); setHoverGroup(null); }}
+        onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
       >
         {PRON_LAYERS.map((layer: any, li: number) => {
           const meta = groupMeta[li];

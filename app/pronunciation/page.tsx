@@ -82,6 +82,10 @@ export default function PronunciationPage() {
   // 已改回来：悬停分组桌面手机都生效。）
   const [hoverGroup, setHoverGroup] = useState<string | null>(null);
   const [hoverOn, setHoverOn] = useState(false);
+  // 点卡片钉住的组：弹层盖住网格后，网格收不到鼠标事件、hoverGroup 会被
+  // 清掉，钉住的组让弹层后方仍保持该组高亮、其余组变淡；关弹层时清掉。
+  const [pinnedGroup, setPinnedGroup] = useState<string | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
   const [isTouch, setIsTouch] = useState(false);
   // 一步一步展开：一次只展开一步（null = 全部收起，回到干净状态）。
   const [openStep, setOpenStep] = useState<string | null>("quick");
@@ -134,8 +138,12 @@ export default function PronunciationPage() {
   // 或任意一张音标卡片的口腔图正开着（点卡片是分组停留状态）。
   // 打开时两者都假，48 张连续排在一起。
   const showGroups = hoverOn || selected !== null;
-  // 高亮的那一组：悬停时是悬停的组，点开卡片时是那张卡片所在的组。
-  const effectiveHoverGroup = hoverGroup;
+  // 高亮的那一组：正划过时是划过的组，弹层开着时是点开卡片钉住的组。
+  const effectiveHoverGroup = hoverGroup ?? pinnedGroup;
+  // 分组刚出现时，若网格顶部被顶出可视区（分组表头插入后网格变长、居中
+  // 布局会把顶部推上去），只滚到刚好看见顶部；已经看得见就不动。
+  // 只在悬停分组时做，弹层开着时不滚（弹层盖住了网格，滚了也看不见）。
+  useEffect(() => { if (showGroups && !selected) gridRef.current?.scrollIntoView({ block: "nearest" }); }, [showGroups, selected]);
   useEffect(() => {
     if (typeof window !== "undefined" && window.matchMedia?.("(hover: none)").matches) setIsTouch(true);
   }, []);
@@ -180,16 +188,16 @@ export default function PronunciationPage() {
     onSpeakSymbol(id);
     // 点卡片才分组：把这张卡片所在的组记成高亮组，弹层开着时网格就分组显示。
     const layer = PRON_LAYERS.find((l: any) => (l.ids as string[]).includes(id));
-    if (layer) setHoverGroup(layer.name);
+    if (layer) { setHoverGroup(layer.name); setPinnedGroup(layer.name); }
     setSelected(id);
   };
   const selectedSound = selected ? PRON_SOUNDS.find((x: any) => x.id === selected) : null;
 
-  // 关掉口腔图就恢复回放一起：弹层关掉时把高亮组清掉；手机上还要把
-  // hoverOn 也清掉（手指早已离开，iOS 未必补发 mouseleave，不清就
-  // 会一直分组），selected 一空 showGroups 即为假，网格恢复 48 张
+  // 关掉口腔图就恢复回放一起：弹层关掉时把高亮组、钉住的组都清掉；手机
+  // 上还要把 hoverOn 也清掉（手指早已离开，iOS 未必补发 mouseleave，
+  // 不清就会一直分组），selected 一空 showGroups 即为假，网格恢复 48 张
   // 连续排。桌面不清理 hoverOn：鼠标还悬停在网格上时仍按悬停显示。
-  useEffect(() => { if (!selected) { setHoverGroup(null); if (isTouch) setHoverOn(false); } }, [selected, isTouch]);
+  useEffect(() => { if (!selected) { setHoverGroup(null); setPinnedGroup(null); if (isTouch) setHoverOn(false); } }, [selected, isTouch]);
 
   // Esc 关弹层（48 音标弹层、自然拼读弹层共用）。
   useEffect(() => {
@@ -337,9 +345,18 @@ export default function PronunciationPage() {
           （无表头时连续排）；悬停分组时每层前出现整宽表头，网格改固定行高、
           卡片不缩水，只在悬停时产生内滚。内容、颜色一处不动。 */}
       <div
+        ref={gridRef}
         className={`ipa-grid grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-3 xl:gap-2${showGroups ? " ipa-grouped" : ""}`}
         onMouseEnter={() => setHoverOn(true)}
         onMouseLeave={() => { setHoverOn(false); setHoverGroup(null); }}
+        onPointerMove={(e) => {
+          // 高亮只跟真正的指针移动走：表头插入会让网格下移、静止的鼠标落
+          // 到另一张卡片上，用 onMouseEnter 会高亮错组；pointermove 只在
+          // 指针真动时触发，布局位移不会误触。手指滑动时同样触发。
+          const el = (e.target as HTMLElement).closest?.("[data-layer]");
+          const g = el?.getAttribute("data-layer");
+          if (g) setHoverGroup(g);
+        }}
       >
         {PRON_LAYERS.map((layer: any, li: number) => {
           const meta = groupMeta[li];
@@ -349,8 +366,8 @@ export default function PronunciationPage() {
             <Fragment key={layer.name}>
               {showGroups && (
                 <div
+                  data-layer={layer.name}
                   className={`snap-start col-span-full flex items-baseline gap-2 flex-wrap border-l-4 pl-2 pt-1 xl:pt-0 ${active ? "border-[#9A7414]" : "border-gray-300"}`}
-                  onMouseEnter={() => setHoverGroup(layer.name)}
                 >
                   <span className={`ipa-head text-sm xl:text-[10px] xl:leading-none font-bold ${active ? "text-[#9A7414]" : "text-gray-700"}`}>{meta?.short}</span>
                   <span className="ipa-head text-xs xl:text-[10px] xl:leading-none text-gray-500">· {meta?.count} 个音</span>
@@ -361,10 +378,9 @@ export default function PronunciationPage() {
                 const s = PRON_SOUNDS.find((x: any) => x.id === id);
                 if (!s) return null;
                 return (
-                  <article key={id} id={`sound-${id}`} className={`snap-start ${dimmed ? "opacity-50" : ""}`}>
+                  <article key={id} id={`sound-${id}`} data-layer={layer.name} className={`snap-start ${dimmed ? "opacity-50" : ""}`}>
                     <button
                       onClick={() => openSound(id)}
-                      onMouseEnter={() => setHoverGroup(layer.name)}
                       onFocus={() => { setHoverOn(true); setHoverGroup(layer.name); }}
                       className={`ipa-card-btn w-full h-full flex flex-col items-center rounded border bg-white p-3 xl:px-1 xl:py-1 text-center shadow-sm cursor-pointer transition-all hover:bg-[#F7F3EB] hover:shadow-md hover:border-[#9A7414]/60 hover:-translate-y-0.5 ${showGroups && active ? "border-[#9A7414] bg-[#FDFBF7]" : ""}`}
                       aria-label={`音标 /${id}/，${s.name}，点按读音标并打开口腔图`}

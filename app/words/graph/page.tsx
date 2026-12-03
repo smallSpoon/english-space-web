@@ -1551,34 +1551,28 @@ export default function WordGraphPage() {
     <div className="relative flex flex-col justify-center lg:ml-[calc(50%-50vw+24px)] lg:w-[calc(100vw-48px)]" style={{ minHeight: pageMinH }}>
       <style>{`
         .cloud-word { transition: left 0.6s cubic-bezier(.34,1.56,.64,1), top 0.6s cubic-bezier(.34,1.56,.64,1), opacity 0.45s ease; } /* 散开像炸开一样：词冲过目标点再弹回来一点，有冲击感 */
-        /* 词的悬停淡黄底 + 下划线，只给真正能悬停的指针（鼠标）：
-           触屏点一下也会触发 :hover、手指拿开后没“移开”可清，黄底就粘住
-           不走（2026-12-03 用户：手机和网页双击都出黄底）。hover:hover 只在
-           鼠标设备上成立，手机上点词不再出黄底和下划线，桌面鼠标悬停照常。 */
+        /* 词的悬停下划线，只给真正能悬停的指针（鼠标）。
+           黄底已删掉（用户 2026-12-03 22:54：网页端和手机端黄色底色都删掉）——
+           之前是淡黄底 + 下划线，触屏点一下也会触发 :hover、手指拿开后没“移开”
+           可清，黄底就粘住不走（2026-12-03 用户：手机和网页双击都出黄底）。
+           现在悬停只剩一条下划线，没有底色；手机上点词也不再出黄底。 */
         @media (hover: hover) {
-          .cloud-word button:hover { background-color: #F5ECD2; text-decoration: underline; }
-          /* 悬停翻词（用户 2026-12-03 21:46）：鼠标经过单词，词翻个面、
-             背面是词性 + 中文翻译（只取第一义，一眼能看完）；同时自动
-             读一遍发音（发音走 JS 的 onMouseEnter，带 120ms 防抖，扫过
-             不读、停下才读）。只给鼠标设备，触屏不翻（hover: hover）。
-             翻转走里层 span（preserve-3d + backface 隐藏），按钮本身
-             的 rotate(tilt) 不动，两者不打架；飞走中的词没有翻转层。
-             背面是一块实色色块（用户 2026-12-03 22:15：不是单词转过来
-             再叠加意思——那会和单词重叠、看不清；一面是单词、一面是
-             色块）：等级色底 + 白字 + 圆角，盖住单词、不透出来。
-             翻转整套样式只在 hover:hover 里（用户 2026-12-03 22:47：
-             手机端不翻转单词，单词尾部自带词性加意思，就像刚才那样的——
-             手机上背面就是个普通 inline 元素，直接跟在单词尾巴后头）。 */
-          .cloud-word button.word-flip { perspective: 700px; }
-          .cloud-word button.word-flip .word-flip-inner { display: inline-block; position: relative; transform-style: preserve-3d; transition: transform 0.45s ease; }
-          .cloud-word button.word-flip .word-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-          .cloud-word button.word-flip .word-flip-back { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateY(180deg); white-space: nowrap; }
-          .cloud-word button.word-flip:hover .word-flip-inner { transform: rotateY(180deg); }
+          .cloud-word button:hover { text-decoration: underline; }
+          /* 翻转已整个去掉（用户 2026-12-03
+             22:51：手机端和网页端都不需要翻转，单词尾部接着词性和意思，
+             字体很小）——词性 + 第一义直接跟在单词后面显示，不翻面。 */
         }
         /* 单击出卡时，卡对应的词加下划线（用户 2026-12-03 22:13）：点哪个词、
            哪个词就划线，卡关掉线就消失；和悬停的下划线一样，只划线、不加底色。
            不放进 hover:hover——手机点一下也要划线。 */
         .cloud-word button.card-open { text-decoration: underline; }
+        /* 手机端（hover: none）词尾不加色块、直接显示单词的等级色
+           （用户 2026-12-03 22:58）。背面 inline 样式写了等级色底 + 白字，
+           这里用 !important 盖掉：底色变透明、字色继承按钮的等级色、
+           只留 2px 间距。桌面端（hover: hover）不动，仍是色块白字。 */
+        @media (hover: none) {
+          .cloud-word button .word-flip-back { background-color: transparent !important; color: inherit !important; padding: 0 2px !important; }
+        }
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
         /* 弹珠随机跳（用户 2026-12-03 21:58：原来是沿原路来回摆，
            没有用力跳的感觉；现在改成松手后先跳到屏幕的任意其他地方
@@ -1968,7 +1962,9 @@ export default function WordGraphPage() {
                               <span
                                 className="word-flip-face word-flip-back"
                                 style={{
-                                  fontSize: `${Math.min(28, Math.max(12, w.size * 0.45))}px`,
+                                  // 词尾的词性 + 第一义，字体很小（用户 2026-12-03 22:51）：
+                                  // 词号的 0.3 倍、封顶 16px、保底 10px；之前是 0.45 倍、封顶 28px，太大。
+                                  fontSize: `${Math.min(16, Math.max(10, w.size * 0.3))}px`,
                                   backgroundColor: LEVEL_COLOR[w.level] ?? "#1f2937",
                                   color: "#fff",
                                   padding: "2px 10px",

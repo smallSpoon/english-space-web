@@ -218,17 +218,14 @@ function playWhistle(ac: AudioContext, t0: number, dur: number, f0: number): voi
 // （2026-12-03 用户要求：三个音效再增强）嗡嗡声更躁：再加第三只
 // 苍蝇（三只打架）、音量更大、音高跳得更 wild、翅膀扑腾更快、
 // 绕圈转得更快，耳边嗡嗡嗡停不下来。
-// （2026-12-03 21:29 用户：苍蝇声更嗡嗡嗡一点）再加第四只苍蝇、
-// 音量更大、翅膀扑得更快更狠、音高跳得更快更 wild、高频放开一点，
-// 嗡嗡声更浓更吵。
 function flyBuzz(ac: AudioContext, t0: number, dur: number, baseFreq: number): void {
   const osc = ac.createOscillator();
   osc.type = "sawtooth";
   osc.frequency.setValueAtTime(baseFreq, t0);
-  let t = t0 + 0.02;
+  let t = t0 + 0.03;
   while (t < t0 + dur) {
-    osc.frequency.setValueAtTime(baseFreq * (0.6 + Math.random() * 0.9), t);
-    t += 0.02 + Math.random() * 0.03;
+    osc.frequency.setValueAtTime(baseFreq * (0.7 + Math.random() * 0.7), t);
+    t += 0.03 + Math.random() * 0.04;
   }
   // 第二只苍蝇：音高偏高 3%，跟第一只打架、嗡嗡声更躁。
   const osc2 = ac.createOscillator();
@@ -238,22 +235,18 @@ function flyBuzz(ac: AudioContext, t0: number, dur: number, baseFreq: number): v
   const osc3 = ac.createOscillator();
   osc3.type = "sawtooth";
   osc3.frequency.value = baseFreq * 0.96;
-  // 第四只苍蝇：音高偏高 7%，四只一起打架、嗡嗡声更浓更吵。
-  const osc4 = ac.createOscillator();
-  osc4.type = "sawtooth";
-  osc4.frequency.value = baseFreq * 1.07;
   const lp = ac.createBiquadFilter();
   lp.type = "lowpass";
-  lp.frequency.value = 1400; // 高频放开一点，嗡嗡声更浓
+  lp.frequency.value = 1100; // 滤掉刺耳的高频毛刺
   const g = ac.createGain();
   g.gain.setValueAtTime(0.0001, t0);
-  g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.08);
-  g.gain.setValueAtTime(0.5, t0 + dur * 0.75);
+  g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.1);
+  g.gain.setValueAtTime(0.35, t0 + dur * 0.75);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   const trem = ac.createOscillator();
-  trem.frequency.value = 55; // 翅膀扑腾更快更狠
+  trem.frequency.value = 42; // 翅膀扑腾更快
   const tremGain = ac.createGain();
-  tremGain.gain.value = 0.2;
+  tremGain.gain.value = 0.13;
   trem.connect(tremGain).connect(g.gain);
 
   const pan = typeof ac.createStereoPanner === "function" ? ac.createStereoPanner() : null;
@@ -268,7 +261,6 @@ function flyBuzz(ac: AudioContext, t0: number, dur: number, baseFreq: number): v
   osc.connect(lp).connect(g);
   osc2.connect(lp);
   osc3.connect(lp);
-  osc4.connect(lp);
   if (pan) g.connect(pan).connect(ac.destination);
   else g.connect(ac.destination);
   osc.start(t0);
@@ -277,8 +269,6 @@ function flyBuzz(ac: AudioContext, t0: number, dur: number, baseFreq: number): v
   osc2.stop(t0 + dur);
   osc3.start(t0);
   osc3.stop(t0 + dur);
-  osc4.start(t0);
-  osc4.stop(t0 + dur);
   trem.start(t0);
   trem.stop(t0 + dur);
   if (panLfo) {
@@ -393,10 +383,10 @@ function playMarbleTink(ac: AudioContext, t0: number, vol: number, freq: number)
   harm.stop(t0 + 0.14);
 }
 
-// 弹珠回弹声（用户 2026-12-03 20:58、21:29：玩一玩长按拖词松手，
-// 词像弹珠一样来回弹着回原位，4 次弹跳、有高有低，像小孩子很用力
-// 把弹珠丢下地上）。4 下，时间卡在弹回动画的弹点上（0.6s 的
-// 18/36/54/72% 处），音量与音调随弹的幅度递减。失败静默，不影响游戏。
+// 弹珠回弹声（用户 2026-12-03 21:58：玩一玩长按拖词松手，词像
+// 用力扔出去的弹珠——先跳到屏幕的任意其他地方两次，再跳回原地）。
+// 3 下，时间卡在两次落地和回原位的点上（0.9s 的 30/60/95% 处），
+// 音量与音调随跳递减。失败静默，不影响游戏。
 export async function playMarbleBounce(): Promise<void> {
   try {
     await unlockAudio();
@@ -407,11 +397,76 @@ export async function playMarbleBounce(): Promise<void> {
   if (!ac || ac.state !== "running") return;
   try {
     const t0 = ac.currentTime;
-    const dur = 0.6;
-    const vols = [0.9, 0.65, 0.45, 0.3];
-    const freqs = [1100, 950, 800, 650];
-    const fracs = [0.18, 0.36, 0.54, 0.72];
+    const dur = 0.9;
+    const vols = [0.9, 0.7, 0.5];
+    const freqs = [1100, 950, 800];
+    const fracs = [0.3, 0.6, 0.95]; // 落到随机处 A、落到随机处 B、回原位
     fracs.forEach((f, i) => playMarbleTink(ac, t0 + dur * f, vols[i], freqs[i]));
+  } catch {
+    // 音效失败不影响游戏
+  }
+}
+
+// 摇晃豆子（用户 2026-12-03 21:56：倒豆子时豆子在容器里哗啦哗啦的
+// 声音）。做法：一堆极短的带通噪声碎粒（15–40ms），中心频率随机
+// 700–2600Hz、声像随机，像很多小硬物互相碰撞；密度前密后疏
+// （刚倒出来最密，落定了变稀）；后半段再加几声豆子落地的轻“笃”
+// （低频短促的闷响）。失败静默，不影响游戏。
+export async function playBeanShake(durMs = 1400): Promise<void> {
+  try {
+    await unlockAudio();
+  } catch {
+    return;
+  }
+  const ac = ctx;
+  if (!ac || ac.state !== "running") return;
+  try {
+    const dur = Math.max(0.3, durMs / 1000);
+    const t0 = ac.currentTime + 0.02;
+    const noise = getNoise(ac);
+    // 碎粒：不规律的间隔，越往后越稀。
+    let t = t0;
+    while (t < t0 + dur) {
+      const frac = (t - t0) / dur; // 0→1
+      const gap = 0.012 + Math.random() * 0.035 * (1 + frac * 1.5);
+      const peak = (0.06 + Math.random() * 0.14) * (1 - frac * 0.45);
+      const src = ac.createBufferSource();
+      src.buffer = noise;
+      src.playbackRate.value = 0.8 + Math.random() * 0.6;
+      const bp = ac.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = 700 + Math.random() * 1900;
+      bp.Q.value = 2.5 + Math.random() * 2;
+      const g = ac.createGain();
+      const blen = 0.015 + Math.random() * 0.025;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.001, peak), t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + blen);
+      const pan = typeof ac.createStereoPanner === "function" ? ac.createStereoPanner() : null;
+      if (pan) pan.pan.value = Math.random() * 1.6 - 0.8;
+      src.connect(bp).connect(g);
+      if (pan) g.connect(pan).connect(ac.destination);
+      else g.connect(ac.destination);
+      src.start(t, Math.random() * 0.8, blen + 0.05);
+      src.stop(t + blen + 0.05);
+      t += gap;
+    }
+    // 落地轻“笃”：后半段，豆子砸到地上/豆子堆的闷响，低频短促。
+    const thuds = 6;
+    for (let i = 0; i < thuds; i++) {
+      const tt = t0 + dur * (0.45 + Math.random() * 0.5);
+      const o = ac.createOscillator();
+      o.type = "sine";
+      o.frequency.setValueAtTime(190 + Math.random() * 60, tt);
+      o.frequency.exponentialRampToValueAtTime(90, tt + 0.07);
+      const og = ac.createGain();
+      og.gain.setValueAtTime(0.0001, tt);
+      og.gain.exponentialRampToValueAtTime(0.1 + Math.random() * 0.06, tt + 0.005);
+      og.gain.exponentialRampToValueAtTime(0.0001, tt + 0.09);
+      o.connect(og).connect(ac.destination);
+      o.start(tt);
+      o.stop(tt + 0.12);
+    }
   } catch {
     // 音效失败不影响游戏
   }

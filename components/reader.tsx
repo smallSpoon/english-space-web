@@ -733,7 +733,7 @@ export function WordCardTop(props: {
   );
 }
 
-export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWord | null; anchor?: WordAnchor | null; onClose: () => void }) {
+export function WordCardSheet({ active, anchor, onClose, onAdd }: { active: ResolvedWord | null; anchor?: WordAnchor | null; onClose: () => void; onAdd?: (word: string) => void }) {
   const { user } = useAuth();
   const [saveMsg, setSaveMsg] = useState("");
   const [cardMsg, setCardMsg] = useState("");
@@ -885,6 +885,9 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
     const res = await addWordCard(active.key, user?.id ?? null);
     setCardDue(new Date(res.entry.dueAt).toLocaleDateString("zh-CN"));
     setCardAdded(true); // 点完按钮变红（用户 2026-12-03），字仍显示“加入单词卡”
+    // 通知调用方（玩一玩）：词已进单词卡，调用方可以同步自己的状态
+    // （比如图里把词标成“·待复习”）。不传 onAdd 时什么都不做。
+    onAdd?.(active.display);
     setCardMsg(res.savedTo === "account"
       ? `已加入单词卡，下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}（艾宾浩斯，单词篇·我的单词卡里到期可复习）。`
       : `已加入单词卡（仅本机，未登录），下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}。单词篇·我的单词卡里到期可复习；登录后可同步到账号。`);

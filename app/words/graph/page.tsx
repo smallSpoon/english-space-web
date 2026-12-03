@@ -66,11 +66,9 @@ import { WORD_LEVEL } from "../../../lib/content";
 import { WORD_LEVELS, type WordLevel } from "../../../lib/word-level";
 import { useCenterOnOpen } from "../../../lib/use-center-on-open";
 import { EXTERNAL_TIERS, frqToLevel, loadTier, type ExternalTierId } from "../../../lib/wordlists";
-import { addWordCard } from "../../../lib/word-cards";
-import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, useCardDrag, slashPhonetic, stripOuterParens, parseTierZh, type ResolvedWord, type WordAnchor } from "../../../components/reader";
-import SpeakButton from "../../../components/SpeakButton";
+import { resolveWord, useWordTap, WordCardSheet, MinimalWordTip, parseTierZh } from "../../../components/reader";
 import { speakWord } from "../../../lib/speak";
-import { playFlyAway, playMarbleBounce, unlockAudio } from "../../../lib/sfx";
+import { playFlyAway, playMarbleBounce, playBeanShake, unlockAudio } from "../../../lib/sfx";
 import { findRelations, wordsWithRelations, type RelationEdge } from "../../../lib/word-relations";
 import { supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../lib/auth";
@@ -187,7 +185,7 @@ function letterBurst(word: string, seed: number) {
   const rand = mulberry32((seed ^ hashStr(word)) >>> 0);
   return word.split("").map((ch) => {
     const ang = rand() * Math.PI * 2;
-    const dist = 900 + rand() * 1400; // 飞得更远、更夸张：900–2300px（用户 2026-12-03 21:38：加强消失的幅度）
+    const dist = 600 + rand() * 1000; // 飞得更远、更夸张：600–1600px
     return {
       ch,
       lx: Math.round(Math.cos(ang) * dist),
@@ -704,14 +702,47 @@ export default function WordGraphPage() {
   // 飞完才从团里拿掉，飞的时候词还在 DOM 里跑动画。
   const [flying, setFlying] = useState<Record<string, FlyParams>>({});
   const flyingRef = useRef<Record<string, FlyParams>>({});
-  const [selected, setSelected] = useState<{ w: CloudWord; resolved: ResolvedWord } | null>(null);
-  // 快卡“不认识”按钮点后变“已加入单词卡”（用户 2026-12-03 19:53）：
-  // 按钮默认只写“不认识”（短，不撑布局）；点后变“已加入单词卡”当确认，
-  // 卡片不立刻关、让用户看见这行字；换一个词重开卡时复位。
-  const [quickAdded, setQuickAdded] = useState(false);
-  useEffect(() => { setQuickAdded(false); }, [selected]);
-  // 卡片里这次发音的来源（2026-12-03）：有真人录音署名，没有写“合成语音 · 暂无真人录音”。
-  const [cardSpeak, setCardSpeak] = useState<{ word: string; isRecording: boolean; entry?: { author: string; license: string; source: string } } | null>(null);
+  // 悬停翻词的背面内容（用户 2026-12-03 21:46）：每个词的词性 +
+  // 中文翻译（只取第一义）。按批算一次，随批换；resolveWord 先查
+  // 站内/词表释义，没有时用词条自带的 zh（parseTierZh）补。
+  const hoverInfo = useMemo(() => {
+    const m = new Map<string, { pos?: string; zh?: string }>();
+    for (const w of batch) {
+      const r = resolveWord(w.word, []);
+      let pos = r.pos;
+      let zh = r.zh ? r.zh.split(/[,，;；、]/)[0].trim() : undefined;
+      if (!pos || !zh) {
+        // parseTierZh 回的是 { pos, first }（first 已是第一义）。
+        const t = w.zh ? parseTierZh(w.zh) : { pos: "", first: "" };
+        pos = pos ?? (t.pos || undefined);
+        zh = zh ?? (t.first || undefined);
+      }
+      m.set(w.word, { pos, zh });
+    }
+    return m;
+  }, [batch]);
+  // 悬停发音防抖（用户 2026-12-03 21:46：鼠标经过自动发音）：鼠标
+  // 扫过不停留不读，停下 120ms 才读；移开取消。正在按住/拖着词时
+  // 不读（拖的时候划过别的词不该出声）。
+  const hoverSpeakTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onWordHover = useCallback((w: CloudWord) => {
+    if (pressRef.current) return;
+    if (hoverSpeakTimer.current) clearTimeout(hoverSpeakTimer.current);
+    hoverSpeakTimer.current = setTimeout(() => { speakWord(w.word, undefined, 0.9); }, 120);
+  }, []);
+  const onWordLeave = useCallback(() => {
+    if (hoverSpeakTimer.current) { clearTimeout(hoverSpeakTimer.current); hoverSpeakTimer.current = null; }
+  }, []);
+  // 翻面背面的文案：词性 + 中文第一义。释义里若已带词性（如“n. 能力”）
+  // 就不重复贴一遍；都没有就写“暂无释义”，不现编。
+  const flipBack = useCallback((info?: { pos?: string; zh?: string }) => {
+    if (!info) return "暂无释义";
+    if (info.zh) {
+      if (info.pos && !info.zh.startsWith(info.pos)) return `${info.pos} ${info.zh}`;
+      return info.zh;
+    }
+    return info.pos ?? "暂无释义";
+  }, []);
   // 单词网（2026-12-02 用户要求）：点词时，有逻辑关系（同义词 /
   // 同前缀 / 同词根）的词之间连线织网、线上标关系；拖住网里的词
   // 拉，跟它连着的词被线拽着跟着动、松手弹回。网出现时卡片照常
@@ -720,10 +751,10 @@ export default function WordGraphPage() {
   const [netEdges, setNetEdges] = useState<RelationEdge[]>([]);
   const [netPos, setNetPos] = useState<Record<string, { x: number; y: number }>>({});
   const [dragWord, setDragWord] = useState<string | null>(null);
-  // 弹回时像玻璃球一样在屏幕上 360 度乱弹着回原位（用户 2026-12-03
-  // 20:54：目前保存不变，只改弹回原位这段路径；不是上下弹，是屏幕
-  // 360 度——每次弹的方向随机、幅度递减，0.6s 内弹 4 下回正；
-  // 21:19 纠正：是玻璃球不是玻璃弹珠，球比弹珠大、有分量）。
+  // 弹珠随机跳（用户 2026-12-03 21:58）：松手后不再沿原路来回摆，
+  // 而是像用力扔出去的弹珠——先跳到屏幕的任意其他地方两次，
+  // 再跳回原地。两次落点随机（离原位 150–420px、互相离得远）、
+  // 0.9 秒跳完，每落一下配一声弹珠的“叮”。
   const [bounce, setBounce] = useState<{ word: string; o: { x: number; y: number }[] } | null>(null);
   const bounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragRef = useRef<{ word: string; startX: number; startY: number; baseX: number; baseY: number; moved: boolean; lastDx: number; lastDy: number } | null>(null);
@@ -734,12 +765,6 @@ export default function WordGraphPage() {
   const pressRef = useRef<{ word: string; startX: number; startY: number; moved: boolean } | null>(null);
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressedRef = useRef(false); // 这次按是长按，压住随后的一次 click（长按不出卡）
-  const [cardPos, setCardPos] = useState<{ left: number; top: number; x: string } | null>(null); // 单词卡贴着被点的词出现的位置；x 是横向偏移（放左边时 -100% 让右沿贴词）
-  // 快卡也可拖拽（2026-12-03 用户要求：全站所有单词卡片都能拖到屏幕
-  // 任何地方；之前只有完整版能拖）。和完整卡/简单提示同一套 useCardDrag：
-  // 点卡片任意地方（按钮/链接除外）按住拖，换词时回到贴词的默认位置。
-  const quickDrag = useCardDrag(selected?.w.word ?? null);
-  const [wordAnchor, setWordAnchor] = useState<WordAnchor | null>(null); // 被点单词的点坐标锚点：完整卡贴着词弹出来（词在屏幕中间，卡也在屏幕中间）
   const [showChrome, setShowChrome] = useState(false); // 悬浮可选项：平时藏起，鼠标移到顶部才浮现
   const [showNote, setShowNote] = useState(false); // 底部小字说明：平时藏起，鼠标移到最底部才浮现（和上面两排一样悬浮隐藏）
   const [msg, setMsg] = useState("");
@@ -967,8 +992,8 @@ export default function WordGraphPage() {
       // 6–70px 的带子里——有高有低，像豆子堆在地上，不排成整齐一行。
       const landX = Math.round(Math.min(Math.max(24 + rand() * Math.max(48, cloudW - 48), ww / 2 + 6), Math.max(ww / 2 + 6, cloudW - ww / 2 - 6)));
       const landY = Math.round(cloudH - hh / 2 - 6 - rand() * 64);
-      const delay = Math.round(rand() * 700); // 持续不断、不规律：0–700ms 错开，一个接一个掉
-      const dur = Math.round(700 + rand() * 700); // 700–1400ms，速度各不同
+      const delay = Math.round(rand() * 500); // 持续不断、不规律：0–500ms 错开，一个接一个掉（用户 2026-12-03 21:56：速度再快一点）
+      const dur = Math.round(450 + rand() * 450); // 450–900ms，速度各不同（原来 700–1400ms；整轮最长约 1.4 秒，原来约 2.1 秒）
       maxMs = Math.max(maxMs, delay + dur);
       meta[w.word] = { delay, dur, landX, landY };
       // 起点：屏幕上方（y -60 到 -360，高的那个从视口上面掉进来），
@@ -979,6 +1004,9 @@ export default function WordGraphPage() {
     setBatch(starts);
     setBatchTotal(starts.length);
     setBeanPhase("falling");
+    // 摇晃豆子的声音（用户 2026-12-03 21:56）：豆子哗啦哗啦倒出来，
+    // 响整个倒豆子的过程（最长那个落完为止）；context 没跑起来就静默跳过。
+    void playBeanShake(maxMs);
     // 下一帧再把位置改到落点，触发 CSS 过渡（掉落）；最长那个落完就改成 landed。
     beanTimersRef.current.raf = requestAnimationFrame(() => {
       beanTimersRef.current.raf = requestAnimationFrame(() => {
@@ -997,6 +1025,8 @@ export default function WordGraphPage() {
     cancelBeanTimers();
     setBatch((cur) => (cur.length > 0 ? placePile(cur, layoutSeed(), cloudW, cloudH) : cur));
     setBeanPhase(null);
+    setBurst(false); // 收成聚拢的一堆：再点词才散开（不是直接出卡）
+    burstRef.current = false;
   };
   useEffect(() => {
     if (source !== "site" && tierPool === null) return; // 外部词表还在加载，等它
@@ -1005,33 +1035,28 @@ export default function WordGraphPage() {
     batchKeyRef.current = batchKey;
     if (keyChanged) {
       layoutNonceRef.current = 0;
-      // 首次访问默认散开（用户 2026-12-03 18:59）：第一批直接放射散开；
-      // 换一批 / 自动出新轮仍先聚拢、点一下再散开。
-      if (isFirstBatch) {
-        setBurst(true);
-        burstRef.current = true;
-      } else {
-        setBurst(false);
-        burstRef.current = false;
-      }
+      // 首次打开首页默认倒豆子（用户 2026-12-03 22:02）：第一批从屏幕
+      // 上方倒进来、落在底部，点屏幕任意地方收成聚拢的一堆；再点词
+      // 才散开。换一批 / 自动出新轮仍先聚拢、点一下再散开。
+      // （原来首次访问默认散开 placeRadial，2026-12-03 22:02 改成倒豆子。）
+      setBurst(false);
+      burstRef.current = false;
       // 新一批排除认识过的词（knownAll)：刚认识完的词下一轮不
       // 再出现；要是排除后一个不剩（这等级的词全认识了），就用
       // 全量再出一批——总比空团好。
       const fresh = filtered.filter((w) => !knownAll().has(w.word));
       const pool = fresh.length > 0 ? fresh : filtered;
       const items = pickItems(pool, seed, cloudW, cloudH, undefined, onlyRelated);
-      if (!isFirstBatch && beanDropNextRef.current) {
-        // 自动出新轮：倒豆子（用户 2026-12-03 21:35）。不是首次访问、
-        // 也不是手动换批（手动换批不置这个旗，走正常聚拢）。
+      if (isFirstBatch || beanDropNextRef.current) {
+        // 首次打开首页 / 自动出新轮：倒豆子（用户 2026-12-03 21:35、
+        // 22:02）。手动换批不置这个旗、也不是首次，走正常聚拢。
         beanDropNextRef.current = false;
         startBeanDrop(items);
       } else {
         // 正在倒豆子时换了批 / 改了筛选：取消倒豆子，正常出新批。
         cancelBeanTimers();
         setBeanPhase(null);
-        const next = isFirstBatch
-          ? placeRadial(items, layoutSeed(), cloudW, cloudH)
-          : placePile(items, seed, cloudW, cloudH);
+        const next = placePile(items, seed, cloudW, cloudH);
         setBatch(next);
         setBatchTotal(next.length);
       }
@@ -1039,8 +1064,6 @@ export default function WordGraphPage() {
       setUnknown(new Set());
       setFlying({});
       flyingRef.current = {};
-      setSelected(null);
-      setCardPos(null);
       setNetCenter(null); // 换一批，网也清掉
       setNetEdges([]);
       setNetPos({});
@@ -1104,29 +1127,6 @@ export default function WordGraphPage() {
   // 开卡：只开卡片（意思），不出网。单击（正常按）走这里。
   // （2026-12-03 用户要求：单击只出卡片，长按才出网，两功能分开。
   // 以前 openWord 是卡片+网一起出，单击就卡片连线全出来了。）
-  const openCard = useCallback((w: CloudWord, cx: number, cy: number) => {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const cardW = Math.min(420, vw * 0.92); // 最大宽，只用来判断左右放不放得下；实际宽度由内容决定
-    const cardH = 340; // 估算卡高，只用来上下限位
-    const top = Math.max(8, Math.min(cy - 140, vh - cardH - 8));
-    // 卡片宽度由内容决定（用户 2026-12-03：绿色框那么宽才符合排版对称），
-    // 所以放左边时不用卡宽算 left，改用 translateX(-100%) 让右沿贴着词；
-    // 两边都放不下就居中在词上。
-    let pos: { left: number; top: number; x: string };
-    if (cx + 24 + cardW <= vw - 8) pos = { left: cx + 24, top, x: "0%" };
-    else if (cx - 24 - cardW >= 8) pos = { left: cx - 24, top, x: "-100%" };
-    else pos = { left: cx, top, x: "-50%" };
-    setCardPos(pos);
-    setWordAnchor({ top: cy, left: cx, right: cx, bottom: cy, width: 0, height: 0 }); // 完整卡的锚点就是被点的词本身（点坐标），不在“看完整单词卡”按钮上
-    setSelected({ w, resolved: resolveWord(w.word, []) });
-    // 读一遍发音，顺便听：有真人录音播录音，没有才用浏览器语音。
-    // 录音文件若播失败（清单里有、桶里还没有），内部回落到浏览器语音，
-    // onFallback 把卡片里的署名改成“合成语音 · 暂无真人录音”；只改当前这个词的卡片。
-    const r = speakWord(w.word, undefined, 0.9, undefined, () => {
-      setCardSpeak((prev) => (prev && prev.word === w.word ? { word: w.word, isRecording: false } : prev));
-    });
-    setCardSpeak(r.isRecording && r.entry ? { word: w.word, isRecording: true, entry: { author: r.entry.author, license: r.entry.license, source: r.entry.source } } : { word: w.word, isRecording: false });
-  }, []);
 
   // 开网：只出网（连线+关系标签），不开卡。长按走这里。
   // 有关系才出网；没关系不出网、也不给提示（2026-12-03 用户：
@@ -1149,16 +1149,13 @@ export default function WordGraphPage() {
   }, [batch]);
 
   const closeOverlay = useCallback(() => {
-    setSelected(null);
-    setCardPos(null);
-    setWordAnchor(null);
-    setNetCenter(null); // 卡片收了，网也一起收
+    setNetCenter(null); // 网收掉（简单版单词卡已取消，只剩网要收）
     setNetEdges([]);
     setNetPos({});
   }, []);
 
   // 点一下词团：聚拢的一堆向四周放射散开（只重排位置，不换词、不清分、
-  // 不开卡）。聚拢时点词只散开；散开后点词才开复习卡。
+  // 不开卡）。聚拢时点词只散开；散开后点词才开完整版单词卡。
   const burstCloud = useCallback(() => {
     if (burstRef.current) return;
     setBurst(true);
@@ -1267,26 +1264,33 @@ export default function WordGraphPage() {
     if (pending && pending.word === w.word) {
       clearTimeout(pending.timer);
       clickPending.current = null;
-      markKnown(w.word, w.level);
+      markKnown(w.word, w.level); // 双击 = 认识，飞走（三种方式随机，不变）
       return;
     }
     if (pending) { clearTimeout(pending.timer); clickPending.current = null; }
+    // 单击：立刻读一遍发音（用户 2026-12-03 21:46；不用等 500ms 判别，
+    // 读早一点耳朵跟得上；双击时第一击也会读一声，是正常的）。
+    speakWord(w.word, undefined, 0.9);
     if (!burstRef.current) {
-      burstCloud();
+      burstCloud(); // 聚拢时点词只散开，不开卡（不变）
       clickPending.current = {
         word: w.word,
         timer: setTimeout(() => { clickPending.current = null; }, 500),
       };
       return;
     }
+    // 散开状态：等 500ms 确认不是双击，再弹完整版单词卡
+    // （简单版单词卡已取消，用户 2026-12-03 21:46；forceFull=true
+    // 不走等级分流，任何词都出完整卡；锚点就是被点的词本身）。
     clickPending.current = {
       word: w.word,
       timer: setTimeout(() => {
         clickPending.current = null;
-        openCard(w, cx, cy); // 单击只出卡片，不出网（网只走长按）
+        const r = resolveWord(w.word, []);
+        handleSelect(w.word, { top: cy, left: cx, right: cx, bottom: cy, width: 0, height: 0 }, { zh: r.zh, phonetic: r.phonetic ? `/${r.phonetic}/` : undefined, level: r.wordLevel }, true);
       }, 500),
     };
-  }, [burstCloud, markKnown, openCard]);
+  }, [burstCloud, markKnown, handleSelect]);
 
   // —— 单词网（2026-12-03 重设计）：长按出网，拖着走——
   //    网里的词 = 中心词 + 它在线上的相关词（同义词/同词根/同前缀）。
@@ -1371,7 +1375,7 @@ export default function WordGraphPage() {
       const p = pressRef.current;
       if (!p || p.word !== w.word || p.moved) return;
       longPressedRef.current = true;
-      // 长按不出卡：把单击判别里挂起的 openCard 取消掉，不然卡片会
+      // 长按不出卡：把单击判别里挂起的完整卡取消掉，不然卡片会
       // 在长按进行中弹出来（单击和长按就没分开）。双击不受影响——
       // 长按走完 handleWordClick 会被 longPressedRef 压住，不会飞走。
       if (clickPending.current) { clearTimeout(clickPending.current.timer); clickPending.current = null; }
@@ -1448,23 +1452,33 @@ export default function WordGraphPage() {
         draggedRef.current = true;
         setTimeout(() => { draggedRef.current = false; }, 60);
         setNetPos({}); // 松手弹回：清掉拖拽位置，过渡把词送回原位；网还留着
-        // 弹珠回弹：来回摆着回去（用户 2026-12-03 21:26、21:29：弹跳路径
-        // 要来回、不是一来一回，是 4 次弹跳，有高有低，像小孩子很用力
-        // 把弹珠丢下地上）。4 下沿着回位路径的垂线交替摆动（+、-、+、-），
-        // 幅度递减（45 → 28 → 16 → 8px），和 0.6s 的回位过渡同时走完；
-        // 每弹一下配一声弹珠的“叮”（playMarbleBounce，时间点和动画弹点
-        // 对齐）。拖得太短、方向算不出来时，垂线默认取水平方向。
+        // 弹珠随机跳（用户 2026-12-03 21:58）：松手后不再沿原路来回摆，
+        // 而是像用力扔出去的弹珠——先跳到屏幕的任意其他地方两次，
+        // 再跳回原地。要“用力跳”的感觉，所以跳得远、方向随机、两次
+        // 落点互相离得远；落点夹在屏幕里，不出边。落点按视口坐标挑，
+        // 再换算成相对原位的偏移（transform 用）。0.9 秒跳完，配 3 声“叮”。
         if (bounceTimerRef.current) clearTimeout(bounceTimerRef.current);
-        const amps = [45, 28, 16, 8];
-        const len = Math.hypot(d.lastDx, d.lastDy);
-        const px = len > 1 ? -d.lastDy / len : 1;
-        const py = len > 1 ? d.lastDx / len : 0;
-        const o = amps.map((a, i) => {
-          const s = i % 2 === 0 ? 1 : -1;
-          return { x: Math.round(px * a * s), y: Math.round(py * a * s) };
-        });
-        setBounce({ word: d.word, o });
-        bounceTimerRef.current = setTimeout(() => setBounce(null), 650);
+        const rect = cloudRef.current?.getBoundingClientRect();
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const ox = (rect ? rect.left : (vw - cloudW) / 2) + d.baseX;
+        const oy = (rect ? rect.top : (vh - cloudH) / 2) + d.baseY;
+        const M = 40; // 落点离屏幕边至少 40px，词不贴边、不出屏
+        const pickTarget = (prev: { x: number; y: number } | null) => {
+          for (let tries = 0; tries < 12; tries++) {
+            const tx = M + Math.random() * Math.max(1, vw - 2 * M);
+            const ty = M + Math.random() * Math.max(1, vh - 2 * M);
+            if (Math.hypot(tx - ox, ty - oy) < 150) continue; // 离原位太近不算“跳到别处”
+            if (prev && Math.hypot(tx - prev.x, ty - prev.y) < 150) continue; // 两次落点别挨着
+            return { x: Math.round(tx - ox), y: Math.round(ty - oy), vx: tx, vy: ty };
+          }
+          // 实在挑不到（屏幕太小）就退回一个随机大方向
+          const a = Math.random() * Math.PI * 2, r = 220;
+          return { x: Math.round(Math.cos(a) * r), y: Math.round(Math.sin(a) * r), vx: ox + Math.cos(a) * r, vy: oy + Math.sin(a) * r };
+        };
+        const t1 = pickTarget(null);
+        const t2 = pickTarget({ x: t1.vx, y: t1.vy });
+        setBounce({ word: d.word, o: [{ x: t1.x, y: t1.y }, { x: t2.x, y: t2.y }] });
+        bounceTimerRef.current = setTimeout(() => setBounce(null), 950);
         void playMarbleBounce();
       }
     } else if (p && longPressedRef.current) {
@@ -1472,18 +1486,18 @@ export default function WordGraphPage() {
     }
   };
 
+  // 不认识：进艾宾浩斯复习（review_items，step 0 当天到期）。完整版
+  // 单词卡里的“加入单词卡”按钮已经调了 addWordCard（WordCardSheet
+  // 内部），这里只做图里的状态：进 unknown（词上挂“·待复习”）、
+  // 从 known 里拿掉、底部黑条报“单词”✗。由 WordCardSheet 的 onAdd
+  // 回调触发（简单版单词卡取消后，入口只剩完整卡）。
   const markUnknown = useCallback(async (word: string) => {
     setUnknown((prev) => new Set(prev).add(word));
     setKnown((prev) => { const n = new Set(prev); n.delete(word); return n; });
-    // 不认识：进艾宾浩斯复习（review_items，step 0 当天到期），和“加入单词卡”同一个入口。
     // 小黑框只显示“单词”✗（2026-12-03 用户重说逻辑：不认识显示“单词”
     // 打x；之前 61d55dd 删掉了这条提示，新逻辑把它改回极简版）。
-    await addWordCard(word, user?.id ?? null);
     setMsg(`“${word}” ✗`);
-    // 点后按钮变“已加入单词卡”（用户 2026-12-03 19:53），卡片不立刻关、
-    // 让用户看见这行字；想关点“收起 ✕”或点卡片外面。
-    setQuickAdded(true);
-  }, [user]);
+  }, []);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -1512,29 +1526,35 @@ export default function WordGraphPage() {
            鼠标设备上成立，手机上点词不再出黄底和下划线，桌面鼠标悬停照常。 */
         @media (hover: hover) {
           .cloud-word button:hover { background-color: #F5ECD2; text-decoration: underline; }
+          /* 悬停翻词（用户 2026-12-03 21:46）：鼠标经过单词，词翻个面、
+             背面是词性 + 中文翻译（只取第一义，一眼能看完）；同时自动
+             读一遍发音（发音走 JS 的 onMouseEnter，带 120ms 防抖，扫过
+             不读、停下才读）。只给鼠标设备，触屏不翻（hover: hover）。
+             翻转走里层 span（preserve-3d + backface 隐藏），按钮本身
+             的 rotate(tilt) 不动，两者不打架；飞走中的词没有翻转层。 */
+          .cloud-word button.word-flip { perspective: 700px; }
+          .cloud-word button.word-flip .word-flip-inner { display: inline-block; position: relative; transform-style: preserve-3d; transition: transform 0.45s ease; }
+          .cloud-word button.word-flip:hover .word-flip-inner { transform: rotateY(180deg); }
+          .cloud-word button.word-flip .word-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+          .cloud-word button.word-flip .word-flip-back { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateY(180deg); white-space: nowrap; }
         }
         .cloud-word.net-dragging { transition: none; } /* 拖着的词跟手走，不许过渡拖后腿 */
-        /* 弹珠回弹（用户 2026-12-03 20:54–20:58，21:19 纠正：是玻璃球
-           不是玻璃弹珠，玻璃只是形容词、说的是透明感；21:26：弹跳路径
-           要来回、不是一来一回，是 4 次弹跳；清脆感降低，是球不是玻璃；
-           21:29：哦是弹珠哈；像小孩子很用力的弹珠丢下地上；四次跳动的
-           高度不一样，有高有低；来回弹的感觉）。
-           松手回原位时，词像弹珠一样沿着回位路径的垂线来回摆着回去——
-           4 下交替（+、-、+、-）、高度不一样、幅度递减 45→28→16→8px，
-           0.6s 和 left/top 回位过渡同时走完；每弹一下词往外“弹”出来
-           一点（放大 1.3→1.2→1.12→1.05），有弹出屏幕的感觉。弹的偏移
-           走 transform，和 left/top 回位不打架；弹完 class 撤掉，
-           回到正常居中。声音见 lib/sfx.ts playMarbleBounce（弹珠的
-           “叮”，清脆有力但不刺耳），同一时间点。 */
+        /* 弹珠随机跳（用户 2026-12-03 21:58：原来是沿原路来回摆，
+           没有用力跳的感觉；现在改成松手后先跳到屏幕的任意其他地方
+           两次，再跳回原地）。0.9 秒：30% 落到随机处 A（放大 1.3，
+           弹出来一点）、60% 落到随机处 B（放大 1.25）、100% 回原位。
+           两次落点在 pressEnd 里按视口坐标随机挑（离原位 150px 以上、
+           互相离 150px 以上、夹在屏幕里）。弹的偏移走 transform，
+           和 left/top 回位不打架；弹完 class 撤掉，回到正常居中。
+           声音见 lib/sfx.ts playMarbleBounce（弹珠的“叮”，3 声，
+           卡在两次落地和回原位的点上）。 */
         @keyframes marble-bounce {
           0% { transform: translate(-50%, -50%) scale(1); }
-          18% { transform: translate(calc(-50% + var(--bx1, 0px)), calc(-50% + var(--by1, 0px))) scale(1.3); }
-          36% { transform: translate(calc(-50% + var(--bx2, 0px)), calc(-50% + var(--by2, 0px))) scale(1.2); }
-          54% { transform: translate(calc(-50% + var(--bx3, 0px)), calc(-50% + var(--by3, 0px))) scale(1.12); }
-          72% { transform: translate(calc(-50% + var(--bx4, 0px)), calc(-50% + var(--by4, 0px))) scale(1.05); }
+          30% { transform: translate(calc(-50% + var(--bx1, 0px)), calc(-50% + var(--by1, 0px))) scale(1.3); }
+          60% { transform: translate(calc(-50% + var(--bx2, 0px)), calc(-50% + var(--by2, 0px))) scale(1.25); }
           100% { transform: translate(-50%, -50%) scale(1); }
         }
-        .cloud-word.marble-bounce { animation: marble-bounce 0.6s ease-out; }
+        .cloud-word.marble-bounce { animation: marble-bounce 0.9s ease-out; }
         /* 认识飞走，三种方式（2026-12-02 用户要求），每次双击随机一种：
            ① 无头飞机（flying-plane）：整词不拆开，先猛胀一下蓄力，
               再朝随机方向直线横冲，撞 4 下——每撞猛地一震、往回弹
@@ -1542,23 +1562,22 @@ export default function WordGraphPage() {
               机身按飞行方向摆、撞时歪一下，越飞越小（飞远了），
               0.75–0.95 秒；
            ② 爆炸（flying）：boom！！！瞬间的——整词猛地一胀、同时
-              炸出一圈冲击环（光晕）：先快扩到原来最大的 8 倍（224px），
-              再持续往外胀到 20 倍（560px），带柔光、0.5 秒才散尽
-              （用户 2026-12-03 21:38：光圈原来是固定的 8 倍，现在要从
-              目前的外圈持续再增大，加强光晕范围和消失幅度）。字母立刻
-              四处散开；字母各飞各的随机方向，先慢后快、到极快消失，
-              唰的一声、有冲击感——全程 0.55–0.75 秒。字母是放射状的：
-              越往外飞越大，从里到外越来越大（1 → 8 倍），飞得更远
-              （900–2300px），存在感越来越强，像冲到屏幕前面的人脸上
-              一样，再大再夸张一点。目的：字母在消失之前能看清是哪几个
-              字母组成的——所以只轻轻打转（60–180 度）、只轻轻晃，
-              字不糊；夸张靠的是字越来越大、飞得越来越远，不靠转晕；
+              炸出一圈冲击环（光晕）：0.2 秒扩到 8 倍（224px）散尽
+              （用户 2026-12-03 21:51：三种消失效果改回原来的——21:38
+              的光圈加大与字母飞远已撤回）。字母立刻四处散开；字母各
+              飞各的随机方向，先慢后快、到极快消失，唰的一声、有冲击感
+              ——全程 0.55–0.75 秒。字母是放射状的：越往外飞越大，从里到
+              外越来越大（1 → 5 倍），飞得更远（600–1600px），存在感越
+              来越强，像冲到屏幕前面的人脸上一样，再大再夸张一点。目的：
+              字母在消失之前能看清是哪几个字母组成的——所以只轻轻打转
+              （60–180 度）、只轻轻晃，字不糊；夸张靠的是字越来越大、
+              飞得越来越远，不靠转晕；
            ③ 苍蝇（flying-fly）：词轻轻胀一下，字母绕圈飞走——转
               2.5–3.5 圈、半径越转越大，字越飞越大（1 → 2 倍），
               1.1–1.5 秒，多留一会儿才讨厌。 */
         .cloud-word.flying { animation: fly-swell var(--fdur, 0.65s) ease-out forwards, fly-thicken var(--fdur, 0.65s) ease-out forwards; pointer-events: none; }
-        .cloud-word.flying::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--fc, #C8432B); border-radius: 9999px; box-shadow: 0 0 16px 4px var(--fc, #C8432B); animation: boom-ring 0.5s ease-out forwards; pointer-events: none; }
-        @keyframes boom-ring { 0% { transform: scale(0.4); opacity: 0.6; } 40% { transform: scale(8); opacity: 0.45; } 100% { transform: scale(20); opacity: 0; } }
+        .cloud-word.flying::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--fc, #C8432B); border-radius: 9999px; animation: boom-ring 0.2s ease-out forwards; pointer-events: none; }
+        @keyframes boom-ring { 0% { transform: scale(0.4); opacity: 0.5; } 100% { transform: scale(8); opacity: 0; } }
         @keyframes fly-swell {
           0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
           8% { transform: translate(-50%, -50%) scale(2.3) rotate(-6deg); opacity: 1; }
@@ -1569,11 +1588,11 @@ export default function WordGraphPage() {
         .fly-letter { display: inline-block; animation: fly-letter var(--fdur, 0.65s) forwards; }
         @keyframes fly-letter {
           0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; animation-timing-function: ease-out; }
-          25% { transform: translate(calc(var(--lx, 0px) * 0.12 + var(--jx, 0px)), calc(var(--ly, 0px) * 0.12 + var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.15)) scale(2.5); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.84,.42); }
-          50% { transform: translate(calc(var(--lx, 0px) * 0.35 - var(--jx, 0px)), calc(var(--ly, 0px) * 0.35 - var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.4)) scale(4); opacity: 1; }
-          75% { transform: translate(calc(var(--lx, 0px) * 0.65 + var(--jx, 0px) * 0.5), calc(var(--ly, 0px) * 0.65 + var(--jy, 0px) * 0.5)) rotate(calc(var(--lrot, 360deg) * 0.7)) scale(5.5); opacity: 1; }
-          85% { transform: translate(calc(var(--lx, 0px) * 0.85 + var(--jx, 0px) * 0.25), calc(var(--ly, 0px) * 0.85 + var(--jy, 0px) * 0.25)) rotate(calc(var(--lrot, 360deg) * 0.85)) scale(7); opacity: 1; }
-          100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lrot, 360deg)) scale(8); opacity: 0; }
+          25% { transform: translate(calc(var(--lx, 0px) * 0.12 + var(--jx, 0px)), calc(var(--ly, 0px) * 0.12 + var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.15)) scale(2); opacity: 1; animation-timing-function: cubic-bezier(.7,0,.84,.42); }
+          50% { transform: translate(calc(var(--lx, 0px) * 0.35 - var(--jx, 0px)), calc(var(--ly, 0px) * 0.35 - var(--jy, 0px))) rotate(calc(var(--lrot, 360deg) * 0.4)) scale(3); opacity: 1; }
+          75% { transform: translate(calc(var(--lx, 0px) * 0.65 + var(--jx, 0px) * 0.5), calc(var(--ly, 0px) * 0.65 + var(--jy, 0px) * 0.5)) rotate(calc(var(--lrot, 360deg) * 0.7)) scale(4); opacity: 1; }
+          85% { transform: translate(calc(var(--lx, 0px) * 0.85 + var(--jx, 0px) * 0.25), calc(var(--ly, 0px) * 0.85 + var(--jy, 0px) * 0.25)) rotate(calc(var(--lrot, 360deg) * 0.85)) scale(4.6); opacity: 1; }
+          100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lrot, 360deg)) scale(5); opacity: 0; }
         }
         .cloud-word.flying-plane { animation: fly-plane var(--fdur, 0.85s) cubic-bezier(.55,.06,.68,.19) forwards, fly-thicken var(--fdur, 0.85s) ease-out forwards; pointer-events: none; }
         @keyframes fly-plane {
@@ -1705,7 +1724,7 @@ export default function WordGraphPage() {
               // 卡片或网开着时，点词团空白处先收卡/收网（不聚散）；
               // 都没开时，点一下聚散切换。词按钮自己 stopPropagation，
               // 点词不会走到这里。
-              if (selected || netCenter) { closeOverlay(); return; }
+              if (netCenter) { closeOverlay(); return; }
               if (!burstRef.current) burstCloud(); else gatherCloud();
             }}
           >
@@ -1803,8 +1822,6 @@ export default function WordGraphPage() {
                         ? ({
                             "--bx1": `${bounce.o[0].x}px`, "--by1": `${bounce.o[0].y}px`,
                             "--bx2": `${bounce.o[1].x}px`, "--by2": `${bounce.o[1].y}px`,
-                            "--bx3": `${bounce.o[2].x}px`, "--by3": `${bounce.o[2].y}px`,
-                            "--bx4": `${bounce.o[3].x}px`, "--by4": `${bounce.o[3].y}px`,
                           } as CSSProperties)
                         : {}),
                       // 网里的词要抬到卡片遮罩（z-40）上面（z-45），不然遮罩盖住
@@ -1856,9 +1873,11 @@ export default function WordGraphPage() {
                       onPointerMove={pressMove}
                       onPointerUp={pressEnd}
                       onPointerCancel={pressEnd}
-                      className="inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold"
+                      onMouseEnter={() => onWordHover(w)}
+                      onMouseLeave={onWordLeave}
+                      className="word-flip inline-block cursor-pointer rounded-full px-1.5 py-0.5 font-bold"
                       style={{ fontSize: `${w.size}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937", lineHeight: 1.2, transform: `rotate(${(w.tilt * 180) / Math.PI}deg)`, cursor: inNet(w.word) ? "grab" : "pointer", touchAction: "none" }}
-                      aria-label={`${w.word}（等级 ${w.level}），单击看意思、双击认识飞走，长按看有没有关联词、拖着走${inNet(w.word) ? "（网里，拖住可以拉扯）" : ""}`}
+                      aria-label={`${w.word}（等级 ${w.level}），鼠标经过自动发音并翻出词性中文，单击发音并看完整单词卡、双击认识飞走，长按看有没有关联词、拖着走${inNet(w.word) ? "（网里，拖住可以拉扯）" : ""}`}
                     >
                       {fly && fly.mode === "boom"
                         ? letterBurst(w.word, fly.seed).map((L, i) => (
@@ -1897,10 +1916,18 @@ export default function WordGraphPage() {
                               </span>
                             ))
                           : (
-                            <>
-                              {w.word}
-                              {isUnknown && <span className="ml-1 align-middle text-[10px] font-black text-[#C8432B]">·待复习</span>}
-                            </>
+                            <span className="word-flip-inner">
+                              <span className="word-flip-face word-flip-front">
+                                {w.word}
+                                {isUnknown && <span className="ml-1 align-middle text-[10px] font-black text-[#C8432B]">·待复习</span>}
+                              </span>
+                              <span
+                                className="word-flip-face word-flip-back"
+                                style={{ fontSize: `${Math.min(28, Math.max(12, w.size * 0.45))}px`, color: LEVEL_COLOR[w.level] ?? "#1f2937" }}
+                              >
+                                {flipBack(hoverInfo.get(w.word))}
+                              </span>
+                            </span>
                           )}
                     </button>
                     {/* 网里每词的意思药丸（2026-12-03 用户要求：就用图上
@@ -1963,96 +1990,9 @@ export default function WordGraphPage() {
         </div>
       )}
 
-      {/* 点词后的小游戏卡片：单击 = 不认识，卡片贴着词弹出来、意思
-          直接显示；双击 = 认识，词直接乱飞走、不经过这张卡。
-          遮罩在卡片或网任一开着时都出现（2026-12-03）：只开网时点空白
-          也能收网，不然没卡片就没遮罩、空白点不到。 */}
-      {(selected || netCenter) && (
-        <>
-          <div className="fixed inset-0 z-40 bg-black/20" onClick={closeOverlay} aria-hidden="true" />
-          {selected && (
-          <div
-            className="fixed z-50 max-h-[80vh] w-fit min-w-[min(280px,92vw)] max-w-[min(92vw,420px)] cursor-grab overflow-y-auto rounded-2xl border bg-white p-5 shadow-2xl"
-            style={{ left: cardPos?.left ?? "50%", top: cardPos?.top ?? "50%", transform: cardPos ? `translateX(${cardPos.x}) translate(${quickDrag.offset.x}px, ${quickDrag.offset.y}px)` : `translateX(-50%) translate(${quickDrag.offset.x}px, ${quickDrag.offset.y}px)`, touchAction: "pan-y" }}
-            role="dialog"
-            aria-label={`复习：${selected.w.word}`}
-            onPointerDown={quickDrag.onPointerDown}
-            onPointerMove={quickDrag.onPointerMove}
-            onPointerUp={quickDrag.onPointerUp}
-            onPointerCancel={quickDrag.onPointerCancel}
-            onClickCapture={quickDrag.onClickCapture}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-black tracking-[0.14em] text-gray-500">不认识 · 看意思</span>
-              <button onClick={closeOverlay} className="rounded-full border px-3 py-1 text-xs font-bold" aria-label="关闭">收起 ✕</button>
-            </div>
-            {/* 卡片顶行（用户 2026-12-03 定稿，和完整卡同一排版）：
-                单词 + 音标 + 读音 + 等级色块，一行；
-                第二排词性 + 中文意思同一行，意思加粗变红，不用括号
-                （用户 2026-12-03 18:56：词性和单词意思是同一行）。 */}
-            <div className="mt-2 flex items-center gap-2 flex-wrap">
-              <span className="text-2xl font-bold">{selected.w.word}</span>
-              {(() => {
-                const ph = selected.w.ph ?? selected.resolved.phonetic;
-                return ph ? (
-                  <span className="text-gray-500">{slashPhonetic(ph)}</span>
-                ) : (
-                  <span className="text-xs text-gray-500">音标待核对</span>
-                );
-              })()}
-              <SpeakButton text={selected.w.word} label="🔊 读音" wordKey={selected.w.word} />
-              {selected.w.level && LEVEL_COLOR[selected.w.level] && (
-                <span className="rounded-full px-2 py-0.5 text-[11px] font-black text-white" style={{ backgroundColor: LEVEL_COLOR[selected.w.level] }}>{selected.w.level}</span>
-              )}
-            </div>
-            {cardSpeak?.isRecording && cardSpeak.entry && (
-              <p className="mt-1 text-xs text-gray-500">
-                真人录音：{cardSpeak.entry.author}（{cardSpeak.entry.license}）·{" "}
-                <a href={cardSpeak.entry.source} target="_blank" rel="noreferrer" className="underline">来源</a>
-              </p>
-            )}
-            <div className="mt-3 text-sm space-y-1">
-              {(() => {
-                // 词性 + 意思同一行（用户 2026-12-03 18:56）：意思只剩中文，加粗变红，不用括号；词性放意思前面。
-                // 站内释义优先，词表 zh 自带“n. …”前缀时只去掉前缀、意思全文保留（不只取第一义）。
-                const raw = selected.resolved.zh
-                  ? selected.resolved.zh
-                  : (selected.w.zh ? selected.w.zh.replace(/^[a-zA-Z]+\.\s*/, "") : "");
-                const meaning = raw ? stripOuterParens(raw) : "";
-                const pos = selected.resolved.pos ?? (selected.w.zh ? parseTierZh(selected.w.zh).pos : "");
-                return meaning ? (
-                  <p className="text-base">{pos ? <span className="text-gray-500 mr-1">{pos}</span> : null}<span className="font-bold text-[#C8432B]">{meaning}</span></p>
-                ) : (
-                  <p className="text-gray-500">暂无释义——这个词不在已提取的释义表里，没有现编意思。</p>
-                );
-              })()}
-              {selected.resolved.f && <p className="text-gray-600">{selected.resolved.f}</p>}
-              {selected.resolved.colloc && selected.resolved.colloc.length > 0 && <p className="text-gray-600">搭配：{selected.resolved.colloc.join("；")}</p>}
-            </div>
-            {/* 两个按钮并排一行（用户 2026-12-03 19:51：手机上原来裂成两排、
-                影响观感）。容器不换行、两钮同款小尺寸 + 不折行，保证手机上
-                也能并排；桌面端同款，视觉一致。 */}
-            <div className="mt-4 flex flex-nowrap gap-2">
-              {/* 不认识按钮（用户 2026-12-03 20:02：默认黑色，点后变红，
-                  和完整卡“加入单词卡”按钮同款黑→红。默认只写“不认识”，
-                  点后同时变“已加入单词卡”当确认，卡片不立刻关）。 */}
-              <button onClick={() => markUnknown(selected.w.word)} className={`shrink-0 whitespace-nowrap rounded-full text-white px-3 py-1.5 text-xs font-bold ${quickAdded ? "bg-[#C8432B]" : "bg-[var(--ink)]"}`}>{quickAdded ? "已加入单词卡" : "不认识"}</button>
-              {/* 看完整单词卡（用户 2026-12-03 20:34 定：玩一玩不受全站等级
-                  限制——低于、等于、高于全站等级的词，点没点“不认识”，
-                  直接点完整版，之前各有各的问题、无法统一；所以这里一律
-                  强制出完整卡，不走等级分流）。 */}
-              <button
-                onClick={(e) => { const el = e.currentTarget; closeOverlay(); setTimeout(() => handleSelect(selected.w.word, wordAnchor ?? el, { zh: selected.w.zh, phonetic: selected.w.ph ? `/${selected.w.ph}/` : undefined, level: selected.w.level }, true), 0); }}
-                className="shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold bg-white"
-                aria-label="看完整单词卡"
-              >
-                看完整单词卡 →
-              </button>
-            </div>
-            <button onClick={() => markKnown(selected.w.word, selected.w.level)} className="mt-3 text-xs text-gray-500 underline">点错了？其实认识 → 飞走</button>
-          </div>
-          )}
-        </>
+      {/* 网的遮罩（2026-12-03）：只开网时点空白也能收网，不然没卡片就没遮罩、空白点不到。简单版单词卡已取消（用户 2026-12-03 21:46：单击直接出完整版），遮罩只剩网在用。 */}
+      {netCenter && (
+        <div className="fixed inset-0 z-40 bg-black/20" onClick={closeOverlay} aria-hidden="true" />
       )}
 
       {/* 倒豆子遮罩（用户 2026-12-03 21:35）：新一批掉下来、躺在底部时，
@@ -2069,8 +2009,8 @@ export default function WordGraphPage() {
         />
       )}
 
-      {/* 站内现成的单词卡（完整卡 / 极简提示，按等级分流），由“看完整单词卡”打开 */}
-      <WordCardSheet active={activeWord} anchor={anchor} onClose={() => handleSelect(null)} />
+      {/* 站内现成的单词卡（完整卡 / 极简提示，按等级分流），由单击打开（forceFull，任何词都出完整卡）。完整卡里点“加入单词卡”时，onAdd 把词同步标成图里的“·待复习”。 */}
+      <WordCardSheet active={activeWord} anchor={anchor} onClose={() => handleSelect(null)} onAdd={markUnknown} />
       <MinimalWordTip tip={minimalTip} anchor={anchor} onClose={() => handleSelect(null)} />
     </div>
   );

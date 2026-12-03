@@ -184,6 +184,18 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
   const jawDrop = step === 0 ? 1.5 : step === 1 ? jawTarget * blend : jawTarget * (1 - relax * 0.7);
   const lipRoundTarget = sound.lipRound ?? 1;
   const lipRound = step === 0 ? 1 : step === 1 ? (blend < 0.5 ? 1 : lipRoundTarget) : (relax < 0.5 ? lipRoundTarget : 1);
+  // 唇齿音 /f/ /v/：上牙咬住下唇——下唇抬起来贴住上牙，接触点对准
+  // 发音点 [44,104]（上牙下沿中点）。只对 /f/ /v/ 生效：/p/ /b/ /m/
+  // 也是 labial 预设，但是双唇音（lipOpen=0，双唇闭合），不能抬下唇。
+  // 抬起量跟发声进度走（准备 0 → 发声 1 → 收尾回落），和舌头同步。
+  const isLabiodental = sound.id === "f" || sound.id === "v";
+  const labRaise = isLabiodental
+    ? (step === 0 ? 0 : step === 1 ? blend : 1 - relax)
+    : 0;
+  // 下唇：平时 (30, 130+jawDrop)；发声时向内收 9px、抬起 28px，
+  // 上沿贴到上牙下沿（y=104，叠进 2px 表咬住），右沿对到发音点 x=44。
+  const lowerLipCx = 30 + labRaise * 9;
+  const lowerLipCy = 130 + jawDrop - labRaise * 28;
   // 软腭：静息时抬起；只有发声阶段按该音的数据来（鼻音才下垂走鼻腔）。
   const velumDown = step === 1 && sound.velum === "down";
   // 声带：只有发声阶段、且该音是浊音时才震动；准备/收尾不震动。
@@ -228,7 +240,7 @@ export default function MouthDiagram({ sound, presets, autoPlay = false }: { sou
             <text x="30" y="88" fontSize="8" fill="#64748b">牙齿</text>
             {/* lips */}
             <ellipse cx="30" cy="100" rx={lipRound === 2 ? 7 : 5} ry={lipRound === 0 ? 3 : 5} fill="#f3c1b8" stroke="#d69a8f" />
-            <ellipse cx="30" cy={130 + jawDrop} rx={lipRound === 2 ? 7 : 5} ry={lipRound === 0 ? 3 : 5} fill="#f3c1b8" stroke="#d69a8f" />
+            <ellipse cx={lowerLipCx} cy={lowerLipCy} rx={lipRound === 2 ? 7 : 5} ry={lipRound === 0 ? 3 : 5} fill="#f3c1b8" stroke="#d69a8f" />
             <text x="8" y="118" fontSize="8" fill="#64748b">唇{lipRound === 2 ? "收圆" : lipRound === 1 ? "自然" : "扁"}</text>
             {/* tongue: base -> dorsum -> blade -> tip, then underside back */}
             <path

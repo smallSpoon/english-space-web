@@ -561,8 +561,8 @@ export function WordCardSheet({ active, anchor, onClose }: { active: ResolvedWor
     const res = await addWordCard(active.key, user?.id ?? null);
     setCardDue(new Date(res.entry.dueAt).toLocaleDateString("zh-CN"));
     setCardMsg(res.savedTo === "account"
-      ? `已加入单词卡，下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}（艾宾浩斯，复习页到期可见）。`
-      : `已加入单词卡（仅本机，未登录），下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}。登录后可同步到账号。`);
+      ? `已加入单词卡，下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}（艾宾浩斯，单词篇·我的单词卡里到期可复习）。`
+      : `已加入单词卡（仅本机，未登录），下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}。单词篇·我的单词卡里到期可复习；登录后可同步到账号。`);
     if (res.error) setCardMsg(`${res.error} 下次复习 ${new Date(res.entry.dueAt).toLocaleDateString("zh-CN")}（本机）。`);
   };
 

@@ -99,7 +99,11 @@ export default function WordsPage() {
   // （全部来源 8,732 词），跟上面等级选择走。
   const [dictMode, setDictMode] = useState<"listen" | "zh">("listen");
   const [dictIdx, setDictIdx] = useState(0);
-  const [dictInput, setDictInput] = useState("");
+  // 听写输入改成按字母占位（用户 2026-12-03）：一格一字母，格数就是
+  // 单词字母数，占满自动提交；不用专门的提交按钮。连字符等非字母不占格、
+  // 不用打，只比字母。
+  const [dictLetters, setDictLetters] = useState<string[]>([]);
+  const boxRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [dictAttempts, setDictAttempts] = useState(0);
   const [dictState, setDictState] = useState<"typing" | "correct" | "card">("typing");
   const [dictMsg, setDictMsg] = useState("");
@@ -116,7 +120,7 @@ export default function WordsPage() {
     setRevealed(false);
     // 听写区也从头开始。
     setDictIdx(0);
-    setDictInput("");
+    setDictLetters([]);
     setDictAttempts(0);
     setDictState("typing");
     setDictMsg("");
@@ -162,25 +166,25 @@ export default function WordsPage() {
   // 卡片上点“下一个词”都走这里）。
   const nextDictWord = () => {
     setDictIdx((i) => i + 1);
-    setDictInput("");
+    setDictLetters([]);
     setDictAttempts(0);
     setDictState("typing");
     setDictMsg("");
     setDictCardLeft(400);
   };
-  // 听写区：提交答案。大小写不敏感、前后空格不算；只判对错，不给提示。
-  const submitDict = (e: React.FormEvent) => {
-    e.preventDefault();
+  // 听写区：判答案。大小写不敏感；只比字母，连字符等不算。只判对错，不给提示。
+  const checkDictAnswer = (answer: string) => {
     if (dictState !== "typing" || !dw) return;
-    const ans = dictInput.trim().toLowerCase();
+    const ans = answer.trim().toLowerCase().replace(/[^a-z]/g, "");
     if (!ans) return;
-    if (ans === dw.word.toLowerCase()) {
+    const target = dw.word.toLowerCase().replace(/[^a-z]/g, "");
+    if (ans === target) {
       setDictState("correct");
       setDictMsg("");
     } else {
       const next = dictAttempts + 1;
       setDictAttempts(next);
-      setDictInput("");
+      setDictLetters([]);
       if (next >= 3) {
         // 三次不对：弹简单卡片（英文单词 + 词性 + 中文意思），停 400 秒。
         setDictState("card");
@@ -191,10 +195,51 @@ export default function WordsPage() {
       }
     }
   };
+  // 字母格输入：一格一字母。输一个字母自动跳下一格；占满自动提交；
+  // 回车没占满也提交当前已打的字母；退格删上一个字母。
+  const dictTarget = dw ? dw.word.toLowerCase().replace(/[^a-z]/g, "") : "";
+  const dictLen = dictTarget.length;
+  const handleBoxChange = (i: number, val: string) => {
+    const chars = val.replace(/[^a-zA-Z]/g, "").toLowerCase().split("");
+    const next = [...dictLetters];
+    while (next.length <= i) next.push("");
+    if (chars.length === 0) {
+      next[i] = "";
+      setDictLetters(next);
+      return;
+    }
+    chars.forEach((c, k) => { if (i + k < dictLen) next[i + k] = c; });
+    setDictLetters(next);
+    if (next.every((c) => c !== "")) {
+      checkDictAnswer(next.join(""));
+    } else {
+      const nextIdx = Math.min(i + chars.length, dictLen - 1);
+      boxRefs.current[nextIdx]?.focus();
+    }
+  };
+  const handleBoxKeyDown = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Backspace" && (dictLetters[i] ?? "") === "" && i > 0) {
+      e.preventDefault();
+      const next = [...dictLetters];
+      next[i - 1] = "";
+      setDictLetters(next);
+      boxRefs.current[i - 1]?.focus();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const ans = dictLetters.join("");
+      if (ans) checkDictAnswer(ans);
+    } else if (e.key === "ArrowLeft" && i > 0) {
+      e.preventDefault();
+      boxRefs.current[i - 1]?.focus();
+    } else if (e.key === "ArrowRight" && i + 1 < dictLen) {
+      e.preventDefault();
+      boxRefs.current[i + 1]?.focus();
+    }
+  };
   // 听写区：切换听音 / 看中文。同一词、机会重算（换种考法重新来）。
   const switchDictMode = (m: "listen" | "zh") => {
     setDictMode(m);
-    setDictInput("");
+    setDictLetters([]);
     setDictAttempts(0);
     setDictState("typing");
     setDictMsg("");
@@ -451,19 +496,35 @@ export default function WordsPage() {
           ) : (
             <p className="text-lg">{dw.zh || "中文意思待核实"}</p>
           )}
-          <form onSubmit={submitDict} className="mt-3 flex gap-2 flex-wrap">
-            <input
-              value={dictInput}
-              onChange={(e) => setDictInput(e.target.value)}
-              placeholder="打出英文单词…"
-              autoCapitalize="off"
-              autoCorrect="off"
-              autoComplete="off"
-              spellCheck={false}
-              className="rounded border px-3 py-2 text-base flex-1 min-w-[180px]"
-            />
-            <button type="submit" className="rounded bg-black text-white px-4 py-2 text-sm">提交</button>
-          </form>
+          {/* 听写不用专门的提交按钮（用户 2026-12-03）：一格一字母，格数就是
+              单词字母数，点格子出键盘、打满自动提交。 */}
+          <div
+            className="mt-3 flex gap-1.5 flex-wrap"
+            onClick={() => {
+              const firstEmpty = dictLetters.findIndex((c) => c === "");
+              const idx = firstEmpty === -1 ? 0 : firstEmpty;
+              boxRefs.current[Math.min(idx, dictLen - 1)]?.focus();
+            }}
+          >
+            {Array.from({ length: dictLen }).map((_, i) => (
+              <input
+                key={i}
+                ref={(el) => { boxRefs.current[i] = el; }}
+                value={dictLetters[i] ?? ""}
+                onChange={(e) => handleBoxChange(i, e.target.value)}
+                onKeyDown={(e) => handleBoxKeyDown(i, e)}
+                onFocus={(e) => e.target.select()}
+                className="h-11 w-9 rounded border text-center text-lg"
+                inputMode="text"
+                autoCapitalize="off"
+                autoCorrect="off"
+                autoComplete="off"
+                spellCheck={false}
+                aria-label={`第 ${i + 1} 个字母，共 ${dictLen} 个`}
+              />
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-gray-500">共 {dictLen} 个字母，打满自动提交。</p>
           {dictMsg && <p className="mt-2 text-sm text-red-700">{dictMsg}</p>}
         </article>
       )}

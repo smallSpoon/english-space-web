@@ -158,6 +158,16 @@ export function splitByFocusWords(text: string, words: FocusWord[]) {
  * all of those.
  * A word with no entry still gets a card ("暂无释义") and is still spoken.
  */
+/** 词表 zh 自带的词性前缀（如 "n. 能力, 才干"）→ 词性 + 第一义。
+ * 与单词篇自测同一套取法；a. 归一化成 adj.。供词表词（玩一玩 8,732 词）
+ * 在站内释义库里没有时，给完整卡补一个词性与第一义，不编造。 */
+export function parseTierZh(zh: string): { pos: string; first: string } {
+  const m = String(zh ?? "").match(/^([a-zA-Z]+\.)\s+(.*)$/);
+  const pos = m ? (m[1] === "a." ? "adj." : m[1]) : "";
+  const first = String(m ? m[2] : zh ?? "").split(/[,，；;、]/)[0].trim();
+  return { pos, first };
+}
+
 export type ResolvedWord = {
   display: string; // as it appears in the text
   key: string; // lookup key (lowercase, base form when lemmatised)
@@ -839,9 +849,25 @@ export function useWordTap(words: FocusWord[]) {
     const r = el.getBoundingClientRect();
     return { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
   }, []);
-  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | WordAnchor | null) => {
+  const handleSelect = useCallback((display: string | null, anchorEl?: HTMLElement | WordAnchor | null, fallback?: { zh?: string; phonetic?: string }) => {
     if (!display) { setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return; }
-    const resolved = resolveWord(display, words);
+    const base = resolveWord(display, words);
+    // 词表词在站内释义库里没有时（玩一玩 8,732 词多数如此），用调用方给的
+    // 词表 zh/ph 补一个词性与第一义——完整卡不能没有词性（用户 2026-12-03）。
+    // 词性从 zh 前缀取，不编造；站内已有的数据优先，不覆盖。
+    let resolved = base;
+    if (fallback?.zh && (!base.pos || !base.zh)) {
+      const parsed = parseTierZh(fallback.zh);
+      resolved = {
+        ...base,
+        pos: base.pos ?? (parsed.pos || undefined),
+        zh: base.zh ?? (parsed.first || undefined),
+        phonetic: base.phonetic ?? fallback.phonetic,
+        hasGloss: base.hasGloss || Boolean(parsed.first),
+      };
+    } else if (fallback?.phonetic && !base.phonetic) {
+      resolved = { ...base, phonetic: fallback.phonetic };
+    }
     if ((activeWord && activeWord.key === resolved.key) || (minimalTip && minimalTip.display.toLowerCase() === resolved.key)) {
       setActiveWord(null); setMinimalTip(null); setAnchor(null); anchorElRef.current = null; return;
     }

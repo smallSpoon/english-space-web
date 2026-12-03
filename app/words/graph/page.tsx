@@ -98,16 +98,42 @@ const LEVEL_SIZE: Record<string, number> = { A1: 16, A2: 21, B1: 26, B2: 31, C1:
 // 数相加得近似正态（钟形），大多在中间、少数大、少数小；等级只用
 // 颜色表示，不影响大小。每次点散开/聚拢都重抽一次，所以每点一次
 // 大小都重新随机（用户 16:53 要求：每轮聚散时大小随机变化）。
-// 大小（2026-12-03 用户要求删掉重写：之前大小逻辑多处打架——
-// 钟形/三角/重抽/收小/兜底 11px 各管各的，聚散改大小、长词偏大、
-// 小词被收到看不清）。新规则只有一条：大小一批抽一次，抽完就定
-// 死，聚散只换位置、不换大小——聚合和散开是同一批词、同一个大小
-// 层次。大小纯随机、均匀分布：桌面 22–80px、手机 18–68px，档位
-// 多、有真正小的词；不按等级、不按词长，长词不大、短词不小，
-// 等级只用颜色表示。换一批（新一轮）才重抽。
+// 大小四档（2026-12-03 用户：超大/大/中小/超小四种，按概率分布；
+// 之前均匀分布看着几乎都大）。每档一个区间、一个概率。大小不分
+// 等级、纯随机；一轮内定死，重启一轮（换一批）才重抽。
+// 桌面：超小 22–32（25%）、中小 33–48（35%）、大 49–64（25%）、
+// 超大 65–80（15%）。手机：超小 18–26、中小 27–40、大 41–54、
+// 超大 55–68，概率同桌面。
+const SIZE_TIERS = (isDesktop: boolean) =>
+  isDesktop
+    ? [{ lo: 22, hi: 32, p: 0.25 }, { lo: 33, hi: 48, p: 0.35 }, { lo: 49, hi: 64, p: 0.25 }, { lo: 65, hi: 80, p: 0.15 }]
+    : [{ lo: 18, hi: 26, p: 0.25 }, { lo: 27, hi: 40, p: 0.35 }, { lo: 41, hi: 54, p: 0.25 }, { lo: 55, hi: 68, p: 0.15 }];
+// 消失时笔画加粗分档（2026-12-03 用户：超大消失时笔画太粗了，
+// 按档设等级——从小到大、从细到粗消失）。描边/字重按档递增，
+// 超大封顶 0.06em（原来 fly-big 一律 0.08em，超大词糊成一团）。
+const TIER_THICKEN = [
+  { stroke: "0.015em", weight: 500 }, // 超小：几乎不加粗，细着消失
+  { stroke: "0.03em", weight: 700 },  // 中小
+  { stroke: "0.045em", weight: 800 }, // 大
+  { stroke: "0.06em", weight: 900 },  // 超大：封顶，不糊
+];
+function sizeTierIndex(size: number, isDesktop: boolean): number {
+  const tiers = SIZE_TIERS(isDesktop);
+  for (let i = 0; i < tiers.length; i++) {
+    if (size <= tiers[i].hi) return i;
+  }
+  return tiers.length - 1;
+}
 function drawSize(rand: () => number, isDesktop: boolean): number {
-  const lo = isDesktop ? 22 : 18, hi = isDesktop ? 80 : 68;
-  return Math.round(lo + (hi - lo) * rand());
+  const tiers = SIZE_TIERS(isDesktop);
+  const u = rand();
+  let acc = 0;
+  for (const t of tiers) {
+    acc += t.p;
+    if (u < acc) return Math.round(t.lo + (t.hi - t.lo) * rand());
+  }
+  const last = tiers[tiers.length - 1];
+  return Math.round(last.lo + (last.hi - last.lo) * rand());
 }
 // 等级颜色：每级一个颜色，五颜六色（2026-12-02 用户要求：选等级出
 // 随机混级的一批，全部等级都可能出现，云是五颜六色、大小不一、
@@ -629,9 +655,6 @@ export default function WordGraphPage() {
   const [onlyRelated, setOnlyRelated] = useState(false);
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9));
   const [batch, setBatch] = useState<CloudWord[]>([]);
-  // 本批最大字号（2026-12-03 用户要求：最大的词消失时笔画由细变
-  // 粗）。字号 ≥ 最大字号 75% 的词算“大词”，飞走时加 fly-big 类。
-  const maxBatchSize = useMemo(() => (batch.length ? Math.max(...batch.map((b) => b.size)) : 0), [batch]);
   // batchRef 与 batch 同步：尺寸变化重排那支（else 分支）要用最新
   // 的批算新长度、顺手把 batchTotal 也对上——不然“这批 N 个”
   // 和实际词数对不上（2026-12-03 浏览器实测：这批 11 个只见
@@ -1322,7 +1345,7 @@ export default function WordGraphPage() {
            ③ 苍蝇（flying-fly）：词轻轻胀一下，字母绕圈飞走——转
               2.5–3.5 圈、半径越转越大，字越飞越大（1 → 2 倍），
               1.1–1.5 秒，多留一会儿才讨厌。 */
-        .cloud-word.flying { animation: fly-swell var(--fdur, 0.65s) ease-out forwards; pointer-events: none; }
+        .cloud-word.flying { animation: fly-swell var(--fdur, 0.65s) ease-out forwards, fly-thicken var(--fdur, 0.65s) ease-out forwards; pointer-events: none; }
         .cloud-word.flying::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--fc, #C8432B); border-radius: 9999px; animation: boom-ring 0.2s ease-out forwards; pointer-events: none; }
         @keyframes boom-ring { 0% { transform: scale(0.4); opacity: 0.5; } 100% { transform: scale(8); opacity: 0; } }
         @keyframes fly-swell {
@@ -1341,7 +1364,7 @@ export default function WordGraphPage() {
           85% { transform: translate(calc(var(--lx, 0px) * 0.85 + var(--jx, 0px) * 0.25), calc(var(--ly, 0px) * 0.85 + var(--jy, 0px) * 0.25)) rotate(calc(var(--lrot, 360deg) * 0.85)) scale(4.6); opacity: 1; }
           100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) rotate(var(--lrot, 360deg)) scale(5); opacity: 0; }
         }
-        .cloud-word.flying-plane { animation: fly-plane var(--fdur, 0.85s) cubic-bezier(.55,.06,.68,.19) forwards; pointer-events: none; }
+        .cloud-word.flying-plane { animation: fly-plane var(--fdur, 0.85s) cubic-bezier(.55,.06,.68,.19) forwards, fly-thicken var(--fdur, 0.85s) ease-out forwards; pointer-events: none; }
         @keyframes fly-plane {
           /* 撞 4 下：20/38/56/74% 是撞点，撞完各弹回 3%（23/41/59/77%），
              每次撞都咚一声（声音见 lib/sfx.ts playFlyAway，同一时间点）。 */
@@ -1357,22 +1380,18 @@ export default function WordGraphPage() {
           77% { transform: translate(calc(-50% + var(--rdx4, 0px)), calc(-50% + var(--rdy4, 0px))) scale(0.92) rotate(var(--prot4, -15deg)); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.4); }
           100% { transform: translate(calc(-50% + var(--pdx5, 0px)), calc(-50% + var(--pdy5, 0px))) scale(0.55) rotate(var(--prot5, 0deg)); opacity: 0; }
         }
-        .cloud-word.flying-fly { animation: fly-swell-fly var(--fdur, 1.2s) ease-out forwards; pointer-events: none; }
-        /* 最大的词消失时笔画由细变粗（2026-12-03 用户要求：最大的
-           字母，消失时的笔画粗细从小到粗消失）。只对本批里最大的词
-           生效（fly-big 类，见渲染处：字号 ≥ 本批最大字号的 75%）。
-           字重 300→900、描边 0→0.08em，描边颜色跟字同色。字重和
-           描边都是可继承属性， boom/苍蝇模式下拆成字母 span（.fly-
-           letter/.fly-spiral）也会跟着变粗。跟飞走动画并行（多动画
-           逗号分隔），不覆盖飞走本身的位移/缩放/淡出。 */
+        .cloud-word.flying-fly { animation: fly-swell-fly var(--fdur, 1.2s) ease-out forwards, fly-thicken var(--fdur, 1.2s) ease-out forwards; pointer-events: none; }
+        /* 消失时笔画由细变粗（2026-12-03 用户：从小到大、从细到粗
+           消失，按档设等级）。加粗量按词的大小档走（--tk-stroke /
+           --tk-weight，渲染处按档设）：超小几乎不加粗、超大封顶
+           0.06em——原来 fly-big 一律 0.08em，超大词糊成一团。
+           字重和描边都是可继承属性，boom/苍蝇模式下拆成字母 span
+           （.fly-letter/.fly-spiral）也会跟着变粗。跟飞走动画并行
+           （多动画逗号分隔），不覆盖飞走本身的位移/缩放/淡出。 */
         @keyframes fly-thicken {
           0% { font-weight: 300; -webkit-text-stroke-width: 0; }
-          50% { font-weight: 700; -webkit-text-stroke-width: 0.04em; }
-          100% { font-weight: 900; -webkit-text-stroke-width: 0.08em; }
+          100% { font-weight: var(--tk-weight, 900); -webkit-text-stroke-width: var(--tk-stroke, 0.06em); }
         }
-        .cloud-word.fly-big.flying { animation: fly-swell var(--fdur, 0.65s) ease-out forwards, fly-thicken var(--fdur, 0.65s) ease-out forwards; }
-        .cloud-word.fly-big.flying-plane { animation: fly-plane var(--fdur, 0.85s) cubic-bezier(.55,.06,.68,.19) forwards, fly-thicken var(--fdur, 0.85s) ease-out forwards; }
-        .cloud-word.fly-big.flying-fly { animation: fly-swell-fly var(--fdur, 1.2s) ease-out forwards, fly-thicken var(--fdur, 1.2s) ease-out forwards; }
         @keyframes fly-swell-fly {
           0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
           20% { transform: translate(-50%, -50%) scale(1.3) rotate(-2deg); opacity: 1; }
@@ -1549,17 +1568,19 @@ export default function WordGraphPage() {
                 const fly = flying[w.word];
                 const isUnknown = unknown.has(w.word);
                 const pp = fly?.mode === "plane" ? planePath(fly.seed) : null;
-                // 大词（字号 ≥ 本批最大字号 75%）：飞走时笔画由细变粗
-                // （fly-big + fly-thicken，2026-12-03 用户要求）。
-                const isBigWord = fly && maxBatchSize > 0 && w.size >= maxBatchSize * 0.75;
+                // 消失时笔画加粗按大小档走（2026-12-03 用户：从小到大、
+                // 从细到粗消失；超大封顶 0.06em，不糊）。--tk-stroke /
+                // --tk-weight 设在词上，fly-thicken 动画按档取用。
+                const tk = TIER_THICKEN[sizeTierIndex(w.size, cloudW >= 700)];
                 return (
                   <div
                     key={w.word}
-                    className={`cloud-word absolute ${fly ? (fly.mode === "plane" ? "flying-plane" : fly.mode === "fly" ? "flying-fly" : "flying") : ""} ${isBigWord ? "fly-big" : ""} ${dragWord === w.word ? "net-dragging" : ""}`}
+                    className={`cloud-word absolute ${fly ? (fly.mode === "plane" ? "flying-plane" : fly.mode === "fly" ? "flying-fly" : "flying") : ""} ${dragWord === w.word ? "net-dragging" : ""}`}
                     style={{
                       left: `${netPos[w.word]?.x ?? w.x}px`,
                       top: `${netPos[w.word]?.y ?? w.y}px`,
                       transform: "translate(-50%, -50%)",
+                      ...({ "--tk-stroke": tk.stroke, "--tk-weight": tk.weight } as CSSProperties),
                       // 网里的词要抬到卡片遮罩（z-40）上面（z-45），不然遮罩盖住
                       // 整个屏幕、手指/鼠标根本碰不到词，也就拖不动——这就是
                       // 2026-12-03 用户说的“还不能拖拽”。线（z-44）在词下面、

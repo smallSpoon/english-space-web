@@ -9,6 +9,7 @@ import { longTrunkSegments } from "../lib/long-segments";
 import { findOccurrences, findExampleSentence } from "../lib/occurrences";
 import { findCuratedSceneQuote, sceneQuoteSource, type SceneQuote } from "../lib/scene-quotes";
 import { COMMON_GLOSS, GLOBAL_GLOSS, PHONICS_STAGES, WORD_FRIENDS, WORD_IPA, WORD_LEVEL, WORD_ROOT, IELTS_WORDS, type WordRootInfo } from "../lib/content";
+import poolLevels from "../lib/content/pool-levels.json";
 import { speakWord } from "../lib/speak";
 import { useWordLevel, isAboveLevel, LEVEL_COLOR, type WordLevel } from "../lib/word-level";
 import { loadWordExtra, sameRootWords, type WordExtra } from "../lib/word-extra";
@@ -323,15 +324,23 @@ function resolveWordBase(display: string, focusWords: FocusWord[]): ResolvedWord
 
 /** Attach the word's CEFR level (site data only — see WORD_LEVEL) and
  * verified root info (IELTS extract only — see WORD_ROOT). No level data
- * in the map means "等级待核对" (wordLevel stays undefined). */
+ * in the map means "等级待核对" (wordLevel stays undefined).
+ * 词表等级兜底（用户 2026-12-03 19:18：分级阅读点 in 弹出的卡没有等级，
+ * 明显错了）：站内 WORD_LEVEL 只有约 650 词（焦点词），in/the 这类
+ * 常用词不在里面，所以卡上没有等级。词表（ECDICT 6 档，8,568 词）里
+ * 有这些词的词频等级（frqToLevel，按词频对照估计），lib/content/
+ * pool-levels.json 是静态表；站内等级优先，没有才用词表等级补。
+ * 这样全站任何词卡（分级阅读、每日三篇、兴趣阅读等）点开都有等级。 */
 export function resolveWord(display: string, focusWords: FocusWord[]): ResolvedWord {
   const r = resolveWordBase(display, focusWords);
   const lv = (WORD_LEVEL as Record<string, any>)[r.key];
+  const poolLv = !lv ? (poolLevels as Record<string, string>)[r.key] : undefined;
   const root = (WORD_ROOT as Record<string, any>)[r.key];
   const ielts = (IELTS_WORDS as any[]).find((w: any) => String(w.word ?? "").toLowerCase() === r.key);
   return {
     ...r,
     ...(lv ? { wordLevel: lv.level, levelSource: lv.source } : {}),
+    ...(!lv && poolLv ? { wordLevel: poolLv, levelSource: "词表词频对照估计" } : {}),
     ...(root ? { root } : {}),
     ...(ielts?.antonyms?.length ? { antonyms: (ielts.antonyms as string[]).map(String) } : {}),
     ...(ielts?.examples?.length ? { ieltsExamples: ielts.examples } : {}),

@@ -452,15 +452,14 @@ function placePile(items: CloudWord[], seed: number, cw: number, ch: number): Cl
   const rand = mulberry32(seed ^ 0x51f7);
   const out = items.map((w) => ({ ...w }));
   const cx = cw / 2, cy = ch / 2;
-  // 浏览器端（宽版面，cw ≥ 700）聚拢也铺得开：核心圈 0.38*小边、
-  // 外圈 0.55*小边。手机端冲击力（2026-12-03 用户要求：聚散幅度
-  // 拉大）：手机聚拢收得更紧（核心圈 0.12、外圈 0.30，原来 0.18/
-  // 0.42），词团缩成一颗密实的球，点一下再炸开铺满整屏，聚和散
-  // 的反差越大、冲击力越强。摊开一点，聚合时大小层次才看得见——
-  // 堆得太死，小词全被大词盖住，看着就全是大的、没层次
-  // （2026-12-03 用户问：聚合的没有层次、都是很大的）。
+  // 浏览器端（宽版面，cw ≥ 700）聚拢收得紧：核心圈 0.18*小边、
+  // 外圈 0.30*小边（2026-12-03 用户：聚更集中一点、散更开一点，
+  // 聚和散要区别开来——原来桌面 0.38/0.55 摊得太开，几乎和散开
+  // 一样宽，看不出区别）。手机端更紧（核心圈 0.10、外圈 0.25）。
+  // 堆得太死小词会被大词盖住、看不见层次，所以不收到一个点，
+  // 留 0.30 的外圈让大小层次露出来。
   const isDesktop = cw >= 700;
-  const coreF = isDesktop ? 0.38 : 0.12, outerF = isDesktop ? 0.55 : 0.30;
+  const coreF = isDesktop ? 0.18 : 0.10, outerF = isDesktop ? 0.30 : 0.25;
   for (const it of out) {
     const core = rand() < 0.6;
     const frac = core ? coreF : outerF;
@@ -544,8 +543,8 @@ function placeRadial(items: CloudWord[], seed: number, cw: number, ch: number): 
   const sprayPoint = (ray: { ang: number; maxR: number }, farOnly: boolean) => {
     const u = rand();
     const frac = farOnly ? 0.65 + rand() * 0.35
-      : u < 0.25 ? rand() * 0.4
-      : u < 0.6 ? 0.4 + rand() * 0.3
+      : u < 0.15 ? rand() * 0.4
+      : u < 0.5 ? 0.4 + rand() * 0.3
       : 0.7 + rand() * 0.3;
     const rr = ray.maxR * frac;
     const ang = ray.ang + (rand() - 0.5) * 0.2;

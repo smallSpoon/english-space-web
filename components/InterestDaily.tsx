@@ -115,11 +115,16 @@ export default function InterestDaily({
           今日第 {cur.chapter} 章{chapterTitle ? ` · ${chapterTitle}` : ""}
         </p>
         <p className="mt-1 text-[13px] leading-relaxed">
-          章节标题已核实，入口直达本章。站内只放第 1 章开头节选，本章全文由作者本人在 AO3 免费发布。
+          今天只放第 {cur.chapter} 章正文到站内，下方直接读
+          {cur.chapter < cur.totalChapters ? `；明天自动换第 ${cur.chapter + 1} 章` : "；这是本书最后一章"}。
+          原文由作者本人在 AO3 免费发布。
         </p>
+        <a href="#story" className="mt-2 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">
+          在站内读第 {cur.chapter} 章 ↓
+        </a>
         {chapterUrl && (
-          <a href={chapterUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">
-            去 AO3 读第 {cur.chapter} 章 ↗
+          <a href={chapterUrl} target="_blank" rel="noreferrer" className="ml-3 text-xs font-bold text-[var(--dim)] underline">
+            AO3 原文来源 ↗
           </a>
         )}
       </div>

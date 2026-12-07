@@ -1,24 +1,17 @@
 "use client";
 
 import { useRef } from "react";
-import { INTEREST_MATERIALS, AO3_WORKS, INTEREST_BOOKS, MATERIAL_FULL_ZH, AO3_NOTES, SOCRATIC } from "../../lib/content";
-import { ArticleReader, PlainReader, HiddenDetails } from "../../components/reader";
+import { INTEREST_MATERIALS, AO3_WORKS, INTEREST_BOOKS, MATERIAL_FULL_ZH, SOCRATIC } from "../../lib/content";
+import { PlainReader, HiddenDetails } from "../../components/reader";
 import AudioButton from "../../components/AudioButton";
 import FeynmanBox from "../../components/FeynmanBox";
 import { SourceCredit } from "../../components/SourceCredit";
 import InterestDaily from "../../components/InterestDaily";
+import InterestChapterText from "../../components/InterestChapterText";
 import InterestDailyExtras from "../../components/InterestDailyExtras";
 import PastFold from "../../components/PastFold";
-import { ao3ChapterTitle, ao3ChapterUrl, interestScheduleFor, shanghaiToday } from "../../lib/interest-daily";
+import { ao3ChapterTitle, interestScheduleFor, shanghaiToday } from "../../lib/interest-daily";
 import { useCenterOnOpen } from "../../lib/use-center-on-open";
-
-function wordCountOfSentences(sentences: any[]): number {
-  return (sentences ?? [])
-    .flatMap((s: any) => s.parts.map((p: any) => p.t))
-    .join(" ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-}
 
 function wordCountOfParagraphs(paragraphs: string[]): number {
   return (paragraphs ?? []).join(" ").split(/\s+/).filter(Boolean).length;
@@ -49,8 +42,8 @@ function Ao3Meta({ work }: { work: any }) {
         <div className="sm:col-span-2"><dt className="inline font-bold">内容警告：</dt><dd className="inline">{work.warnings}</dd></div>
         <div className="sm:col-span-2"><dt className="inline font-bold">标签：</dt><dd className="inline">{(work.tags ?? []).join(" · ")}</dd></div>
       </dl>
-      <a href={work.workUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">去 AO3 免费阅读全文 ↗</a>
-      <p className="mt-2 text-xs leading-relaxed text-[var(--dim)]">全文由作者本人在 AO3 免费发布；本页只放原文开头节选。</p>
+      <a href={work.workUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">AO3 原文来源 ↗</a>
+      <p className="mt-2 text-xs leading-relaxed text-[var(--dim)]">原文由作者本人在 AO3 免费发布；本页只放当天这一章正文，明天自动换下一章。</p>
     </div>
   );
 }
@@ -64,21 +57,26 @@ function SectionHead({ title, note, id }: { title: string; note?: string; id?: s
   );
 }
 
-/* 当天在读的故事卡片。
-   showExcerpt 为 true（第 1 章）时放站内已有的开头节选 + 朗读 + 仿写追问；
-   为 false（第 2 章起）时不放节选——站内没有第 2 章起的节选文本，不编造；
-   章节标题已于 2026-12-07 从 AO3 章节目录核实，入口直达当日具体章节。 */
-function StoryArticle({ m, work, showExcerpt, chapter }: { m: any; work: any; showExcerpt: boolean; chapter: number }) {
+/* 当天在读的故事卡片：只放当天这一章正文到站内读
+   （用户 2026-12-07 纠正：不是整本书全文，今天第六章就放第六章，
+   明天自动换第七章）。中文导读保留，正文由 InterestChapterText
+   按排期抓当日章节渲染，点词/点句与站内其他阅读页同一套。 */
+function StoryArticle({ m, work, chapter }: { m: any; work: any; chapter: number }) {
   const chapterTitle = work ? ao3ChapterTitle(work.id, chapter) : "";
-  const chapterUrl = work ? ao3ChapterUrl(work, chapter) : "";
+  const words = (m.words ?? []).map((w: any) => ({ w: w.w, pos: w.pos, zh: w.zh, f: w.f, colloc: w.colloc }));
   return (
     <article className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--accent)]">{m.kind}</span>
         <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">难度 {m.level}</span>
-        <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">AO3 全文 {work?.totalWords} · 本页节选约 {wordCountOfSentences(m.sentences)} 词</span>
+        <span className="rounded-full bg-[var(--surface2)] px-2.5 py-0.5 text-[11px] font-black">今日第 {chapter} 章 · 只放当天一章</span>
       </div>
       <h4 className="en font-serif-d mt-2 text-lg font-black leading-snug">{m.title}</h4>
+      {chapterTitle && (
+        <p className="en mt-0.5 text-sm font-bold leading-snug text-[var(--dim)]">
+          第 {chapter} 章 · {chapterTitle}
+        </p>
+      )}
       {/* 中文导读（v10 简洁版）：照搬原空间的浅金底导读块，标签 12px 加粗金字、正文 13px */}
       <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
         <p className="text-xs font-black tracking-wide text-[var(--gold)]">中文导读 · 不剧透结局</p>
@@ -86,56 +84,22 @@ function StoryArticle({ m, work, showExcerpt, chapter }: { m: any; work: any; sh
       </div>
       <p className="mt-1.5 text-xs leading-relaxed text-[var(--dim)]">来源：{m.source}</p>
       <Ao3Meta work={work} />
-      {showExcerpt ? (
-        <>
-          <p className="mt-3 text-xs font-black tracking-wide text-[var(--dim)]">英文原文节选（AO3 原文 · 不是翻译）</p>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">{m.excerptNote}</p>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
-            节选 {m.sentences?.length ?? 0} 句 · 全文 {work?.totalWords ?? ""} · 来源：{m.source}
-          </p>
-          <div className="mt-3">
-            <ArticleReader
-              sentences={m.sentences ?? []}
-              words={(m.words ?? []).map((w: any) => ({ w: w.w, pos: w.pos, zh: w.zh, f: w.f, colloc: w.colloc }))}
-              sentenceNotes={AO3_NOTES[m.id]}
-              grammar={m.grammar}
-              quiz={m.quiz}
-            />
+      <InterestChapterText chapter={chapter} words={words} />
+      <HiddenDetails label="仿写 / 追问">
+        {m.imitate && <p className="text-[13px] leading-relaxed text-[var(--dim)]">仿写：{m.imitate}</p>}
+        {m.inquiry && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">追问：{m.inquiry}</p>}
+        {m.gist && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">大意：{m.gist}</p>}
+        {(SOCRATIC[m.id] ?? []).length > 0 && (
+          <div className="mt-2">
+            <p className="text-sm font-bold">苏格拉底追问（自己先猜）：</p>
+            <ul className="list-disc pl-5 space-y-1 text-sm">
+              {SOCRATIC[m.id].map((q: string, i: number) => (
+                <li key={i}>{q}</li>
+              ))}
+            </ul>
           </div>
-          <div className="mt-3">
-            <AudioButton
-              text={(m.sentences ?? []).map((s: any) => s.parts.map((p: any) => p.t).join("")).join(" ")}
-              label="🔊 节选朗读"
-            />
-          </div>
-          <HiddenDetails label="仿写 / 追问">
-            {m.imitate && <p className="text-[13px] leading-relaxed text-[var(--dim)]">仿写：{m.imitate}</p>}
-            {m.inquiry && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">追问：{m.inquiry}</p>}
-            {m.gist && <p className="mt-1 text-[13px] leading-relaxed text-[var(--dim)]">大意：{m.gist}</p>}
-            {(SOCRATIC[m.id] ?? []).length > 0 && (
-              <div className="mt-2">
-                <p className="text-sm font-bold">苏格拉底追问（自己先猜）：</p>
-                <ul className="list-disc pl-5 space-y-1 text-sm">
-                  {SOCRATIC[m.id].map((q: string, i: number) => (
-                    <li key={i}>{q}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </HiddenDetails>
-        </>
-      ) : (
-        <div className="mt-3">
-          <p className="en text-[13px] leading-relaxed text-[var(--dim)]">
-            今日第 {chapter} 章{chapterTitle ? ` · ${chapterTitle}` : ""}。站内只放第 1 章开头节选，本章全文在 AO3。
-          </p>
-          {chapterUrl && (
-            <a href={chapterUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">
-              去 AO3 读第 {chapter} 章 ↗
-            </a>
-          )}
-        </div>
-      )}
+        )}
+      </HiddenDetails>
     </article>
   );
 }
@@ -278,7 +242,7 @@ export default function InterestPage() {
         <h3 className="font-serif-d mt-1 text-xl font-black">两条线：你爱看的故事，和你正在学的理财</h3>
         <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
           两大类：<a href="#story" className="font-black text-[var(--accent)] underline">故事类</a>（BL 小说，AO3 作者免费发布作品）与<a href="#nonfiction" className="font-black text-[var(--accent)] underline">非虚构和商业写作</a>（理财类非虚构 + 商业写作范文），另有<a href="#booklist" className="font-black text-[var(--accent)] underline">书单推荐</a>。
-          故事类只放自写中文导读 + 英文原文短节选，完整版走 AO3 原文入口，绝不转载全文。
+          故事类每天只放当天一章正文到站内读（今天第几章就放第几章，明天自动换下一章），附自写中文导读，注明作者与 AO3 原文来源。
         </p>
       </div>
 
@@ -294,7 +258,7 @@ export default function InterestPage() {
         <div ref={chapterRef}>
           <SectionHead title="今日章节" id="story" />
           <div className="mt-3 space-y-4">
-            <StoryArticle m={currentMaterial} work={currentWork} showExcerpt={day.current.chapter === 1} chapter={day.current.chapter} />
+            <StoryArticle m={currentMaterial} work={currentWork} chapter={day.current.chapter} />
           </div>
         </div>
       )}
@@ -332,7 +296,7 @@ export default function InterestPage() {
         <>
           <SectionHead
             title="待读队列 · 读完自动换下一本"
-            note="还没轮到的书只留书名与开始日，不提前放节选。"
+            note="还没轮到的书只留书名与开始日，轮到当天才放那一章正文。"
           />
           <div className="mt-3 space-y-3">
             {day.upcoming.map(({ work, startsOn }: any) => {

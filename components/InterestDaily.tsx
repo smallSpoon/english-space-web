@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
-import { interestChapterKey, ao3ChapterTitle, ao3ChapterUrl, type InterestDay } from "../lib/interest-daily";
+import { interestChapterKey, ao3ChapterUrl, type InterestDay } from "../lib/interest-daily";
 
 const LOCAL_KEY = "esw-progress";
 
@@ -93,10 +93,10 @@ export default function InterestDaily({
     );
   }
 
+  const isChapterOne = cur.chapter === 1;
   const queuePct = Math.round(((day.dayIndex + 1) / day.totalDays) * 100);
   const bookPct = Math.round((cur.chapter / cur.totalChapters) * 100);
-  const chapterTitle = ao3ChapterTitle(cur.work.id, cur.chapter);
-  const chapterUrl = ao3ChapterUrl(work ?? cur.work, cur.chapter);
+  const chapterUrl = ao3ChapterUrl(work ?? cur.work);
 
   return (
     <div className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
@@ -110,24 +110,20 @@ export default function InterestDaily({
       <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
         每天 07:30 推进一章，读完打卡，读完一本自动换下一本。本书 {cur.startsOn} 开始，读完于 {cur.endsOn}。
       </p>
-      <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
-        <p className="en text-xs font-black tracking-wide text-[var(--gold)]">
-          今日第 {cur.chapter} 章{chapterTitle ? ` · ${chapterTitle}` : ""}
-        </p>
-        <p className="mt-1 text-[13px] leading-relaxed">
-          今天只放第 {cur.chapter} 章正文到站内，下方直接读
-          {cur.chapter < cur.totalChapters ? `；明天自动换第 ${cur.chapter + 1} 章` : "；这是本书最后一章"}。
-          原文由作者本人在 AO3 免费发布。
-        </p>
-        <a href="#story" className="mt-2 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">
-          在站内读第 {cur.chapter} 章 ↓
-        </a>
-        {chapterUrl && (
-          <a href={chapterUrl} target="_blank" rel="noreferrer" className="ml-3 text-xs font-bold text-[var(--dim)] underline">
-            AO3 原文来源 ↗
-          </a>
-        )}
-      </div>
+      {!isChapterOne && (
+        <div className="mt-2 rounded-lg bg-[var(--gold-soft)] p-3">
+          <p className="text-xs font-black tracking-wide text-[var(--gold)]">第 {cur.chapter} 章 · 章节标题与节选未核实</p>
+          <p className="mt-1 text-[13px] leading-relaxed">
+            第 {cur.chapter} 章的章节标题与节选尚未核实：AO3 章节目录此前抓取返回 HTTP 429，站内不编造章节名与节选内容。
+            今日章节请点 AO3 原文入口阅读，全文由作者本人在 AO3 免费发布。
+          </p>
+          {chapterUrl && (
+            <a href={chapterUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">
+              去 AO3 读第 {cur.chapter} 章 ↗
+            </a>
+          )}
+        </div>
+      )}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
           type="button"

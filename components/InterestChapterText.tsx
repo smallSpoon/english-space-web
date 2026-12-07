@@ -1,11 +1,15 @@
-// 兴趣阅读当日章节正文（站内读，只放当天一章）。
-// 正文由 /api/interest-chapter 按排期返回今天那一章
-// （2026-12-07《Slow Show》第 6 章，明天自动第 7 章），
-// 段落用站内 PlainReader 渲染：点词弹词卡、点句末小点看句子卡，
-// 与其他阅读页同一套。抓不到时如实提示并保留 AO3 原文来源链接。
+// 兴趣阅读当日章节内容（原版页面结构里唯一的新增件）。
+// 页面按原版恢复：布局、导读、打卡、按钮文案都不变；这里只负责
+// 把内容区换成当天那一章（今天《Slow Show》第 6 章就放第 6 章，
+// 不再拿第 1 章节选冒充当天内容）。
+// 正文由 /api/interest-chapter 按排期返回今天那一章，段落用站内
+// PlainReader 渲染（点词弹词卡，与其他阅读页同一套）。
+// 抓不到（AO3 机器人拦截）或还在加载时，原样渲染调用方传入的
+// fallback——即原版那段文字，页面看起来与原版一模一样，不新增
+// 提示框、不编造正文。
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   PlainReader,
   WordCardSheet,
@@ -31,9 +35,12 @@ type ChapterPayload = {
 export default function InterestChapterText({
   chapter,
   words,
+  fallback,
 }: {
   chapter: number;
   words: FocusWord[];
+  /** 原版内容区（第 1 章节选 / 第 2 章起的原版说明），抓不到当天正文时原样显示。 */
+  fallback: ReactNode;
 }) {
   const [data, setData] = useState<ChapterPayload | null>(null);
   const [failed, setFailed] = useState(false);
@@ -54,39 +61,15 @@ export default function InterestChapterText({
     };
   }, []);
 
-  if (!data && !failed) {
-    return (
-      <p className="mt-3 text-[13px] leading-relaxed text-[var(--dim)]">
-        正在把今天第 {chapter} 章正文抓到站内…
-      </p>
-    );
-  }
-
-  if (failed || !data?.found || !data.paragraphs?.length) {
-    return (
-      <div className="mt-3 rounded-lg bg-[var(--gold-soft)] p-3">
-        <p className="text-[13px] leading-relaxed">
-          今天第 {chapter} 章正文暂时没抓到站内（AO3 对服务器请求有机器人拦截）。
-          正文没有编造，先从 AO3 原文读本章，抓取恢复后这里会自动显示。
-        </p>
-        {data?.sourceUrl && (
-          <a
-            href={data.sourceUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-2 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white"
-          >
-            去 AO3 读第 {chapter} 章 ↗
-          </a>
-        )}
-      </div>
-    );
+  // 还没抓到 / 抓不到 / 返回的不是今天这一章：原版原样，不冒充。
+  if (failed || !data?.found || !data.paragraphs?.length || data.chapter !== chapter) {
+    return <>{fallback}</>;
   }
 
   return (
     <div className="mt-3">
       <p className="text-xs font-black tracking-wide text-[var(--dim)]">
-        今日第 {data.chapter} 章正文 · 站内读
+        英文原文（AO3 原文 · 不是翻译）· 第 {data.chapter} 章
         {data.wordCount ? ` · 约 ${data.wordCount.toLocaleString()} 词` : ""}
       </p>
       {data.chapterTitle && (
@@ -118,17 +101,6 @@ export default function InterestChapterText({
       </div>
       <WordCardSheet active={tap.activeWord} anchor={tap.anchor} onClose={() => tap.handleSelect(null)} />
       <MinimalWordTip tip={tap.minimalTip} anchor={tap.anchor} onClose={() => tap.handleSelect(null)} />
-      <p className="mt-4 text-xs leading-relaxed text-[var(--dim)]">
-        本页只放当天这一章，明天自动换下一章。
-        {data.sourceUrl && (
-          <>
-            {" "}原文出处：
-            <a href={data.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-[var(--accent)] underline">
-              AO3 本章页面 ↗
-            </a>
-          </>
-        )}
-      </p>
     </div>
   );
 }

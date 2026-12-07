@@ -160,7 +160,12 @@ export function ao3ChapterTitle(workId: string, chapter: number): string {
   return ao3Chapter(workId, chapter)?.title ?? "";
 }
 
-/** AO3 当日章节直达入口：直接指向第 chapter 章；目录里查不到时回退作品页。 */
-export function ao3ChapterUrl(work: InterestWorkInput, chapter: number): string {
-  return ao3Chapter(work.id, chapter)?.url ?? work.workUrl ?? "";
+/** AO3 原文入口。传 chapter 时直达当日具体章节（后端抓取/记录用）；
+ * 不传时保持原版行为：全文阅读页（view_full_work），当日章节请在
+ * AO3 内翻到第 N 章——兴趣阅读页 UI 按原版恢复，按钮文案不变。 */
+export function ao3ChapterUrl(work: InterestWorkInput, chapter?: number): string {
+  if (chapter != null) return ao3Chapter(work.id, chapter)?.url ?? work.workUrl ?? "";
+  const url = work.workUrl ?? "";
+  if (!url) return "";
+  return url.includes("view_full_work") ? url : `${url}${url.includes("?") ? "&" : "?"}view_full_work=true`;
 }

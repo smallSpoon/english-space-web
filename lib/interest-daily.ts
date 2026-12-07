@@ -150,6 +150,11 @@ export type Ao3Chapter = {
 /** AO3 章节目录（2026-12-07 从三本书 navigate 页核实）：站内 work id → 章节列表。 */
 const AO3_CHAPTERS = ao3ChaptersRaw as Record<string, Ao3Chapter[]>;
 
+/** 某本书的全部已核实章节目录（第 1 章、第 2 章……按章号序）；没有返回空数组。 */
+export function ao3ChapterList(workId: string): Ao3Chapter[] {
+  return [...(AO3_CHAPTERS[workId] ?? [])].sort((a, b) => a.chapter - b.chapter);
+}
+
 /** 取某本书某一章的已核实目录条目；没有返回 null。 */
 export function ao3Chapter(workId: string, chapter: number): Ao3Chapter | null {
   return AO3_CHAPTERS[workId]?.find((c) => c.chapter === chapter) ?? null;

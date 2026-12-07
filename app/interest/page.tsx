@@ -10,7 +10,7 @@ import InterestDaily from "../../components/InterestDaily";
 import InterestChapterText from "../../components/InterestChapterText";
 import InterestDailyExtras from "../../components/InterestDailyExtras";
 import PastFold from "../../components/PastFold";
-import { interestScheduleFor, shanghaiToday } from "../../lib/interest-daily";
+import { interestScheduleFor, shanghaiToday, ao3ChapterList, interestAddDays } from "../../lib/interest-daily";
 import { useCenterOnOpen } from "../../lib/use-center-on-open";
 
 function wordCountOfSentences(sentences: any[]): number {
@@ -61,6 +61,75 @@ function SectionHead({ title, note, id }: { title: string; note?: string; id?: s
     <div id={id} className={id ? "scroll-mt-40 lg:scroll-mt-28" : undefined}>
       <h3 className="font-serif-d mt-8 text-lg font-black">{title}</h3>
       {note && <p className="mt-0.5 text-[13px] leading-relaxed text-[var(--dim)]">{note}</p>}
+    </div>
+  );
+}
+
+/* 章节列表：第 1 章、第 2 章、第 3 章……全部列出（2026-12-07 用户要求补上）。
+   每行章号 + 章节标题 + 排期日期 + 状态（已读 / 今日 / 待读，按排期日期算），
+   点行去 AO3 该章原文（与原版 AO3 入口一致）。今日那行金底高亮。
+   章数多时（188 章）按全站折叠规则：往期、待读默认折叠，只留今日展开；
+   还没轮到的书整表折叠。样式只用原版已有的 surface/border/gold/accent 与药丸。 */
+function ChapterList({ workId, startsOn, todayStr }: { workId: string; startsOn: string; todayStr: string }) {
+  const chapters = ao3ChapterList(workId);
+  if (chapters.length === 0) return null;
+  const rows = chapters.map((c) => {
+    const date = interestAddDays(startsOn, c.chapter - 1);
+    const status = date < todayStr ? "已读" : date === todayStr ? "今日" : "待读";
+    return { ...c, date, status };
+  });
+  const row = (r: (typeof rows)[number]) => (
+    <a
+      key={r.chapter}
+      href={r.url}
+      target="_blank"
+      rel="noreferrer"
+      aria-current={r.status === "今日" ? "true" : undefined}
+      className={`flex flex-wrap items-center gap-1.5 rounded-lg border px-3 py-2 text-[13px] leading-relaxed ${
+        r.status === "今日"
+          ? "border-[var(--gold)] bg-[var(--gold-soft)] font-black"
+          : "border-[var(--border)] bg-[var(--bg)]"
+      }`}
+    >
+      <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${r.status === "今日" ? "bg-[var(--accent)] text-white" : "bg-[var(--surface2)]"}`}>
+        第 {r.chapter} 章
+      </span>
+      <span className="en">{r.title}</span>
+      <span className="ml-auto flex items-center gap-1.5">
+        <span className="text-xs text-[var(--dim)]">{r.date}</span>
+        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${r.status === "今日" ? "bg-[var(--gold-soft)] text-[var(--gold)]" : r.status === "已读" ? "bg-[var(--gold-soft)] text-[var(--gold)]" : "bg-[var(--surface2)]"}`}>
+          {r.status}
+        </span>
+      </span>
+    </a>
+  );
+  const list = (items: typeof rows) => <div className="space-y-1.5">{items.map(row)}</div>;
+  if (rows.length <= 20) return <div className="mt-3">{list(rows)}</div>;
+  const past = rows.filter((r) => r.status === "已读");
+  const today = rows.filter((r) => r.status === "今日");
+  const future = rows.filter((r) => r.status === "待读");
+  if (today.length === 0) {
+    return (
+      <div className="mt-3">
+        <PastFold title={`章节列表 · 共 ${rows.length} 章`} headingClassName="text-sm font-black">
+          {list(rows)}
+        </PastFold>
+      </div>
+    );
+  }
+  return (
+    <div className="mt-3 space-y-3">
+      {past.length > 0 && (
+        <PastFold title={`往期章节 · 第 ${past[0].chapter}–${past[past.length - 1].chapter} 章`} headingClassName="text-sm font-black">
+          {list(past)}
+        </PastFold>
+      )}
+      {list(today)}
+      {future.length > 0 && (
+        <PastFold title={`待读章节 · 第 ${future[0].chapter}–${future[future.length - 1].chapter} 章`} headingClassName="text-sm font-black">
+          {list(future)}
+        </PastFold>
+      )}
     </div>
   );
 }
@@ -299,6 +368,13 @@ export default function InterestPage() {
           <div className="mt-3 space-y-4">
             <StoryArticle m={currentMaterial} work={currentWork} showExcerpt={day.current.chapter === 1} chapter={day.current.chapter} />
           </div>
+          <SectionHead
+            title="章节列表"
+            note={`共 ${day.current.totalChapters} 章，每天一章，今天第 ${day.current.chapter} 章。`}
+          />
+          <article className="mt-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
+            <ChapterList workId={day.current.work.id} startsOn={day.current.startsOn} todayStr={todayStr} />
+          </article>
         </div>
       )}
 
@@ -324,6 +400,7 @@ export default function InterestPage() {
                       去 AO3 重读全文 →
                     </a>
                   )}
+                  <ChapterList workId={work.id} startsOn={interestAddDays(finishedOn, -(work.chapterCount - 1))} todayStr={todayStr} />
                 </article>
               );
             })}
@@ -348,6 +425,7 @@ export default function InterestPage() {
                   </div>
                   <p className="en font-serif-d mt-2 text-base font-bold leading-snug">{w?.title ?? work.title}</p>
                   <p className="mt-0.5 text-xs text-[var(--dim)]">作者：{w?.author} · {w?.fandom}</p>
+                  <ChapterList workId={work.id} startsOn={startsOn} todayStr={todayStr} />
                 </article>
               );
             })}

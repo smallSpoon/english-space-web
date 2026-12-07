@@ -26,7 +26,7 @@ import { ensureItemAudio, AUDIO_VOICE } from "../../../../lib/daily-gen/audio";
 import { attachAudio, verifyItem, verifyItemFieldsOnly } from "../../../../lib/daily-gen/verify";
 import { dedupCheckScoped, emptyUsed, emptyWordHistory, markUsed, sentenceFingerprint } from "../../../../lib/daily-gen/dedup";
 import type { GeneratedItem } from "../../../../lib/daily-gen/types";
-import { interestScheduleFor } from "../../../../lib/interest-daily";
+import { ao3ChapterTitle, ao3ChapterUrl, interestScheduleFor } from "../../../../lib/interest-daily";
 import { AO3_WORKS } from "../../../../lib/content";
 
 export const runtime = "nodejs";
@@ -201,8 +201,8 @@ export async function GET(req: NextRequest) {
 
     // 兴趣阅读每日一章：只记发布记录，不生成文本。
     // 章节推进是按日期算出来的（lib/interest-daily：2026-12-01 起每天
-    // 一章，三本共 201 天），站内没有第 2 章起的节选文本，章节标题也
-    // 未核实（AO3 章节目录此前抓取返回 HTTP 429），所以这里不写
+    // 一章，三本共 201 天），站内没有第 2 章起的节选文本；章节标题与
+    // 直达链接已于 2026-12-07 核实（lib/content/ao3-chapters.json），这里不写
     // content_history、不合成音频，只把当天的 {workId, chapter} 写进
     // daily_content 供核对；页面本身按日期算当天章节，管线没跑过也能显示。
     // 本步失败只记进 detail.interest，不计入七种的 ok/partial 判定，
@@ -223,12 +223,14 @@ export async function GET(req: NextRequest) {
           workId: c.work.id,
           workTitle: c.work.title,
           chapter: c.chapter,
+          chapterTitle: ao3ChapterTitle(c.work.id, c.chapter),
+          chapterUrl: ao3ChapterUrl(c.work, c.chapter),
           totalChapters: c.totalChapters,
           startsOn: c.startsOn,
           endsOn: c.endsOn,
           queueDay: sched.dayIndex + 1,
           totalDays: sched.totalDays,
-          note: "第 2 章起章节标题与节选未核实（AO3 抓取曾返回 HTTP 429），站内不编造；阅读请走 AO3 原文入口。",
+          note: "章节标题已核实，chapterUrl 直达当日具体章节；站内只放第 1 章开头节选，本章全文在 AO3。",
         };
         if (dry) {
           detail.interest = { ok: true, date: dateStr, dry: true, ...payload, note: `${payload.note}（dry run — not written）` };

@@ -10,13 +10,16 @@
 //   三本共 201 天。
 //
 // 诚实边界（不编造）：
+// - 章节标题与每章直达链接已于 2026-12-07 从 AO3 三本书的
+//   navigate 章节目录页核实，存于 lib/content/ao3-chapters.json；
+//   每日入口直接指向当日具体章节，不再跳整本书全文页自己翻。
 // - 站内只有每本第 1 章的开头节选（第 1 章的 5～7 句）；第 2 章起
-//   没有任何节选文本，章节标题也未核实——AO3 章节目录此前抓取
-//   返回 HTTP 429，拿不到。本文件只算“今天是第几章”，不编章节名、
-//   不编导读、不编节选；第 2 章起的阅读入口一律指向 AO3 原文。
+//   没有任何节选文本，不编导读、不编节选，本章全文在 AO3 读。
 // - 07:30 定时生成时，cron 路由只把当天的 {workId, chapter} 写进
 //   daily_content 做发布记录（不生成文本、不写 content_history、
 //   不合成音频）；页面本身按日期算出当天章节，管线没跑过也能显示。
+
+import ao3ChaptersRaw from "./content/ao3-chapters.json";
 
 /** 每日一章排期的起始日：2026-12-01 当天读《In Another Life》唯一一章。 */
 export const INTEREST_START_DATE = "2026-12-01";
@@ -111,7 +114,8 @@ export function interestScheduleFor(dateStr: string, works: InterestWorkInput[])
 }
 
 /** 往期章节留痕：从起始日到昨天（不含今天）所有已过的章节，按日期
- * 倒序。每项只有排期算得出的日期、书名、第几章/共几章——不编章节名、
+ * 倒序。每项只有排期算得出的日期、书名、第几章/共几章；章节标题与
+ * 直达链接用 ao3ChapterTitle / ao3ChapterUrl 取（已核实目录），
  * 不编导读、不编节选。今天之前没有任何已过章节时返回空数组。 */
 export type InterestPastChapter = {
   date: string;
@@ -136,9 +140,27 @@ export function interestChapterKey(workId: string, chapter: number): string {
   return `interest-${workId}-ch${chapter}`;
 }
 
-/** AO3 原文入口：全文阅读页（view_full_work），当日章节请在 AO3 内翻到第 N 章。 */
-export function ao3ChapterUrl(work: InterestWorkInput): string {
-  const url = work.workUrl ?? "";
-  if (!url) return "";
-  return url.includes("view_full_work") ? url : `${url}${url.includes("?") ? "&" : "?"}view_full_work=true`;
+export type Ao3Chapter = {
+  chapter: number;
+  title: string;
+  chapterId: string;
+  url: string;
+};
+
+/** AO3 章节目录（2026-12-07 从三本书 navigate 页核实）：站内 work id → 章节列表。 */
+const AO3_CHAPTERS = ao3ChaptersRaw as Record<string, Ao3Chapter[]>;
+
+/** 取某本书某一章的已核实目录条目；没有返回 null。 */
+export function ao3Chapter(workId: string, chapter: number): Ao3Chapter | null {
+  return AO3_CHAPTERS[workId]?.find((c) => c.chapter === chapter) ?? null;
+}
+
+/** 某一章的已核实章节标题；目录里没有返回空字符串。 */
+export function ao3ChapterTitle(workId: string, chapter: number): string {
+  return ao3Chapter(workId, chapter)?.title ?? "";
+}
+
+/** AO3 当日章节直达入口：直接指向第 chapter 章；目录里查不到时回退作品页。 */
+export function ao3ChapterUrl(work: InterestWorkInput, chapter: number): string {
+  return ao3Chapter(work.id, chapter)?.url ?? work.workUrl ?? "";
 }

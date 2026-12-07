@@ -9,7 +9,7 @@ import { SourceCredit } from "../../components/SourceCredit";
 import InterestDaily from "../../components/InterestDaily";
 import InterestDailyExtras from "../../components/InterestDailyExtras";
 import PastFold from "../../components/PastFold";
-import { interestScheduleFor, shanghaiToday } from "../../lib/interest-daily";
+import { ao3ChapterTitle, ao3ChapterUrl, interestScheduleFor, shanghaiToday } from "../../lib/interest-daily";
 import { useCenterOnOpen } from "../../lib/use-center-on-open";
 
 function wordCountOfSentences(sentences: any[]): number {
@@ -66,10 +66,11 @@ function SectionHead({ title, note, id }: { title: string; note?: string; id?: s
 
 /* 当天在读的故事卡片。
    showExcerpt 为 true（第 1 章）时放站内已有的开头节选 + 朗读 + 仿写追问；
-   为 false（第 2 章起）时不放节选——站内没有第 2 章起的节选文本，
-   章节标题也未核实（AO3 章节目录此前抓取返回 HTTP 429），不编造，
-   只留导读、作品信息与 AO3 原文入口，阅读请走 AO3。 */
+   为 false（第 2 章起）时不放节选——站内没有第 2 章起的节选文本，不编造；
+   章节标题已于 2026-12-07 从 AO3 章节目录核实，入口直达当日具体章节。 */
 function StoryArticle({ m, work, showExcerpt, chapter }: { m: any; work: any; showExcerpt: boolean; chapter: number }) {
+  const chapterTitle = work ? ao3ChapterTitle(work.id, chapter) : "";
+  const chapterUrl = work ? ao3ChapterUrl(work, chapter) : "";
   return (
     <article className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4">
       <div className="flex flex-wrap items-center gap-1.5">
@@ -124,9 +125,16 @@ function StoryArticle({ m, work, showExcerpt, chapter }: { m: any; work: any; sh
           </HiddenDetails>
         </>
       ) : (
-        <p className="mt-3 text-[13px] leading-relaxed text-[var(--dim)]">
-          今日是第 {chapter} 章：本章的章节标题与节选尚未核实（AO3 章节目录此前抓取返回 HTTP 429），站内不编造；请点上方「今日章节」卡片里的 AO3 入口读本章全文。
-        </p>
+        <div className="mt-3">
+          <p className="en text-[13px] leading-relaxed text-[var(--dim)]">
+            今日第 {chapter} 章{chapterTitle ? ` · ${chapterTitle}` : ""}。站内只放第 1 章开头节选，本章全文在 AO3。
+          </p>
+          {chapterUrl && (
+            <a href={chapterUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-black text-white">
+              去 AO3 读第 {chapter} 章 ↗
+            </a>
+          )}
+        </div>
       )}
     </article>
   );
